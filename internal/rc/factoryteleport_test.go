@@ -33,6 +33,11 @@ func tpOrigin(t *testing.T) (dir string, store *session.Store) {
 	bare, origin := filepath.Join(root, "bare.git"), filepath.Join(root, "origin")
 	tcGit(t, root, "init", "--bare", "-b", "main", bare)
 	tcGit(t, root, "clone", bare, origin)
+	// The same for the git the daemon runs in these repositories (see tcGit).
+	for _, repo := range []string{bare, origin} {
+		tcGit(t, repo, "config", "gc.auto", "0")
+		tcGit(t, repo, "config", "maintenance.auto", "false")
+	}
 	tcWrite(t, origin, "main.go", "package main\n\nfunc main() {}\n")
 	tcGit(t, origin, "add", "-A")
 	tcGit(t, origin, "commit", "--no-gpg-sign", "-m", "init")
