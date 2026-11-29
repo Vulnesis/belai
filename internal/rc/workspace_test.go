@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/forge"
-	"github.com/vulnetix/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/forge"
+	"github.com/vulnesis/belai/internal/sessionsync"
 )
 
 // wsGit runs git for a fixture and fails the test on error.

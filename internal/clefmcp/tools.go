@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"sort"
 
-	"github.com/vulnetix/belai/internal/decisions"
+	"github.com/vulnesis/belai/internal/decisions"
 )
 
 // Common argument fields.

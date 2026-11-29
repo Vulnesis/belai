@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/run"
+	"github.com/vulnesis/belai/internal/run"
 )
 
 // Every mode ends on a report. Goal mode and an approved plan already do

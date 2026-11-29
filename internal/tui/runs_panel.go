@@ -12,18 +12,18 @@ import (
 	"github.com/charmbracelet/lipgloss"
 	"github.com/charmbracelet/x/ansi"
 
-	"github.com/vulnetix/belai/internal/activity"
-	"github.com/vulnetix/belai/internal/agentprofile"
-	"github.com/vulnetix/belai/internal/bgproc"
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/posture"
-	"github.com/vulnetix/belai/internal/processlib"
-	"github.com/vulnetix/belai/internal/rolemanager"
-	"github.com/vulnetix/belai/internal/run"
-	"github.com/vulnetix/belai/internal/sanitize"
-	"github.com/vulnetix/belai/internal/scanartifacts"
-	"github.com/vulnetix/belai/internal/tools"
-	"github.com/vulnetix/belai/internal/tui/components"
+	"github.com/vulnesis/belai/internal/activity"
+	"github.com/vulnesis/belai/internal/agentprofile"
+	"github.com/vulnesis/belai/internal/bgproc"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/posture"
+	"github.com/vulnesis/belai/internal/processlib"
+	"github.com/vulnesis/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/run"
+	"github.com/vulnesis/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/scanartifacts"
+	"github.com/vulnesis/belai/internal/tools"
+	"github.com/vulnesis/belai/internal/tui/components"
 )
 
 // activitySend is one finished activity's output, queued to round-trip to the
@@ -751,7 +751,7 @@ func (a *App) roundTripActivityOutput(act activity.Activity) tea.Cmd {
 }
 
 // activityDirective states the facts of a finished activity and what to do
-// with its output. Without them a model handed "Output of `vulnetix env` is
+// with its output. Without them a model handed "Output of `vulnesis env` is
 // attached." spent a minute on Date, Git, LS and Read rediscovering the
 // command, its directory and whether it failed, then re-ran the CLI by hand.
 // Every field is harness-recorded, never the command's own output.

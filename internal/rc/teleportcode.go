@@ -7,11 +7,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/rolemanager"
-	"github.com/vulnetix/belai/internal/sanitize"
-	"github.com/vulnetix/belai/internal/sessionsync"
-	"github.com/vulnetix/belai/internal/teleport/changes"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/teleport/changes"
 )
 
 // A teleport_code request asks this host, the origin of a teleport, to move the

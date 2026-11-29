@@ -222,7 +222,7 @@ hooks file or the repository.
 | First word | Result |
 | --- | --- |
 | a file under the harness's own directory (`~/.claude`, `~/.codex`) or, for a project file, under the trusted repository | the file is carried into the bundle and the first word becomes its bundle name (`guard.sh`); the same file named twice is carried once and two files with one name get `-2`, `-3` |
-| a bare name (`curl`, `python3`, `vulnetix`) | kept, with a warning to add it to `hooks.allowed_programs` on the host |
+| a bare name (`curl`, `python3`, `vulnesis`) | kept, with a warning to add it to `hooks.allowed_programs` on the host |
 | an absolute path, `~` path or variable outside those directories, or a file that does not exist | kept, with a warning that it is not carried |
 | a file that exists but cannot be carried (a symbolic link, a link in the path, not a regular file, empty, over 256 KiB, not UTF-8 text, a control or invisible character, or a known token) | the item is `invalid` |
 

@@ -5,8 +5,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/fuzzy"
-	"github.com/vulnetix/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/fuzzy"
+	"github.com/vulnesis/belai/internal/sanitize"
 )
 
 // Tolerance is how far an anchor may stray from the file's text.

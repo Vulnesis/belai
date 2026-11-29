@@ -4,7 +4,7 @@ import (
 	"bytes"
 	"context"
 	"errors"
-	"github.com/vulnetix/belai/internal/factorylink"
+	"github.com/vulnesis/belai/internal/factorylink"
 	"os"
 	"path/filepath"
 	"strings"
@@ -12,9 +12,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/fleet"
-	"github.com/vulnetix/belai/internal/schedule"
-	"github.com/vulnetix/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/fleet"
+	"github.com/vulnesis/belai/internal/schedule"
+	"github.com/vulnesis/belai/internal/sessionsync"
 )
 
 const (

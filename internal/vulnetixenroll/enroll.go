@@ -24,8 +24,8 @@ import (
 
 	"github.com/charmbracelet/x/ansi"
 
-	"github.com/vulnetix/belai/internal/brand"
-	"github.com/vulnetix/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/brand"
+	"github.com/vulnesis/belai/internal/sanitize"
 )
 
 const (

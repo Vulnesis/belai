@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/sessionsync"
 )
 
 func gitDirFixture(t *testing.T, head, origin, originHead string) string {

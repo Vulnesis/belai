@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/factorylink/nodev1"
+	"github.com/vulnesis/belai/internal/factorylink/nodev1"
 )
 
 // Needs travel in the upload header as kinds and names only; built-ins,

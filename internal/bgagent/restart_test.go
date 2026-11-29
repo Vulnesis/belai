@@ -9,11 +9,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/agentprofile"
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/posture"
-	"github.com/vulnetix/belai/internal/run"
-	"github.com/vulnetix/belai/internal/testutil"
+	"github.com/vulnesis/belai/internal/agentprofile"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/posture"
+	"github.com/vulnesis/belai/internal/run"
+	"github.com/vulnesis/belai/internal/testutil"
 )
 
 // newLoopMockServer scripts the security, mode, and loop-evaluator classifiers

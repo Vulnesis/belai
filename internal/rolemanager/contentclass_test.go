@@ -6,7 +6,7 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/tools"
+	"github.com/vulnesis/belai/internal/tools"
 )
 
 func TestClassOf(t *testing.T) {

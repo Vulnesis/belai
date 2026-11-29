@@ -12,12 +12,12 @@ import (
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/x/ansi"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/credentials"
-	"github.com/vulnetix/belai/internal/mcp"
-	"github.com/vulnetix/belai/internal/testenv"
-	"github.com/vulnetix/belai/internal/vulnetixcli"
-	"github.com/vulnetix/belai/internal/vulnetixenroll"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/credentials"
+	"github.com/vulnesis/belai/internal/mcp"
+	"github.com/vulnesis/belai/internal/testenv"
+	"github.com/vulnesis/belai/internal/vulnetixcli"
+	"github.com/vulnesis/belai/internal/vulnetixenroll"
 )
 
 // isolate points Belai's state and the Vulnetix CLI's home at temp dirs and
@@ -170,7 +170,7 @@ func TestGettingStartedEscOnCLIStartsBelaiUnlessInstalling(t *testing.T) {
 func TestGettingStartedNextOnTheCLIStepSaysItChecksTheNetwork(t *testing.T) {
 	a := openWelcome(t, 140)
 	a.gsGo(gsCLI)
-	a.Update(gsCLIProbeMsg{path: "/usr/local/bin/vulnetix"})
+	a.Update(gsCLIProbeMsg{path: "/usr/local/bin/vulnesis"})
 	page := gsPlain(a.gettingStartedView())
 	for _, want := range []string{"AI Firewall", "Vulnetix MCP server", "over the network", "next (network check)"} {
 		if !strings.Contains(page, want) {
@@ -221,7 +221,7 @@ func TestGettingStartedInstallIsAnExplicitChoice(t *testing.T) {
 	a.gsGo(gsCLI)
 	plan, _ := vulnetixcli.PlanInstall("linux", func(string) (string, error) { return "/bin/brew", nil })
 	a.Update(gsCLIProbeMsg{plan: plan, planOK: true})
-	if !strings.Contains(a.gettingStartedView(), "brew install vulnetix/tap/vulnetix") {
+	if !strings.Contains(a.gettingStartedView(), "brew install vulnesis/tap/vulnesis") {
 		t.Fatal("the install command is not shown before it runs")
 	}
 	// Enter on the default choice skips: nothing is installed.
@@ -344,7 +344,7 @@ func TestFirewallKeySyncSendsTheKeyOnStdin(t *testing.T) {
 	bin := t.TempDir()
 	out := filepath.Join(bin, "out")
 	script := "#!/bin/sh\necho \"ARGV $*\" > " + out + "\nenv >> " + out + "\necho STDIN >> " + out + "\ncat >> " + out + "\n"
-	if err := os.WriteFile(filepath.Join(bin, "vulnetix"), []byte(script), 0o755); err != nil {
+	if err := os.WriteFile(filepath.Join(bin, "vulnesis"), []byte(script), 0o755); err != nil {
 		t.Fatal(err)
 	}
 	t.Setenv("PATH", bin+string(os.PathListSeparator)+os.Getenv("PATH"))

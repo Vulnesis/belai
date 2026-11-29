@@ -5,8 +5,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/locate"
-	"github.com/vulnetix/belai/internal/offload"
+	"github.com/vulnesis/belai/internal/locate"
+	"github.com/vulnesis/belai/internal/offload"
 )
 
 // Source chunking bounds, in estimated tokens. A declaration smaller than

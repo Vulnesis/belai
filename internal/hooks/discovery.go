@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"sort"
 
-	"github.com/vulnetix/belai/internal/posture"
+	"github.com/vulnesis/belai/internal/posture"
 )
 
 // LoadDir walks dir for *.json hook definitions, validates each one (honouring

@@ -3,8 +3,8 @@ package jev
 import (
 	"context"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/sanitize"
 )
 
 // Jobs is what the agent uses to run the relevance jobs. It wraps a decision

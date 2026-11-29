@@ -7,8 +7,8 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/proc"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/proc"
 )
 
 // Record is the running daemon's state file (~/.vulnetix/belai/rc/rc.json).

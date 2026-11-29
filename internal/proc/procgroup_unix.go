@@ -11,7 +11,7 @@ import (
 
 // SetProcessGroup puts the command in its own process group and arranges for
 // cancellation to kill the whole group. This prevents orphaned grandchildren
-// (e.g. scanners spawned by vulnetix scan) from outliving the parent when the
+// (e.g. scanners spawned by vulnesis scan) from outliving the parent when the
 // context is cancelled or the timeout fires.
 func SetProcessGroup(ec *exec.Cmd) {
 	ec.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}

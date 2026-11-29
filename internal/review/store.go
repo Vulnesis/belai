@@ -11,8 +11,8 @@ import (
 	"sort"
 	"time"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/sanitize"
 )
 
 // maxStored bounds a stored review read back.

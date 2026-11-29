@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"regexp"
 
-	"github.com/vulnetix/belai/internal/vaultenv"
+	"github.com/vulnesis/belai/internal/vaultenv"
 )
 
 // uuidShape is the shape of a session id Belai mints (a version 4 UUID).

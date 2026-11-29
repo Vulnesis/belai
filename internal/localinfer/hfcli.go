@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/proc"
+	"github.com/vulnesis/belai/internal/proc"
 )
 
 // HFBinary returns the path to the first Hugging Face CLI it finds: the hf

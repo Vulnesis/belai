@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/agent"
-	"github.com/vulnetix/belai/internal/config"
+	"github.com/vulnesis/belai/internal/agent"
+	"github.com/vulnesis/belai/internal/config"
 )
 
 func TestFinishReviewCommand(t *testing.T) {

@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/kanban"
+	"github.com/vulnesis/belai/internal/kanban"
 )
 
 // fleetMockAnthropic is the scripted model in the Anthropic messages shape:

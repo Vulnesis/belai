@@ -6,10 +6,10 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/vulnetix/belai/internal/agentprofile"
-	"github.com/vulnetix/belai/internal/knowledge"
-	"github.com/vulnetix/belai/internal/knowledge/kbgate"
-	"github.com/vulnetix/belai/internal/tools"
+	"github.com/vulnesis/belai/internal/agentprofile"
+	"github.com/vulnesis/belai/internal/knowledge"
+	"github.com/vulnesis/belai/internal/knowledge/kbgate"
+	"github.com/vulnesis/belai/internal/tools"
 )
 
 // The TUI keeps one knowledge store for its life (docs/knowledge.md): the

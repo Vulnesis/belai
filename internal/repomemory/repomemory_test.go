@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/gittest"
+	"github.com/vulnesis/belai/internal/gittest"
 )
 
 const agentID = "11111111-1111-4111-8111-111111111111:22222222-2222-4222-8222-222222222222"
@@ -164,7 +164,7 @@ func TestRepoKey(t *testing.T) {
 	if err := os.MkdirAll(root, 0o700); err != nil {
 		t.Fatal(err)
 	}
-	if got := RepoKey("github.com/vulnetix/belai", root); got != "github.com/vulnetix/belai" {
+	if got := RepoKey("github.com/vulnesis/belai", root); got != "github.com/vulnesis/belai" {
 		t.Errorf("RepoKey(remote) = %q", got)
 	}
 	if got := RepoKey("Vulnetix/Belai/", root); got != "vulnetix/belai" {

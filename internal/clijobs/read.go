@@ -5,7 +5,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/vulnetix/belai/internal/scanartifacts"
+	"github.com/vulnesis/belai/internal/scanartifacts"
 )
 
 // ExitCode folds the exit codes of a job's steps: the first one that is not OK

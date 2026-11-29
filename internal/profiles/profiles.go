@@ -12,7 +12,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/config"
+	"github.com/vulnesis/belai/internal/config"
 )
 
 // Profile is a named agent profile. Its content is carried into the system

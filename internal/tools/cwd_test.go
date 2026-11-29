@@ -6,7 +6,7 @@ import (
 	"io/fs"
 	"os"
 
-	"github.com/vulnetix/belai/internal/repoindex"
+	"github.com/vulnesis/belai/internal/repoindex"
 	"path/filepath"
 	"strings"
 	"testing"

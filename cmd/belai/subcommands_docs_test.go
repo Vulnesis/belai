@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/docparity"
+	"github.com/vulnesis/belai/internal/docparity"
 )
 
 // caseWords returns the string literals of the case clauses of the `switch cmd`

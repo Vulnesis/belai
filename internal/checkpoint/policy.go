@@ -4,8 +4,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/permissions"
-	"github.com/vulnetix/belai/internal/workdiff"
+	"github.com/vulnesis/belai/internal/permissions"
+	"github.com/vulnesis/belai/internal/workdiff"
 )
 
 // PolicyFor builds the Policy of a session from facts it already holds: its

@@ -5,9 +5,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/plans"
-	"github.com/vulnetix/belai/internal/run"
-	"github.com/vulnetix/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/plans"
+	"github.com/vulnesis/belai/internal/run"
+	"github.com/vulnesis/belai/internal/sanitize"
 )
 
 // recordPlan writes the model's reply to a plan file on every plan-mode exit

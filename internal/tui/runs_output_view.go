@@ -7,8 +7,8 @@ import (
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
 
-	"github.com/vulnetix/belai/internal/commands"
-	"github.com/vulnetix/belai/internal/tui/components"
+	"github.com/vulnesis/belai/internal/commands"
+	"github.com/vulnesis/belai/internal/tui/components"
 )
 
 // runsOutputState tracks the full-screen output reader for a single run or

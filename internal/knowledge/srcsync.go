@@ -7,8 +7,8 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/vulnetix/belai/internal/locate"
-	"github.com/vulnetix/belai/internal/secretshape"
+	"github.com/vulnesis/belai/internal/locate"
+	"github.com/vulnesis/belai/internal/secretshape"
 )
 
 // SourceScope names the source-tree index in addresses: a file indexed from the

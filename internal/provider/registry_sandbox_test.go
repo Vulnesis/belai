@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/wire"
+	"github.com/vulnesis/belai/internal/wire"
 )
 
 func TestSandboxBuiltinDescriptor(t *testing.T) {

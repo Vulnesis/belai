@@ -7,11 +7,11 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/agentprofile"
-	"github.com/vulnetix/belai/internal/libitem"
-	"github.com/vulnetix/belai/internal/provider"
-	"github.com/vulnetix/belai/internal/sanitize"
-	"github.com/vulnetix/belai/internal/skills"
+	"github.com/vulnesis/belai/internal/agentprofile"
+	"github.com/vulnesis/belai/internal/libitem"
+	"github.com/vulnesis/belai/internal/provider"
+	"github.com/vulnesis/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/skills"
 )
 
 // Format names a source format.

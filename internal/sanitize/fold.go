@@ -9,7 +9,7 @@ import (
 
 	"golang.org/x/text/unicode/norm"
 
-	"github.com/vulnetix/belai/internal/delimiters"
+	"github.com/vulnesis/belai/internal/delimiters"
 )
 
 // A unit is one source symbol of the text being scanned: a single rune, or a

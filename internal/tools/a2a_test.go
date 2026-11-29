@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/repomemory"
+	"github.com/vulnesis/belai/internal/repomemory"
 )
 
 type nopA2AHub struct{}

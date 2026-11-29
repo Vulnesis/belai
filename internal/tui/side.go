@@ -7,10 +7,10 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/vulnetix/belai/internal/a2alink"
-	"github.com/vulnetix/belai/internal/agent"
-	"github.com/vulnetix/belai/internal/sanitize"
-	"github.com/vulnetix/belai/internal/tui/components"
+	"github.com/vulnesis/belai/internal/a2alink"
+	"github.com/vulnesis/belai/internal/agent"
+	"github.com/vulnesis/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/tui/components"
 )
 
 // /btw (docs/side-question.md): a side question answered by a separate,

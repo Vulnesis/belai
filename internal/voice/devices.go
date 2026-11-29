@@ -7,8 +7,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/proc"
-	"github.com/vulnetix/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/proc"
+	"github.com/vulnesis/belai/internal/sanitize"
 )
 
 // probe runs one diagnostic program with a fixed argv and the scrubbed

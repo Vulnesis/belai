@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/testdetect"
-	"github.com/vulnetix/belai/internal/testrun"
+	"github.com/vulnesis/belai/internal/testdetect"
+	"github.com/vulnesis/belai/internal/testrun"
 )
 
 const commitA = "f6808a50403cccea6f4e73c7bbbcc11395b65e50"

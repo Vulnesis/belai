@@ -10,15 +10,15 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/agentprofile"
-	"github.com/vulnetix/belai/internal/builddetect"
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/gitinfo"
-	"github.com/vulnetix/belai/internal/lintdetect"
-	"github.com/vulnetix/belai/internal/proc"
-	"github.com/vulnetix/belai/internal/projectregistry"
-	"github.com/vulnetix/belai/internal/testdetect"
-	"github.com/vulnetix/belai/internal/trustgate"
+	"github.com/vulnesis/belai/internal/agentprofile"
+	"github.com/vulnesis/belai/internal/builddetect"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/gitinfo"
+	"github.com/vulnesis/belai/internal/lintdetect"
+	"github.com/vulnesis/belai/internal/proc"
+	"github.com/vulnesis/belai/internal/projectregistry"
+	"github.com/vulnesis/belai/internal/testdetect"
+	"github.com/vulnesis/belai/internal/trustgate"
 )
 
 // repo_trust, repo_untrust, repo_clone and worktree_drop

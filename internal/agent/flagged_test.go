@@ -10,11 +10,11 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/posture"
-	"github.com/vulnetix/belai/internal/rolemanager"
-	"github.com/vulnetix/belai/internal/run"
-	"github.com/vulnetix/belai/internal/testutil"
-	"github.com/vulnetix/belai/internal/tools"
+	"github.com/vulnesis/belai/internal/posture"
+	"github.com/vulnesis/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/run"
+	"github.com/vulnesis/belai/internal/testutil"
+	"github.com/vulnesis/belai/internal/tools"
 )
 
 // After the classifier withheld a Read, the model asked Grep for the same

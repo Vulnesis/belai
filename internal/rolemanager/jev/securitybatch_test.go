@@ -7,8 +7,8 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/decisions"
-	"github.com/vulnetix/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/decisions"
+	"github.com/vulnesis/belai/internal/rolemanager"
 )
 
 // batchDecider answers every question false, except questions about content

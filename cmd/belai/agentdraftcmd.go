@@ -9,12 +9,12 @@ import (
 	"os"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/agentdraft"
-	"github.com/vulnetix/belai/internal/agentprofile"
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/httpclient"
-	"github.com/vulnetix/belai/internal/rolemanager"
-	"github.com/vulnetix/belai/internal/run"
+	"github.com/vulnesis/belai/internal/agentdraft"
+	"github.com/vulnesis/belai/internal/agentprofile"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/httpclient"
+	"github.com/vulnesis/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/run"
 )
 
 // draftClassifier builds the classifier `belai agent draft` drafts with. A

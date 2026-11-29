@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/config"
+	"github.com/vulnesis/belai/internal/config"
 )
 
 func symbolsApp(t *testing.T) (*App, string) {

@@ -5,9 +5,9 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/calltrace"
-	"github.com/vulnetix/belai/internal/provider"
-	"github.com/vulnetix/belai/internal/wire"
+	"github.com/vulnesis/belai/internal/calltrace"
+	"github.com/vulnesis/belai/internal/provider"
+	"github.com/vulnesis/belai/internal/wire"
 )
 
 // The Workers AI route and the session-affinity header key on the

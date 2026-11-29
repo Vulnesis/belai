@@ -9,9 +9,9 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/vulnetix/belai/internal/codemode"
-	"github.com/vulnetix/belai/internal/rolemanager"
-	"github.com/vulnetix/belai/internal/tools"
+	"github.com/vulnesis/belai/internal/codemode"
+	"github.com/vulnesis/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/tools"
 )
 
 // Code mode (docs/code-mode.md). A model-written script calls tools as

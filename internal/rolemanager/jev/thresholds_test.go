@@ -3,7 +3,7 @@ package jev
 import (
 	"testing"
 
-	"github.com/vulnetix/belai/internal/config"
+	"github.com/vulnesis/belai/internal/config"
 )
 
 func withThresholds(t *testing.T, th config.JevThresholds) {

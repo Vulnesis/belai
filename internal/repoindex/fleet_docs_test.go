@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/docparity"
+	"github.com/vulnesis/belai/internal/docparity"
 )
 
 // The fleet page tells a profile author what a handoff's repo argument can

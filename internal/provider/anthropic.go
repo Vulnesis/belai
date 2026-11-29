@@ -3,7 +3,7 @@ package provider
 import (
 	"net/http"
 
-	"github.com/vulnetix/belai/internal/wire"
+	"github.com/vulnesis/belai/internal/wire"
 )
 
 // NewMessagesRequest builds an Anthropic messages request against the

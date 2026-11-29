@@ -8,7 +8,7 @@ import (
 	"net/url"
 	"time"
 
-	"github.com/vulnetix/belai/internal/vaultenv"
+	"github.com/vulnesis/belai/internal/vaultenv"
 )
 
 // The Pix sandbox's environment variables come from the organisation's secrets

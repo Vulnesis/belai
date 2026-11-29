@@ -3,7 +3,7 @@ package credentials
 import (
 	"os"
 
-	"github.com/vulnetix/belai/internal/config"
+	"github.com/vulnesis/belai/internal/config"
 )
 
 // NewGlobalResolver builds a resolver over the user's own layers only: the global

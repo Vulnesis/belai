@@ -7,13 +7,13 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/goals"
-	"github.com/vulnetix/belai/internal/modes"
-	"github.com/vulnetix/belai/internal/plans"
-	"github.com/vulnetix/belai/internal/posture"
-	"github.com/vulnetix/belai/internal/rolemanager"
-	"github.com/vulnetix/belai/internal/run"
-	"github.com/vulnetix/belai/internal/tools"
+	"github.com/vulnesis/belai/internal/goals"
+	"github.com/vulnesis/belai/internal/modes"
+	"github.com/vulnesis/belai/internal/plans"
+	"github.com/vulnesis/belai/internal/posture"
+	"github.com/vulnesis/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/run"
+	"github.com/vulnesis/belai/internal/tools"
 )
 
 func newReadOnlyAgentSession(t *testing.T, root string, srvURL string) *Session {

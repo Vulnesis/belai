@@ -7,9 +7,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/vulnetix/belai/internal/run"
-	"github.com/vulnetix/belai/internal/sessionsync"
-	"github.com/vulnetix/belai/internal/turnlog"
+	"github.com/vulnesis/belai/internal/run"
+	"github.com/vulnesis/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/turnlog"
 )
 
 // Shell lines from the web (belai rc --web-shell).

@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/patchfmt"
+	"github.com/vulnesis/belai/internal/patchfmt"
 )
 
 // patchFixture is a root holding files, an ApplyPatch that has read every one

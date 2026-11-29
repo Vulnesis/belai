@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/sessionsync"
 )
 
 // The reserved worker count is part of the catalogue hash, so a change is

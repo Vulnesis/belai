@@ -5,7 +5,7 @@ import (
 	"time"
 	_ "time/tzdata" // DST tests must not depend on the host's zoneinfo
 
-	"github.com/vulnetix/belai/internal/config"
+	"github.com/vulnesis/belai/internal/config"
 )
 
 func day(tokens int64) config.TokenBudget {

@@ -5,8 +5,8 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/agentprofile"
-	"github.com/vulnetix/belai/internal/kanban"
+	"github.com/vulnesis/belai/internal/agentprofile"
+	"github.com/vulnesis/belai/internal/kanban"
 )
 
 // Where a verdict sends the card is the profile's to say. The built-in patcher

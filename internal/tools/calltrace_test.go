@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/calltrace"
-	"github.com/vulnetix/belai/internal/version"
+	"github.com/vulnesis/belai/internal/calltrace"
+	"github.com/vulnesis/belai/internal/version"
 )
 
 // captureTransport records the last request and answers with a fixed body.

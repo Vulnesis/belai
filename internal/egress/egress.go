@@ -35,7 +35,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/vulnetix/belai/internal/netguard"
+	"github.com/vulnesis/belai/internal/netguard"
 )
 
 // Limits. They are fixed: the proxy is a guard, not a service.

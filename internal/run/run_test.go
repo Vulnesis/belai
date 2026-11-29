@@ -15,16 +15,16 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/docparity"
-	"github.com/vulnetix/belai/internal/firewall"
-	"github.com/vulnetix/belai/internal/provider"
-	"github.com/vulnetix/belai/internal/resilience"
-	"github.com/vulnetix/belai/internal/rolemanager"
-	"github.com/vulnetix/belai/internal/testutil"
-	"github.com/vulnetix/belai/internal/tools"
-	"github.com/vulnetix/belai/internal/version"
-	"github.com/vulnetix/belai/internal/wire"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/docparity"
+	"github.com/vulnesis/belai/internal/firewall"
+	"github.com/vulnesis/belai/internal/provider"
+	"github.com/vulnesis/belai/internal/resilience"
+	"github.com/vulnesis/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/testutil"
+	"github.com/vulnesis/belai/internal/tools"
+	"github.com/vulnesis/belai/internal/version"
+	"github.com/vulnesis/belai/internal/wire"
 )
 
 func envMap(m map[string]string) func(string) string {

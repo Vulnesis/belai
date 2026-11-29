@@ -4,9 +4,9 @@ import (
 	"context"
 	"time"
 
-	"github.com/vulnetix/belai/internal/decisions"
-	"github.com/vulnetix/belai/internal/rolemanager"
-	"github.com/vulnetix/belai/internal/run"
+	"github.com/vulnesis/belai/internal/decisions"
+	"github.com/vulnesis/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/run"
 )
 
 // firewallPermTimeout bounds one prompt's whole permission pass: the

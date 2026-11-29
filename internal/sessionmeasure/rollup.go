@@ -9,7 +9,7 @@ import (
 	"slices"
 	"sort"
 
-	"github.com/vulnetix/belai/internal/filediff"
+	"github.com/vulnesis/belai/internal/filediff"
 )
 
 // CheckCounts is how many checks of each kind a session ran.

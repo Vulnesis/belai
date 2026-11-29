@@ -4,7 +4,7 @@ import (
 	"math"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/transcript"
+	"github.com/vulnesis/belai/internal/transcript"
 )
 
 func TestPriceCostsEachPartOfACall(t *testing.T) {

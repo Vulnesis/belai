@@ -13,8 +13,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/sandbox"
-	"github.com/vulnetix/belai/internal/tools"
+	"github.com/vulnesis/belai/internal/sandbox"
+	"github.com/vulnesis/belai/internal/tools"
 )
 
 // DefaultMaxBackground is how many model-started processes may run at once

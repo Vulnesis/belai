@@ -26,7 +26,7 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"github.com/vulnetix/belai/internal/brand"
+	"github.com/vulnesis/belai/internal/brand"
 )
 
 // MaxLen bounds an identifier. The longest shape (a CVE with a 12 digit

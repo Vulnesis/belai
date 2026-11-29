@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/decisions"
-	"github.com/vulnetix/belai/internal/run"
+	"github.com/vulnesis/belai/internal/decisions"
+	"github.com/vulnesis/belai/internal/run"
 )
 
 // fakeTev1 answers Together's chat completions the way Tev1 would: the

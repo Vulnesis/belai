@@ -9,10 +9,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/agentprofile"
-	"github.com/vulnetix/belai/internal/audit"
-	"github.com/vulnetix/belai/internal/kanban"
-	"github.com/vulnetix/belai/internal/testrun"
+	"github.com/vulnesis/belai/internal/agentprofile"
+	"github.com/vulnesis/belai/internal/audit"
+	"github.com/vulnesis/belai/internal/kanban"
+	"github.com/vulnesis/belai/internal/testrun"
 )
 
 // installAudit gives the test a Recorder and returns a reader of what it wrote.
@@ -162,7 +162,7 @@ func TestAWorkerWithoutARecorderRecordsNothing(t *testing.T) {
 }
 
 func TestHTTPSURLKeepsOnlyAPlainAddress(t *testing.T) {
-	ok := "https://github.com/vulnetix/belai/pull/12"
+	ok := "https://github.com/vulnesis/belai/pull/12"
 	if got := httpsURL(ok); got != ok {
 		t.Fatalf("httpsURL(%q) = %q", ok, got)
 	}

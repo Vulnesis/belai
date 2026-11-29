@@ -14,16 +14,16 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/agentprofile"
-	"github.com/vulnetix/belai/internal/builddetect"
-	"github.com/vulnetix/belai/internal/kanban"
-	"github.com/vulnetix/belai/internal/lintdetect"
-	"github.com/vulnetix/belai/internal/mergefix"
-	"github.com/vulnetix/belai/internal/posture"
-	"github.com/vulnetix/belai/internal/rolemanager"
-	"github.com/vulnetix/belai/internal/run"
-	"github.com/vulnetix/belai/internal/testdetect"
-	"github.com/vulnetix/belai/internal/testrun"
+	"github.com/vulnesis/belai/internal/agentprofile"
+	"github.com/vulnesis/belai/internal/builddetect"
+	"github.com/vulnesis/belai/internal/kanban"
+	"github.com/vulnesis/belai/internal/lintdetect"
+	"github.com/vulnesis/belai/internal/mergefix"
+	"github.com/vulnesis/belai/internal/posture"
+	"github.com/vulnesis/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/run"
+	"github.com/vulnesis/belai/internal/testdetect"
+	"github.com/vulnesis/belai/internal/testrun"
 )
 
 // pinGit keeps the machine's own git configuration out of the test.

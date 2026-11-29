@@ -666,7 +666,7 @@ dialect [hooks.md](hooks.md#hook-bundles) describes and Belai runs:
 
 ```json
 {"name": "pix", "description": "Dependency and change guards",
- "hooks": {"PreToolUse": [{"matcher": "Bash|Edit", "hooks": [{"type": "command", "command": "vulnetix agent hook", "timeout": 30}]}]}}
+ "hooks": {"PreToolUse": [{"matcher": "Bash|Edit", "hooks": [{"type": "command", "command": "vulnesis agent hook", "timeout": 30}]}]}}
 ```
 
 | Key | Rule |

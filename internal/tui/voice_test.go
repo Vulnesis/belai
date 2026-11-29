@@ -12,10 +12,10 @@ import (
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/x/ansi"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/docparity"
-	"github.com/vulnetix/belai/internal/testenv"
-	"github.com/vulnetix/belai/internal/voice"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/docparity"
+	"github.com/vulnesis/belai/internal/testenv"
+	"github.com/vulnesis/belai/internal/voice"
 )
 
 // tuiMic is a microphone the test never feeds: the TUI tests are about when

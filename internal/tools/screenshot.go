@@ -20,8 +20,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/netguard"
-	"github.com/vulnetix/belai/internal/proc"
+	"github.com/vulnesis/belai/internal/netguard"
+	"github.com/vulnesis/belai/internal/proc"
 )
 
 // ScreenshotName is the tool name.

@@ -8,7 +8,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/kanban"
+	"github.com/vulnesis/belai/internal/kanban"
 )
 
 // GateSuite is one test suite the harness detected in the repository: the only

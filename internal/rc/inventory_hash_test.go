@@ -3,8 +3,8 @@ package rc
 import (
 	"testing"
 
-	"github.com/vulnetix/belai/internal/agentprofile"
-	"github.com/vulnetix/belai/internal/config"
+	"github.com/vulnesis/belai/internal/agentprofile"
+	"github.com/vulnesis/belai/internal/config"
 )
 
 // The inventory carries the hash of each stored profile and crew as the library

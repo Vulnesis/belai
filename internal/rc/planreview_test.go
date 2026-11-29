@@ -10,13 +10,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/agent"
-	"github.com/vulnetix/belai/internal/modes"
-	"github.com/vulnetix/belai/internal/run"
-	"github.com/vulnetix/belai/internal/sessionctl"
-	"github.com/vulnetix/belai/internal/sessionsync"
-	"github.com/vulnetix/belai/internal/turnlog"
-	"github.com/vulnetix/belai/internal/webask"
+	"github.com/vulnesis/belai/internal/agent"
+	"github.com/vulnesis/belai/internal/modes"
+	"github.com/vulnesis/belai/internal/run"
+	"github.com/vulnesis/belai/internal/sessionctl"
+	"github.com/vulnesis/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/turnlog"
+	"github.com/vulnesis/belai/internal/webask"
 )
 
 // planRunner answers its first turn with a recorded plan file, as a plan-mode

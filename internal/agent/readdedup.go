@@ -5,9 +5,9 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/readindex"
-	"github.com/vulnetix/belai/internal/run"
-	"github.com/vulnetix/belai/internal/tools"
+	"github.com/vulnesis/belai/internal/readindex"
+	"github.com/vulnesis/belai/internal/run"
+	"github.com/vulnesis/belai/internal/tools"
 )
 
 // Repeated-read answering. The session's readindex records every Read result

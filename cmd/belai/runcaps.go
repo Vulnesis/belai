@@ -3,9 +3,9 @@ package main
 import (
 	"errors"
 
-	"github.com/vulnetix/belai/internal/budget"
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/headless"
+	"github.com/vulnesis/belai/internal/budget"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/headless"
 )
 
 // exitRunCap is the exit code of a `-prompt` run that stopped on a run cap

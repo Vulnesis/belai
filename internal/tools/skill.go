@@ -7,10 +7,10 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/posture"
-	"github.com/vulnetix/belai/internal/sanitize"
-	"github.com/vulnetix/belai/internal/skills"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/posture"
+	"github.com/vulnesis/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/skills"
 )
 
 // ExtraSkillRoots returns skill directories beyond the user's own (enabled

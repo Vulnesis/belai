@@ -3,7 +3,7 @@ package fleet
 import (
 	"testing"
 
-	"github.com/vulnetix/belai/internal/agentprofile"
+	"github.com/vulnesis/belai/internal/agentprofile"
 )
 
 // Stamping an id or recolouring an agent must not stop a worker that runs on

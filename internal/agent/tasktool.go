@@ -4,8 +4,8 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/vulnetix/belai/internal/explore"
-	"github.com/vulnetix/belai/internal/tools"
+	"github.com/vulnesis/belai/internal/explore"
+	"github.com/vulnesis/belai/internal/tools"
 )
 
 // maxTaskCallsPerTurn caps the number of Task invocations in one fan-out

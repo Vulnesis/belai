@@ -6,14 +6,14 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/hooks"
-	"github.com/vulnetix/belai/internal/otel"
-	"github.com/vulnetix/belai/internal/posture"
-	"github.com/vulnetix/belai/internal/rolemanager"
-	"github.com/vulnetix/belai/internal/sanitize"
-	"github.com/vulnetix/belai/internal/tools"
-	"github.com/vulnetix/belai/internal/trace"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/hooks"
+	"github.com/vulnesis/belai/internal/otel"
+	"github.com/vulnesis/belai/internal/posture"
+	"github.com/vulnesis/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/tools"
+	"github.com/vulnesis/belai/internal/trace"
 )
 
 // Hook runner bounds. A hook's own timeout_ms overrides hookTimeout.

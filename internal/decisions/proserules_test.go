@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/proserules"
+	"github.com/vulnesis/belai/internal/proserules"
 )
 
 // Tev1 and JevK5 were trained on their system text verbatim and are read

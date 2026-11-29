@@ -13,9 +13,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/proc"
+	"github.com/vulnesis/belai/internal/proc"
 
-	"github.com/vulnetix/belai/internal/gitinfo"
+	"github.com/vulnesis/belai/internal/gitinfo"
 )
 
 const (

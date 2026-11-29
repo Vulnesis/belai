@@ -9,10 +9,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/budget"
-	"github.com/vulnetix/belai/internal/filediff"
-	"github.com/vulnetix/belai/internal/session"
-	"github.com/vulnetix/belai/internal/transcript"
+	"github.com/vulnesis/belai/internal/budget"
+	"github.com/vulnesis/belai/internal/filediff"
+	"github.com/vulnesis/belai/internal/session"
+	"github.com/vulnesis/belai/internal/transcript"
 )
 
 // jsonl writes entries as the session store does, one JSON object per line.

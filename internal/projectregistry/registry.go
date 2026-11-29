@@ -15,10 +15,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/gitinfo"
-	"github.com/vulnetix/belai/internal/repomap"
-	"github.com/vulnetix/belai/internal/session"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/gitinfo"
+	"github.com/vulnesis/belai/internal/repomap"
+	"github.com/vulnesis/belai/internal/session"
 )
 
 // CurrentVersion is the on-disk format version.

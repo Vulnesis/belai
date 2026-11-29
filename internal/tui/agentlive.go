@@ -9,13 +9,13 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/vulnetix/belai/internal/agent"
-	"github.com/vulnetix/belai/internal/agentprofile"
-	"github.com/vulnetix/belai/internal/bgagent"
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/notify"
-	"github.com/vulnetix/belai/internal/sanitize"
-	"github.com/vulnetix/belai/internal/tui/components"
+	"github.com/vulnesis/belai/internal/agent"
+	"github.com/vulnesis/belai/internal/agentprofile"
+	"github.com/vulnesis/belai/internal/bgagent"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/notify"
+	"github.com/vulnesis/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/tui/components"
 )
 
 // The agent ledger is the one record of what every subagent and background

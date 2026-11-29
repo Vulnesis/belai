@@ -5,9 +5,9 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/agent"
-	"github.com/vulnetix/belai/internal/jsonrpc"
-	"github.com/vulnetix/belai/internal/turnlog"
+	"github.com/vulnesis/belai/internal/agent"
+	"github.com/vulnesis/belai/internal/jsonrpc"
+	"github.com/vulnesis/belai/internal/turnlog"
 )
 
 func configServer(t *testing.T, switched *[]string) (*Server, *acpSession) {

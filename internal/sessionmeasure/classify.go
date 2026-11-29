@@ -11,7 +11,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/shellsafe"
+	"github.com/vulnesis/belai/internal/shellsafe"
 )
 
 // Kind is what a check run checks.

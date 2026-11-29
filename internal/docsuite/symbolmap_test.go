@@ -4,9 +4,9 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/locate"
-	"github.com/vulnetix/belai/internal/symindex"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/locate"
+	"github.com/vulnesis/belai/internal/symindex"
 )
 
 // TestSymbolMapPageStatesTheDefaultsAndBounds pins the settings table, the

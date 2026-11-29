@@ -12,7 +12,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/testutil"
+	"github.com/vulnesis/belai/internal/testutil"
 )
 
 // testPassRepo is a throwaway git repository with one untracked file, so the

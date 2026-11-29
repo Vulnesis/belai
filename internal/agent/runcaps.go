@@ -6,10 +6,10 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/vulnetix/belai/internal/audit"
-	"github.com/vulnetix/belai/internal/budget"
-	"github.com/vulnetix/belai/internal/run"
-	"github.com/vulnetix/belai/internal/transcript"
+	"github.com/vulnesis/belai/internal/audit"
+	"github.com/vulnesis/belai/internal/budget"
+	"github.com/vulnesis/belai/internal/run"
+	"github.com/vulnesis/belai/internal/transcript"
 )
 
 // Run caps (docs/run-caps.md). The meter (internal/budget) measures; this file

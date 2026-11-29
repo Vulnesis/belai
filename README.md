@@ -16,20 +16,20 @@ No, Belai holds models to sensible constraints and the result is a tool that lea
 ### macOS & Linux (Homebrew)
 
 ```bash
-brew install vulnetix/tap/belai
+brew install vulnesis/tap/belai
 ```
 
 Homebrew also knows an unrelated cask called `belai`, so upgrade by the tapped
 name to avoid the ambiguity:
 
 ```bash
-brew upgrade --formula vulnetix/tap/belai
+brew upgrade --formula vulnesis/tap/belai
 ```
 
 ### Windows (Scoop)
 
 ```powershell
-scoop bucket add vulnetix https://github.com/Vulnesis/scoop-bucket
+scoop bucket add vulnesis https://github.com/Vulnesis/scoop-bucket
 scoop install belai
 ```
 
@@ -46,8 +46,26 @@ The script detects your platform, verifies the download against the release
 ```bash
 # choose the directory or the version
 curl -fsSL https://raw.githubusercontent.com/Vulnesis/belai/main/install.sh | sh -s -- --install-dir ~/.local/bin
-curl -fsSL https://raw.githubusercontent.com/Vulnesis/belai/main/install.sh | sh -s -- --version v0.1.1
+curl -fsSL https://raw.githubusercontent.com/Vulnesis/belai/main/install.sh | sh -s -- --version v0.0.1
 ```
+
+### Versions restarted at v0.0.1
+
+Belai's releases restarted at **v0.0.1** on 2026-11-29; every earlier release
+(up to v0.176.3) and its tag was removed. A package manager does not move
+to a lower version on its own, so an install from before the restart stays
+where it is until it is reinstalled:
+
+```bash
+brew uninstall belai && brew install vulnesis/tap/belai
+scoop uninstall belai; scoop install belai
+go install github.com/vulnesis/belai/cmd/belai@latest
+```
+
+The Go module path is `github.com/vulnesis/belai` from v0.0.1 (it was
+`github.com/vulnetix/belai`). Belai drives the Vulnesis CLI, which was renamed
+from `vulnetix` to `vulnesis` at its own v0.0.1: Belai runs `vulnesis` and no
+longer looks for `vulnetix` on `PATH`.
 
 ### GitHub Releases
 
@@ -103,7 +121,7 @@ go build -o belai ./cmd/belai
 To install it onto your `PATH` instead:
 
 ```bash
-go install github.com/vulnetix/belai/cmd/belai@latest
+go install github.com/vulnesis/belai/cmd/belai@latest
 ```
 
 A binary built this way reports its version as `dev`. To stamp the real version — and to get the same flags the release builds use — install [just](https://just.systems) and run `just build` or `just install` from a clone. See [docs/development.md](docs/development.md).

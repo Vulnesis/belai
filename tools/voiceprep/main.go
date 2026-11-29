@@ -18,7 +18,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/vulnetix/belai/internal/voice"
+	"github.com/vulnesis/belai/internal/voice"
 )
 
 func main() {

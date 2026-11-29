@@ -9,8 +9,8 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/decisions"
-	"github.com/vulnetix/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/decisions"
+	"github.com/vulnesis/belai/internal/sanitize"
 )
 
 func dt(s string) sanitize.DecisionText { return sanitize.ForDecision(s, 0) }

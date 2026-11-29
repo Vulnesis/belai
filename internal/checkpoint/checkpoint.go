@@ -37,9 +37,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/locate"
-	"github.com/vulnetix/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/locate"
+	"github.com/vulnesis/belai/internal/sanitize"
 )
 
 // MaxFileBytes is the largest file a checkpoint copies. A larger file is

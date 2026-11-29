@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/libitem"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/libitem"
 )
 
 const providerDoc = `{"name":"mine","providers":{"my-llm":{"base_url":"https://llm.example.com/v1","api":"openai-chat","auth":"bearer","api_key_env":"MY_LLM_KEY","models":[{"id":"m1","name":"M one","context_window":128000,"max_tokens":4096,"images":true}]}},"firewall":{"enabled":true,"active":"gw","instances":{"gw":{"adapter":"custom","url":"https://gw.example.com/{provider}","mode":"header","header":"X-Gw-Key","providers":["my-llm"]}}}}`

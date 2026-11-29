@@ -4,7 +4,7 @@ import (
 	"errors"
 	"os"
 
-	"github.com/vulnetix/belai/internal/kiroauth"
+	"github.com/vulnesis/belai/internal/kiroauth"
 )
 
 // scanKiro imports the AWS sign-in Kiro's IDE or CLI made (the IDE's AWS SSO

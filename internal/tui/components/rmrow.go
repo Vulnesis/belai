@@ -6,7 +6,7 @@ import (
 
 	"github.com/charmbracelet/lipgloss"
 
-	"github.com/vulnetix/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/rolemanager"
 )
 
 // A role-manager row is one line: an icon that names the activity, coloured

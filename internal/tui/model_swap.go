@@ -5,7 +5,7 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/vulnetix/belai/internal/run"
+	"github.com/vulnesis/belai/internal/run"
 )
 
 // The model-swap key (ctrl+q) toggles the session between its main model and

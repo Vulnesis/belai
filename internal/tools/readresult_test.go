@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/offload"
+	"github.com/vulnesis/belai/internal/offload"
 )
 
 // ReadResult takes a reference, never a path: nothing in its schema can name

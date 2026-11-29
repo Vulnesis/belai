@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/repoindex"
+	"github.com/vulnesis/belai/internal/repoindex"
 )
 
 // repoTestCaps is the capability set that offers every repo tool: RepoFiles

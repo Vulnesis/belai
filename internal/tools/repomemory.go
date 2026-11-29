@@ -7,7 +7,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/vulnetix/belai/internal/repomemory"
+	"github.com/vulnesis/belai/internal/repomemory"
 )
 
 // The repo memory tools (docs/a2a.md#repo-memory) read and write the notes

@@ -17,7 +17,7 @@ import (
 	"time"
 
 	"github.com/creack/pty"
-	"github.com/vulnetix/belai/internal/testutil"
+	"github.com/vulnesis/belai/internal/testutil"
 )
 
 // lockedBuffer is a bytes.Buffer safe for concurrent writes and reads.

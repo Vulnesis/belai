@@ -7,10 +7,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/deciderserver"
-	"github.com/vulnetix/belai/internal/decisions"
-	"github.com/vulnetix/belai/internal/localinfer"
-	"github.com/vulnetix/belai/internal/run"
+	"github.com/vulnesis/belai/internal/deciderserver"
+	"github.com/vulnesis/belai/internal/decisions"
+	"github.com/vulnesis/belai/internal/localinfer"
+	"github.com/vulnesis/belai/internal/run"
 )
 
 // DeciderTarget is Strands Decider on this machine. Opts reaches the server

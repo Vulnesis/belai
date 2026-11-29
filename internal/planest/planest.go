@@ -9,7 +9,7 @@
 // approximate.
 package planest
 
-import "github.com/vulnetix/belai/internal/transcript"
+import "github.com/vulnesis/belai/internal/transcript"
 
 // ExecutePrompt is the user turn that starts an approved plan's execution.
 const ExecutePrompt = "Execute the approved plan."

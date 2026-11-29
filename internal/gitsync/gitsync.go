@@ -31,7 +31,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/vulnetix/belai/internal/forge"
+	"github.com/vulnesis/belai/internal/forge"
 )
 
 // Outcomes of one sync.

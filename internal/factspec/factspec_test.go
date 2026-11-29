@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/proc"
+	"github.com/vulnesis/belai/internal/proc"
 )
 
 func facts(kv ...string) map[string][]string {

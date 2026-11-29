@@ -9,8 +9,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/vulnetix/belai/internal/audit"
-	"github.com/vulnetix/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/audit"
+	"github.com/vulnesis/belai/internal/sessionsync"
 )
 
 // Relay state files in the A2A directory.

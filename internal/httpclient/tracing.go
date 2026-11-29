@@ -9,7 +9,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/vulnetix/belai/internal/trace"
+	"github.com/vulnesis/belai/internal/trace"
 )
 
 // tracingTransport records one BELAI_TRACE line per outbound request: the

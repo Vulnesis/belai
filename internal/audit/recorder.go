@@ -12,7 +12,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/vulnetix/belai/internal/session"
+	"github.com/vulnesis/belai/internal/session"
 )
 
 // MaxStreamEvents bounds one stream's file, so a process that cannot upload

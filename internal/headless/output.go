@@ -8,10 +8,10 @@ import (
 	"sync"
 	"unicode/utf8"
 
-	"github.com/vulnetix/belai/internal/agent"
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/sanitize"
-	"github.com/vulnetix/belai/internal/vaultenv"
+	"github.com/vulnesis/belai/internal/agent"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/vaultenv"
 )
 
 // Format is how a noninteractive run reports to its caller (docs/headless.md).

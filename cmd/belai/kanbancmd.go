@@ -12,12 +12,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/headless"
-	"github.com/vulnetix/belai/internal/kanban"
-	"github.com/vulnetix/belai/internal/sandbox"
-	"github.com/vulnetix/belai/internal/session"
-	"github.com/vulnetix/belai/internal/tools"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/headless"
+	"github.com/vulnesis/belai/internal/kanban"
+	"github.com/vulnesis/belai/internal/sandbox"
+	"github.com/vulnesis/belai/internal/session"
+	"github.com/vulnesis/belai/internal/tools"
 )
 
 const kanbanUsage = `usage: belai kanban <command> [flags] [args]

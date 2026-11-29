@@ -3,7 +3,7 @@ package tui
 import (
 	"time"
 
-	"github.com/vulnetix/belai/internal/budget"
+	"github.com/vulnesis/belai/internal/budget"
 )
 
 // intelSyncEvery is the least time between two intel_state entries. A call can

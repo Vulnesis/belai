@@ -16,15 +16,15 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/agent"
-	"github.com/vulnetix/belai/internal/imageguard"
-	"github.com/vulnetix/belai/internal/jsonrpc"
-	"github.com/vulnetix/belai/internal/posture"
-	"github.com/vulnetix/belai/internal/run"
-	"github.com/vulnetix/belai/internal/session"
-	"github.com/vulnetix/belai/internal/testutil"
-	"github.com/vulnetix/belai/internal/tools"
-	"github.com/vulnetix/belai/internal/turnlog"
+	"github.com/vulnesis/belai/internal/agent"
+	"github.com/vulnesis/belai/internal/imageguard"
+	"github.com/vulnesis/belai/internal/jsonrpc"
+	"github.com/vulnesis/belai/internal/posture"
+	"github.com/vulnesis/belai/internal/run"
+	"github.com/vulnesis/belai/internal/session"
+	"github.com/vulnesis/belai/internal/testutil"
+	"github.com/vulnesis/belai/internal/tools"
+	"github.com/vulnesis/belai/internal/turnlog"
 )
 
 func pngB64(t *testing.T, w, h int) string {

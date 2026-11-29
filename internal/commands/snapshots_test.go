@@ -21,7 +21,7 @@ Snapshot: https://evil.example.com/phish
 Snapshot: http://www.vulnetix.com/plain
 Snapshot: https://user@www.vulnetix.com/x
 Snapshot: https://www.vulnetix.com.evil.io/x
-    https://www.vulnetix.com/resolve/register, then run 'vulnetix auth login'.
+    https://www.vulnetix.com/resolve/register, then run 'vulnesis auth login'.
 `
 	got := ParseSnapshots(out)
 	want := []Snapshot{

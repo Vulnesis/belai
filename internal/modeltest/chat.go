@@ -7,11 +7,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/decisions"
-	"github.com/vulnetix/belai/internal/mlclassify"
-	"github.com/vulnetix/belai/internal/proserules"
-	"github.com/vulnetix/belai/internal/rolemanager"
-	"github.com/vulnetix/belai/internal/run"
+	"github.com/vulnesis/belai/internal/decisions"
+	"github.com/vulnesis/belai/internal/mlclassify"
+	"github.com/vulnesis/belai/internal/proserules"
+	"github.com/vulnesis/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/run"
 )
 
 // ChatTarget is one chat model a selection uses.

@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/kanban"
+	"github.com/vulnesis/belai/internal/kanban"
 )
 
 func coverageSetup(t *testing.T) (KanbanContract, KanbanHandoff, *WorkerClaim, *kanban.Store, kanban.Item) {

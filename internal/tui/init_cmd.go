@@ -6,9 +6,9 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/vulnetix/belai/internal/prompt"
-	"github.com/vulnetix/belai/internal/repomap"
-	"github.com/vulnetix/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/prompt"
+	"github.com/vulnesis/belai/internal/repomap"
+	"github.com/vulnesis/belai/internal/sanitize"
 )
 
 // initPrompt is the fixed request /init sends, ahead of the harness facts. The

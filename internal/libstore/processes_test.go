@@ -8,9 +8,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/libitem"
-	"github.com/vulnetix/belai/internal/processlib"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/libitem"
+	"github.com/vulnesis/belai/internal/processlib"
 )
 
 const procDoc = `{"name":"web","command":"python3","args":["-m","http.server"],"options":[{"name":"--bind","value":"127.0.0.1"}],"env":{"PORT":"8080","TOKEN":"env:WEB_TOKEN"},"cwd":"~/srv","stdout":{"mode":"file","path":"/tmp/web.log"},"order":40}`

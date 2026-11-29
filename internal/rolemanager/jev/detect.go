@@ -9,8 +9,8 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/vulnetix/belai/internal/decisions"
-	"github.com/vulnetix/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/decisions"
+	"github.com/vulnesis/belai/internal/rolemanager"
 )
 
 // intentQuestion is one fixed proposition Jev scores for an intent.

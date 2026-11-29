@@ -10,7 +10,7 @@ import (
 	"github.com/charmbracelet/x/ansi"
 	"github.com/muesli/termenv"
 
-	"github.com/vulnetix/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/rolemanager"
 )
 
 // goldenFixtures exercise every shape the transcript renderers can produce: a
@@ -36,7 +36,7 @@ func goldenFixtures() []struct {
 				"a single very long line of output that has to wrap several times before it runs out of things to say", "✓")}}},
 		{"tool_error", MessageList{ShowTools: true, Messages: []Message{
 			tool("Bash", `{"command":"go test ./..."}`,
-				"FAIL\tgithub.com/vulnetix/belai/internal/run\t0.2s\nexit status 1", "✗")}}},
+				"FAIL\tgithub.com/vulnesis/belai/internal/run\t0.2s\nexit status 1", "✗")}}},
 		{"tool_collapsed_marker", MessageList{ShowTools: true, Messages: []Message{
 			tool("Bash", `{"command":"ls -la"}`, "first\nsecond\nthird\nfourth\nfifth", "✓")}}},
 		{"tool_expanded", MessageList{ShowTools: true, ExpandAll: true, Messages: []Message{

@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/version"
-	"github.com/vulnetix/belai/internal/vulnetixcli"
+	"github.com/vulnesis/belai/internal/version"
+	"github.com/vulnesis/belai/internal/vulnetixcli"
 )
 
 // releaseServer serves one GitHub releases/latest payload and counts hits.
@@ -186,9 +186,9 @@ func TestUpgradeHintPerInstallMethod(t *testing.T) {
 		wantCmd  string
 		wantAsst string
 	}{
-		{vulnetixcli.InstallBrew, "darwin", "brew upgrade --formula vulnetix/tap/belai", ""},
+		{vulnetixcli.InstallBrew, "darwin", "brew upgrade --formula vulnesis/tap/belai", ""},
 		{vulnetixcli.InstallScoop, "windows", "scoop update belai", ""},
-		{vulnetixcli.InstallGo, "linux", "go install github.com/vulnetix/belai/cmd/belai@latest", ""},
+		{vulnetixcli.InstallGo, "linux", "go install github.com/vulnesis/belai/cmd/belai@latest", ""},
 		{
 			vulnetixcli.InstallDirect, "linux",
 			"curl -fsSL https://raw.githubusercontent.com/Vulnesis/belai/main/install.sh | sh",
@@ -223,7 +223,7 @@ func TestCheckDetectsBrewInstall(t *testing.T) {
 	if st.Method != vulnetixcli.InstallBrew {
 		t.Fatalf("Method = %q, want brew", st.Method)
 	}
-	if !strings.Contains(st.Notice(), "brew upgrade --formula vulnetix/tap/belai") {
+	if !strings.Contains(st.Notice(), "brew upgrade --formula vulnesis/tap/belai") {
 		t.Fatalf("Notice = %q", st.Notice())
 	}
 	if strings.Contains(st.Notice(), "releases/download") {
@@ -308,5 +308,33 @@ func TestCachedUpToDateAnswerExpiresEarly(t *testing.T) {
 	}
 	if hits != 1 {
 		t.Fatalf("hits = %d, want 1", hits)
+	}
+}
+
+// Releases restarted at v0.0.1; the retired line (0.100.0 and up) ranks below it.
+func TestCheckOrdersTheRetiredLineBelowTheRestart(t *testing.T) {
+	for _, c := range []struct {
+		current, latest string
+		want            bool
+	}{
+		{"v0.176.3", "v0.0.1", true},
+		{"v0.100.0", "v0.0.2", true},
+		{"v0.0.1", "v0.176.3", false},
+		{"v0.0.1", "v0.0.2", true},
+		{"v0.0.2", "v0.0.1", false},
+		{"v0.150.0", "v0.176.3", true},
+		{"v0.99.0", "v0.100.0", false},
+	} {
+		srv := releaseServer(t, c.latest, nil)
+		opts := baseOpts(t, srv)
+		opts.Current = c.current
+		opts.ExecPath = fakeBinary(t, "usr/local/bin/belai")
+		st := Check(context.Background(), opts)
+		if st.Error != "" || !st.Checked {
+			t.Fatalf("%s -> %s: Checked=%v Error=%q", c.current, c.latest, st.Checked, st.Error)
+		}
+		if st.Available != c.want {
+			t.Errorf("%s with latest %s: Available = %v, want %v", c.current, c.latest, st.Available, c.want)
+		}
 	}
 }

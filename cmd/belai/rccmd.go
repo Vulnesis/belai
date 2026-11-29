@@ -15,47 +15,47 @@ import (
 	"sync"
 	"time"
 
-	"github.com/vulnetix/belai/internal/agent"
-	"github.com/vulnetix/belai/internal/agentprofile"
-	"github.com/vulnetix/belai/internal/attribution"
-	"github.com/vulnetix/belai/internal/audit"
-	"github.com/vulnetix/belai/internal/calltrace"
-	"github.com/vulnetix/belai/internal/checkpoint"
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/credentials"
-	"github.com/vulnetix/belai/internal/desktop"
-	"github.com/vulnetix/belai/internal/factorylink"
-	"github.com/vulnetix/belai/internal/fleet"
-	"github.com/vulnetix/belai/internal/forge"
-	"github.com/vulnetix/belai/internal/gitsync"
-	"github.com/vulnetix/belai/internal/headless"
-	"github.com/vulnetix/belai/internal/hostmgmt"
-	"github.com/vulnetix/belai/internal/httpclient"
-	"github.com/vulnetix/belai/internal/kanban"
-	"github.com/vulnetix/belai/internal/mcp"
-	"github.com/vulnetix/belai/internal/models"
-	"github.com/vulnetix/belai/internal/modes"
-	"github.com/vulnetix/belai/internal/netguard"
-	"github.com/vulnetix/belai/internal/posture"
-	"github.com/vulnetix/belai/internal/proc"
-	"github.com/vulnetix/belai/internal/profiles"
-	"github.com/vulnetix/belai/internal/rc"
-	"github.com/vulnetix/belai/internal/rolemanager"
-	"github.com/vulnetix/belai/internal/run"
-	"github.com/vulnetix/belai/internal/sandbox"
-	"github.com/vulnetix/belai/internal/sanitize"
-	"github.com/vulnetix/belai/internal/schedule"
-	"github.com/vulnetix/belai/internal/session"
-	"github.com/vulnetix/belai/internal/sessionctl"
-	"github.com/vulnetix/belai/internal/sessionmeasure"
-	"github.com/vulnetix/belai/internal/sessionsync"
-	"github.com/vulnetix/belai/internal/testpass"
-	"github.com/vulnetix/belai/internal/tools"
-	"github.com/vulnetix/belai/internal/trustgate"
-	"github.com/vulnetix/belai/internal/turnlog"
-	"github.com/vulnetix/belai/internal/vaultenv"
-	"github.com/vulnetix/belai/internal/version"
-	"github.com/vulnetix/belai/internal/vulnetixcli"
+	"github.com/vulnesis/belai/internal/agent"
+	"github.com/vulnesis/belai/internal/agentprofile"
+	"github.com/vulnesis/belai/internal/attribution"
+	"github.com/vulnesis/belai/internal/audit"
+	"github.com/vulnesis/belai/internal/calltrace"
+	"github.com/vulnesis/belai/internal/checkpoint"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/credentials"
+	"github.com/vulnesis/belai/internal/desktop"
+	"github.com/vulnesis/belai/internal/factorylink"
+	"github.com/vulnesis/belai/internal/fleet"
+	"github.com/vulnesis/belai/internal/forge"
+	"github.com/vulnesis/belai/internal/gitsync"
+	"github.com/vulnesis/belai/internal/headless"
+	"github.com/vulnesis/belai/internal/hostmgmt"
+	"github.com/vulnesis/belai/internal/httpclient"
+	"github.com/vulnesis/belai/internal/kanban"
+	"github.com/vulnesis/belai/internal/mcp"
+	"github.com/vulnesis/belai/internal/models"
+	"github.com/vulnesis/belai/internal/modes"
+	"github.com/vulnesis/belai/internal/netguard"
+	"github.com/vulnesis/belai/internal/posture"
+	"github.com/vulnesis/belai/internal/proc"
+	"github.com/vulnesis/belai/internal/profiles"
+	"github.com/vulnesis/belai/internal/rc"
+	"github.com/vulnesis/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/run"
+	"github.com/vulnesis/belai/internal/sandbox"
+	"github.com/vulnesis/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/schedule"
+	"github.com/vulnesis/belai/internal/session"
+	"github.com/vulnesis/belai/internal/sessionctl"
+	"github.com/vulnesis/belai/internal/sessionmeasure"
+	"github.com/vulnesis/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/testpass"
+	"github.com/vulnesis/belai/internal/tools"
+	"github.com/vulnesis/belai/internal/trustgate"
+	"github.com/vulnesis/belai/internal/turnlog"
+	"github.com/vulnesis/belai/internal/vaultenv"
+	"github.com/vulnesis/belai/internal/version"
+	"github.com/vulnesis/belai/internal/vulnetixcli"
 )
 
 // dirList is a repeatable --dir flag.
@@ -108,7 +108,7 @@ Software Factory dispatches, in place of agents.factory_reserved_workers: any
 other start, and a crew topping itself up with no card waiting, stops N short of
 the cap. N is clamped below the cap.
 
-Needs a Vulnetix CLI browser login (vulnetix auth login), unless this host
+Needs a Vulnetix CLI browser login (vulnesis auth login), unless this host
 joined a Keleustes server (belai connect <token>): it then serves Keleustes
 instead, needs no Vulnetix login, and reports each dispatch through Keleustes.
 `
@@ -415,7 +415,7 @@ func flagGiven(fs *flag.FlagSet, name string) bool {
 }
 
 // rcClient builds the sync client with the Vulnetix CLI credential, re-read
-// every five minutes so a fresh `vulnetix auth login` is picked up.
+// every five minutes so a fresh `vulnesis auth login` is picked up.
 func rcClient(wd string) (*sessionsync.Client, error) {
 	var mu sync.Mutex
 	var header string

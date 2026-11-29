@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/proc"
+	"github.com/vulnesis/belai/internal/proc"
 )
 
 // ErrDeclined is returned when the user does not confirm.

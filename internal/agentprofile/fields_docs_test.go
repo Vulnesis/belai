@@ -3,12 +3,12 @@ package agentprofile
 import (
 	"time"
 
-	"github.com/vulnetix/belai/internal/kanban"
+	"github.com/vulnesis/belai/internal/kanban"
 	"reflect"
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/docparity"
+	"github.com/vulnesis/belai/internal/docparity"
 )
 
 // jsonKeys returns the json key of each exported field of a struct type.

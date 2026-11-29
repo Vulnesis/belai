@@ -8,14 +8,14 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/agent"
-	"github.com/vulnetix/belai/internal/clarify"
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/run"
-	"github.com/vulnetix/belai/internal/session"
-	"github.com/vulnetix/belai/internal/sessionctl"
-	"github.com/vulnetix/belai/internal/sessionsync"
-	"github.com/vulnetix/belai/internal/turnlog"
+	"github.com/vulnesis/belai/internal/agent"
+	"github.com/vulnesis/belai/internal/clarify"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/run"
+	"github.com/vulnesis/belai/internal/session"
+	"github.com/vulnesis/belai/internal/sessionctl"
+	"github.com/vulnesis/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/turnlog"
 )
 
 // builds counts agent sessions built for each state.

@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/run"
+	"github.com/vulnesis/belai/internal/run"
 )
 
 // CoordEvent is what the forge coordinator did with a request a fleet worker

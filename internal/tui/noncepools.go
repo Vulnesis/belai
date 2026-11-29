@@ -3,9 +3,9 @@ package tui
 import (
 	"sync"
 
-	"github.com/vulnetix/belai/internal/agent"
-	"github.com/vulnetix/belai/internal/nonce"
-	"github.com/vulnetix/belai/internal/run"
+	"github.com/vulnesis/belai/internal/agent"
+	"github.com/vulnesis/belai/internal/nonce"
+	"github.com/vulnesis/belai/internal/run"
 )
 
 // noncePools keeps one seeded nonce pool per nonce endpoint for the life of

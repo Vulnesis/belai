@@ -11,8 +11,8 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/vulnetix/belai/internal/shellsafe"
-	"github.com/vulnetix/belai/internal/trace"
+	"github.com/vulnesis/belai/internal/shellsafe"
+	"github.com/vulnesis/belai/internal/trace"
 )
 
 // Decision is the permission decision for a tool invocation.

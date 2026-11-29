@@ -8,11 +8,11 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/vulnetix/belai/internal/agent"
-	"github.com/vulnetix/belai/internal/clefmcp"
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/run"
-	"github.com/vulnetix/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/agent"
+	"github.com/vulnesis/belai/internal/clefmcp"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/run"
+	"github.com/vulnesis/belai/internal/sanitize"
 )
 
 // answerFromClef is the source of an ask the decision model answered in the

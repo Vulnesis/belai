@@ -3,7 +3,7 @@ package factorylink
 import (
 	"context"
 
-	"github.com/vulnetix/belai/internal/factorylink/nodev1"
+	"github.com/vulnesis/belai/internal/factorylink/nodev1"
 )
 
 // LibraryReconcile on the daemon's connection: the factory-mode automatic

@@ -10,7 +10,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/config"
+	"github.com/vulnesis/belai/internal/config"
 )
 
 // Goal is a named goal document.

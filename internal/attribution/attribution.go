@@ -18,7 +18,7 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/vulnetix/belai/internal/vulnid"
+	"github.com/vulnesis/belai/internal/vulnid"
 )
 
 // Bot is the identity that acts and signs off.

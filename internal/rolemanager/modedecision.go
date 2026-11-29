@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"unicode/utf8"
 
-	"github.com/vulnetix/belai/internal/modes"
-	"github.com/vulnetix/belai/internal/prompt"
+	"github.com/vulnesis/belai/internal/modes"
+	"github.com/vulnesis/belai/internal/prompt"
 )
 
 // DefaultGoalPromptLengthLimit is the default maximum prompt length (runes)

@@ -10,7 +10,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/vulnetix/belai/internal/config"
+	"github.com/vulnesis/belai/internal/config"
 )
 
 // fileVersion is the on-disk format. A file with a newer version is refused

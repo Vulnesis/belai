@@ -6,9 +6,9 @@ import (
 	"sort"
 	"time"
 
-	"github.com/vulnetix/belai/internal/clarify"
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/modes"
+	"github.com/vulnesis/belai/internal/clarify"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/modes"
 )
 
 // DetectInput carries the raw inputs to intent detection. It contains only

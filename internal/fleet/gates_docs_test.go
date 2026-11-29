@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/agentprofile"
-	"github.com/vulnetix/belai/internal/docparity"
+	"github.com/vulnesis/belai/internal/agentprofile"
+	"github.com/vulnesis/belai/internal/docparity"
 )
 
 func TestFleetDocDescribesGateVerification(t *testing.T) {

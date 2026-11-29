@@ -3,7 +3,7 @@ package sessionsync
 import (
 	"testing"
 
-	"github.com/vulnetix/belai/internal/brand"
+	"github.com/vulnesis/belai/internal/brand"
 )
 
 // TestBrandOriginAndAllowlist: the default console origin and the credential

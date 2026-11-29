@@ -11,12 +11,12 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/vulnetix/belai/internal/agentprofile"
-	"github.com/vulnetix/belai/internal/knowledge"
-	"github.com/vulnetix/belai/internal/knowledge/tags"
-	"github.com/vulnetix/belai/internal/permissions"
-	"github.com/vulnetix/belai/internal/projectregistry"
-	"github.com/vulnetix/belai/internal/tools"
+	"github.com/vulnesis/belai/internal/agentprofile"
+	"github.com/vulnesis/belai/internal/knowledge"
+	"github.com/vulnesis/belai/internal/knowledge/tags"
+	"github.com/vulnesis/belai/internal/permissions"
+	"github.com/vulnesis/belai/internal/projectregistry"
+	"github.com/vulnesis/belai/internal/tools"
 )
 
 // The knowledge screen (/knowledge) browses what the retrieval indexes hold

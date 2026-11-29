@@ -7,8 +7,8 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/vulnetix/belai/internal/session"
-	"github.com/vulnetix/belai/internal/testenv"
+	"github.com/vulnesis/belai/internal/session"
+	"github.com/vulnesis/belai/internal/testenv"
 )
 
 // treeApp seeds and resumes a four-message session: u1 a1 u2 a2.

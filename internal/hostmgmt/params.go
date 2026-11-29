@@ -11,8 +11,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/products"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/products"
 )
 
 // Typed parameter validators. Each returns the canonical value or a reason

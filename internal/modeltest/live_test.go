@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/decisions"
-	"github.com/vulnetix/belai/internal/testenv"
+	"github.com/vulnesis/belai/internal/decisions"
+	"github.com/vulnesis/belai/internal/testenv"
 )
 
 // TestLiveLocalDecisionLadder runs the whole local ladder against the real

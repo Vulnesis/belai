@@ -8,10 +8,10 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/vulnetix/belai/internal/decisions"
-	"github.com/vulnetix/belai/internal/netguard"
-	"github.com/vulnetix/belai/internal/provider"
-	"github.com/vulnetix/belai/internal/wire"
+	"github.com/vulnesis/belai/internal/decisions"
+	"github.com/vulnesis/belai/internal/netguard"
+	"github.com/vulnesis/belai/internal/provider"
+	"github.com/vulnesis/belai/internal/wire"
 )
 
 // envNameRe matches an environment variable name: a letter or underscore,

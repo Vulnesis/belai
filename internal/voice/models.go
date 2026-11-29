@@ -10,7 +10,7 @@ import (
 	"net/http"
 	"os"
 
-	"github.com/vulnetix/belai/internal/localinfer"
+	"github.com/vulnesis/belai/internal/localinfer"
 )
 
 // The speech model belai runs. The SHA-256 is pinned in addition to the one

@@ -15,7 +15,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/vulnetix/belai/internal/skills"
+	"github.com/vulnesis/belai/internal/skills"
 )
 
 func main() {

@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/egress"
-	"github.com/vulnetix/belai/internal/sandbox"
+	"github.com/vulnesis/belai/internal/egress"
+	"github.com/vulnesis/belai/internal/sandbox"
 )
 
 // Bash honours the sandbox policy on its context: a write outside the roots

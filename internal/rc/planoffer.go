@@ -3,11 +3,11 @@ package rc
 import (
 	"strings"
 
-	"github.com/vulnetix/belai/internal/modelinfo"
-	"github.com/vulnetix/belai/internal/run"
-	"github.com/vulnetix/belai/internal/sessionsync"
-	"github.com/vulnetix/belai/internal/transcript"
-	"github.com/vulnetix/belai/internal/webask"
+	"github.com/vulnesis/belai/internal/modelinfo"
+	"github.com/vulnesis/belai/internal/run"
+	"github.com/vulnesis/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/transcript"
+	"github.com/vulnesis/belai/internal/webask"
 )
 
 // planModels are the models a plan review offers to execute on: the session's

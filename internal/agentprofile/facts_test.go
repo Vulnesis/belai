@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/factspec"
-	"github.com/vulnetix/belai/internal/tools"
+	"github.com/vulnesis/belai/internal/factspec"
+	"github.com/vulnesis/belai/internal/tools"
 )
 
 func withFacts(f Facts) AgentProfile {

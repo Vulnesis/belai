@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/libitem"
+	"github.com/vulnesis/belai/internal/libitem"
 )
 
 // canary stands for the credentials a settings file holds beside its hooks. It
@@ -216,7 +216,7 @@ func TestPluginHooksFileDropsCommentKeys(t *testing.T) {
   "_comment": "Hooks for the plugin. Not a secret.",
   "hooks": {
     "_note": "also a comment",
-    "PreToolUse": [{"matcher": "Bash", "hooks": [{"type": "command", "command": "vulnetix agent hook", "timeout": 30}]}]
+    "PreToolUse": [{"matcher": "Bash", "hooks": [{"type": "command", "command": "vulnesis agent hook", "timeout": 30}]}]
   }
 }`)
 	r, err := ImportItem(file, KindHook, ClaudeCode, h.user(false))
@@ -229,7 +229,7 @@ func TestPluginHooksFileDropsCommentKeys(t *testing.T) {
 	if !hasExactNote(r, Dropped, "_comment", "comment key dropped") || !hasExactNote(r, Dropped, "_note", "comment key dropped") {
 		t.Errorf("notes = %+v", r.Notes)
 	}
-	if !hasExactNote(r, Warning, "command", "vulnetix is not a bundle file; add it to hooks.allowed_programs on the host") {
+	if !hasExactNote(r, Warning, "command", "vulnesis is not a bundle file; add it to hooks.allowed_programs on the host") {
 		t.Errorf("notes = %+v", r.Notes)
 	}
 	if len(r.Files) != 0 || r.SHA256 != libitem.Hash(r.Doc) {

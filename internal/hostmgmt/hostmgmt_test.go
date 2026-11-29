@@ -20,11 +20,11 @@ import (
 
 	"google.golang.org/protobuf/encoding/protojson"
 
-	"github.com/vulnetix/belai/internal/audit"
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/factorylink/nodev1"
-	"github.com/vulnetix/belai/internal/products"
-	"github.com/vulnetix/belai/internal/vaultenv"
+	"github.com/vulnesis/belai/internal/audit"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/factorylink/nodev1"
+	"github.com/vulnesis/belai/internal/products"
+	"github.com/vulnesis/belai/internal/vaultenv"
 )
 
 func TestMain(m *testing.M) {
@@ -478,7 +478,7 @@ func TestSecretCanaryNeverLeaves(t *testing.T) {
 func TestProductAuthGrantOnlyInTheChild(t *testing.T) {
 	e := newEnv(t, LevelProvision)
 	envFile := filepath.Join(t.TempDir(), "env")
-	e.stub("vulnetix", `"auth login --noninteractive --store keyring") env > `+envFile+`; echo "logged in with $VULNETIX_API_KEY";;`)
+	e.stub("vulnesis", `"auth login --noninteractive --store keyring") env > `+envFile+`; echo "logged in with $VULNETIX_API_KEY";;`)
 	key := "vk-CANARY-abcdefghijklmnopqrstuvwxyz"
 	org := "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11"
 	vault := &nodev1.VaultGrant{GrantId: "g1", ExpiresAtMs: time.Now().Add(time.Minute).UnixMilli(), Secrets: []*nodev1.VaultSecret{
@@ -510,14 +510,14 @@ func TestProductAuthGrantOnlyInTheChild(t *testing.T) {
 	}
 	// Without a grant it hands off to a person with a browser.
 	nb := last(e.act(&nodev1.HostAction{Kind: "product_auth", PreviewSha256: dry.GetPreviewSha256(), Params: map[string]string{"product": "cli"}}))
-	if nb.GetState() != stateNeedsHuman || nb.GetHandoffReason() != "needs_browser" || nb.GetHandoffCommand() != "vulnetix auth login" {
+	if nb.GetState() != stateNeedsHuman || nb.GetHandoffReason() != "needs_browser" || nb.GetHandoffCommand() != "vulnesis auth login" {
 		t.Fatalf("no grant = %+v", nb)
 	}
 }
 
 func TestRecipeDryRunsAreDeterministic(t *testing.T) {
 	e := newEnv(t, LevelProvision)
-	e.stub("vulnetix", `"--disable-memory package-firewall npm") echo ok;;
+	e.stub("vulnesis", `"--disable-memory package-firewall npm") echo ok;;
 "--disable-memory package-firewall pypi") echo ok;;
 "--disable-memory package-firewall uninstall --except npm,pypi") echo ok;;`)
 	params := map[string]string{"product": "package_firewall", "on": "pypi,npm"}
@@ -552,12 +552,12 @@ func TestRecipeDryRunsAreDeterministic(t *testing.T) {
 
 func TestSensorInstallHandsOffForRoot(t *testing.T) {
 	e := newEnv(t, LevelProvision)
-	e.stub("vulnetix-sensor", `"--version") echo 0.9.3;;`)
+	e.stub("vulnesis-sensor", `"--version") echo 0.9.3;;`)
 	p := map[string]string{"product": "sensor", "profile": "0b6f2c1e-6a1d-4c5e-9f0a-3d2b1c4e5f60"}
 	dry := last(e.act(&nodev1.HostAction{Kind: "product_install", DryRun: true, Params: p}))
 	us := e.act(&nodev1.HostAction{Kind: "product_install", PreviewSha256: dry.GetPreviewSha256(), Params: p})
 	u := last(us)
-	if u.GetState() != stateNeedsHuman || u.GetHandoffReason() != "needs_root" || u.GetHandoffCommand() != "sudo vulnetix-sensor enroll --from-cli-login --profile 0b6f2c1e-6a1d-4c5e-9f0a-3d2b1c4e5f60" {
+	if u.GetState() != stateNeedsHuman || u.GetHandoffReason() != "needs_root" || u.GetHandoffCommand() != "sudo vulnesis-sensor enroll --from-cli-login --profile 0b6f2c1e-6a1d-4c5e-9f0a-3d2b1c4e5f60" {
 		t.Fatalf("sensor install = %+v", u)
 	}
 	if ev := e.auditFor(u.GetActionId()); ev[len(ev)-1].Kind != string(audit.HostActionNeedsHuman) || ev[len(ev)-1].Data["reason"] != "needs_root" {
@@ -574,8 +574,8 @@ func TestDirectCLIInstallVerifiesTheChecksum(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch filepath.Base(r.URL.Path) {
 		case "checksums.txt":
-			fmt.Fprintf(w, "%s  vulnetix-linux-amd64\n", sums)
-		case "vulnetix-linux-amd64":
+			fmt.Fprintf(w, "%s  vulnesis-linux-amd64\n", sums)
+		case "vulnesis-linux-amd64":
 			_, _ = w.Write(asset)
 		default:
 			http.NotFound(w, r)
@@ -590,7 +590,7 @@ func TestDirectCLIInstallVerifiesTheChecksum(t *testing.T) {
 	if bad.GetState() != stateFailed || !strings.Contains(bad.GetError(), "checksum mismatch") {
 		t.Fatalf("bad checksum = %s %s", bad.GetState(), bad.GetError())
 	}
-	target := filepath.Join(e.user, ".local", "bin", "vulnetix")
+	target := filepath.Join(e.user, ".local", "bin", "vulnesis")
 	if _, err := os.Stat(target); err == nil {
 		t.Fatal("a binary with a bad checksum was installed")
 	}
@@ -603,7 +603,7 @@ func TestDirectCLIInstallVerifiesTheChecksum(t *testing.T) {
 	for _, u := range us {
 		lines = append(lines, u.GetLines()...)
 	}
-	if !strings.Contains(strings.Join(lines, "\n"), "provenance "+srv.URL+"/v4.24.37/vulnetix-linux-amd64 sha256 "+good) {
+	if !strings.Contains(strings.Join(lines, "\n"), "provenance "+srv.URL+"/v4.24.37/vulnesis-linux-amd64 sha256 "+good) {
 		t.Fatalf("lines = %v", lines)
 	}
 	if b, _ := os.ReadFile(target); string(b) != string(asset) {
@@ -795,7 +795,7 @@ func TestRestartTakesExpectVersion(t *testing.T) {
 func TestProductAuthSigV4Grant(t *testing.T) {
 	e := newEnv(t, LevelProvision)
 	envFile := filepath.Join(t.TempDir(), "env")
-	e.stub("vulnetix", `"auth login --noninteractive --store keyring") env > `+envFile+`; echo "logged in";;`)
+	e.stub("vulnesis", `"auth login --noninteractive --store keyring") env > `+envFile+`; echo "logged in";;`)
 	secret := "sv4-CANARY-abcdefghijklmnopqrstuvwxyz"
 	org := "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11"
 	grant := func(id string, s ...*nodev1.VaultSecret) *nodev1.VaultGrant {
@@ -835,12 +835,12 @@ func TestSensorUninstallCode(t *testing.T) {
 		return last(e.act(&nodev1.HostAction{Kind: "product_uninstall", DryRun: true, Params: p}))
 	}
 	plain := act(map[string]string{"product": "sensor"})
-	if !strings.Contains(plain.GetPreviewJson(), `"sudo vulnetix-sensor uninstall"`) {
+	if !strings.Contains(plain.GetPreviewJson(), `"sudo vulnesis-sensor uninstall"`) {
 		t.Fatalf("no code = %s %s", plain.GetState(), plain.GetPreviewJson())
 	}
 	coded := act(map[string]string{"product": "sensor", "code": "abcd efgh2345"})
 	pj := coded.GetPreviewJson()
-	if !strings.Contains(pj, "sudo vulnetix-sensor uninstall --code ABCD-EFGH-2345") || !strings.Contains(pj, `"code":"given"`) {
+	if !strings.Contains(pj, "sudo vulnesis-sensor uninstall --code ABCD-EFGH-2345") || !strings.Contains(pj, `"code":"given"`) {
 		t.Fatalf("code = %s %s %s", coded.GetState(), coded.GetError(), pj)
 	}
 	for _, bad := range []string{"ABCD-EFGH-234", "ABCD-EFGH-2341", "ABCD;EFGH-2345", "-rf"} {

@@ -1,6 +1,6 @@
 package agent
 
-import "github.com/vulnetix/belai/internal/sandbox"
+import "github.com/vulnesis/belai/internal/sandbox"
 
 // sandboxPolicy is the OS sandbox policy for the next command: the settings,
 // the session's current workspace roots, and the live guardrails switch

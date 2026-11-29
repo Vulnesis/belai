@@ -19,11 +19,11 @@ import (
 	"runtime"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/brand"
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/credentials"
-	"github.com/vulnetix/belai/internal/sessionsync"
-	"github.com/vulnetix/belai/internal/vulnetixcli"
+	"github.com/vulnesis/belai/internal/brand"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/credentials"
+	"github.com/vulnesis/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/vulnetixcli"
 )
 
 // SessionsURL is the website page that lists hosts and starts sessions on them.
@@ -131,28 +131,28 @@ func Preflight(ctx context.Context, o PreflightOptions) Checks {
 	// The CLI is how you log in; a credential from the environment or a
 	// credentials file works without it, so its absence alone is a warning.
 	header, credErr := o.AuthHeader(o.Workdir)
-	if p, err := o.LookPath("vulnetix"); err == nil {
+	if p, err := o.LookPath(vulnetixcli.Binary); err == nil {
 		out = append(out, Check{Name: CheckCLI, Level: OK, Detail: p})
 	} else {
 		lvl := Warn
 		if credErr != nil {
 			lvl = Fail
 		}
-		out = append(out, Check{Name: CheckCLI, Level: lvl, Detail: "vulnetix is not on PATH", Fix: InstallHint()})
+		out = append(out, Check{Name: CheckCLI, Level: lvl, Detail: vulnetixcli.Binary + " is not on PATH", Fix: InstallHint()})
 	}
 
 	switch {
 	case credErr != nil:
 		out = append(out, Check{Name: CheckCredential, Level: Fail,
 			Detail: "no Vulnetix credential found",
-			Fix:    "run `vulnetix auth login` (it opens your browser)"})
+			Fix:    "run `vulnesis auth login` (it opens your browser)"})
 	case sessionsync.UsableCredential(header) != nil:
 		detail := "this credential is not accepted by the website"
 		if errors.Is(sessionsync.UsableCredential(header), sessionsync.ErrTokenCredential) {
 			detail = "the Vulnetix CLI is logged in with an API token, which the website does not accept for remote control"
 		}
 		out = append(out, Check{Name: CheckCredential, Level: Fail, Detail: detail,
-			Fix: "run `vulnetix auth login` and sign in through the browser (not --token), and unset VULNETIX_API_TOKEN"})
+			Fix: "run `vulnesis auth login` and sign in through the browser (not --token), and unset VULNETIX_API_TOKEN"})
 	default:
 		out = append(out, Check{Name: CheckCredential, Level: OK, Detail: credentialKind(header)})
 	}
@@ -164,7 +164,7 @@ func Preflight(ctx context.Context, o PreflightOptions) Checks {
 			c := Check{Name: CheckServer, Level: Fail, Detail: err.Error(), Fix: "check your network and try again"}
 			if errors.Is(err, sessionsync.ErrUnauthorized) {
 				c.Detail = "the website refused this credential"
-				c.Fix = "run `vulnetix auth login` again"
+				c.Fix = "run `vulnesis auth login` again"
 			}
 			if errors.Is(err, sessionsync.ErrHostLimit) {
 				c.Fix = "stop `belai rc` and Belai on your other machine, or add hosts with Pro or a Pix Sandbox"

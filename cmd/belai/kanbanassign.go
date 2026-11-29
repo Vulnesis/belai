@@ -9,9 +9,9 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/agentprofile"
-	"github.com/vulnetix/belai/internal/headless"
-	"github.com/vulnetix/belai/internal/kanban"
+	"github.com/vulnesis/belai/internal/agentprofile"
+	"github.com/vulnesis/belai/internal/headless"
+	"github.com/vulnesis/belai/internal/kanban"
 )
 
 func boolInt(b bool) int {

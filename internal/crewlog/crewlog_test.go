@@ -11,7 +11,7 @@ import (
 	"testing"
 	"unicode/utf8"
 
-	"github.com/vulnetix/belai/internal/audit"
+	"github.com/vulnesis/belai/internal/audit"
 )
 
 func open(t *testing.T) *Log {

@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/plugins"
+	"github.com/vulnesis/belai/internal/plugins"
 )
 
 // pluginCommand runs /plugin. Install and update need the full listing and

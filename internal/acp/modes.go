@@ -3,8 +3,8 @@ package acp
 import (
 	"encoding/json"
 
-	"github.com/vulnetix/belai/internal/jsonrpc"
-	"github.com/vulnetix/belai/internal/modes"
+	"github.com/vulnesis/belai/internal/jsonrpc"
+	"github.com/vulnesis/belai/internal/modes"
 )
 
 // modeAuto lets Belai pick the mode for each prompt, as it does without an

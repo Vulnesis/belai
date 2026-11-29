@@ -14,11 +14,11 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/agentprofile"
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/knowledge"
-	"github.com/vulnetix/belai/internal/locate"
-	"github.com/vulnetix/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/agentprofile"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/knowledge"
+	"github.com/vulnesis/belai/internal/locate"
+	"github.com/vulnesis/belai/internal/sanitize"
 )
 
 // Workspace sync (docs/fleet.md#files-placed-in-a-worktree). A worker works in a

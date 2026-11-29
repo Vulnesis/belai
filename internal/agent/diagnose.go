@@ -4,7 +4,7 @@ import (
 	"context"
 	"os"
 
-	"github.com/vulnetix/belai/internal/tools"
+	"github.com/vulnesis/belai/internal/tools"
 )
 
 // maxDiagnosedFiles bounds how many files of one multi-file edit get a

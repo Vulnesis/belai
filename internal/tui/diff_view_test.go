@@ -9,9 +9,9 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/permissions"
-	"github.com/vulnetix/belai/internal/workdiff"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/permissions"
+	"github.com/vulnesis/belai/internal/workdiff"
 )
 
 func diffTestRepo(t *testing.T) string {

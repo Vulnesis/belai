@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/forge"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/forge"
 )
 
 func runnable(t *testing.T) (Options, *fakeReviewer, string) {

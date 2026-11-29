@@ -15,9 +15,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/proc"
-	"github.com/vulnetix/belai/internal/products"
-	"github.com/vulnetix/belai/internal/vulnetixcli"
+	"github.com/vulnesis/belai/internal/proc"
+	"github.com/vulnesis/belai/internal/products"
+	"github.com/vulnesis/belai/internal/vulnetixcli"
 )
 
 // Product recipes (docs/gaps/host-management.md §5.3): a fixed program and an
@@ -51,7 +51,7 @@ var aifwProjectDefault = map[string]bool{"env": true, "claude-code": true, "aide
 const (
 	stepTimeout     = 10 * time.Minute
 	maxDownload     = 512 << 20
-	sensorInstallTo = "/usr/local/bin/vulnetix-sensor"
+	sensorInstallTo = "/usr/local/bin/vulnesis-sensor"
 )
 
 func (m *Manager) look(name string) (string, bool) {
@@ -72,7 +72,7 @@ func planProductInstall(_ context.Context, c *call) (*Plan, string) {
 	pl := &Plan{Params: map[string]string{"product": c.p["product"], "method": c.p["method"], "version": c.p["version"]}}
 	switch c.p["product"] {
 	case products.CLI:
-		if _, ok := m.look("vulnetix"); ok {
+		if _, ok := m.look(vulnetixcli.Binary); ok {
 			return nil, "the Vulnetix CLI is already installed; use product_upgrade"
 		}
 		method := c.p["method"]
@@ -97,10 +97,10 @@ func planProductInstall(_ context.Context, c *call) (*Plan, string) {
 			if c.p["version"] == "" {
 				return nil, "a direct install names the release version to pin"
 			}
-			asset := m.assetName("vulnetix")
+			asset := m.assetName(vulnetixcli.Binary)
 			base := strings.TrimRight(m.o.CLIReleases, "/") + "/" + c.p["version"] + "/"
 			pl.Steps = []Step{{Download: &Download{URL: base + asset, Checksums: base + "checksums.txt", Asset: asset,
-				To: filepath.Join(m.o.UserHome, ".local", "bin", "vulnetix")}}}
+				To: filepath.Join(m.o.UserHome, ".local", "bin", vulnetixcli.Binary)}}}
 			pl.Notes = []string{"install.sh is never run; the asset is checked against checksums.txt"}
 		}
 		return pl, ""
@@ -112,14 +112,14 @@ func planProductInstall(_ context.Context, c *call) (*Plan, string) {
 		if profile == "" {
 			return nil, "a sensor install names the sensor profile to enroll with"
 		}
-		cmd := "sudo vulnetix-sensor enroll --from-cli-login --profile " + profile
-		if _, ok := m.look("vulnetix-sensor"); !ok {
+		cmd := "sudo vulnesis-sensor enroll --from-cli-login --profile " + profile
+		if _, ok := m.look("vulnesis-sensor"); !ok {
 			if c.p["version"] == "" {
 				return nil, "a sensor install names the release version to pin"
 			}
-			asset := m.assetName("vulnetix-sensor")
+			asset := m.assetName("vulnesis-sensor")
 			base := strings.TrimRight(m.o.CLIReleases, "/") + "/" + c.p["version"] + "/"
-			staging := filepath.Join(m.o.Home, "rc", "staging", "vulnetix-sensor")
+			staging := filepath.Join(m.o.Home, "rc", "staging", "vulnesis-sensor")
 			pl.Steps = []Step{{Download: &Download{URL: base + asset, Checksums: base + "checksums.txt", Asset: asset, To: staging}}}
 			cmd = "sudo install -m 0755 " + staging + " " + sensorInstallTo + " && " + cmd
 		}
@@ -134,23 +134,23 @@ func planProductUpgrade(_ context.Context, c *call) (*Plan, string) {
 	pl := &Plan{Params: map[string]string{"product": c.p["product"]}}
 	switch c.p["product"] {
 	case products.CLI:
-		path, ok := m.look("vulnetix")
+		path, ok := m.look(vulnetixcli.Binary)
 		if !ok {
 			return nil, "the Vulnetix CLI is not installed"
 		}
 		method, _ := vulnetixcli.DetectInstall(path, nil)
 		switch method {
 		case vulnetixcli.InstallBrew:
-			pl.Steps = []Step{{Argv: []string{"brew", "upgrade", "vulnetix"}}}
+			pl.Steps = []Step{{Argv: []string{"brew", "upgrade", vulnetixcli.Binary}}}
 		case vulnetixcli.InstallScoop:
-			pl.Steps = []Step{{Argv: []string{"scoop", "update", "vulnetix"}}}
+			pl.Steps = []Step{{Argv: []string{"scoop", "update", vulnetixcli.Binary}}}
 		default:
 			pl.Steps = []Step{{Argv: []string{path, "update"}}}
 		}
 		pl.Params["method"] = string(method)
 		return pl, ""
 	case products.Sensor:
-		path, ok := m.look("vulnetix-sensor")
+		path, ok := m.look("vulnesis-sensor")
 		if !ok {
 			return nil, "the runtime sensor is not installed"
 		}
@@ -166,18 +166,18 @@ func planProductUninstall(_ context.Context, c *call) (*Plan, string) {
 	pl := &Plan{Params: map[string]string{"product": c.p["product"]}}
 	switch c.p["product"] {
 	case products.CLI:
-		path, ok := m.look("vulnetix")
+		path, ok := m.look(vulnetixcli.Binary)
 		if !ok {
 			return nil, "the Vulnetix CLI is not installed"
 		}
 		method, _ := vulnetixcli.DetectInstall(path, nil)
 		switch method {
 		case vulnetixcli.InstallBrew:
-			pl.Steps = []Step{{Argv: []string{"brew", "uninstall", "vulnetix"}}}
+			pl.Steps = []Step{{Argv: []string{"brew", "uninstall", vulnetixcli.Binary}}}
 		case vulnetixcli.InstallScoop:
-			pl.Steps = []Step{{Argv: []string{"scoop", "uninstall", "vulnetix"}}}
+			pl.Steps = []Step{{Argv: []string{"scoop", "uninstall", vulnetixcli.Binary}}}
 		default:
-			want := filepath.Join(m.o.UserHome, ".local", "bin", "vulnetix")
+			want := filepath.Join(m.o.UserHome, ".local", "bin", vulnetixcli.Binary)
 			real, _ := filepath.EvalSymlinks(path)
 			if real != want && path != want {
 				return nil, "the CLI was not installed by belai or a package manager; remove it on the host"
@@ -189,7 +189,7 @@ func planProductUninstall(_ context.Context, c *call) (*Plan, string) {
 		// A locked profile refuses uninstall without a one-time code from the
 		// console. It appears only in the hand-off command the person runs
 		// (one device, one use, a day at most); params say one was given.
-		cmd := "sudo vulnetix-sensor uninstall"
+		cmd := "sudo vulnesis-sensor uninstall"
 		if code := c.p["code"]; code != "" {
 			cmd += " --code " + code
 			pl.Params["code"] = "given"
@@ -205,7 +205,7 @@ func planProductUninstall(_ context.Context, c *call) (*Plan, string) {
 
 func planProductConfigure(_ context.Context, c *call) (*Plan, string) {
 	m := c.m
-	path, ok := m.look("vulnetix")
+	path, ok := m.look(vulnetixcli.Binary)
 	if !ok {
 		return nil, "the Vulnetix CLI is not installed"
 	}
@@ -291,7 +291,7 @@ func planProductConfigure(_ context.Context, c *call) (*Plan, string) {
 }
 
 func planProductAuth(_ context.Context, c *call) (*Plan, string) {
-	path, ok := c.m.look("vulnetix")
+	path, ok := c.m.look(vulnetixcli.Binary)
 	if !ok {
 		return nil, "the Vulnetix CLI is not installed"
 	}
@@ -299,21 +299,21 @@ func planProductAuth(_ context.Context, c *call) (*Plan, string) {
 	// preview made without one still matches the run that carries it.
 	return &Plan{Params: map[string]string{"product": products.CLI},
 		Steps: []Step{{Argv: []string{path, "auth", "login", "--noninteractive", "--store", "keyring"}, Env: slicesClone(grantVars), Timeout: 120}},
-		Notes: []string{"without a vault grant holding an ApiKey or a SigV4 pair this hands off to a person: vulnetix auth login (needs_browser)"}}, ""
+		Notes: []string{"without a vault grant holding an ApiKey or a SigV4 pair this hands off to a person: vulnesis auth login (needs_browser)"}}, ""
 }
 
 // runProductAuth signs the CLI in with the grant, or hands off to a person
 // when the action carries none.
 func runProductAuth(ctx context.Context, c *call, pl *Plan) result {
 	if !grantComplete(grantEnv(c)) {
-		return handoff("vulnetix auth login", "needs_browser")
+		return handoff("vulnesis auth login", "needs_browser")
 	}
 	return runSteps(ctx, c, pl)
 }
 
 func slicesClone(s []string) []string { return append([]string(nil), s...) }
 
-// grantPairs are the credential pairs `vulnetix auth login --noninteractive`
+// grantPairs are the credential pairs `vulnesis auth login --noninteractive`
 // reads from its environment: an org-scoped ApiKey, or a SigV4 secret. Both
 // come from the environment only, never argv.
 var grantPairs = [][2]string{

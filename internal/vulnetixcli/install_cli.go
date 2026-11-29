@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/proc"
+	"github.com/vulnesis/belai/internal/proc"
 )
 
 // InstallTimeout bounds a package-manager install of the CLI.
@@ -41,7 +41,7 @@ func (p InstallPlan) Commands() string {
 }
 
 // ManualInstallHint is shown when no supported package manager is found.
-const ManualInstallHint = "curl -fsSL https://cli.vulnes.is/install.sh | sh   (or: go install github.com/vulnetix/cli/v3@latest)"
+const ManualInstallHint = "curl -fsSL https://cli.vulnes.is/install.sh | sh"
 
 // PlanInstall picks Homebrew on macOS and Linux, Scoop on Windows. ok is
 // false when neither is on PATH.
@@ -56,14 +56,14 @@ func PlanInstall(goos string, lookPath func(string) (string, error)) (InstallPla
 	case "windows":
 		if _, err := lookPath("scoop"); err == nil {
 			return InstallPlan{Manager: InstallScoop, Steps: []InstallStep{
-				{Argv: []string{"scoop", "bucket", "add", "vulnetix", "https://github.com/Vulnesis/scoop-bucket"}},
-				{Argv: []string{"scoop", "install", "vulnetix"}},
+				{Argv: []string{"scoop", "bucket", "add", "vulnesis", "https://github.com/Vulnesis/scoop-bucket"}},
+				{Argv: []string{"scoop", "install", Binary}},
 			}}, true
 		}
 	default:
 		if _, err := lookPath("brew"); err == nil {
 			return InstallPlan{Manager: InstallBrew, Steps: []InstallStep{
-				{Argv: []string{"brew", "install", "vulnetix/tap/vulnetix"}},
+				{Argv: []string{"brew", "install", "vulnesis/tap/" + Binary}},
 			}}, true
 		}
 	}

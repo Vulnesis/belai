@@ -6,16 +6,16 @@ import (
 	"errors"
 	"math"
 
-	"github.com/vulnetix/belai/internal/bgagent"
-	"github.com/vulnetix/belai/internal/factorylink"
-	"github.com/vulnetix/belai/internal/factorylink/nodev1"
-	"github.com/vulnetix/belai/internal/httpclient"
-	"github.com/vulnetix/belai/internal/permissions"
-	"github.com/vulnetix/belai/internal/rc"
-	"github.com/vulnetix/belai/internal/review"
-	"github.com/vulnetix/belai/internal/sanitize"
-	"github.com/vulnetix/belai/internal/session"
-	"github.com/vulnetix/belai/internal/workdiff"
+	"github.com/vulnesis/belai/internal/bgagent"
+	"github.com/vulnesis/belai/internal/factorylink"
+	"github.com/vulnesis/belai/internal/factorylink/nodev1"
+	"github.com/vulnesis/belai/internal/httpclient"
+	"github.com/vulnesis/belai/internal/permissions"
+	"github.com/vulnesis/belai/internal/rc"
+	"github.com/vulnesis/belai/internal/review"
+	"github.com/vulnesis/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/session"
+	"github.com/vulnesis/belai/internal/workdiff"
 )
 
 // The Keleustes review job (keleustes belai-counterparts row 47): `belai

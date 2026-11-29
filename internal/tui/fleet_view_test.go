@@ -8,8 +8,8 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/vulnetix/belai/internal/fleet"
-	"github.com/vulnetix/belai/internal/kanban"
+	"github.com/vulnesis/belai/internal/fleet"
+	"github.com/vulnesis/belai/internal/kanban"
 )
 
 func TestFleetTabListsWorkers(t *testing.T) {

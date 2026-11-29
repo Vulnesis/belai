@@ -19,11 +19,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/agentprofile"
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/hooks"
-	"github.com/vulnetix/belai/internal/posture"
-	"github.com/vulnetix/belai/internal/skills"
+	"github.com/vulnesis/belai/internal/agentprofile"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/hooks"
+	"github.com/vulnesis/belai/internal/posture"
+	"github.com/vulnesis/belai/internal/skills"
 )
 
 // ManifestFile is the manifest's name at a plugin's root.

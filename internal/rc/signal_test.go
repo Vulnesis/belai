@@ -6,9 +6,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/sessionctl"
-	"github.com/vulnetix/belai/internal/sessionsync"
-	"github.com/vulnetix/belai/internal/turnlog"
+	"github.com/vulnesis/belai/internal/sessionctl"
+	"github.com/vulnesis/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/turnlog"
 )
 
 // signalSession runs a session with controls whose turns run until their

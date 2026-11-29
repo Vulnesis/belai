@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/clarify"
-	"github.com/vulnetix/belai/internal/modes"
+	"github.com/vulnesis/belai/internal/clarify"
+	"github.com/vulnesis/belai/internal/modes"
 )
 
 type fakeIntentDetector struct {

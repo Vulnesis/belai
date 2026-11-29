@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/repoindex"
+	"github.com/vulnesis/belai/internal/repoindex"
 )
 
 func TestVulnetixArgv(t *testing.T) {
@@ -26,7 +26,7 @@ func TestVulnetixArgv(t *testing.T) {
 		// The failure from the session: fix without --path hit the
 		// multi-manifest error, and fix without --dry-run edited go.mod.
 		{in: "fix --manifest go.mod", want: []string{"fix --manifest go.mod", "--path " + root, "--dry-run"}, scan: true, noteHas: "--dry-run"},
-		{in: "vulnetix sca --path web --reachability direct", want: []string{"--path " + filepath.Join(root, "web"), "--reachability direct"}, wantNot: []string{"--reachability off"}, scan: true},
+		{in: "vulnesis sca --path web --reachability direct", want: []string{"--path " + filepath.Join(root, "web"), "--reachability direct"}, wantNot: []string{"--reachability off"}, scan: true},
 		// sbom takes neither --path nor --disable-memory; adding them fails.
 		{in: "sbom", want: []string{"sbom"}, wantNot: []string{"--path", "--disable-memory", "--reachability"}, scan: true},
 		// malscan has --path but no --reachability.
@@ -116,14 +116,14 @@ func TestCleanVulnetixOutput(t *testing.T) {
 
 func TestVulnetixInCommand(t *testing.T) {
 	for cmd, want := range map[string]bool{
-		"vulnetix sca":                                   true,
-		"/home/u/.local/bin/vulnetix fix --yes":          true,
-		"cd site && vulnetix sca --path .":               true,
-		"VULNETIX_ORG_ID=x vulnetix sca 2>&1 | tail -60": true,
-		"timeout 60 vulnetix sca":                        true,
+		"vulnesis sca":                                   true,
+		"/home/u/.local/bin/vulnesis fix --yes":          true,
+		"cd site && vulnesis sca --path .":               true,
+		"VULNETIX_ORG_ID=x vulnesis sca 2>&1 | tail -60": true,
+		"timeout 60 vulnesis sca":                        true,
 		"grep -r vulnetix internal":                      false,
 		"ls ~/GitHub/Vulnetix/cli":                       false,
-		"echo $(vulnetix --version)":                     true,
+		"echo $(vulnesis --version)":                     true,
 	} {
 		if got := VulnetixInCommand(cmd); got != want {
 			t.Errorf("VulnetixInCommand(%q) = %v, want %v", cmd, got, want)
@@ -133,7 +133,7 @@ func TestVulnetixInCommand(t *testing.T) {
 
 func TestBashRedirectsVulnetix(t *testing.T) {
 	b := &Bash{Root: t.TempDir(), Vulnetix: true}
-	_, err := b.Execute(context.Background(), map[string]any{"command": "vulnetix fix --yes 2>&1 | tail -50"})
+	_, err := b.Execute(context.Background(), map[string]any{"command": "vulnesis fix --yes 2>&1 | tail -50"})
 	if err == nil || !strings.Contains(err.Error(), "Vulnetix tool") {
 		t.Fatalf("err = %v, want a pointer to the Vulnetix tool", err)
 	}
@@ -149,7 +149,7 @@ func TestVulnetixExecute(t *testing.T) {
 		t.Skip("shell script fake")
 	}
 	dir := t.TempDir()
-	bin := filepath.Join(dir, "vulnetix")
+	bin := filepath.Join(dir, "vulnesis")
 	script := "#!/bin/sh\necho \"argv: $*\"\nprintf -- '-  Scan  ██░░ 1/7 (14%%)\\n'\necho 'CVE-2021-23337 high lodash'\nexit 1\n"
 	if err := os.WriteFile(bin, []byte(script), 0o755); err != nil {
 		t.Fatal(err)

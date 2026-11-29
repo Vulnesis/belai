@@ -22,7 +22,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/vulnetixcli"
+	"github.com/vulnesis/belai/internal/vulnetixcli"
 )
 
 // Label is the prefix of the card label that names a job: "cli-job:sca".

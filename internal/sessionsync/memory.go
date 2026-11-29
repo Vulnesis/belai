@@ -13,8 +13,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/repomemory"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/repomemory"
 )
 
 // Memory replication (docs/a2a.md#repo-memory, docs/session-sync.md). The

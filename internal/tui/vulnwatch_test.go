@@ -5,11 +5,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/bgagent"
-	"github.com/vulnetix/belai/internal/run"
-	"github.com/vulnetix/belai/internal/session"
-	"github.com/vulnetix/belai/internal/tui/components"
-	"github.com/vulnetix/belai/internal/vulnid"
+	"github.com/vulnesis/belai/internal/bgagent"
+	"github.com/vulnesis/belai/internal/run"
+	"github.com/vulnesis/belai/internal/session"
+	"github.com/vulnesis/belai/internal/tui/components"
+	"github.com/vulnesis/belai/internal/vulnid"
 )
 
 func vulnRows(a *App) []components.Message {
@@ -37,7 +37,7 @@ func TestVulnRowOncePerIdentifierPerSession(t *testing.T) {
 		t.Fatal("an identifier got a second row")
 	}
 	c := rows[0].Vuln
-	if c.ID != "CVE-2021-44228" || c.URL != "https://www.vulnetix.com/vuln/CVE-2021-44228" || c.Command != "vulnetix vdb vuln CVE-2021-44228" {
+	if c.ID != "CVE-2021-44228" || c.URL != "https://www.vulnetix.com/vuln/CVE-2021-44228" || c.Command != "vulnesis vdb vuln CVE-2021-44228" {
 		t.Errorf("card = %+v", c)
 	}
 }

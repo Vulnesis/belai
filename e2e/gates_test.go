@@ -10,8 +10,8 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/kanban"
-	"github.com/vulnetix/belai/internal/testutil"
+	"github.com/vulnesis/belai/internal/kanban"
+	"github.com/vulnesis/belai/internal/testutil"
 )
 
 // gatesMock is fleetMock with a reviewer that records a manual gate: the

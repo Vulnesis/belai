@@ -11,10 +11,10 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/products"
-	"github.com/vulnetix/belai/internal/secretshape"
-	"github.com/vulnetix/belai/internal/vaultenv"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/products"
+	"github.com/vulnesis/belai/internal/secretshape"
+	"github.com/vulnesis/belai/internal/vaultenv"
 )
 
 // config_get, config_set, project_prefs_set and agents_set

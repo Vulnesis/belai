@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/config"
+	"github.com/vulnesis/belai/internal/config"
 )
 
 // clock is a settable time source safe to read from the flusher goroutine.

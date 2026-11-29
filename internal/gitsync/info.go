@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/forge"
+	"github.com/vulnesis/belai/internal/forge"
 )
 
 // Checks counts a pull request's CI checks by outcome.

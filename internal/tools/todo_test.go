@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/todos"
+	"github.com/vulnesis/belai/internal/todos"
 )
 
 // The call that stalled a Code mode session: the model put `explanation` where

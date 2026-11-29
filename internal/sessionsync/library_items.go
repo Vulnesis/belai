@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/libitem"
+	"github.com/vulnesis/belai/internal/libitem"
 )
 
 // The item library (skills, prompts and the other kinds in docs/library-items.md)

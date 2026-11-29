@@ -4,7 +4,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/harnessdetect"
+	"github.com/vulnesis/belai/internal/harnessdetect"
 )
 
 func TestCheckHarness(t *testing.T) {

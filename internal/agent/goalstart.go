@@ -8,9 +8,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/rolemanager"
-	"github.com/vulnetix/belai/internal/run"
-	"github.com/vulnetix/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/run"
+	"github.com/vulnesis/belai/internal/sanitize"
 )
 
 // The goal contract is an aid, not a prerequisite, so the goal never waits

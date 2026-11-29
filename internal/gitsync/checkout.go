@@ -7,7 +7,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/forge"
+	"github.com/vulnesis/belai/internal/forge"
 )
 
 // branchShape is the branch a web request may name: the characters the rc

@@ -10,9 +10,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/libitem"
-	"github.com/vulnetix/belai/internal/libstore"
-	"github.com/vulnetix/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/libitem"
+	"github.com/vulnesis/belai/internal/libstore"
+	"github.com/vulnesis/belai/internal/sessionsync"
 )
 
 func sum(s string) string {
@@ -94,7 +94,7 @@ func TestHookInstallUnpacksTheBundleAndAdvertisesItsHash(t *testing.T) {
 func TestHookInstallRefusals(t *testing.T) {
 	h := newItemHarness(t)
 	// A program the user did not allow.
-	h.serveHook("pix", "vulnetix agent hook", nil)
+	h.serveHook("pix", "vulnesis agent hook", nil)
 	if status, why := h.install(libitem.Hook, false); status != sessionsync.DispatchRefused || !strings.Contains(why, "hooks.allowed_programs") {
 		t.Fatalf("an unallowed program: %s %q", status, why)
 	}

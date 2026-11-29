@@ -9,7 +9,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/testutil"
+	"github.com/vulnesis/belai/internal/testutil"
 )
 
 // TestFirewallHeadless routes a headless run through a custom header-mode

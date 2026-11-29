@@ -6,7 +6,7 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/vulnetix/belai/internal/voicecmd"
+	"github.com/vulnesis/belai/internal/voicecmd"
 )
 
 // voiceWakeWindow is how long a bare "Hey, Belay" keeps listening for the

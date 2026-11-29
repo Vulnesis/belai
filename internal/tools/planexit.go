@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/plans"
-	"github.com/vulnetix/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/plans"
+	"github.com/vulnesis/belai/internal/sanitize"
 )
 
 // PlanOnly is a marker implemented by tools that must only appear in the

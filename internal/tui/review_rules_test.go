@@ -6,10 +6,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/commands"
-	"github.com/vulnetix/belai/internal/explore"
-	"github.com/vulnetix/belai/internal/run"
-	"github.com/vulnetix/belai/internal/scanartifacts"
+	"github.com/vulnesis/belai/internal/commands"
+	"github.com/vulnesis/belai/internal/explore"
+	"github.com/vulnesis/belai/internal/run"
+	"github.com/vulnesis/belai/internal/scanartifacts"
 )
 
 // A review with no admitted report block ends without a triage turn.
@@ -83,10 +83,10 @@ func TestReviewCardFailureLines(t *testing.T) {
 // The post-scan fix gets one line naming the mode it ran in.
 func TestReviewFixLine(t *testing.T) {
 	ok := commands.ScanOutcome{Name: "fix", Duration: 12 * time.Second}
-	if l := reviewFixLine(ok, false); !strings.Contains(l, "vulnetix fix --dry-run done") {
+	if l := reviewFixLine(ok, false); !strings.Contains(l, "vulnesis fix --dry-run done") {
 		t.Fatalf("dry-run line = %q", l)
 	}
-	if l := reviewFixLine(ok, true); !strings.Contains(l, "vulnetix fix --yes done") {
+	if l := reviewFixLine(ok, true); !strings.Contains(l, "vulnesis fix --yes done") {
 		t.Fatalf("autofix line = %q", l)
 	}
 	if l := reviewFixLine(commands.ScanOutcome{Name: "fix", ExitCode: 3, Err: errors.New("x")}, false); !strings.Contains(l, "failed (exit 3)") {

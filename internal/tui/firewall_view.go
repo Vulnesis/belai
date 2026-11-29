@@ -8,11 +8,11 @@ import (
 	"github.com/charmbracelet/lipgloss"
 	"github.com/charmbracelet/x/ansi"
 
-	"github.com/vulnetix/belai/internal/brand"
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/firewall"
-	"github.com/vulnetix/belai/internal/nonce"
-	"github.com/vulnetix/belai/internal/tui/components"
+	"github.com/vulnesis/belai/internal/brand"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/firewall"
+	"github.com/vulnesis/belai/internal/nonce"
+	"github.com/vulnesis/belai/internal/tui/components"
 )
 
 // firewallViewState is the /firewall screen: a list of every adapter and

@@ -7,8 +7,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/sanitize"
-	"github.com/vulnetix/belai/internal/transcript"
+	"github.com/vulnesis/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/transcript"
 )
 
 // The two roles a teleport's code replay uses (docs/teleport.md). Both are

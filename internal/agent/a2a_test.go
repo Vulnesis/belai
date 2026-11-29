@@ -10,11 +10,11 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/posture"
-	"github.com/vulnetix/belai/internal/repomemory"
-	"github.com/vulnetix/belai/internal/run"
-	"github.com/vulnetix/belai/internal/testutil"
-	"github.com/vulnetix/belai/internal/tools"
+	"github.com/vulnesis/belai/internal/posture"
+	"github.com/vulnesis/belai/internal/repomemory"
+	"github.com/vulnesis/belai/internal/run"
+	"github.com/vulnesis/belai/internal/testutil"
+	"github.com/vulnesis/belai/internal/tools"
 )
 
 // The side-turn answers on the session's model with exactly the two repo

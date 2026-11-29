@@ -3,7 +3,7 @@ package components
 import (
 	"github.com/charmbracelet/lipgloss"
 
-	"github.com/vulnetix/belai/internal/vulnid"
+	"github.com/vulnesis/belai/internal/vulnid"
 )
 
 // VulnRole is the transcript role of the vulnerability row: the card the TUI

@@ -14,10 +14,10 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/vulnetix/belai/internal/agentfiles"
-	"github.com/vulnetix/belai/internal/hooks"
-	"github.com/vulnetix/belai/internal/libitem"
-	"github.com/vulnetix/belai/internal/libstore"
+	"github.com/vulnesis/belai/internal/agentfiles"
+	"github.com/vulnesis/belai/internal/hooks"
+	"github.com/vulnesis/belai/internal/libitem"
+	"github.com/vulnesis/belai/internal/libstore"
 )
 
 // Hooks are the one kind that carries files. A hook item is the `hooks` block of

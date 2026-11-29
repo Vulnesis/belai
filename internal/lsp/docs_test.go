@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/docparity"
+	"github.com/vulnesis/belai/internal/docparity"
 )
 
 // languageRows parses the Supported languages table of docs/lsp.md into its

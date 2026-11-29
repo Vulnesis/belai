@@ -8,12 +8,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/permissions"
-	"github.com/vulnetix/belai/internal/posture"
-	"github.com/vulnetix/belai/internal/sandbox"
-	"github.com/vulnetix/belai/internal/sanitize"
-	"github.com/vulnetix/belai/internal/testrun"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/permissions"
+	"github.com/vulnesis/belai/internal/posture"
+	"github.com/vulnesis/belai/internal/sandbox"
+	"github.com/vulnesis/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/testrun"
 )
 
 // Worktree hooks (docs/worktrees.md). The user's worktrees.setup argv run in a

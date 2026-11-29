@@ -1,7 +1,7 @@
 package run
 
 import (
-	"github.com/vulnetix/belai/internal/copilotauth"
+	"github.com/vulnesis/belai/internal/copilotauth"
 )
 
 // copilotExchanger trades GitHub OAuth tokens for Copilot session tokens

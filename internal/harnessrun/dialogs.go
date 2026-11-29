@@ -12,10 +12,10 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/vulnetix/belai/internal/harness"
-	"github.com/vulnetix/belai/internal/harnesstail"
-	"github.com/vulnetix/belai/internal/sanitize"
-	"github.com/vulnetix/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/harness"
+	"github.com/vulnesis/belai/internal/harnesstail"
+	"github.com/vulnesis/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/sessionsync"
 )
 
 // openDialog is a first-run screen shown to the owner as an ask.

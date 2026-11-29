@@ -8,7 +8,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/vulnetix/belai/internal/budget"
+	"github.com/vulnesis/belai/internal/budget"
 )
 
 // Plan limits. A provider reports how much of an allowance a call left in its

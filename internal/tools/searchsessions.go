@@ -9,7 +9,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/agentstore"
+	"github.com/vulnesis/belai/internal/agentstore"
 )
 
 // SearchSessions searches other agents' past sessions on this machine.

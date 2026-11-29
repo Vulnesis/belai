@@ -7,17 +7,17 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/vulnetix/belai/internal/agentpool"
-	"github.com/vulnetix/belai/internal/delimiters"
-	"github.com/vulnetix/belai/internal/explore"
-	"github.com/vulnetix/belai/internal/hooks"
-	"github.com/vulnetix/belai/internal/modes"
-	"github.com/vulnetix/belai/internal/posture"
-	"github.com/vulnetix/belai/internal/repomap"
-	"github.com/vulnetix/belai/internal/rolemanager"
-	"github.com/vulnetix/belai/internal/run"
-	"github.com/vulnetix/belai/internal/sanitize"
-	"github.com/vulnetix/belai/internal/tools"
+	"github.com/vulnesis/belai/internal/agentpool"
+	"github.com/vulnesis/belai/internal/delimiters"
+	"github.com/vulnesis/belai/internal/explore"
+	"github.com/vulnesis/belai/internal/hooks"
+	"github.com/vulnesis/belai/internal/modes"
+	"github.com/vulnesis/belai/internal/posture"
+	"github.com/vulnesis/belai/internal/repomap"
+	"github.com/vulnesis/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/run"
+	"github.com/vulnesis/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/tools"
 )
 
 // exploreTurns launches bounded-parallel read-only subagents and returns their

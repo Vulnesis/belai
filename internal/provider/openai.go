@@ -3,7 +3,7 @@ package provider
 import (
 	"net/http"
 
-	"github.com/vulnetix/belai/internal/wire"
+	"github.com/vulnesis/belai/internal/wire"
 )
 
 // NewChatRequest builds an OpenAI chat/completions request. Streaming is

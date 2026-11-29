@@ -9,14 +9,14 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/checkpoint"
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/gittest"
-	"github.com/vulnetix/belai/internal/modes"
-	"github.com/vulnetix/belai/internal/permissions"
-	"github.com/vulnetix/belai/internal/posture"
-	"github.com/vulnetix/belai/internal/run"
-	"github.com/vulnetix/belai/internal/tools"
+	"github.com/vulnesis/belai/internal/checkpoint"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/gittest"
+	"github.com/vulnesis/belai/internal/modes"
+	"github.com/vulnesis/belai/internal/permissions"
+	"github.com/vulnesis/belai/internal/posture"
+	"github.com/vulnesis/belai/internal/run"
+	"github.com/vulnesis/belai/internal/tools"
 )
 
 // ckptRun runs one turn whose model calls toolName once. The returned tracker

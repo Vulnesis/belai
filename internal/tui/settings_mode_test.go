@@ -6,8 +6,8 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/posture"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/posture"
 )
 
 func enforceNoMatchPostureForTest() posture.Policy {

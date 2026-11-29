@@ -10,10 +10,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/testenv"
-	"github.com/vulnetix/belai/internal/tts"
-	"github.com/vulnetix/belai/internal/tui/components"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/testenv"
+	"github.com/vulnesis/belai/internal/tts"
+	"github.com/vulnesis/belai/internal/tui/components"
 )
 
 // tone is n samples of a loud sine as 16-bit PCM.

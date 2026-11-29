@@ -6,10 +6,10 @@ import (
 	"os"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/brand"
+	"github.com/vulnesis/belai/internal/brand"
 )
 
-// EnvInfo is the subset of `vulnetix env` relevant to Belai's UI.
+// EnvInfo is the subset of `vulnesis env` relevant to Belai's UI.
 type EnvInfo struct {
 	APIURL          string
 	WebURL          string
@@ -32,7 +32,7 @@ func getSection(secs map[string]string, names ...string) string {
 	return ""
 }
 
-// ParseEnv extracts structured fields from `vulnetix env` output. Every
+// ParseEnv extracts structured fields from `vulnesis env` output. Every
 // section is treated as optional, so the parser degrades cleanly when the CLI
 // is run outside a git repository or with partial configuration.
 func ParseEnv(text string) EnvInfo {

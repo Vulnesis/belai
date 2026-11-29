@@ -207,7 +207,7 @@ is named in the message or the tool result rather than dropped silently.
 Kiro is routed through the Vulnetix AI Firewall, and through no other
 firewall. The gateway, not Belai, holds the Kiro sign-in. An organisation
 admin stores it once in the secrets vault with
-`vulnetix ai-firewall kiro login`, and the gateway mints a Kiro access token
+`vulnesis ai-firewall kiro login`, and the gateway mints a Kiro access token
 from it for every request. While routed:
 
 - **Where requests go.** The base URL is
@@ -220,7 +220,7 @@ from it for every request. While routed:
 - **Refusals.** Guardrail blocks come back as AWS-style errors that also carry
   the gateway's `{"error":{...}}` body, so they show as firewall events.
   `vault_kiro_relogin` means the vault's sign-in has expired: run
-  `vulnetix ai-firewall kiro login` again.
+  `vulnesis ai-firewall kiro login` again.
 
 Saving a Kiro login in `/providers` does not push it to the firewall. The
 organisation's sign-in is provisioned with the Vulnetix CLI instead, so the

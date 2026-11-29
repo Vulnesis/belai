@@ -6,7 +6,7 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/vulnetix/belai/internal/voice/asr"
+	"github.com/vulnesis/belai/internal/voice/asr"
 )
 
 // ErrNoModel is returned when the speech model is neither built in nor on disk.

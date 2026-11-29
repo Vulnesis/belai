@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/libitem"
+	"github.com/vulnesis/belai/internal/libitem"
 )
 
 func runLib(t *testing.T, kind libitem.Kind, stdin string, args ...string) (code int, out, errOut string) {

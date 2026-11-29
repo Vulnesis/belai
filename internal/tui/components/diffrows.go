@@ -7,7 +7,7 @@ import (
 	"github.com/charmbracelet/lipgloss"
 	"github.com/muesli/termenv"
 
-	"github.com/vulnetix/belai/internal/filediff"
+	"github.com/vulnesis/belai/internal/filediff"
 )
 
 // A diff row is laid out as

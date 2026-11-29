@@ -1,15 +1,17 @@
 package products
 
 import (
+	"github.com/vulnesis/belai/internal/vulnetixcli"
+
 	"context"
 	"encoding/json"
 	"fmt"
 
-	"github.com/vulnetix/belai/internal/factorylink/nodev1"
-	"github.com/vulnetix/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/factorylink/nodev1"
+	"github.com/vulnesis/belai/internal/sanitize"
 )
 
-// aifwDoc is the part of `vulnetix ai-firewall status -o json` read here.
+// aifwDoc is the part of `vulnesis ai-firewall status -o json` read here.
 // The gateway, provider and guardrail blocks are the org's policy, which
 // stays in the Vulnetix console.
 type aifwDoc struct {
@@ -39,7 +41,7 @@ const aifwWired = "wired"
 // message text is not carried.
 func (p *Prober) probeAIFW(ctx context.Context) *nodev1.ProductStatus {
 	st := &nodev1.ProductStatus{State: "absent"}
-	path, ok := p.lookPath("vulnetix")
+	path, ok := p.lookPath(vulnetixcli.Binary)
 	if !ok {
 		return st
 	}

@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/mlclassify"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/mlclassify"
 )
 
 // variantHasEmbeddedPhase2 reports whether this build variant embeds the

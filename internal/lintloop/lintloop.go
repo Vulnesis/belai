@@ -31,11 +31,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/vulnetix/belai/internal/lintdetect"
-	"github.com/vulnetix/belai/internal/lsp"
-	"github.com/vulnetix/belai/internal/permissions"
-	"github.com/vulnetix/belai/internal/sanitize"
-	"github.com/vulnetix/belai/internal/testrun"
+	"github.com/vulnesis/belai/internal/lintdetect"
+	"github.com/vulnesis/belai/internal/lsp"
+	"github.com/vulnesis/belai/internal/permissions"
+	"github.com/vulnesis/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/testrun"
 )
 
 // Status is how one lint run ended.

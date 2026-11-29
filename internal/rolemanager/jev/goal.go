@@ -3,8 +3,8 @@ package jev
 import (
 	"context"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/sanitize"
 )
 
 // GoalVerdict is the decision backend's read of a goal pass.

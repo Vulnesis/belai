@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/rc"
-	"github.com/vulnetix/belai/internal/repomap"
+	"github.com/vulnesis/belai/internal/rc"
+	"github.com/vulnesis/belai/internal/repomap"
 )
 
 func TestInitDraftOfShapesTheReply(t *testing.T) {

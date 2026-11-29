@@ -4,7 +4,7 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/vulnetix/belai/internal/brand"
+	"github.com/vulnesis/belai/internal/brand"
 )
 
 // remediationPromptMax bounds the prompt IsRemediation reads. A request that
@@ -70,7 +70,7 @@ func onlyRowText(p string, ids []string) bool {
 			}
 		}
 	}
-	p = strings.ReplaceAll(p, "vulnetix vdb vuln", "")
+	p = strings.ReplaceAll(p, "vulnesis vdb vuln", "")
 	return strings.TrimFunc(p, func(r rune) bool {
 		return unicode.IsSpace(r) || unicode.IsPunct(r)
 	}) == ""

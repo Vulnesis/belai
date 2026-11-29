@@ -5,8 +5,8 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/provider"
-	"github.com/vulnetix/belai/internal/wire"
+	"github.com/vulnesis/belai/internal/provider"
+	"github.com/vulnesis/belai/internal/wire"
 )
 
 // kind is the wire shape a provider speaks for this (provider, model) pair.

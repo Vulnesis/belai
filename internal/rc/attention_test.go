@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/sessionsync"
-	"github.com/vulnetix/belai/internal/vulnetixcli"
+	"github.com/vulnesis/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/vulnetixcli"
 )
 
 // attentionSite answers POST /hosts/{id}/attention like the website: it keeps
@@ -118,7 +118,7 @@ func TestRequestThatTheWebsiteCannotTakeSaysWhatToRunInstead(t *testing.T) {
 			if d.hasRequest(sessionsync.RequestLogin) {
 				t.Fatal("a request nobody received was remembered")
 			}
-			if !strings.Contains(log.String(), "vulnetix auth login") {
+			if !strings.Contains(log.String(), "vulnesis auth login") {
 				t.Fatalf("log = %q", log.String())
 			}
 		})
@@ -181,7 +181,7 @@ func TestFailedRedeemIsRetriedThenGivenUp(t *testing.T) {
 	if tries != redeemTries {
 		t.Fatalf("tried %d times, want %d", tries, redeemTries)
 	}
-	if !strings.Contains(log.String(), "vulnetix auth login") {
+	if !strings.Contains(log.String(), "vulnesis auth login") {
 		t.Fatalf("giving up must say what to run: %q", log.String())
 	}
 }

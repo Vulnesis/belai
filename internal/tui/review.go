@@ -9,18 +9,18 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/vulnetix/belai/internal/agentprofile"
-	"github.com/vulnetix/belai/internal/bgagent"
-	"github.com/vulnetix/belai/internal/commands"
-	"github.com/vulnetix/belai/internal/explore"
-	"github.com/vulnetix/belai/internal/posture"
-	"github.com/vulnetix/belai/internal/rolemanager"
-	"github.com/vulnetix/belai/internal/run"
-	"github.com/vulnetix/belai/internal/sanitize"
-	"github.com/vulnetix/belai/internal/scanartifacts"
-	"github.com/vulnetix/belai/internal/tools"
-	"github.com/vulnetix/belai/internal/tui/components"
-	"github.com/vulnetix/belai/internal/vulnetixcli"
+	"github.com/vulnesis/belai/internal/agentprofile"
+	"github.com/vulnesis/belai/internal/bgagent"
+	"github.com/vulnesis/belai/internal/commands"
+	"github.com/vulnesis/belai/internal/explore"
+	"github.com/vulnesis/belai/internal/posture"
+	"github.com/vulnesis/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/run"
+	"github.com/vulnesis/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/scanartifacts"
+	"github.com/vulnesis/belai/internal/tools"
+	"github.com/vulnesis/belai/internal/tui/components"
+	"github.com/vulnesis/belai/internal/vulnetixcli"
 )
 
 // reviewScannerProfile is the read-only background agent a /vulnetix review
@@ -230,7 +230,7 @@ func (a *App) handleReviewScan(m reviewScanMsg) tea.Cmd {
 	a.messages = append(a.messages, components.Message{
 		Role:     components.ReportRole,
 		Content:  reviewScanCard(o, card, m.withheld, key),
-		ToolName: "vulnetix " + o.Name,
+		ToolName: "vulnesis " + o.Name,
 		ToolArgs: compactDuration(o.Duration),
 		Status:   status,
 	})
@@ -637,9 +637,9 @@ func severityBreakdown(c scanartifacts.Counts) string {
 
 // reviewFixLine is the post-scan fix's one line in the main thread.
 func reviewFixLine(o commands.ScanOutcome, autoFix bool) string {
-	label := "vulnetix fix --dry-run"
+	label := "vulnesis fix --dry-run"
 	if autoFix {
-		label = "vulnetix fix --yes"
+		label = "vulnesis fix --yes"
 	}
 	switch {
 	case o.TimedOut:

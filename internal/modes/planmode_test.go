@@ -4,9 +4,9 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/permissions"
-	"github.com/vulnetix/belai/internal/session"
-	"github.com/vulnetix/belai/internal/tools"
+	"github.com/vulnesis/belai/internal/permissions"
+	"github.com/vulnesis/belai/internal/session"
+	"github.com/vulnesis/belai/internal/tools"
 )
 
 func TestToolAllowed(t *testing.T) {

@@ -2,7 +2,7 @@
 
 package provider
 
-import "github.com/vulnetix/belai/internal/wire"
+import "github.com/vulnesis/belai/internal/wire"
 
 // The Pix Sandbox build adds a "builtin" provider: the two agent models a
 // sandbox ships with, labelled Pix Smart and Pix Fast. It speaks the Workers

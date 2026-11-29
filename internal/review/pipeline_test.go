@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/forge"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/forge"
 )
 
 // collected runs Collect against a fake forge, the package's other way to

@@ -2,7 +2,7 @@
 #
 # Belai installer.
 #
-#   curl -fsSL https://raw.githubusercontent.com/vulnetix/belai/main/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/Vulnesis/belai/main/install.sh | sh
 #
 # Downloads the release binary for this platform, verifies it against the
 # release checksums, and installs it. Run with --help for options.
@@ -40,7 +40,7 @@ Usage: install.sh [options]
 
 Options:
   --install-dir DIR    Installation directory (default: /usr/local/bin)
-  --version VERSION    Version to install, e.g. v0.1.1 (default: latest)
+  --version VERSION    Version to install, e.g. v0.0.1 (default: latest)
   --variant VARIANT    Asset family: bert-guardrails (default), bert-guardrails-jailbreak, no-classifier, or vanilla
   --help               Show this message
 
@@ -50,10 +50,10 @@ Environment variables:
   BELAI_VARIANT       Overrides --variant
 
 Examples:
-  curl -fsSL https://raw.githubusercontent.com/vulnetix/belai/main/install.sh | sh
-  curl -fsSL https://raw.githubusercontent.com/vulnetix/belai/main/install.sh | sh -s -- --install-dir ~/.local/bin
-  curl -fsSL https://raw.githubusercontent.com/vulnetix/belai/main/install.sh | sh -s -- --version v0.1.1
-  curl -fsSL https://raw.githubusercontent.com/vulnetix/belai/main/install.sh | sh -s -- --variant bert-guardrails-jailbreak
+  curl -fsSL https://raw.githubusercontent.com/Vulnesis/belai/main/install.sh | sh
+  curl -fsSL https://raw.githubusercontent.com/Vulnesis/belai/main/install.sh | sh -s -- --install-dir ~/.local/bin
+  curl -fsSL https://raw.githubusercontent.com/Vulnesis/belai/main/install.sh | sh -s -- --version v0.0.1
+  curl -fsSL https://raw.githubusercontent.com/Vulnesis/belai/main/install.sh | sh -s -- --variant bert-guardrails-jailbreak
 EOF
       exit 0
       ;;
@@ -107,7 +107,7 @@ detect_arch() {
     *)
       echo "error: unsupported architecture: $(uname -m)" >&2
       echo "error: Belai releases cover amd64 and arm64. Build from source:" >&2
-      echo "error:   go install github.com/vulnetix/belai/cmd/belai@latest" >&2
+      echo "error:   go install github.com/vulnesis/belai/cmd/belai@latest" >&2
       exit 1
       ;;
   esac

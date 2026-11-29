@@ -5,8 +5,8 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/vulnetix/belai/internal/agent"
-	"github.com/vulnetix/belai/internal/run"
+	"github.com/vulnesis/belai/internal/agent"
+	"github.com/vulnesis/belai/internal/run"
 )
 
 // warmDocs classifies the project's prose files in the background at startup

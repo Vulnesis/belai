@@ -5,7 +5,7 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/vulnetix/belai/internal/testutil"
+	"github.com/vulnesis/belai/internal/testutil"
 )
 
 // Agent-specific pieces of the package's fake OpenAI-compatible servers. The

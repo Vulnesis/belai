@@ -129,7 +129,7 @@ func TestURLAndHint(t *testing.T) {
 			t.Errorf("%q built something", bad)
 		}
 	}
-	if h := Hint("CVE-2021-44228"); !strings.Contains(h, "vulnetix vdb vuln CVE-2021-44228") {
+	if h := Hint("CVE-2021-44228"); !strings.Contains(h, "vulnesis vdb vuln CVE-2021-44228") {
 		t.Errorf("Hint = %q", h)
 	}
 	if p := TaskPrompt("CVE-2021-44228"); !strings.HasPrefix(p, "vulnerability_id: CVE-2021-44228\n") {

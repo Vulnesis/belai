@@ -6,7 +6,7 @@ import (
 	"errors"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/factspec"
+	"github.com/vulnesis/belai/internal/factspec"
 )
 
 // FactValues is one fact's values. A fact is written as a string or a list of

@@ -5,8 +5,8 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/posture"
-	"github.com/vulnetix/belai/internal/tools"
+	"github.com/vulnesis/belai/internal/posture"
+	"github.com/vulnesis/belai/internal/tools"
 )
 
 // TestSecurityClassifierTakesPrecedence proves the ML stack (Security) is the

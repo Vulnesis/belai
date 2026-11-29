@@ -4,8 +4,8 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/wire"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/wire"
 )
 
 // aisgAdapter is the self-hosted AI Security Gateway

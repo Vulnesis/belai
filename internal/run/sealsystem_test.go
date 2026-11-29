@@ -5,9 +5,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/delimiters"
-	"github.com/vulnetix/belai/internal/nonce"
-	"github.com/vulnetix/belai/internal/prompt"
+	"github.com/vulnesis/belai/internal/delimiters"
+	"github.com/vulnesis/belai/internal/nonce"
+	"github.com/vulnesis/belai/internal/prompt"
 )
 
 func sealPool(t *testing.T) *nonce.Pool {

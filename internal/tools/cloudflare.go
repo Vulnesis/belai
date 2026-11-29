@@ -14,7 +14,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/vulnetix/belai/internal/vaultenv"
+	"github.com/vulnesis/belai/internal/vaultenv"
 )
 
 // CF is the read-only Cloudflare API tool. There is no Cloudflare CLI with a

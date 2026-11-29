@@ -6,11 +6,11 @@ import (
 	"os"
 	"time"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/delimiters"
-	"github.com/vulnetix/belai/internal/lsp"
-	"github.com/vulnetix/belai/internal/nonce"
-	"github.com/vulnetix/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/delimiters"
+	"github.com/vulnesis/belai/internal/lsp"
+	"github.com/vulnesis/belai/internal/nonce"
+	"github.com/vulnesis/belai/internal/sanitize"
 )
 
 // Diagnoser is the injection seam. internal/lsp.Manager implements it.

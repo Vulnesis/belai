@@ -862,12 +862,12 @@ See [docs/development.md](docs/development.md) for the full local and QA workflo
   sign-up posts to `auth.vulnes.is` alone (redirects off it are refused);
   its password fields are cleared once the post returns or the form is left,
   and never reach a transcript, log, setting or model. The device-login key
-  reaches `vulnetix auth login --noninteractive` through that child's
+  reaches `vulnesis auth login --noninteractive` through that child's
   environment, never its argv. The Vulnesis CLI is installed only after the
   user picks *Install*, with a fixed brew/scoop argv and the scrubbed
   environment. A provider key reaches the Vulnesis AI Firewall (BYOK) only
   while it is the active firewall and on, only through
-  `vulnetix ai-firewall key set --stdin`, and a failed push keeps that
+  `vulnesis ai-firewall key set --stdin`, and a failed push keeps that
   provider unrouted rather than sent to a gateway that would refuse it.
 - **Firewalls are the user's, and their verdicts are facts.**
   `internal/firewall` adapters (Vulnesis; beta Fastly, Kong, AI Security

@@ -14,11 +14,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/agent"
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/run"
-	"github.com/vulnetix/belai/internal/sessionsync"
-	"github.com/vulnetix/belai/internal/turnlog"
+	"github.com/vulnesis/belai/internal/agent"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/run"
+	"github.com/vulnesis/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/turnlog"
 )
 
 const testHost = "11111111-1111-4111-8111-111111111111"
@@ -40,7 +40,7 @@ func TestPreflightListsEveryFix(t *testing.T) {
 		}
 	}
 	out := cs.Render()
-	if !strings.Contains(out, "vulnetix auth login") {
+	if !strings.Contains(out, "vulnesis auth login") {
 		t.Errorf("render lacks the login fix:\n%s", out)
 	}
 }

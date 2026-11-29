@@ -11,9 +11,9 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/forge"
-	"github.com/vulnetix/belai/internal/gitinfo"
-	"github.com/vulnetix/belai/internal/workdiff"
+	"github.com/vulnesis/belai/internal/forge"
+	"github.com/vulnesis/belai/internal/gitinfo"
+	"github.com/vulnesis/belai/internal/workdiff"
 )
 
 // Collector gathers the change a review covers. Every git call goes through

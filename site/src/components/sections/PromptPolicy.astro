@@ -8,7 +8,7 @@ import SubHead from '../ui/SubHead.astro';
 import Limits from '../ui/Limits.astro';
 
 const sealText =
-  'Prompt to policy: a permission you state in a prompt, such as never run Bash or mask emails, becomes an AI Firewall guardrail enforced at the gateway for every session in your organisation. While you are signed in to Vulnetix, a copy of each admitted prompt is read in the background. SystemOne decides whether it states a rule the firewall can enforce, with the fast model as fallback, and the main model writes the rule as a vulnetix ai-firewall guardrail. Every field is validated and rules already live are dropped. A card offers the rules with Apply, and nothing changes until you click. Allow and deny variants are both written, and only the one that fits your current rules is switched on. For Software Factory sessions on a Pix Sandbox, the console Permissions tab lists every offer and the live rules.';
+  'Prompt to policy: a permission you state in a prompt, such as never run Bash or mask emails, becomes an AI Firewall guardrail enforced at the gateway for every session in your organisation. While you are signed in to Vulnetix, a copy of each admitted prompt is read in the background. SystemOne decides whether it states a rule the firewall can enforce, with the fast model as fallback, and the main model writes the rule as a vulnesis ai-firewall guardrail. Every field is validated and rules already live are dropped. A card offers the rules with Apply, and nothing changes until you click. Allow and deny variants are both written, and only the one that fits your current rules is switched on. For Software Factory sessions on a Pix Sandbox, the console Permissions tab lists every offer and the live rules.';
 
 const steps = [
   { n: '01', name: 'Word gate', key: 'free', lead: 'A prompt with no permission-like word (never, only use, redact, mask, PII, secret…) stops here and costs nothing.' },
@@ -53,7 +53,7 @@ const limits = [
       <span class="opacity-60">never let the agent run Bash</span>
   <span class="text-tui-teal">✓</span> pii_redact  redact         applied
       <span class="opacity-60">mask any customer emails</span>
-  <span class="opacity-60">runs vulnetix ai-firewall policy guardrail belai-deny-bash …</span>
+  <span class="opacity-60">runs vulnesis ai-firewall policy guardrail belai-deny-bash …</span>
   <span class="text-tui-policy">[ apply all ]  [ dismiss ]</span>  <span class="opacity-60">nothing changes until you apply</span></pre>
   </div>
 

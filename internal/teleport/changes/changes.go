@@ -31,8 +31,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/forge"
-	"github.com/vulnetix/belai/internal/locate"
+	"github.com/vulnesis/belai/internal/forge"
+	"github.com/vulnesis/belai/internal/locate"
 )
 
 // Bounds on what one teleport carries. They are the harness's, not a setting:

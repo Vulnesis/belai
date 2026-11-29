@@ -7,8 +7,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/brand"
-	"github.com/vulnetix/belai/internal/netguard"
+	"github.com/vulnesis/belai/internal/brand"
+	"github.com/vulnesis/belai/internal/netguard"
 )
 
 // FirewallSettings configures the AI Firewall: an optional gateway that sits

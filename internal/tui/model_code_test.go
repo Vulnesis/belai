@@ -3,7 +3,7 @@ package tui
 import (
 	"testing"
 
-	"github.com/vulnetix/belai/internal/config"
+	"github.com/vulnesis/belai/internal/config"
 )
 
 func TestModelScreenCodeModeRows(t *testing.T) {

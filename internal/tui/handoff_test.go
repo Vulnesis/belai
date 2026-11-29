@@ -3,7 +3,7 @@ package tui
 import (
 	"testing"
 
-	"github.com/vulnetix/belai/internal/run"
+	"github.com/vulnesis/belai/internal/run"
 )
 
 func TestSplitHandoffArg(t *testing.T) {

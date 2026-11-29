@@ -7,7 +7,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/config"
+	"github.com/vulnesis/belai/internal/config"
 )
 
 // EphemeralPrefix starts the name of a profile made from a prompt.

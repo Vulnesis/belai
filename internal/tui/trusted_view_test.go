@@ -10,8 +10,8 @@ import (
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
 
-	"github.com/vulnetix/belai/internal/projectregistry"
-	"github.com/vulnetix/belai/internal/trustgate"
+	"github.com/vulnesis/belai/internal/projectregistry"
+	"github.com/vulnesis/belai/internal/trustgate"
 )
 
 // trustedApp is an App on its own BELAI_HOME with the given directories

@@ -18,16 +18,16 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/vulnetix/belai/internal/agent"
-	"github.com/vulnetix/belai/internal/clarify"
-	"github.com/vulnetix/belai/internal/jsonrpc"
-	"github.com/vulnetix/belai/internal/rolemanager"
-	"github.com/vulnetix/belai/internal/run"
-	"github.com/vulnetix/belai/internal/session"
-	"github.com/vulnetix/belai/internal/testpass"
-	"github.com/vulnetix/belai/internal/todos"
-	"github.com/vulnetix/belai/internal/turnlog"
-	"github.com/vulnetix/belai/internal/version"
+	"github.com/vulnesis/belai/internal/agent"
+	"github.com/vulnesis/belai/internal/clarify"
+	"github.com/vulnesis/belai/internal/jsonrpc"
+	"github.com/vulnesis/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/run"
+	"github.com/vulnesis/belai/internal/session"
+	"github.com/vulnesis/belai/internal/testpass"
+	"github.com/vulnesis/belai/internal/todos"
+	"github.com/vulnesis/belai/internal/turnlog"
+	"github.com/vulnesis/belai/internal/version"
 )
 
 // ProtocolVersion is the ACP major version Belai speaks.

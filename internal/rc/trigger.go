@@ -3,8 +3,8 @@ package rc
 import (
 	"strings"
 
-	"github.com/vulnetix/belai/internal/calltrace"
-	"github.com/vulnetix/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/calltrace"
+	"github.com/vulnesis/belai/internal/sessionsync"
 )
 
 // encodeTrigger is a request's trigger cleaned and encoded for a child's

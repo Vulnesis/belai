@@ -13,8 +13,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/proc"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/proc"
 )
 
 // The same-host bus. There is no socket IPC between Belai processes, so it

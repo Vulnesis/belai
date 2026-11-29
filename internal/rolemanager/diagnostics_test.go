@@ -7,9 +7,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/lsp"
-	"github.com/vulnetix/belai/internal/nonce"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/lsp"
+	"github.com/vulnesis/belai/internal/nonce"
 )
 
 type fakeDiagnoser struct {

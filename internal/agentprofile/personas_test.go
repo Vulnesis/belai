@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/svgguard"
+	"github.com/vulnesis/belai/internal/svgguard"
 )
 
 // The crews and the agents a person addresses by name each have a persona: a

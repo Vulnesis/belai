@@ -6,9 +6,9 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/vulnetix/belai/internal/sanitize"
-	"github.com/vulnetix/belai/internal/shellsafe"
-	"github.com/vulnetix/belai/internal/tools"
+	"github.com/vulnesis/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/shellsafe"
+	"github.com/vulnesis/belai/internal/tools"
 )
 
 // hazardsCommand prints the hazard floor as the session holds it: whether it is

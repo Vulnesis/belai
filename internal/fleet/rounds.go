@@ -8,12 +8,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/kanban"
-	"github.com/vulnetix/belai/internal/run"
-	"github.com/vulnetix/belai/internal/sanitize"
-	"github.com/vulnetix/belai/internal/scanartifacts"
-	"github.com/vulnetix/belai/internal/session"
-	"github.com/vulnetix/belai/internal/vulnetixcli"
+	"github.com/vulnesis/belai/internal/kanban"
+	"github.com/vulnesis/belai/internal/run"
+	"github.com/vulnesis/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/scanartifacts"
+	"github.com/vulnesis/belai/internal/session"
+	"github.com/vulnesis/belai/internal/vulnetixcli"
 )
 
 // Feedback rounds (kanban.security.rounds). A patcher's turn ends when the

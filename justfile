@@ -5,7 +5,7 @@
 
 set shell := ["bash", "-uc"]
 
-module := "github.com/vulnetix/belai"
+module := "github.com/vulnesis/belai"
 binary := "belai"
 pkg := "./cmd/belai"
 bin := "bin"

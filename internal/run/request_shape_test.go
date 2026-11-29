@@ -10,10 +10,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/nonce"
-	"github.com/vulnetix/belai/internal/prompt"
-	"github.com/vulnetix/belai/internal/rolemanager"
-	"github.com/vulnetix/belai/internal/wire"
+	"github.com/vulnesis/belai/internal/nonce"
+	"github.com/vulnesis/belai/internal/prompt"
+	"github.com/vulnesis/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/wire"
 )
 
 // requestBody builds one request and decodes its JSON body.

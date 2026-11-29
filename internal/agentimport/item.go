@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/libitem"
+	"github.com/vulnesis/belai/internal/libitem"
 )
 
 // Kind is what an item is. It is the nine library kinds (libitem.Kind) plus the

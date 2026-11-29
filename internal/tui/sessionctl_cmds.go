@@ -6,10 +6,10 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/models"
-	"github.com/vulnetix/belai/internal/provider"
-	"github.com/vulnetix/belai/internal/sessionctl"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/models"
+	"github.com/vulnesis/belai/internal/provider"
+	"github.com/vulnesis/belai/internal/sessionctl"
 )
 
 // Session controls as slash commands. Each command is parsed by

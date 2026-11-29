@@ -4,7 +4,7 @@ import (
 	"math"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/transcript"
+	"github.com/vulnesis/belai/internal/transcript"
 )
 
 // Price is what a model charges, in US dollars per million tokens. Input is the

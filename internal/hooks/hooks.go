@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/vulnetix/belai/internal/posture"
+	"github.com/vulnesis/belai/internal/posture"
 )
 
 // ValidateWithPosture runs ValidateHook and applies the hook_invalid posture.

@@ -8,7 +8,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/posture"
+	"github.com/vulnesis/belai/internal/posture"
 )
 
 // MaxDescriptionBytes is the longest description a skill Compose writes, the

@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/docparity"
+	"github.com/vulnesis/belai/internal/docparity"
 )
 
 // TestTTSPageNamesEveryExportedFunction keeps docs/tts.md in step with the

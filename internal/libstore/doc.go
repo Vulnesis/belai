@@ -18,8 +18,8 @@ import (
 	"fmt"
 	"sort"
 
-	"github.com/vulnetix/belai/internal/libitem"
-	"github.com/vulnetix/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/libitem"
+	"github.com/vulnesis/belai/internal/sanitize"
 )
 
 // Local is one item this host holds: its canonical document and the hash of it.

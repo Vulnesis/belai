@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/vulnetixcli"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/vulnetixcli"
 )
 
 // writeReviewVulnetix installs a fake vulnetix binary on PATH that consumes
@@ -21,7 +21,7 @@ import (
 func writeReviewVulnetix(t *testing.T) string {
 	t.Helper()
 	dir := t.TempDir()
-	path := filepath.Join(dir, "vulnetix")
+	path := filepath.Join(dir, "vulnesis")
 	script := `#!/bin/sh
 # Consume hardening and scanner flags; the subcommand is the first positional.
 while [ $# -gt 0 ]; do
@@ -88,7 +88,7 @@ func TestVulnetixRunsSubcommandsAndWritesArtifacts(t *testing.T) {
 			t.Fatalf("scanner %s did not run: %v", sub, err)
 		}
 	}
-	if !strings.Contains(rep.Summary, "vulnetix sca: ok") || !strings.Contains(rep.Summary, "vulnetix fix: ok") {
+	if !strings.Contains(rep.Summary, "vulnesis sca: ok") || !strings.Contains(rep.Summary, "vulnesis fix: ok") {
 		t.Fatalf("summary = %q", rep.Summary)
 	}
 
@@ -225,7 +225,7 @@ func TestVulnetixFailureDoesNotStopSiblings(t *testing.T) {
 			t.Fatalf("scanner %s did not run after sca failed: %v", sub, err)
 		}
 	}
-	if !strings.Contains(rep.Summary, "vulnetix sca: failed") {
+	if !strings.Contains(rep.Summary, "vulnesis sca: failed") {
 		t.Fatalf("summary should record the sca failure: %q", rep.Summary)
 	}
 }
@@ -298,7 +298,7 @@ func TestVulnetixKilledScannerDoesNotAbortSiblings(t *testing.T) {
 	// Simulate the user killing the sca row after it started. The observer
 	// contract hands the cancel func back; the fan-out must not treat that as
 	// "stop the whole run".
-	if cancel := obs.cancels["vulnetix sca"]; cancel != nil {
+	if cancel := obs.cancels["vulnesis sca"]; cancel != nil {
 		cancel()
 	}
 	for _, sub := range []string{"sast", "secrets", "iac", "malscan", "sbom", "aibom", "cbom"} {

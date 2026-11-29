@@ -8,10 +8,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/attribution"
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/forge"
-	"github.com/vulnetix/belai/internal/mergefix"
+	"github.com/vulnesis/belai/internal/attribution"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/forge"
+	"github.com/vulnesis/belai/internal/mergefix"
 )
 
 // Update from base (docs/worktrees.md). The harness brings a worktree's branch

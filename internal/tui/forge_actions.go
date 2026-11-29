@@ -9,8 +9,8 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/vulnetix/belai/internal/clipboard"
-	"github.com/vulnetix/belai/internal/forge"
+	"github.com/vulnesis/belai/internal/clipboard"
+	"github.com/vulnesis/belai/internal/forge"
 )
 
 // forgeInputKind is the composer prompt a forge action is waiting on.

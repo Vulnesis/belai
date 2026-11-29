@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/lsp"
-	"github.com/vulnetix/belai/internal/permissions"
+	"github.com/vulnesis/belai/internal/lsp"
+	"github.com/vulnesis/belai/internal/permissions"
 )
 
 // origPath is the PATH the test binary started with, so a test that empties

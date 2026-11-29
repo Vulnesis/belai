@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/version"
+	"github.com/vulnesis/belai/internal/version"
 )
 
 func TestHeaderText(t *testing.T) {

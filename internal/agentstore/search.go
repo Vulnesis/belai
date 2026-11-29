@@ -10,8 +10,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/proc"
-	"github.com/vulnetix/belai/internal/session"
+	"github.com/vulnesis/belai/internal/proc"
+	"github.com/vulnesis/belai/internal/session"
 )
 
 // adapterFor builds the dialect adapter for one registry agent.

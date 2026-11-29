@@ -8,9 +8,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/factorylink"
-	"github.com/vulnetix/belai/internal/factorylink/nodev1"
-	"github.com/vulnetix/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/factorylink"
+	"github.com/vulnesis/belai/internal/factorylink/nodev1"
+	"github.com/vulnesis/belai/internal/sanitize"
 )
 
 // runFleetCLI implements `belai connect nodes|dispatch|prompt`: this host

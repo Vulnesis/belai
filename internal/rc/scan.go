@@ -9,10 +9,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/agentimport"
-	"github.com/vulnetix/belai/internal/libscan"
-	"github.com/vulnetix/belai/internal/sanitize"
-	"github.com/vulnetix/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/agentimport"
+	"github.com/vulnesis/belai/internal/libscan"
+	"github.com/vulnesis/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/sessionsync"
 )
 
 // Two requests from the website let a person pull items from other agent

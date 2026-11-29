@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/harness"
-	"github.com/vulnetix/belai/internal/libscan"
+	"github.com/vulnesis/belai/internal/harness"
+	"github.com/vulnesis/belai/internal/libscan"
 )
 
 func TestLibraryScanKindHook(t *testing.T) {

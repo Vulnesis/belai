@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/sandbox"
-	"github.com/vulnetix/belai/internal/testenv"
+	"github.com/vulnesis/belai/internal/sandbox"
+	"github.com/vulnesis/belai/internal/testenv"
 )
 
 // Inside Belai's OS sandbox the state directory is hidden, so the board would

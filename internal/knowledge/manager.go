@@ -9,8 +9,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/knowledge/tags"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/knowledge/tags"
 )
 
 // Profile names the documents an agent profile lists. ID keys the index on

@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/vaultenv"
+	"github.com/vulnesis/belai/internal/vaultenv"
 )
 
 func init() { vaultenv.SkipProtect = true }

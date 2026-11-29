@@ -8,8 +8,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/vulnetix/belai/internal/gitsync"
-	"github.com/vulnetix/belai/internal/repomemory"
+	"github.com/vulnesis/belai/internal/gitsync"
+	"github.com/vulnesis/belai/internal/repomemory"
 )
 
 // DefaultDebounce is the least time between two broadcasts of changed work.

@@ -6,9 +6,9 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/forge"
-	"github.com/vulnetix/belai/internal/gitinfo"
-	"github.com/vulnetix/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/forge"
+	"github.com/vulnesis/belai/internal/gitinfo"
+	"github.com/vulnesis/belai/internal/sessionsync"
 )
 
 // The git facts a directory's advertisement carries, so the website can tie the

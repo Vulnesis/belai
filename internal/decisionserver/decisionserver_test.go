@@ -17,9 +17,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/decisions"
-	"github.com/vulnetix/belai/internal/localinfer"
-	"github.com/vulnetix/belai/internal/testenv"
+	"github.com/vulnesis/belai/internal/decisions"
+	"github.com/vulnesis/belai/internal/localinfer"
+	"github.com/vulnesis/belai/internal/testenv"
 )
 
 // TestMain doubles the test binary as a fake llama-server serving /health

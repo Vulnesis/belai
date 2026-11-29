@@ -7,8 +7,8 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/session"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/session"
 )
 
 // exportDoneMsg carries the result of an async session export back to the UI

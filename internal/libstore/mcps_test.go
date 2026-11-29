@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/libitem"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/libitem"
 )
 
 const mcpDoc = `{"name":"Acme","command":"acme-mcp","env":{"ACME_TOKEN":"cred:token"},"secrets":{"token":"ACME_VAULT"}}`

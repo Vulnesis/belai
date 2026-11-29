@@ -8,9 +8,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/pix"
-	"github.com/vulnetix/belai/internal/rolemanager"
-	"github.com/vulnetix/belai/internal/svgguard"
+	"github.com/vulnesis/belai/internal/pix"
+	"github.com/vulnesis/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/svgguard"
 )
 
 const marker = "ZZMARKERZZ"

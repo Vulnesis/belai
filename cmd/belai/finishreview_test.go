@@ -3,7 +3,7 @@ package main
 import (
 	"testing"
 
-	"github.com/vulnetix/belai/internal/config"
+	"github.com/vulnesis/belai/internal/config"
 )
 
 func TestApplyFinishReviewFlag(t *testing.T) {

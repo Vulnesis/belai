@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/checkpoint"
-	"github.com/vulnetix/belai/internal/config"
+	"github.com/vulnesis/belai/internal/checkpoint"
+	"github.com/vulnesis/belai/internal/config"
 )
 
 // TestCheckpointsPageStatesTheDefaults pins the settings table and the limits

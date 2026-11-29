@@ -7,7 +7,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/sessionsync"
 )
 
 func agentDaemon(t *testing.T, models *sessionsync.RCModels, agents ...string) (*Daemon, string, *[]Child, *[]WorkerStart) {

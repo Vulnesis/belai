@@ -14,7 +14,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/credentials"
+	"github.com/vulnesis/belai/internal/credentials"
 )
 
 // Profile is one joined Keleustes server. It lives in

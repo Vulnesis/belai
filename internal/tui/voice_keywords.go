@@ -3,8 +3,8 @@ package tui
 import (
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/voicecmd"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/voicecmd"
 )
 
 // answerFromVoice marks an ask answered by a spoken keyword.

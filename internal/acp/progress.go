@@ -5,8 +5,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/vulnetix/belai/internal/agent"
-	"github.com/vulnetix/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/agent"
+	"github.com/vulnesis/belai/internal/sanitize"
 )
 
 // heartbeatEvery is how long a running prompt may go without an update before

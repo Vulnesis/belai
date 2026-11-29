@@ -47,7 +47,7 @@ const (
 
 func TestCurrentCLIFormats(t *testing.T) {
 	bin := t.TempDir()
-	stub(t, bin, "vulnetix", `"version --short") echo "4.24.37";;
+	stub(t, bin, "vulnesis", `"version --short") echo "4.24.37";;
 "--disable-memory auth status -o json") echo '`+authJSON+`';;
 "--disable-memory package-firewall status -o json") echo '`+pkgfwJSON+`';;
 "--disable-memory ai-firewall status -o json") echo '`+aifwJSON+`';;`)
@@ -78,7 +78,7 @@ func TestCurrentCLIFormats(t *testing.T) {
 
 func TestOldCLIFallsBackToTextAndFiles(t *testing.T) {
 	bin := t.TempDir()
-	stub(t, bin, "vulnetix", `"version --short") echo "v4.20.1";;
+	stub(t, bin, "vulnesis", `"version --short") echo "v4.20.1";;
 "--disable-memory auth status") printf '`+strings.ReplaceAll(authText, "\n", `\n`)+`';;`)
 	p := testProber(t, bin)
 	if err := os.WriteFile(filepath.Join(p.Home, ".npmrc"), []byte("registry=https://packages.vulnetix.com/npm/\n//packages.vulnetix.com/:_authToken=SECRET-CANARY-123\n"), 0o600); err != nil {
@@ -104,7 +104,7 @@ func TestOldCLIFallsBackToTextAndFiles(t *testing.T) {
 
 func TestSensorStatusExit3(t *testing.T) {
 	bin := t.TempDir()
-	stub(t, bin, "vulnetix-sensor", `"status -o json") echo '`+sensorJSON+`'; exit 3;;`)
+	stub(t, bin, "vulnesis-sensor", `"status -o json") echo '`+sensorJSON+`'; exit 3;;`)
 	p := testProber(t, bin)
 	st := p.Probe(context.Background(), Sensor, true)
 	if st.State != "degraded" || st.Running || !st.Enabled || st.Mode != "guard" || st.Version != "0.9.3" || st.Latest != "0.9.4" {
@@ -117,7 +117,7 @@ func TestSensorStatusExit3(t *testing.T) {
 
 func TestSensorTextFallback(t *testing.T) {
 	bin := t.TempDir()
-	stub(t, bin, "vulnetix-sensor", `"--version") echo "vulnetix-sensor 0.9.1";;
+	stub(t, bin, "vulnesis-sensor", `"--version") echo "vulnesis-sensor 0.9.1";;
 "status") printf 'enrolled     true\nprofile      dev (p-1)\nprotection   standard\nmode         monitor\nconfig etag  e1 (/etc/x)\nservice      active, enabled\n';;`)
 	p := testProber(t, bin)
 	st := p.Probe(context.Background(), Sensor, true)
@@ -142,12 +142,12 @@ func TestSensorAbsentAndUnsupported(t *testing.T) {
 
 func TestProbeIsCached(t *testing.T) {
 	bin := t.TempDir()
-	stub(t, bin, "vulnetix", `"version --short") echo "1.0.0";;`)
+	stub(t, bin, "vulnesis", `"version --short") echo "1.0.0";;`)
 	p := testProber(t, bin)
 	now := time.Unix(1000, 0)
 	p.Now = func() time.Time { return now }
 	first := p.Probe(context.Background(), CLI, false)
-	stub(t, bin, "vulnetix", `"version --short") echo "2.0.0";;`)
+	stub(t, bin, "vulnesis", `"version --short") echo "2.0.0";;`)
 	if got := p.Probe(context.Background(), CLI, false); got != first {
 		t.Fatal("a probe inside the cache window ran again")
 	}
@@ -169,7 +169,7 @@ func TestHomeRel(t *testing.T) {
 func TestSensorLockedProtection(t *testing.T) {
 	bin := t.TempDir()
 	locked := strings.Replace(sensorJSON, `"protection":"standard"`, `"protection":"locked"`, 1)
-	stub(t, bin, "vulnetix-sensor", `"status -o json") echo '`+locked+`'; exit 3;;`)
+	stub(t, bin, "vulnesis-sensor", `"status -o json") echo '`+locked+`'; exit 3;;`)
 	st := testProber(t, bin).Probe(context.Background(), Sensor, true)
 	found := false
 	for _, c := range st.Checks {
@@ -179,7 +179,7 @@ func TestSensorLockedProtection(t *testing.T) {
 		t.Fatalf("checks = %v, want the locked protection check", st.Checks)
 	}
 	bin2 := t.TempDir()
-	stub(t, bin2, "vulnetix-sensor", `"status -o json") echo '`+sensorJSON+`'; exit 3;;`)
+	stub(t, bin2, "vulnesis-sensor", `"status -o json") echo '`+sensorJSON+`'; exit 3;;`)
 	for _, c := range testProber(t, bin2).Probe(context.Background(), Sensor, true).Checks {
 		if c.GetId() == "protection" {
 			t.Fatal("a standard profile reports the locked check")
@@ -189,7 +189,7 @@ func TestSensorLockedProtection(t *testing.T) {
 
 func TestSensorTextLocked(t *testing.T) {
 	bin := t.TempDir()
-	stub(t, bin, "vulnetix-sensor", `"--version") echo "vulnetix-sensor 4.26.8";;
+	stub(t, bin, "vulnesis-sensor", `"--version") echo "vulnesis-sensor 4.26.8";;
 "status") printf 'enrolled     true\nprofile      Maintainers (p-1)\nprotection   locked\nmode         guard\nservice      active, enabled\n';;`)
 	st := testProber(t, bin).Probe(context.Background(), Sensor, true)
 	for _, c := range st.Checks {

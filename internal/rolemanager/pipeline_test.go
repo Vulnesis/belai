@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/posture"
-	"github.com/vulnetix/belai/internal/tools"
+	"github.com/vulnesis/belai/internal/posture"
+	"github.com/vulnesis/belai/internal/tools"
 )
 
 type fakeClassifier struct {

@@ -3,13 +3,13 @@ package kanban
 import (
 	"errors"
 	"fmt"
-	"github.com/vulnetix/belai/internal/clijobs"
+	"github.com/vulnesis/belai/internal/clijobs"
 	"regexp"
 	"slices"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/audit"
-	"github.com/vulnetix/belai/internal/session"
+	"github.com/vulnesis/belai/internal/audit"
+	"github.com/vulnesis/belai/internal/session"
 )
 
 // Verdict is a security worker's recorded conclusion about one finding.

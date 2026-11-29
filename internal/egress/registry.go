@@ -13,10 +13,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/vulnetix/belai/internal/audit"
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/netguard"
-	"github.com/vulnetix/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/audit"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/netguard"
+	"github.com/vulnesis/belai/internal/sanitize"
 )
 
 // MaxSessionEntries bounds the hosts a user can allow for the session.

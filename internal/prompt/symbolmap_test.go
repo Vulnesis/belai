@@ -8,9 +8,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/prompt"
-	"github.com/vulnetix/belai/internal/repomap"
-	"github.com/vulnetix/belai/internal/symindex"
+	"github.com/vulnesis/belai/internal/prompt"
+	"github.com/vulnesis/belai/internal/repomap"
+	"github.com/vulnesis/belai/internal/symindex"
 )
 
 // Declaration names are the repository's own text. They reach a model only

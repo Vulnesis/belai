@@ -4,7 +4,7 @@ import (
 	"bufio"
 	"context"
 	"fmt"
-	"github.com/vulnetix/belai/internal/audit"
+	"github.com/vulnesis/belai/internal/audit"
 	"io"
 	"net"
 	"net/netip"

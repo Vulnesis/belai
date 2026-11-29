@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/plans"
-	"github.com/vulnetix/belai/internal/session"
-	"github.com/vulnetix/belai/internal/tools"
+	"github.com/vulnesis/belai/internal/plans"
+	"github.com/vulnesis/belai/internal/session"
+	"github.com/vulnesis/belai/internal/tools"
 )
 
 // PlanOption is the user's choice after a plan is extracted.

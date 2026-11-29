@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/budget"
-	"github.com/vulnetix/belai/internal/session"
+	"github.com/vulnesis/belai/internal/budget"
+	"github.com/vulnesis/belai/internal/session"
 )
 
 func intelEntries(t *testing.T, workdir, id string) []session.Entry {

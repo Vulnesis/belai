@@ -6,8 +6,8 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/plans"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/plans"
 )
 
 func TestPlanReviewHeightFloor(t *testing.T) {

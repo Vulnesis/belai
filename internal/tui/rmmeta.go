@@ -1,8 +1,8 @@
 package tui
 
 import (
-	"github.com/vulnetix/belai/internal/rolemanager"
-	"github.com/vulnetix/belai/internal/tui/components"
+	"github.com/vulnesis/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/tui/components"
 )
 
 // rmMeta is the presentation metadata of a live activity: who decided, the

@@ -8,11 +8,11 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/vulnetix/belai/internal/clefmcp"
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/credentials"
-	"github.com/vulnetix/belai/internal/mcp"
-	"github.com/vulnetix/belai/internal/run"
+	"github.com/vulnesis/belai/internal/clefmcp"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/credentials"
+	"github.com/vulnesis/belai/internal/mcp"
+	"github.com/vulnesis/belai/internal/run"
 )
 
 // roleMCP is the /model group for the servers Belai offers itself: the clef

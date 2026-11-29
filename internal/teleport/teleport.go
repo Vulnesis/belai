@@ -24,16 +24,16 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/agentprofile"
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/forge"
-	"github.com/vulnetix/belai/internal/libinstall"
-	"github.com/vulnetix/belai/internal/sanitize"
-	"github.com/vulnetix/belai/internal/session"
-	"github.com/vulnetix/belai/internal/sessionsync"
-	"github.com/vulnetix/belai/internal/teleport/changes"
-	"github.com/vulnetix/belai/internal/teleport/replay"
-	"github.com/vulnetix/belai/internal/version"
+	"github.com/vulnesis/belai/internal/agentprofile"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/forge"
+	"github.com/vulnesis/belai/internal/libinstall"
+	"github.com/vulnesis/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/session"
+	"github.com/vulnesis/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/teleport/changes"
+	"github.com/vulnesis/belai/internal/teleport/replay"
+	"github.com/vulnesis/belai/internal/version"
 )
 
 // API is the backend half of a teleport. *sessionsync.Client is the real one.
@@ -249,7 +249,7 @@ func reason(err error) error {
 		case 404:
 			return errors.New("the backend has no session by that id on this account (sessions are mirrored only while sync is on)")
 		case 401:
-			return errors.New("the backend did not accept this host's Vulnetix login; run vulnetix auth login")
+			return errors.New("the backend did not accept this host's Vulnetix login; run vulnesis auth login")
 		}
 	}
 	var ue *url.Error

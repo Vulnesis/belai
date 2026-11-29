@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/permissions"
-	"github.com/vulnetix/belai/internal/testdetect"
+	"github.com/vulnesis/belai/internal/permissions"
+	"github.com/vulnesis/belai/internal/testdetect"
 )
 
 func TestRunPassAndFailByExitCode(t *testing.T) {

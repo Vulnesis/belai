@@ -2282,7 +2282,7 @@ const file_keleustes_node_v1_host_proto_rawDesc = "" +
 	"\x04Host\x12A\n" +
 	"\x06Report\x12 .keleustes.node.v1.HostInventory\x1a\x15.keleustes.node.v1.Ok\x12Q\n" +
 	"\aActions\x12%.keleustes.node.v1.HostActionsRequest\x1a\x1d.keleustes.node.v1.HostAction0\x01\x12F\n" +
-	"\bProgress\x12#.keleustes.node.v1.HostActionUpdate\x1a\x15.keleustes.node.v1.OkB>Z<github.com/vulnetix/belai/internal/factorylink/nodev1;nodev1b\x06proto3"
+	"\bProgress\x12#.keleustes.node.v1.HostActionUpdate\x1a\x15.keleustes.node.v1.OkB>Z<github.com/vulnesis/belai/internal/factorylink/nodev1;nodev1b\x06proto3"
 
 var (
 	file_keleustes_node_v1_host_proto_rawDescOnce sync.Once

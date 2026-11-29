@@ -3,7 +3,7 @@ package agent
 import (
 	"slices"
 
-	"github.com/vulnetix/belai/internal/run"
+	"github.com/vulnesis/belai/internal/run"
 )
 
 // noteSent records the turns a provider call sent and the reply it got, when

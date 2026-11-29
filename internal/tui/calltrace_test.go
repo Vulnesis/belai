@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/calltrace"
+	"github.com/vulnesis/belai/internal/calltrace"
 )
 
 // TestToolContextCarriesSessionAndTool pins that a tool the TUI runs directly

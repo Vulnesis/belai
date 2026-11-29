@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/trace"
+	"github.com/vulnesis/belai/internal/trace"
 )
 
 // TestTracingTransportRecordsMetadataOnly checks one record per request with

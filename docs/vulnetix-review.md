@@ -16,17 +16,17 @@ classification, card rendering, severity parsing) are in
 
 ## Prerequisites
 
-- **The Vulnetix CLI on `PATH`.** Belai looks for `vulnetix` when the review
-  starts. Without it the review stops with `vulnetix failed: vulnetix not found
+- **The Vulnetix CLI on `PATH`.** Belai looks for `vulnesis` when the review
+  starts. Without it the review stops with `vulnetix failed: vulnesis not found
   on PATH`. The [Getting started](vulnetix.md#getting-started) view offers to
-  install it (`brew install vulnetix/tap/vulnetix`, or Scoop on Windows), and
+  install it (`brew install vulnesis/tap/vulnesis`, or Scoop on Windows), and
   `/vulnetix setup` reopens that view.
 - **A model provider.** The scanner agents and the triage turn run on the
   session's model, so the session needs a working provider like any other turn.
 - **A Vulnetix credential (optional).** With no credential the CLI runs on its
   built-in [Community](https://www.vulnetix.com/features/community) key. The review still works, but the key's daily quota is
   shared with everyone else using it and scans leave no snapshot on the
-  Vulnetix website. Log in from Getting started, or run `vulnetix auth login`,
+  Vulnetix website. Log in from Getting started, or run `vulnesis auth login`,
   for a key of your own. `/vulnetix status` shows what the CLI is logged in as.
 
 ## What it runs
@@ -36,18 +36,18 @@ results under `.vulnetix/`:
 
 | Scanner | CLI command | Writes |
 | --- | --- | --- |
-| `sca` | `vulnetix sca` | `sbom.cdx.json` |
-| `containers` | `vulnetix containers --disable-memory -o .vulnetix/containers.cdx.json` | `containers.sarif`, `containers.cdx.json` |
-| `sast` | `vulnetix sast --disable-memory` | `sast.sarif` |
-| `secrets` | `vulnetix secrets --disable-memory --ignore-git` | `secrets.sarif` |
-| `iac` | `vulnetix iac --disable-memory` | `iac.sarif` |
-| `malscan` | `vulnetix malscan --disable-memory` | `malscan.sarif` |
-| `sbom` | `vulnetix sbom --output-file .vulnetix/inventory.cdx.json` | `inventory.cdx.json` |
-| `aibom` | `vulnetix aibom --disable-memory` | `ai-bom.cdx.json` |
-| `cbom` | `vulnetix cbom --disable-memory` | `cbom.cdx.json` |
+| `sca` | `vulnesis sca` | `sbom.cdx.json` |
+| `containers` | `vulnesis containers --disable-memory -o .vulnetix/containers.cdx.json` | `containers.sarif`, `containers.cdx.json` |
+| `sast` | `vulnesis sast --disable-memory` | `sast.sarif` |
+| `secrets` | `vulnesis secrets --disable-memory --ignore-git` | `secrets.sarif` |
+| `iac` | `vulnesis iac --disable-memory` | `iac.sarif` |
+| `malscan` | `vulnesis malscan --disable-memory` | `malscan.sarif` |
+| `sbom` | `vulnesis sbom --output-file .vulnetix/inventory.cdx.json` | `inventory.cdx.json` |
+| `aibom` | `vulnesis aibom --disable-memory` | `ai-bom.cdx.json` |
+| `cbom` | `vulnesis cbom --disable-memory` | `cbom.cdx.json` |
 
-After the scanners it runs `vulnetix fix --dry-run --path <workdir>`, or
-`vulnetix fix --yes --path <workdir>` when `vulnetix.autofix` is on.
+After the scanners it runs `vulnesis fix --dry-run --path <workdir>`, or
+`vulnesis fix --yes --path <workdir>` when `vulnetix.autofix` is on.
 
 Eight scanners start at once. `containers` waits for `sca`, because both write
 `sbom.cdx.json`. Only `sca` writes `.vulnetix/memory.yaml`, so it keeps its
@@ -57,7 +57,7 @@ repository reaches the command line.
 Two scope limits are worth knowing:
 
 - `secrets` scans the working tree only, not git history. To search history,
-  run `vulnetix secrets` yourself.
+  run `vulnesis secrets` yourself.
 - `malscan` inspects installed dependencies in install directories directly
   under the repository root (`node_modules`, `.venv`, `vendor` and the like).
   If nothing is installed there, its card says `nothing to scan`.
@@ -99,7 +99,7 @@ Two scope limits are worth knowing:
 6. **Remediate.** For a real finding with one clear fix, the session makes the
    fix. Code findings (SAST, secrets, IaC, containers, malscan) are patched by
    editing files, under the normal permission prompts. Dependency findings go
-   through `vulnetix fix`: the session reads the dry-run plan and applies the
+   through `vulnesis fix`: the session reads the dry-run plan and applies the
    manifest edits itself. It then runs the project's checks. A finding with
    several fixes that your answers do not cover is left for you to decide, and
    a finding nobody could settle is not guessed at.
@@ -123,10 +123,10 @@ data enters the review in three places:
 - **`sca`** matches the repository's packages against the VDB. The advisories,
   severities and ratings it finds are written into `sbom.cdx.json`, and the
   card's severity counts come from them.
-- **`vulnetix fix`** builds its upgrade plan from the VDB's fixed versions. Even
+- **`vulnesis fix`** builds its upgrade plan from the VDB's fixed versions. Even
   as a dry run it queries the VDB; it only skips editing manifests.
 - **During triage** the session can make further VDB lookups through the
-  [`Vulnetix` tool](vulnetix.md#the-vulnetix-tool) (`vulnetix vdb ...`), and
+  [`Vulnetix` tool](vulnetix.md#the-vulnetix-tool) (`vulnesis vdb ...`), and
   through the Vulnetix MCP server's tools if you have added it with
   `/vulnetix mcp`.
 
@@ -193,7 +193,7 @@ The review reads the `vulnetix` block of `settings.json`
 | --- | --- | --- |
 | `vulnetix.subcommands` | every scanner | The scanners to run, from `sca`, `containers`, `sast`, `secrets`, `iac`, `malscan`, `sbom`, `aibom`, `cbom` and `fix`. They always run in the table order above, and `fix` always runs. Any other name is refused when settings load. |
 | `vulnetix.timeout` | none | A per-scan time limit, a Go duration from more than zero up to `24h`, such as `10m`. Without it a scan runs until it exits. |
-| `vulnetix.autofix` | `false` | `true` runs `vulnetix fix --yes` after the scans instead of `--dry-run`. |
+| `vulnetix.autofix` | `false` | `true` runs `vulnesis fix --yes` after the scans instead of `--dry-run`. |
 
 `subcommands` and `timeout` are read from your own settings only, so a
 repository cannot narrow the scanners that look at it. A project file can turn
@@ -230,7 +230,7 @@ The review can also be started by voice: ask for a security review.
 
 | What you see | Cause and fix |
 | --- | --- |
-| `vulnetix failed: vulnetix not found on PATH` | Install the CLI, or run `/vulnetix setup` to have Belai install it. |
+| `vulnetix failed: vulnesis not found on PATH` | Install the CLI, or run `/vulnetix setup` to have Belai install it. |
 | `a vulnetix review is already running · f9 for output` | One review runs at a time. Wait for it, or press `esc` to cancel it. |
 | `settings error: …` at startup | A `vulnetix.subcommands` name or a `vulnetix.timeout` value is invalid. Belai runs on its defaults until the file is fixed. |
 | A red scanner card | The scanner timed out, or exited with a status other than 0 or 1. Open the runs panel (`f9`) and press `v` on the row to read its output. |
@@ -238,7 +238,7 @@ The review can also be started by voice: ask for a security review.
 | `vulnetix <scanner> review produced no report; triage will review it` | The scanner agent returned nothing. The triage turn covers it. |
 | `■ vulnetix review done · nothing to triage` | No scanner produced findings that reached triage. There is no triage turn and no report. |
 | `malscan` says `nothing to scan` | No dependencies are installed under the repository root. Install them, then review again. |
-| No snapshot links on the cards | The CLI is on the shared Community credentials. Run `vulnetix auth login`. |
+| No snapshot links on the cards | The CLI is on the shared Community credentials. Run `vulnesis auth login`. |
 | `sca` or `fix` fails with `Daily rate limit exceeded` | The key has used its daily VDB query limit. Wait for the reset, or log in with a key of your own if you are on the shared Community key. |
 | The fix plan names no Safe Harbour versions | The account is on Community. Safe Harbour target versions need Pro. |
 | A card says a report block was withheld | The classifier did not admit that block, so neither the scanner agent nor the triage turn sees it. The artifact is still under `.vulnetix/` for you to read. |

@@ -3,7 +3,7 @@ package budget
 import (
 	"testing"
 
-	"github.com/vulnetix/belai/internal/transcript"
+	"github.com/vulnesis/belai/internal/transcript"
 )
 
 func TestCostForPricesOneCall(t *testing.T) {

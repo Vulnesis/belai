@@ -27,7 +27,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/vulnetix/belai/internal/locate"
+	"github.com/vulnesis/belai/internal/locate"
 )
 
 // Default bounds. The file bound is the setting symbol_index.max_files; the

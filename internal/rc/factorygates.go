@@ -5,7 +5,7 @@ import (
 	"slices"
 	"sort"
 
-	"github.com/vulnetix/belai/internal/config"
+	"github.com/vulnesis/belai/internal/config"
 )
 
 // Harness gates a Keleustes dispatch may set per session (Dispatch.options,

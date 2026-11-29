@@ -6,10 +6,10 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/kanban"
-	"github.com/vulnetix/belai/internal/posture"
-	"github.com/vulnetix/belai/internal/trustgate"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/kanban"
+	"github.com/vulnesis/belai/internal/posture"
+	"github.com/vulnesis/belai/internal/trustgate"
 )
 
 // The user's worktree commands (/worktree and `belai worktree`, docs/worktrees.md)

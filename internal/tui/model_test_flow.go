@@ -11,15 +11,15 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/deciderserver"
-	"github.com/vulnetix/belai/internal/decisions"
-	"github.com/vulnetix/belai/internal/decisionserver"
-	"github.com/vulnetix/belai/internal/localinfer"
-	"github.com/vulnetix/belai/internal/models"
-	"github.com/vulnetix/belai/internal/modeltest"
-	"github.com/vulnetix/belai/internal/rolemanager/jev"
-	"github.com/vulnetix/belai/internal/run"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/deciderserver"
+	"github.com/vulnesis/belai/internal/decisions"
+	"github.com/vulnesis/belai/internal/decisionserver"
+	"github.com/vulnesis/belai/internal/localinfer"
+	"github.com/vulnesis/belai/internal/models"
+	"github.com/vulnesis/belai/internal/modeltest"
+	"github.com/vulnesis/belai/internal/rolemanager/jev"
+	"github.com/vulnesis/belai/internal/run"
 )
 
 // A /model edit that selects a model is staged, tested and written only when

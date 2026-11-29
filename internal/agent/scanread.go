@@ -3,8 +3,8 @@ package agent
 import (
 	"context"
 
-	"github.com/vulnetix/belai/internal/rolemanager"
-	"github.com/vulnetix/belai/internal/tools"
+	"github.com/vulnesis/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/tools"
 )
 
 // classifyRead runs a result through the pipeline, reading only as much of a

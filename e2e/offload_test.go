@@ -12,7 +12,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/testutil"
+	"github.com/vulnesis/belai/internal/testutil"
 )
 
 // TestOffloadedBashOutputReadsBack drives the built binary through a Bash

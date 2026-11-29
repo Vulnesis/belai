@@ -1,8 +1,8 @@
 package a2a
 
 import (
-	"github.com/vulnetix/belai/internal/audit"
-	"github.com/vulnetix/belai/internal/crewlog"
+	"github.com/vulnesis/belai/internal/audit"
+	"github.com/vulnesis/belai/internal/crewlog"
 )
 
 // Local audit outcomes.

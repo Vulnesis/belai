@@ -1,6 +1,6 @@
 package main
 
-import "github.com/vulnetix/belai/internal/config"
+import "github.com/vulnesis/belai/internal/config"
 
 // applyNoCheckpointsFlag switches file checkpoints off (docs/checkpoints.md)
 // when -no-checkpoints is set. The flag is the user's own choice, as a settings

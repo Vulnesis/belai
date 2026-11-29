@@ -1,7 +1,7 @@
 package rolemanager
 
 import (
-	"github.com/vulnetix/belai/internal/modes"
+	"github.com/vulnesis/belai/internal/modes"
 )
 
 // Intent is the detected user intent for a turn. Intents map onto the three

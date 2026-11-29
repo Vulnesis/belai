@@ -26,9 +26,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/kanban"
-	"github.com/vulnetix/belai/internal/proc"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/kanban"
+	"github.com/vulnesis/belai/internal/proc"
 )
 
 // State is a worker's lifecycle state.

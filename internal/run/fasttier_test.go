@@ -10,10 +10,10 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/proserules"
-	"github.com/vulnetix/belai/internal/rolemanager"
-	"github.com/vulnetix/belai/internal/testutil"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/proserules"
+	"github.com/vulnesis/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/testutil"
 )
 
 func TestResolveFastDefaultsToTheProviderFastModel(t *testing.T) {

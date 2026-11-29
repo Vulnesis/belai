@@ -14,7 +14,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/audit"
+	"github.com/vulnesis/belai/internal/audit"
 )
 
 // auditFake is an in-memory /v1/belai audit endpoint with the server's rules:

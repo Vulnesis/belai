@@ -13,7 +13,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/sandbox"
+	"github.com/vulnesis/belai/internal/sandbox"
 )
 
 // BackgroundInfo is the harness-side view of one model-started process:

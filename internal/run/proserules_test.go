@@ -8,10 +8,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/prompt"
-	"github.com/vulnetix/belai/internal/proserules"
-	"github.com/vulnetix/belai/internal/rolemanager"
-	"github.com/vulnetix/belai/internal/testutil"
+	"github.com/vulnesis/belai/internal/prompt"
+	"github.com/vulnesis/belai/internal/proserules"
+	"github.com/vulnesis/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/testutil"
 )
 
 // classifierSystem sends payload through a classifier and returns the system

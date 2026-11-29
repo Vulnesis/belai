@@ -24,7 +24,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/netguard"
+	"github.com/vulnesis/belai/internal/netguard"
 )
 
 // Defaults for an AWS Builder ID login.

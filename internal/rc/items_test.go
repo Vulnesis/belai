@@ -16,13 +16,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/docparity"
-	"github.com/vulnetix/belai/internal/libitem"
-	"github.com/vulnetix/belai/internal/libstore"
-	"github.com/vulnetix/belai/internal/processlib"
-	"github.com/vulnetix/belai/internal/promptlib"
-	"github.com/vulnetix/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/docparity"
+	"github.com/vulnesis/belai/internal/libitem"
+	"github.com/vulnesis/belai/internal/libstore"
+	"github.com/vulnesis/belai/internal/processlib"
+	"github.com/vulnesis/belai/internal/promptlib"
+	"github.com/vulnesis/belai/internal/sessionsync"
 )
 
 const (

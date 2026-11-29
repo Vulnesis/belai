@@ -8,12 +8,12 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/factorylink/nodev1"
-	"github.com/vulnetix/belai/internal/harness"
-	"github.com/vulnetix/belai/internal/harnessdetect"
-	"github.com/vulnetix/belai/internal/harnessrun"
-	"github.com/vulnetix/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/factorylink/nodev1"
+	"github.com/vulnesis/belai/internal/harness"
+	"github.com/vulnesis/belai/internal/harnessdetect"
+	"github.com/vulnesis/belai/internal/harnessrun"
+	"github.com/vulnesis/belai/internal/sanitize"
 )
 
 // harnessAdvert maps the detected harnesses onto the advert: identifiers,

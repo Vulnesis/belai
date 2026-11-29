@@ -22,9 +22,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/vulnetix/belai/internal/calltrace"
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/version"
+	"github.com/vulnesis/belai/internal/calltrace"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/version"
 )
 
 // Attribute keys. Nothing else is ever exported.

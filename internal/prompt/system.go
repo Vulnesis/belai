@@ -8,7 +8,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/proserules"
+	"github.com/vulnesis/belai/internal/proserules"
 )
 
 // Carrier identifies which single context block the system prompt carries.

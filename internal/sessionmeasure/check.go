@@ -8,8 +8,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/session"
-	"github.com/vulnetix/belai/internal/testrun"
+	"github.com/vulnesis/belai/internal/session"
+	"github.com/vulnesis/belai/internal/testrun"
 )
 
 // EntryCheckRun is the session entry type of one check run.

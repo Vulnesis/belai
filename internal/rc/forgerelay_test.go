@@ -13,8 +13,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/fleet"
-	"github.com/vulnetix/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/fleet"
+	"github.com/vulnesis/belai/internal/sessionsync"
 )
 
 // A steer names a worker, an item, a request and an event; every field is

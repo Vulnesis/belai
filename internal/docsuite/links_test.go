@@ -9,7 +9,7 @@ import (
 	"testing"
 	"unicode"
 
-	"github.com/vulnetix/belai/internal/docparity"
+	"github.com/vulnesis/belai/internal/docparity"
 )
 
 var (

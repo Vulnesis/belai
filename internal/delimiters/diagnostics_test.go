@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/nonce"
+	"github.com/vulnesis/belai/internal/nonce"
 )
 
 func TestDiagnosticsBlockRequiresIntegrity(t *testing.T) {

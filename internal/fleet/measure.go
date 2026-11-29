@@ -4,9 +4,9 @@ import (
 	"context"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/sessionmeasure"
-	"github.com/vulnetix/belai/internal/testrun"
-	"github.com/vulnetix/belai/internal/turnlog"
+	"github.com/vulnesis/belai/internal/sessionmeasure"
+	"github.com/vulnesis/belai/internal/testrun"
+	"github.com/vulnesis/belai/internal/turnlog"
 )
 
 // The measures a worker's session records beyond its turns: the checks the

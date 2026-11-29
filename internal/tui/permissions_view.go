@@ -7,11 +7,11 @@ import (
 	"github.com/charmbracelet/lipgloss"
 	"github.com/charmbracelet/x/ansi"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/permissions"
-	"github.com/vulnetix/belai/internal/posture"
-	"github.com/vulnetix/belai/internal/tools"
-	"github.com/vulnetix/belai/internal/tui/components"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/permissions"
+	"github.com/vulnesis/belai/internal/posture"
+	"github.com/vulnesis/belai/internal/tools"
+	"github.com/vulnesis/belai/internal/tui/components"
 )
 
 // permissionsViewState tracks the permissions editor UI.

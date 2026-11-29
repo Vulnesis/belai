@@ -7,8 +7,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/transcript"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/transcript"
 )
 
 // Run caps (docs/run-caps.md): ceilings on one run's spend, tokens, passes and

@@ -7,8 +7,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/agentprofile"
-	"github.com/vulnetix/belai/internal/modes"
+	"github.com/vulnesis/belai/internal/agentprofile"
+	"github.com/vulnesis/belai/internal/modes"
 )
 
 // The pix-assistant start mode (modes.ModePixAssistant): the console's Pix

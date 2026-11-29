@@ -25,7 +25,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/vulnetix/belai/internal/kiroauth"
+	"github.com/vulnesis/belai/internal/kiroauth"
 )
 
 // Effort branches: which additionalModelRequestFields property carries the

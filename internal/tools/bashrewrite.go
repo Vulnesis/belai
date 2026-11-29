@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/sanitize"
-	"github.com/vulnetix/belai/internal/shellsafe"
+	"github.com/vulnesis/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/shellsafe"
 )
 
 // RewriteBash applies the user's bash_rewrite rules (docs/bash-rewrite.md) to a

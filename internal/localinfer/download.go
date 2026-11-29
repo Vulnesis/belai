@@ -18,7 +18,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/vulnetix/belai/internal/proc"
+	"github.com/vulnesis/belai/internal/proc"
 )
 
 // hfHost is the only host the Hugging Face token is ever sent to. Downloads

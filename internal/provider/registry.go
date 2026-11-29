@@ -15,7 +15,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/wire"
+	"github.com/vulnesis/belai/internal/wire"
 )
 
 // Field is one credential a provider requires.

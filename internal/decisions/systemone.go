@@ -16,8 +16,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/resilience"
-	"github.com/vulnetix/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/resilience"
+	"github.com/vulnesis/belai/internal/sanitize"
 )
 
 // DefaultSystemOnePath is TypeSafe's native decision endpoint.

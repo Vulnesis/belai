@@ -38,7 +38,7 @@ type CredentialSource struct {
 	Detail string   `json:"detail,omitempty"`
 }
 
-// AuthState is the parsed output of `vulnetix auth status`.
+// AuthState is the parsed output of `vulnesis auth status`.
 type AuthState struct {
 	Authenticated bool
 	Plan          Plan
@@ -60,7 +60,7 @@ var planRe = regexp.MustCompile(`(?i)Plan:\s*\[([A-Z]+)\]`)
 var uuidRe = regexp.MustCompile(`[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}`)
 var markerLineRe = regexp.MustCompile(`(?i)^\s*\[(OK|FAIL|WARN)\]\s+(.*)$`)
 
-// ParseAuthStatus parses the output of `vulnetix auth status`. It fails closed:
+// ParseAuthStatus parses the output of `vulnesis auth status`. It fails closed:
 // Authenticated is false unless the output unambiguously says otherwise.
 func ParseAuthStatus(text string) AuthState {
 	text = stripANSI(text)
@@ -153,7 +153,7 @@ func (p Plan) SafeHarbour() bool {
 	return p == PlanPro || p == PlanEnterprise
 }
 
-// AuthStatus runs `vulnetix auth status` and parses it. It is the one probe
+// AuthStatus runs `vulnesis auth status` and parses it. It is the one probe
 // the dependency hook needs (the plan tier), without the full Probe's version
 // and reachability checks. It fails closed to an unauthenticated state.
 func (c CLI) AuthStatus(ctx context.Context) AuthState {

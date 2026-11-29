@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/harness"
+	"github.com/vulnesis/belai/internal/harness"
 )
 
 type sink struct {

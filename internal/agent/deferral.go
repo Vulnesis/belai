@@ -6,8 +6,8 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/vulnetix/belai/internal/tools"
-	"github.com/vulnetix/belai/internal/wire"
+	"github.com/vulnesis/belai/internal/tools"
+	"github.com/vulnesis/belai/internal/wire"
 )
 
 // Deferred tools (see internal/tools/toolsearch.go). The session's surfaces

@@ -9,10 +9,10 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/agent"
-	"github.com/vulnetix/belai/internal/firewall"
-	"github.com/vulnetix/belai/internal/resilience"
-	"github.com/vulnetix/belai/internal/run"
+	"github.com/vulnesis/belai/internal/agent"
+	"github.com/vulnesis/belai/internal/firewall"
+	"github.com/vulnesis/belai/internal/resilience"
+	"github.com/vulnesis/belai/internal/run"
 )
 
 // Fault codes: why a worker's item or the worker itself failed, as a fixed

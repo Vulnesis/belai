@@ -8,8 +8,8 @@ import (
 
 	"github.com/charmbracelet/x/ansi"
 
-	"github.com/vulnetix/belai/internal/tools"
-	"github.com/vulnetix/belai/internal/transcript"
+	"github.com/vulnesis/belai/internal/tools"
+	"github.com/vulnesis/belai/internal/transcript"
 )
 
 func TestTurnPanelRendersAssistantContent(t *testing.T) {

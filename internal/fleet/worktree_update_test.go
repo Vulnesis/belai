@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/kanban"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/kanban"
 )
 
 func commitFile(t *testing.T, dir, name, body, msg string) {

@@ -6,7 +6,7 @@ import (
 
 	"github.com/muesli/termenv"
 
-	"github.com/vulnetix/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/rolemanager"
 )
 
 func rmMessage(level rolemanager.Level, summary, outcome string, tone rolemanager.Tone) Message {

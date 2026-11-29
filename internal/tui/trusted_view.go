@@ -10,10 +10,10 @@ import (
 	"github.com/charmbracelet/lipgloss"
 	"github.com/charmbracelet/x/ansi"
 
-	"github.com/vulnetix/belai/internal/projectregistry"
-	"github.com/vulnetix/belai/internal/rc"
-	"github.com/vulnetix/belai/internal/trustgate"
-	"github.com/vulnetix/belai/internal/tui/components"
+	"github.com/vulnesis/belai/internal/projectregistry"
+	"github.com/vulnesis/belai/internal/rc"
+	"github.com/vulnesis/belai/internal/trustgate"
+	"github.com/vulnesis/belai/internal/tui/components"
 )
 
 // The trusted directories screen (/trusted) lists every directory the user

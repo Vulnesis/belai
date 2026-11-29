@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/agentstore"
-	"github.com/vulnetix/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/agentstore"
+	"github.com/vulnesis/belai/internal/sanitize"
 )
 
 type fakeAgentStore struct {

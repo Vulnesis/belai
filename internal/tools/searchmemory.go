@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/agentstore"
+	"github.com/vulnesis/belai/internal/agentstore"
 )
 
 // SearchMemory searches memory/rules files across the registered agents.

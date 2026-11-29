@@ -22,9 +22,9 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/vulnetix/belai/internal/agentimport"
-	"github.com/vulnetix/belai/internal/libitem"
-	"github.com/vulnetix/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/agentimport"
+	"github.com/vulnesis/belai/internal/libitem"
+	"github.com/vulnesis/belai/internal/sanitize"
 )
 
 // Kind is the job kind, advertised in Capabilities.job_kinds.

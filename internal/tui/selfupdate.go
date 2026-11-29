@@ -7,8 +7,8 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/vulnetix/belai/internal/activity"
-	"github.com/vulnetix/belai/internal/selfupdate"
+	"github.com/vulnesis/belai/internal/activity"
+	"github.com/vulnesis/belai/internal/selfupdate"
 )
 
 // belaiUpdateMsg carries the result of the startup release check.

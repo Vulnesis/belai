@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/permissions"
+	"github.com/vulnesis/belai/internal/permissions"
 )
 
 func TestDecodeLegacyFlatMap(t *testing.T) {

@@ -102,7 +102,7 @@ type TriageRow struct {
 // reported as work.
 var triageResolved = map[string]bool{"not_affected": true, "fixed": true}
 
-// ReadTriageRows reads the JSON array that "vulnetix triage --vex-format json"
+// ReadTriageRows reads the JSON array that "vulnesis triage --vex-format json"
 // writes and returns the findings still open, at most limit. A file that is
 // not that array reads as an error and no rows.
 func ReadTriageRows(path string, limit int) ([]TriageRow, error) {

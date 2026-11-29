@@ -2,7 +2,7 @@ package tools
 
 import (
 	"context"
-	"github.com/vulnetix/belai/internal/repoindex"
+	"github.com/vulnesis/belai/internal/repoindex"
 	"os"
 	"path/filepath"
 	"strings"

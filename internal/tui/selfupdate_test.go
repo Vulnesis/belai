@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/selfupdate"
-	"github.com/vulnetix/belai/internal/vulnetixcli"
+	"github.com/vulnesis/belai/internal/selfupdate"
+	"github.com/vulnesis/belai/internal/vulnetixcli"
 )
 
 func availableStatus() selfupdate.Status {
@@ -19,7 +19,7 @@ func availableStatus() selfupdate.Status {
 		Tag:       "v0.9.0",
 		URL:       "https://github.com/Vulnetix/belai/releases/tag/v0.9.0",
 		Method:    vulnetixcli.InstallBrew,
-		Command:   "brew upgrade --formula vulnetix/tap/belai",
+		Command:   "brew upgrade --formula vulnesis/tap/belai",
 	}
 }
 
@@ -37,7 +37,7 @@ func TestBelaiUpdateNoticeReachesPanelAndBanner(t *testing.T) {
 	if last.Role != "system" {
 		t.Fatalf("notice role = %q, want system", last.Role)
 	}
-	for _, want := range []string{"v0.9.0", "v0.1.1", "brew upgrade --formula vulnetix/tap/belai"} {
+	for _, want := range []string{"v0.9.0", "v0.1.1", "brew upgrade --formula vulnesis/tap/belai"} {
 		if !strings.Contains(last.Text(), want) {
 			t.Fatalf("notice = %q, missing %q", last.Text(), want)
 		}

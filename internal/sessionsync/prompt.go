@@ -5,7 +5,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/vulnetix/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/sanitize"
 )
 
 // MaxPromptBytes matches the server's cap on a web prompt.
@@ -13,7 +13,7 @@ const MaxPromptBytes = 32 << 10
 
 // ErrTokenCredential explains why a token login cannot sync: the console
 // accepts the CLI's ApiKey (or a session JWT), not an opaque API token.
-var ErrTokenCredential = errors.New("the Vulnetix CLI is logged in with an API token, which the console does not accept; run `vulnetix auth login` in a browser to sync sessions")
+var ErrTokenCredential = errors.New("the Vulnetix CLI is logged in with an API token, which the console does not accept; run `vulnesis auth login` in a browser to sync sessions")
 
 // UsableCredential reports whether an Authorization header value can reach
 // the console: an ApiKey, or a Bearer that is shaped like a JWT.

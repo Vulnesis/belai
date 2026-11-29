@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/repomap"
+	"github.com/vulnesis/belai/internal/repomap"
 )
 
 func newInitApp(t *testing.T) (*App, string) {

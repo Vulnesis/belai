@@ -10,10 +10,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/crewlog"
-	"github.com/vulnetix/belai/internal/gitsync"
-	"github.com/vulnetix/belai/internal/repomemory"
-	"github.com/vulnetix/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/crewlog"
+	"github.com/vulnesis/belai/internal/gitsync"
+	"github.com/vulnesis/belai/internal/repomemory"
+	"github.com/vulnesis/belai/internal/sessionsync"
 )
 
 const (

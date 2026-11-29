@@ -9,7 +9,7 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/vulnetix/belai/internal/projectregistry"
+	"github.com/vulnesis/belai/internal/projectregistry"
 )
 
 // outsideRootFixture lays out base/{work,sib/notes.md,.hidden/,top.md} and

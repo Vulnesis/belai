@@ -3,8 +3,8 @@ package tui
 import (
 	"testing"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/run"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/run"
 )
 
 func TestSettingsProviderEditClearsModelAndSyncs(t *testing.T) {

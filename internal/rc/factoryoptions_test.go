@@ -4,8 +4,8 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/factorylink/nodev1"
-	"github.com/vulnetix/belai/internal/sessionctl"
+	"github.com/vulnesis/belai/internal/factorylink/nodev1"
+	"github.com/vulnesis/belai/internal/sessionctl"
 )
 
 // Dispatch.options apply to the session's starting controls within the

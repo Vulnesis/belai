@@ -6,7 +6,7 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/vulnetix/belai/internal/budget"
+	"github.com/vulnesis/belai/internal/budget"
 )
 
 // runCapsMeter is the session's run-cap meter (docs/run-caps.md), or nil when no

@@ -8,7 +8,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/forge"
+	"github.com/vulnesis/belai/internal/forge"
 )
 
 // Source is the provenance of a setting value, ordered lowest to highest
@@ -334,7 +334,7 @@ func (e *Effective) apply(s Settings, src Source) {
 		e.Origin["vulnetix_sweep_roots"] = src
 	}
 	if v := s.Vulnetix; v != nil {
-		// The review keys. autofix lets `/vulnetix review` run `vulnetix fix
+		// The review keys. autofix lets `/vulnetix review` run `vulnesis fix
 		// --yes` on the tree, so a repo-visible project layer may turn it off
 		// but never on. subcommands and timeout shape what a review scans and
 		// for how long: only the user's own layers set them, so a repository

@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/agent"
-	"github.com/vulnetix/belai/internal/jsonrpc"
+	"github.com/vulnesis/belai/internal/agent"
+	"github.com/vulnesis/belai/internal/jsonrpc"
 )
 
 // capEditor answers session/request_permission with answer (an option id) or a

@@ -4,11 +4,11 @@ import (
 	"context"
 	"os"
 
-	"github.com/vulnetix/belai/internal/avatar"
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/httpclient"
-	"github.com/vulnetix/belai/internal/rolemanager"
-	"github.com/vulnetix/belai/internal/run"
+	"github.com/vulnesis/belai/internal/avatar"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/httpclient"
+	"github.com/vulnesis/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/run"
 )
 
 // rcDrawAvatar is the drawer `belai rc` answers an avatar request with: this

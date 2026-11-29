@@ -8,7 +8,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/vulnetix/belai/internal/agent"
+	"github.com/vulnesis/belai/internal/agent"
 )
 
 // CoordSpec is the forge coordinator's answer to a request a worker filed, as

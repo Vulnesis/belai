@@ -5,7 +5,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/provider"
+	"github.com/vulnesis/belai/internal/provider"
 )
 
 // ThinkingStyle re-exports the provider-owned thinking shape so callers that

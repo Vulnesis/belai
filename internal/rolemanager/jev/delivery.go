@@ -5,8 +5,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/sanitize"
 )
 
 // The delivery crew's relevance jobs. Each one only narrows: it can send a

@@ -14,7 +14,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/rolemanager"
 )
 
 // containsFold reports whether s contains substr, ignoring case.

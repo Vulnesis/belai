@@ -3,7 +3,7 @@ package config
 import (
 	"fmt"
 
-	"github.com/vulnetix/belai/internal/provider"
+	"github.com/vulnesis/belai/internal/provider"
 )
 
 // CodeSettings governs code mode (docs/code-mode.md): the Code tool's

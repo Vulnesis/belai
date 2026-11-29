@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/modes"
+	"github.com/vulnesis/belai/internal/modes"
 )
 
 func TestDecideForcedModeEngagesTheChosenMode(t *testing.T) {

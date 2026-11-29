@@ -1,8 +1,8 @@
 package agent
 
 import (
-	"github.com/vulnetix/belai/internal/modes"
-	"github.com/vulnetix/belai/internal/vulnid"
+	"github.com/vulnesis/belai/internal/modes"
+	"github.com/vulnesis/belai/internal/vulnid"
 )
 
 // Remediation turns. A request to fix an advisory in this repository (the

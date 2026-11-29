@@ -7,8 +7,8 @@ import (
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
 
-	"github.com/vulnetix/belai/internal/trustgate"
-	"github.com/vulnetix/belai/internal/tui/components"
+	"github.com/vulnesis/belai/internal/trustgate"
+	"github.com/vulnesis/belai/internal/tui/components"
 )
 
 // trustGateModel is the standalone first-run confirmation program. It runs

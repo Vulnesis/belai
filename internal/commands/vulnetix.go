@@ -12,9 +12,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/scanartifacts"
-	"github.com/vulnetix/belai/internal/vulnetixcli"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/scanartifacts"
+	"github.com/vulnesis/belai/internal/vulnetixcli"
 )
 
 // Scanner is one fixed review activity. Name is the Vulnetix subcommand, Args
@@ -118,7 +118,7 @@ type Vulnetix struct {
 	Subcommands []string
 	// Timeout overrides the CLI's default timeout for scans.
 	Timeout time.Duration
-	// AutoFix opts into `vulnetix fix --yes`; the default is --dry-run, whose
+	// AutoFix opts into `vulnesis fix --yes`; the default is --dry-run, whose
 	// plan is attached to the triage turn instead of mutating the tree.
 	AutoFix bool
 	// Observer, when non-nil, receives per-subcommand activity registration.
@@ -233,7 +233,7 @@ func (r Vulnetix) Run(ctx context.Context) (Report, error) {
 }
 
 // fanOut runs each scanner concurrently except for same-lane scanners, which
-// run in table order, and appends the post-scan `vulnetix fix` activity after
+// run in table order, and appends the post-scan `vulnesis fix` activity after
 // `sca` completes. Results are preallocated and indexed by position, so no
 // goroutine ever appends to a shared slice.
 func (r Vulnetix) fanOut(ctx context.Context, cli vulnetixcli.CLI, scanners []Scanner) []SubcommandResult {
@@ -259,7 +259,7 @@ func (r Vulnetix) fanOut(ctx context.Context, cli vulnetixcli.CLI, scanners []Sc
 			subCtx, cancel := context.WithCancel(ctx)
 			defer cancel()
 			argv := append([]string{cli.Path}, vulnetixcli.HardenedArgs(sc.Args...)...)
-			sink, finish := r.Observer.Start("vulnetix "+sc.Name, argv, r.Workdir, cancel)
+			sink, finish := r.Observer.Start(vulnetixcli.Binary+" "+sc.Name, argv, r.Workdir, cancel)
 			tee := func(line string) {
 				snaps.line(line)
 				sink(line)
@@ -296,7 +296,7 @@ func (r Vulnetix) fanOut(ctx context.Context, cli vulnetixcli.CLI, scanners []Sc
 		}(i, sc)
 	}
 
-	// Post-scan dependency remediation: run `vulnetix fix` after `sca`. It is
+	// Post-scan dependency remediation: run `vulnesis fix` after `sca`. It is
 	// dry-run by default so a review never mutates the tree without an opt-in.
 	scaIdx := -1
 	for i, sc := range scanners {
@@ -321,7 +321,7 @@ func (r Vulnetix) fanOut(ctx context.Context, cli vulnetixcli.CLI, scanners []Sc
 			subCtx, cancel := context.WithCancel(ctx)
 			defer cancel()
 			argv := append([]string{cli.Path}, vulnetixcli.HardenedArgs(args...)...)
-			sink, finish := r.Observer.Start("vulnetix fix", argv, r.Workdir, cancel)
+			sink, finish := r.Observer.Start("vulnesis fix", argv, r.Workdir, cancel)
 			res, err = cli.ExecStreamIn(subCtx, r.Workdir, sink, args...)
 			finish(res.ExitCode, res.TimedOut, err)
 		}
@@ -468,7 +468,7 @@ func (r Vulnetix) buildSummary(ctx context.Context, results []SubcommandResult) 
 		if ok {
 			art, findings = scannerFindings(summary, sc)
 		}
-		line := fmt.Sprintf("vulnetix %s: %s", res.Name, status)
+		line := fmt.Sprintf("%s %s: %s", vulnetixcli.Binary, res.Name, status)
 		if res.Err != nil {
 			line += fmt.Sprintf(" (%v)", res.Err)
 		}

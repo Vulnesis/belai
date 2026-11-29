@@ -4,9 +4,9 @@ import (
 	"os"
 	"time"
 
-	"github.com/vulnetix/belai/internal/forge"
-	"github.com/vulnetix/belai/internal/proc"
-	"github.com/vulnetix/belai/internal/vaultenv"
+	"github.com/vulnesis/belai/internal/forge"
+	"github.com/vulnesis/belai/internal/proc"
+	"github.com/vulnesis/belai/internal/vaultenv"
 )
 
 // VaultCommandEnv is the environment for a command the model runs with the

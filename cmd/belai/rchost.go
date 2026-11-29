@@ -8,11 +8,11 @@ import (
 
 	"google.golang.org/grpc"
 
-	"github.com/vulnetix/belai/internal/factorylink"
-	"github.com/vulnetix/belai/internal/factorylink/nodev1"
-	"github.com/vulnetix/belai/internal/hostmgmt"
-	"github.com/vulnetix/belai/internal/rc"
-	"github.com/vulnetix/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/factorylink"
+	"github.com/vulnesis/belai/internal/factorylink/nodev1"
+	"github.com/vulnesis/belai/internal/hostmgmt"
+	"github.com/vulnesis/belai/internal/rc"
+	"github.com/vulnesis/belai/internal/sanitize"
 )
 
 // Keleustes host management for `belai rc` (internal/hostmgmt). The gate,

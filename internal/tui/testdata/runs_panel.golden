@@ -1,6 +1,6 @@
 [ activity ]  helpers  processes  kanban  crew  git  intel            f9 close
 ▸ !go test ./...  done
   vulnetix bom  done
-  vulnetix scan  done
+  vulnesis scan  done
 ↑↓ select  ·  ⏎ send output  ·  v view  ·  x kill  ·  t triage  ·  esc unfocus
 ──────────────────────────────────────────────────────────────────────────────

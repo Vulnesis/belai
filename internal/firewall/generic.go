@@ -3,7 +3,7 @@ package firewall
 import (
 	"strings"
 
-	"github.com/vulnetix/belai/internal/config"
+	"github.com/vulnesis/belai/internal/config"
 )
 
 // requestIDHeaders are the request-id headers gateways commonly set.

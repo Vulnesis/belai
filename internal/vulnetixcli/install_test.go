@@ -13,7 +13,7 @@ func TestDetectInstallDirect(t *testing.T) {
 	if err := os.MkdirAll(binDir, 0o755); err != nil {
 		t.Fatal(err)
 	}
-	bin := filepath.Join(binDir, "vulnetix")
+	bin := filepath.Join(binDir, "vulnesis")
 	if err := os.WriteFile(bin, []byte("x"), 0o755); err != nil {
 		t.Fatal(err)
 	}
@@ -28,11 +28,11 @@ func TestDetectInstallDirect(t *testing.T) {
 
 func TestDetectInstallBrewSymlinkChain(t *testing.T) {
 	root := t.TempDir()
-	cellar := filepath.Join(root, "Cellar", "vulnetix", "3.107.2", "bin")
+	cellar := filepath.Join(root, "Cellar", "vulnesis", "3.107.2", "bin")
 	if err := os.MkdirAll(cellar, 0o755); err != nil {
 		t.Fatal(err)
 	}
-	real := filepath.Join(cellar, "vulnetix")
+	real := filepath.Join(cellar, "vulnesis")
 	if err := os.WriteFile(real, []byte("x"), 0o755); err != nil {
 		t.Fatal(err)
 	}
@@ -40,7 +40,7 @@ func TestDetectInstallBrewSymlinkChain(t *testing.T) {
 	if err := os.MkdirAll(prefix, 0o755); err != nil {
 		t.Fatal(err)
 	}
-	link := filepath.Join(prefix, "vulnetix")
+	link := filepath.Join(prefix, "vulnesis")
 	if err := os.Symlink(real, link); err != nil {
 		t.Fatal(err)
 	}

@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/sandbox"
+	"github.com/vulnesis/belai/internal/sandbox"
 )
 
 // TestBinaryAnswersTheLandlockProbe pins that a test binary linking the

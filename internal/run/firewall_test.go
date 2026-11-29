@@ -7,8 +7,8 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/firewall"
-	"github.com/vulnetix/belai/internal/nonce"
+	"github.com/vulnesis/belai/internal/firewall"
+	"github.com/vulnesis/belai/internal/nonce"
 )
 
 // The nonce-mode header goes out only on a Vulnetix route whose gateway

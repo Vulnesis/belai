@@ -14,7 +14,7 @@ import (
 	"time"
 
 	"github.com/charmbracelet/x/ansi"
-	"github.com/vulnetix/belai/internal/proc"
+	"github.com/vulnesis/belai/internal/proc"
 )
 
 // Default subprocess limits.
@@ -55,11 +55,15 @@ func (c CLI) timeoutOrDefault() time.Duration {
 	return DefaultTimeout
 }
 
-// Detect looks for the vulnetix binary on PATH.
+// Binary is the CLI's executable name. The CLI was renamed from vulnetix to
+// vulnesis at its v0.0.1, and the old name is not looked for.
+const Binary = "vulnesis"
+
+// Detect looks for the CLI binary on PATH.
 func Detect() (*CLI, error) {
-	p, err := exec.LookPath("vulnetix")
+	p, err := exec.LookPath(Binary)
 	if err != nil {
-		return nil, fmt.Errorf("vulnetix not found on PATH: %w", err)
+		return nil, fmt.Errorf("%s not found on PATH: %w", Binary, err)
 	}
 	return &CLI{Path: p}, nil
 }
@@ -194,7 +198,7 @@ func (c CLI) ExecStreamIn(ctx context.Context, dir string, sink func(string), ar
 	}
 	if err != nil {
 		res.ExitCode = exitCode(err)
-		return res, fmt.Errorf("vulnetix %s: %w", strings.Join(args, " "), err)
+		return res, fmt.Errorf("%s %s: %w", Binary, strings.Join(args, " "), err)
 	}
 	return res, nil
 }

@@ -10,8 +10,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/deciderserver"
-	"github.com/vulnetix/belai/internal/decisions"
+	"github.com/vulnesis/belai/internal/deciderserver"
+	"github.com/vulnesis/belai/internal/decisions"
 )
 
 // A Strands Decider server already answering on loopback passes the ladder

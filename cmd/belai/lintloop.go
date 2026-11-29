@@ -1,7 +1,7 @@
 package main
 
 import (
-	"github.com/vulnetix/belai/internal/config"
+	"github.com/vulnesis/belai/internal/config"
 )
 
 // applyLintLoopFlag turns the per-edit lint loop on (docs/lint.md) when

@@ -7,7 +7,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/todos"
+	"github.com/vulnesis/belai/internal/todos"
 )
 
 // UpdatePlan is the trained checklist-progress tool (the update_plan name). It

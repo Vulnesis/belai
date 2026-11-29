@@ -27,7 +27,7 @@ The turn goes ahead at once. When it ends, the thread shows:
       never let the agent run Bash
   ◆ pii_redact  redact                              [ apply ]
       mask any customer emails
-  runs vulnetix ai-firewall policy guardrail belai-deny-bash --rule-type tool_deny …
+  runs vulnesis ai-firewall policy guardrail belai-deny-bash --rule-type tool_deny …
   [ apply all ]  [ dismiss ]  nothing changes until you apply
 ```
 
@@ -61,7 +61,7 @@ organisation, whichever harness sent it.
    allow cut-off it is no. If no decision backend is set, the endpoint does not
    answer, or the score falls between the cut-offs, the fast-tier model answers
    one word instead (`PERMISSIONS` or `NONE`).
-3. **Read the live rules.** `vulnetix ai-firewall get -o json` lists the org's
+3. **Read the live rules.** `vulnesis ai-firewall get -o json` lists the org's
    guardrails. If it fails, the pass stops and nothing is offered.
 4. **Write: `fwperm_write`.** The main model writes the rules as calls to one
    tool, `vulnetix_ai_firewall_guardrail`. It is given the live rules so that
@@ -110,7 +110,7 @@ the intent in your words, and under all the rules is the first Vulnetix CLI
 command it runs.
 
 - **`[ apply ]`** on a rule, or **`[ apply all ]`**, runs
-  `vulnetix ai-firewall policy guardrail <name> --rule-type … --action …
+  `vulnesis ai-firewall policy guardrail <name> --rule-type … --action …
   --pattern=… --priority … --enable|--disable -o json` once per rule. Nothing
   passes through a shell. Each rule then shows `✓` applied or `✗` with the
   reason (for example, guardrails need the Teams plan).

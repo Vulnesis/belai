@@ -6,7 +6,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/vulnetix/belai/internal/brand"
+	"github.com/vulnesis/belai/internal/brand"
 )
 
 // Snapshot is a link the Vulnetix CLI printed to a scan's results on the

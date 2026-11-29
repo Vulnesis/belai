@@ -7,8 +7,8 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/locate"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/locate"
 )
 
 // locateReportMsg carries the result of /locate --dry-run.

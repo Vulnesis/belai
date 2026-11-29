@@ -8,8 +8,8 @@ import (
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/x/ansi"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/modeltest"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/modeltest"
 )
 
 // lineCount is the number of terminal rows a rendered view occupies.

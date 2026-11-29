@@ -5,7 +5,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/vaultenv"
+	"github.com/vulnesis/belai/internal/vaultenv"
 )
 
 // RemoteAuth returns the environment and git arguments that let git and the

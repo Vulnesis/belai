@@ -9,9 +9,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/factorylink/nodev1"
-	"github.com/vulnetix/belai/internal/version"
-	"github.com/vulnetix/belai/internal/vulnetixcli"
+	"github.com/vulnesis/belai/internal/factorylink/nodev1"
+	"github.com/vulnesis/belai/internal/version"
+	"github.com/vulnesis/belai/internal/vulnetixcli"
 )
 
 // belai_upgrade and rc_restart (docs/gaps/host-management.md §5.5).
@@ -34,7 +34,7 @@ func planBelaiUpgrade(_ context.Context, c *call) (*Plan, string) {
 		if ver == "" {
 			return nil, "a go install names the version to pin"
 		}
-		pl.Steps = []Step{{Argv: []string{"go", "install", "github.com/vulnetix/belai/cmd/belai@" + ver}}}
+		pl.Steps = []Step{{Argv: []string{"go", "install", "github.com/vulnesis/belai/cmd/belai@" + ver}}}
 	default:
 		if ver == "" {
 			return nil, "a direct upgrade names the release version to pin"

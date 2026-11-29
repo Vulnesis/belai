@@ -10,8 +10,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/vulnetix/belai/internal/brand"
-	"github.com/vulnetix/belai/internal/httpclient"
+	"github.com/vulnesis/belai/internal/brand"
+	"github.com/vulnesis/belai/internal/httpclient"
 )
 
 // Capabilities is everything Belai knows about the local Vulnetix CLI.
@@ -113,7 +113,7 @@ func Probe(ctx context.Context, c CLI, opts ProbeOptions) Capabilities {
 	wg.Add(3)
 	go func() {
 		defer wg.Done()
-		res, err := execObserved(ctx, c, opts.Observer, "vulnetix version", "", "--disable-memory", "version")
+		res, err := execObserved(ctx, c, opts.Observer, "vulnesis version", "", "--disable-memory", "version")
 		if err == nil {
 			versionErr = nil
 		} else {
@@ -123,7 +123,7 @@ func Probe(ctx context.Context, c CLI, opts ProbeOptions) Capabilities {
 	}()
 	go func() {
 		defer wg.Done()
-		res, err := execObserved(ctx, c, opts.Observer, "vulnetix env", "", "--disable-memory", "env")
+		res, err := execObserved(ctx, c, opts.Observer, "vulnesis env", "", "--disable-memory", "env")
 		if err == nil {
 			envText = res.Stdout
 		} else {
@@ -132,7 +132,7 @@ func Probe(ctx context.Context, c CLI, opts ProbeOptions) Capabilities {
 	}()
 	go func() {
 		defer wg.Done()
-		res, err := execObserved(ctx, c, opts.Observer, "vulnetix auth status", "", "--disable-memory", "auth", "status")
+		res, err := execObserved(ctx, c, opts.Observer, "vulnesis auth status", "", "--disable-memory", "auth", "status")
 		if err == nil {
 			authText = res.Stdout
 		} else {
@@ -264,7 +264,7 @@ func execObserved(ctx context.Context, c CLI, obs RunObserver, name, dir string,
 	return res, err
 }
 
-// checkCredentialValidity runs `vulnetix auth verify` and returns whether the
+// checkCredentialValidity runs `vulnesis auth verify` and returns whether the
 // existing credentials are valid.
 func checkCredentialValidity(ctx context.Context, c CLI, errOut *string) bool {
 	res, err := c.ExecIn(ctx, "", "--disable-memory", "auth", "verify")

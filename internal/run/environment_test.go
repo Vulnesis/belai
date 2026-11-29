@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/prompt"
+	"github.com/vulnesis/belai/internal/prompt"
 )
 
 // Only the Pix Sandbox build sets environmentFacts. In every other build it is

@@ -17,12 +17,12 @@ import (
 
 	"github.com/charmbracelet/x/ansi"
 
-	"github.com/vulnetix/belai/internal/brand"
-	"github.com/vulnetix/belai/internal/desktop"
+	"github.com/vulnesis/belai/internal/brand"
+	"github.com/vulnesis/belai/internal/desktop"
 )
 
 // The RFC 8628 device authorization grant the Vulnetix CLI uses for
-// `vulnetix auth login`, served by www.vulnetix.com (cli/cmd/auth.go). Belai
+// `vulnesis auth login`, served by www.vulnetix.com (cli/cmd/auth.go). Belai
 // runs the grant itself so the TUI can show the code, then hands the result
 // to the CLI, which stays the only writer of its credential store.
 const (
@@ -230,11 +230,11 @@ func (d DeviceLogin) Redeem(ctx context.Context, deviceCode string) (orgID, apiK
 // refuses a key the login service has only just issued. The Vulnetix API reads
 // organisations from a replica and keeps a missing secret for 60 seconds, so a
 // key checked the moment the browser approves it can be refused for about a
-// minute; `vulnetix auth login` run by hand is slower and rarely sees it. The
+// minute; `vulnesis auth login` run by hand is slower and rarely sees it. The
 // waits add up to 95 seconds, past that window. A var so tests can shrink it.
 var saveLoginWaits = []time.Duration{5 * time.Second, 10 * time.Second, 20 * time.Second, 30 * time.Second, 30 * time.Second}
 
-// saveLoginTimeout caps one `vulnetix auth login` run. The CLI's own check
+// saveLoginTimeout caps one `vulnesis auth login` run. The CLI's own check
 // retries a 503 and allows 30 seconds a request, more than DefaultTimeout.
 const saveLoginTimeout = 60 * time.Second
 
@@ -243,7 +243,7 @@ const saveLoginTimeout = 60 * time.Second
 // what the CLI reported.
 var ErrLoginNotAccepted = errors.New("the browser approved the login, but the Vulnetix API has not accepted the new key yet")
 
-// SaveLogin hands an org id and API key to `vulnetix auth login
+// SaveLogin hands an org id and API key to `vulnesis auth login
 // --noninteractive --store home`, so the CLI writes its own credential file.
 // The key travels in the child's environment only, never its argv, where
 // other local users could read it from the process list.
@@ -276,7 +276,7 @@ func (c CLI) SaveLogin(ctx context.Context, orgID, apiKey string, onRetry ...fun
 		}
 		reason = loginFailureText(res)
 		if !loginRetryable(res) {
-			return fmt.Errorf("vulnetix auth login: %s", reason)
+			return fmt.Errorf("vulnesis auth login: %s", reason)
 		}
 		if attempt >= len(saveLoginWaits) {
 			break
@@ -294,10 +294,10 @@ func (c CLI) SaveLogin(ctx context.Context, orgID, apiKey string, onRetry ...fun
 		case <-t.C:
 		}
 	}
-	return fmt.Errorf("%w (vulnetix auth login: %s) · choose log in again in a minute, or run vulnetix auth login in a terminal and then /welcome", ErrLoginNotAccepted, reason)
+	return fmt.Errorf("%w (vulnesis auth login: %s) · choose log in again in a minute, or run vulnesis auth login in a terminal and then /welcome", ErrLoginNotAccepted, reason)
 }
 
-// loginFailureText is the end of what a failed `vulnetix auth login` printed,
+// loginFailureText is the end of what a failed `vulnesis auth login` printed,
 // on one line and at most 300 bytes.
 func loginFailureText(res Result) string {
 	msg := strings.TrimSpace(ansi.Strip(res.Stderr + "\n" + res.Stdout))

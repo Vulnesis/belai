@@ -5,9 +5,9 @@ import (
 	"encoding/hex"
 	"os"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/otel"
-	"github.com/vulnetix/belai/internal/run"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/otel"
+	"github.com/vulnesis/belai/internal/run"
 )
 
 // startTelemetry starts OTLP export when the user's settings or the OTEL_*

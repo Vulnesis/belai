@@ -7,8 +7,8 @@ import (
 
 	"github.com/charmbracelet/x/vt"
 
-	"github.com/vulnetix/belai/internal/sanitize"
-	"github.com/vulnetix/belai/internal/vaultenv"
+	"github.com/vulnesis/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/vaultenv"
 )
 
 // grid is the harness's screen as a terminal would show it: the PTY output

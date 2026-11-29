@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/audit"
+	"github.com/vulnesis/belai/internal/audit"
 )
 
 // WP-C: a host audit stream goes to Keleustes by sequence number, and the

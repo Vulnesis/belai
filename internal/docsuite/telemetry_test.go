@@ -12,9 +12,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/docparity"
-	"github.com/vulnetix/belai/internal/otel"
-	"github.com/vulnetix/belai/internal/run"
+	"github.com/vulnesis/belai/internal/docparity"
+	"github.com/vulnesis/belai/internal/otel"
+	"github.com/vulnesis/belai/internal/run"
 )
 
 // returnedStrings lists the string literals the function fn in file returns.

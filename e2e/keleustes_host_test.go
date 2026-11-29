@@ -17,7 +17,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/factorylink"
+	"github.com/vulnesis/belai/internal/factorylink"
 )
 
 // Keleustes host management with real binaries (keleustes
@@ -323,7 +323,7 @@ func TestKeleustesHostManagement(t *testing.T) {
 		}
 		if !e2eOrgCreds() {
 			_, run := k.provision(t, node, "product_auth", "product=cli")
-			if run.State != "needs_human" || run.HandoffReason != "needs_browser" || !strings.Contains(run.HandoffCommand, "vulnetix auth login") {
+			if run.State != "needs_human" || run.HandoffReason != "needs_browser" || !strings.Contains(run.HandoffCommand, "vulnesis auth login") {
 				t.Fatalf("product_auth without a key = %+v", run)
 			}
 			return
@@ -725,7 +725,7 @@ func releaseFixture(t *testing.T) release {
 		asset += ".exe"
 	}
 	bin := filepath.Join(dir, r.good, asset)
-	build := exec.Command("go", "build", "-o", bin, "-ldflags", "-X github.com/vulnetix/belai/internal/version.Version="+r.good, "./cmd/belai")
+	build := exec.Command("go", "build", "-o", bin, "-ldflags", "-X github.com/vulnesis/belai/internal/version.Version="+r.good, "./cmd/belai")
 	build.Dir = moduleRoot()
 	if out, err := build.CombinedOutput(); err != nil {
 		t.Fatalf("build the release fixture: %v\n%s", err, out)

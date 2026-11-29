@@ -11,9 +11,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/brand"
-	"github.com/vulnetix/belai/internal/netguard"
-	"github.com/vulnetix/belai/internal/wire"
+	"github.com/vulnesis/belai/internal/brand"
+	"github.com/vulnesis/belai/internal/netguard"
+	"github.com/vulnesis/belai/internal/wire"
 )
 
 // DefaultMaxAgents is the default concurrency ceiling for fan-out subagents
@@ -534,7 +534,7 @@ type VulnetixSettings struct {
 	// GatewayURL overrides the default Vulnetix AI Firewall host for self-hosted
 	// deployments. Empty means https://guardrails.vulnetix.com.
 	GatewayURL string `json:"gateway_url,omitempty"`
-	// AutoFix opts `/vulnetix review` into `vulnetix fix --yes` after the SCA
+	// AutoFix opts `/vulnetix review` into `vulnesis fix --yes` after the SCA
 	// scan. Default false: the review attaches a --dry-run plan instead of
 	// mutating the tree without confirmation.
 	AutoFix *bool `json:"autofix,omitempty"`
@@ -552,7 +552,7 @@ type HooksSettings struct {
 	// Enabled runs hooks. Default true; a repo-visible project layer may
 	// turn it off, never on.
 	Enabled *bool `json:"enabled,omitempty"`
-	// AllowedPrograms are the bare names of programs (for example "vulnetix") a
+	// AllowedPrograms are the bare names of programs (for example "vulnesis") a
 	// hook bundle's commands may run from PATH. A bundle's commands otherwise run
 	// only files the bundle carries. User layers only: a repository can never
 	// name one.
@@ -846,7 +846,7 @@ func (s VulnetixSettings) GatewayURLOrDefault() string {
 	return brand.URL(DefaultVulnetixGateway)
 }
 
-// AutoFixEnabled reports whether /vulnetix review may run `vulnetix fix --yes`
+// AutoFixEnabled reports whether /vulnetix review may run `vulnesis fix --yes`
 // unattended. Default false: the review attaches a --dry-run plan instead.
 func (s *VulnetixSettings) AutoFixEnabled() bool {
 	return s != nil && s.AutoFix != nil && *s.AutoFix
@@ -2263,7 +2263,7 @@ func (s Settings) Override(proj Settings) Settings {
 		f := false
 		out.VulnetixSweepEnabled = &f
 	}
-	// Likewise autofix, which lets a review run `vulnetix fix --yes` on the
+	// Likewise autofix, which lets a review run `vulnesis fix --yes` on the
 	// tree: a project file may turn it off, never on.
 	if proj.Vulnetix != nil && proj.Vulnetix.AutoFix != nil && !*proj.Vulnetix.AutoFix {
 		f := false

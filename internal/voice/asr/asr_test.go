@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/voice/asr/asrtest"
+	"github.com/vulnesis/belai/internal/voice/asr/asrtest"
 )
 
 func TestParseTinyModel(t *testing.T) {

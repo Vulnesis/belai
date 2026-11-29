@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/vulnetix/belai/internal/agent"
-	"github.com/vulnetix/belai/internal/kanban"
+	"github.com/vulnesis/belai/internal/agent"
+	"github.com/vulnesis/belai/internal/kanban"
 )
 
 // coordPoll is how often a working worker looks for the forge coordinator's

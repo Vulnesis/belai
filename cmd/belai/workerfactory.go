@@ -1,9 +1,9 @@
 package main
 
 import (
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/factorylink"
-	"github.com/vulnetix/belai/internal/fleet"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/factorylink"
+	"github.com/vulnesis/belai/internal/fleet"
 )
 
 // workerSync holds the Keleustes backends a fleet worker mirrors to.

@@ -20,9 +20,9 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/filelib"
-	"github.com/vulnetix/belai/internal/libitem"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/filelib"
+	"github.com/vulnesis/belai/internal/libitem"
 )
 
 // Entry is one named process in a library.

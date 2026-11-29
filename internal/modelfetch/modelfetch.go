@@ -14,14 +14,14 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/vulnetix/belai/internal/calltrace"
-	"github.com/vulnetix/belai/internal/firewall"
-	"github.com/vulnetix/belai/internal/httpclient"
-	"github.com/vulnetix/belai/internal/kiroauth"
-	"github.com/vulnetix/belai/internal/kiromodels"
-	"github.com/vulnetix/belai/internal/models"
-	"github.com/vulnetix/belai/internal/provider"
-	"github.com/vulnetix/belai/internal/wire"
+	"github.com/vulnesis/belai/internal/calltrace"
+	"github.com/vulnesis/belai/internal/firewall"
+	"github.com/vulnesis/belai/internal/httpclient"
+	"github.com/vulnesis/belai/internal/kiroauth"
+	"github.com/vulnesis/belai/internal/kiromodels"
+	"github.com/vulnesis/belai/internal/models"
+	"github.com/vulnesis/belai/internal/provider"
+	"github.com/vulnesis/belai/internal/wire"
 )
 
 // Target identifies a provider endpoint and its auth.

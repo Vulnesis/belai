@@ -11,7 +11,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/vulnetix/belai/internal/wire"
+	"github.com/vulnesis/belai/internal/wire"
 )
 
 // RoleKeepalive is the usage role of a cache keep-alive ping. A ping is a

@@ -9,10 +9,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/crewlog"
-	"github.com/vulnetix/belai/internal/notify"
-	"github.com/vulnetix/belai/internal/proc"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/crewlog"
+	"github.com/vulnesis/belai/internal/notify"
+	"github.com/vulnesis/belai/internal/proc"
 )
 
 const deadPID = 1 << 30

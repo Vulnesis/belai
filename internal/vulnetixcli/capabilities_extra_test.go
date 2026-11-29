@@ -12,12 +12,12 @@ import (
 	"time"
 )
 
-// writeScript creates an executable shell stub at $dir/vulnetix and returns the
+// writeScript creates an executable shell stub at $dir/vulnesis and returns the
 // CLI that points at it.
 func writeScript(t *testing.T, body string) CLI {
 	t.Helper()
 	dir := t.TempDir()
-	path := filepath.Join(dir, "vulnetix")
+	path := filepath.Join(dir, "vulnesis")
 	if err := os.WriteFile(path, []byte(body), 0o755); err != nil {
 		t.Fatal(err)
 	}
@@ -29,14 +29,14 @@ const probeStub = `#!/bin/sh
 while [ $# -gt 0 ]; do
 	case "$1" in
 		--no-banner|--no-progress|--no-analytics|--disable-memory) shift ;;
-		--version) echo "vulnetix version 3.1.0"; exit 0 ;;
+		--version) echo "vulnesis version 3.1.0"; exit 0 ;;
 		-*) shift ;;
 		*) break ;;
 	esac
 done
 sub="$1"; shift
 case "$sub" in
-	version) echo "vulnetix version 3.1.0" ;;
+	version) echo "vulnesis version 3.1.0" ;;
 	env) echo "API"; echo "API URL: https://api.example.com/v1"; echo "VERSION"; echo "3.1.0" ;;
 	auth)
 		case "$1" in
@@ -180,13 +180,13 @@ func TestExecObservedWithAndWithoutObserver(t *testing.T) {
 	ctx := context.Background()
 
 	// Without observer: plain ExecIn.
-	if _, err := execObserved(ctx, c, nil, "vulnetix version", "", "--disable-memory", "version"); err != nil {
+	if _, err := execObserved(ctx, c, nil, "vulnesis version", "", "--disable-memory", "version"); err != nil {
 		t.Fatalf("execObserved(nil observer): %v", err)
 	}
 
 	// With observer: streaming path is exercised and done() is called.
 	obs := &fakeObserver{}
-	res, err := execObserved(ctx, c, obs, "vulnetix version", "", "--disable-memory", "version")
+	res, err := execObserved(ctx, c, obs, "vulnesis version", "", "--disable-memory", "version")
 	if err != nil {
 		t.Fatalf("execObserved(observer): %v", err)
 	}

@@ -10,13 +10,13 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/kiroauth"
-	"github.com/vulnetix/belai/internal/kiromodels"
-	"github.com/vulnetix/belai/internal/nonce"
-	"github.com/vulnetix/belai/internal/provider"
-	"github.com/vulnetix/belai/internal/rolemanager"
-	"github.com/vulnetix/belai/internal/transcript"
-	"github.com/vulnetix/belai/internal/wire"
+	"github.com/vulnesis/belai/internal/kiroauth"
+	"github.com/vulnesis/belai/internal/kiromodels"
+	"github.com/vulnesis/belai/internal/nonce"
+	"github.com/vulnesis/belai/internal/provider"
+	"github.com/vulnesis/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/transcript"
+	"github.com/vulnesis/belai/internal/wire"
 )
 
 func TestBuildKiroRequestFoldsRoles(t *testing.T) {

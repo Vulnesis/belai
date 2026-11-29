@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/repos"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/repos"
 )
 
 func TestDecideAdopt(t *testing.T) {

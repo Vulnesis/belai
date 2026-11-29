@@ -3,14 +3,14 @@ package modelfetch
 import (
 	"context"
 	"encoding/json"
-	"github.com/vulnetix/belai/internal/firewall"
+	"github.com/vulnesis/belai/internal/firewall"
 	"net/http"
 	"net/http/httptest"
 	"sync/atomic"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/provider"
-	"github.com/vulnetix/belai/internal/wire"
+	"github.com/vulnesis/belai/internal/provider"
+	"github.com/vulnesis/belai/internal/wire"
 )
 
 func TestListOpenAINoLiveFetch(t *testing.T) {

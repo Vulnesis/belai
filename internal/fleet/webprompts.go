@@ -4,7 +4,7 @@ import (
 	"context"
 	"sync"
 
-	"github.com/vulnetix/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/sessionsync"
 )
 
 // maxWebQueue bounds the messages held for a worker between turns. It matches

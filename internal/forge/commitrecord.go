@@ -9,7 +9,7 @@ import (
 	"sort"
 	"time"
 
-	"github.com/vulnetix/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/sanitize"
 )
 
 // CommitRecord is what the commit workflow keeps about one commit it made or

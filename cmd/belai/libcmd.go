@@ -12,8 +12,8 @@ import (
 	"path/filepath"
 	"text/tabwriter"
 
-	"github.com/vulnetix/belai/internal/libitem"
-	"github.com/vulnetix/belai/internal/libstore"
+	"github.com/vulnesis/belai/internal/libitem"
+	"github.com/vulnesis/belai/internal/libstore"
 )
 
 // `belai <kind> list|validate|import|export` for every kind of library item

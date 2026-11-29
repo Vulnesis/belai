@@ -5,8 +5,8 @@ import (
 	"os"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/gittest"
-	"github.com/vulnetix/belai/internal/vaultenv"
+	"github.com/vulnesis/belai/internal/gittest"
+	"github.com/vulnesis/belai/internal/vaultenv"
 )
 
 // TestMain points the whole package at a scratch home. A test's t.Setenv is

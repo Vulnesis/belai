@@ -5,7 +5,7 @@ import (
 	"math"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/config"
+	"github.com/vulnesis/belai/internal/config"
 )
 
 // jevThresholdRowPrefix marks the /settings slider rows of the Jev score

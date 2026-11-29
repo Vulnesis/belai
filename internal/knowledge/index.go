@@ -10,8 +10,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/vulnetix/belai/internal/knowledge/tags"
-	"github.com/vulnetix/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/knowledge/tags"
+	"github.com/vulnesis/belai/internal/sanitize"
 )
 
 // Gate decides whether one chunk of ingested text may be stored. In the

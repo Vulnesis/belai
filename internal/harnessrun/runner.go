@@ -9,8 +9,8 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/vulnetix/belai/internal/harness"
-	"github.com/vulnetix/belai/internal/vaultenv"
+	"github.com/vulnesis/belai/internal/harness"
+	"github.com/vulnesis/belai/internal/vaultenv"
 )
 
 // Timings. Tests shrink them.

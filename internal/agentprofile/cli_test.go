@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/clijobs"
+	"github.com/vulnesis/belai/internal/clijobs"
 )
 
 func cliSrc(kanban string) string {

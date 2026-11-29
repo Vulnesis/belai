@@ -10,9 +10,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/vulnetix/belai/internal/jsonrpc"
-	"github.com/vulnetix/belai/internal/proc"
-	"github.com/vulnetix/belai/internal/sandbox"
+	"github.com/vulnesis/belai/internal/jsonrpc"
+	"github.com/vulnesis/belai/internal/proc"
+	"github.com/vulnesis/belai/internal/sandbox"
 )
 
 // stdioTransport runs a server as a child process speaking newline-delimited

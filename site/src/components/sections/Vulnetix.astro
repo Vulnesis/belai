@@ -13,7 +13,7 @@ import Walkthrough from '../ui/Walkthrough.astro';
 const docBase = 'https://github.com/Vulnetix/belai/blob/main/docs/';
 
 const sealText =
-  'Vulnetix integration: /vulnetix review runs nine code scanners, eight at once in lanes of their own, and each posts a card in the thread as it finishes. A read-only background agent per scanner checks every finding against the repository. The session then reads every report together, asks you when a finding has more than one fix, plans dependency fixes as a dry run, patches code under the permission prompts and writes a code-review report. Report blocks are size-limited, sanitised and classified. The AI Firewall routes model traffic through a filtering gateway, and its verdicts are shown to you only. The scanners, the firewall and the MCP server are free for everyone. Dependency checks while the agent edits: a manifest a turn changes is matched against the table ported from the Vulnetix CLI, checked once per turn against the net change, judged by the fast tier, scanned with vulnetix sca, and any finding goes to a read-only background agent for that ecosystem, so no install script runs. A repository cannot turn the check off. The AI Firewall has seven adapters: Vulnetix, Fastly AI Runtime Control, Kong AI Gateway and the AI Security Gateway (the last three in beta), a custom proxy, and read-only OpenRouter and Cloudflare AI Gateway entries, in transparent, authorization or header mode, routed per provider, with nonces fetched from the firewall first.';
+  'Vulnetix integration: /vulnetix review runs nine code scanners, eight at once in lanes of their own, and each posts a card in the thread as it finishes. A read-only background agent per scanner checks every finding against the repository. The session then reads every report together, asks you when a finding has more than one fix, plans dependency fixes as a dry run, patches code under the permission prompts and writes a code-review report. Report blocks are size-limited, sanitised and classified. The AI Firewall routes model traffic through a filtering gateway, and its verdicts are shown to you only. The scanners, the firewall and the MCP server are free for everyone. Dependency checks while the agent edits: a manifest a turn changes is matched against the table ported from the Vulnetix CLI, checked once per turn against the net change, judged by the fast tier, scanned with vulnesis sca, and any finding goes to a read-only background agent for that ecosystem, so no install script runs. A repository cannot turn the check off. The AI Firewall has seven adapters: Vulnetix, Fastly AI Runtime Control, Kong AI Gateway and the AI Security Gateway (the last three in beta), a custom proxy, and read-only OpenRouter and Cloudflare AI Gateway entries, in transparent, authorization or header mode, routed per provider, with nonces fetched from the firewall first.';
 
 type Stage = {
   n: string;
@@ -64,7 +64,7 @@ const stages: Stage[] = [
       'Writes to': 'Your code, under the permission prompts',
       'What the model gets': 'Every triage report at once, since findings from different scanners often have the same cause',
       'When it would ask': 'Before any change, when a finding has more than one reasonable fix',
-      Dependencies: 'A vulnetix fix plan, which is a dry run unless you turned on autofix',
+      Dependencies: 'A vulnesis fix plan, which is a dry run unless you turned on autofix',
       'Hands back': 'code-review-report.md, listing what was fixed, what needs your decision and what could not be resolved',
     },
   },
@@ -105,7 +105,7 @@ const steps = [
   ['steered', 'what you type in the prompt box is added to the remediation turn', 'you'],
   ['review → agent', 'the session reads every report together', 'harness'],
   ['asked you', 'one finding has two reasonable fixes, so Belai asks which to use', 'AskUserQuestion'],
-  ['fix plan', 'dependency findings become a plan, a dry run unless autofix is on', 'vulnetix fix'],
+  ['fix plan', 'dependency findings become a plan, a dry run unless autofix is on', 'vulnesis fix'],
   ['report written', '.vulnetix/belai/code-review-report.md', 'harness'],
 ];
 
@@ -126,7 +126,7 @@ const deps: [string, string][] = [
   ['Matched by a table', 'Every file a session tool changes is matched against the manifest table ported from the Vulnetix CLI. The path and the change decide it, and no model is asked whether a file is a manifest.'],
   ['Checked once per turn', 'Edits are held until the turn ends, so a manifest edited several times is checked once, against the net change. A change undone within the turn, and a deleted manifest, are not checked.'],
   ['The fast tier decides', 'A fast model sees a bounded, sanitized digest of the removed and added lines and answers whether dependencies changed. When it cannot answer, Belai checks anyway.'],
-  ['The scanner runs', '`vulnetix sca` runs in the manifest\'s directory with the malware, end-of-life, public exploit and severity flags set, so its exit status says whether anything was found. A Pro or Enterprise plan adds target versions from `vulnetix fix --dry-run`.'],
+  ['The scanner runs', '`vulnesis sca` runs in the manifest\'s directory with the malware, end-of-life, public exploit and severity flags set, so its exit status says whether anything was found. A Pro or Enterprise plan adds target versions from `vulnesis fix --dry-run`.'],
   ['Read-only agents triage', 'A finding goes, sanitized and classified, to a background agent for that ecosystem. It has `Read`, `Grep` and `Glob` only, so the install scripts of a malicious package never run on its account.'],
   ['Your settings decide', '`vulnetix.dep_watch` is on by default. A repository\'s own settings may turn it on and cannot turn it off, so a cloned project cannot hide the dependencies it asks you to add.'],
 ];
@@ -161,7 +161,7 @@ const firewallRules: [string, string][] = [
   ['Routed per provider', 'A firewall can be limited to some providers, and its URL can carry `{provider}`. Copilot, the Cloudflare AI Gateway provider and the classifier\'s decision backends are never routed. Kiro goes only through the Vulnetix AI Firewall, which mints its token from the Kiro sign-in in your organisation\'s secrets vault, so Belai sends just its Vulnetix key.'],
   ['Nonces from the gateway', 'A session\'s sealed-block nonces come from the active firewall first. When they all do, requests carry `X-Vulnetix-Nonce-Mode: enforce` and the Vulnetix gateway strips any sealed block it cannot verify. A gateway that offers canonical mode also forwards verified blocks without their nonce, so every session sends the provider the same prompt prefix and it is served from cache.'],
   ['Verdicts as report cards', 'Each firewall\'s verdict is read from its response headers and refusal bodies, cleaned and capped, then shown to you as a card. A matched value is never shown, and the card never reaches a model.'],
-  ['Permissions from your prompt', 'A prompt such as "never run Bash" or "mask emails" is offered back as `vulnetix ai-firewall` guardrails, applied to your organisation when you click Apply. Prompt to policy, above, has the details.'],
+  ['Permissions from your prompt', 'A prompt such as "never run Bash" or "mask emails" is offered back as `vulnesis ai-firewall` guardrails, applied to your organisation when you click Apply. Prompt to policy, above, has the details.'],
 ];
 
 const products = [
@@ -170,8 +170,8 @@ const products = [
   { cmd: '/vulnetix mcp', name: 'MCP server', what: 'Vulnetix as MCP tools in your session', href: 'https://www.vulnes.is/features/mcp-server', accent: true },
 ];
 
-const codeish = /^(sca|esc|belai:vulnetix-review|vulnetix fix|code-review-report\.md)$/;
-const parts = (s: string) => s.split(/(\bsca\b|\besc\b|belai:vulnetix-review|vulnetix fix|code-review-report\.md)/);
+const codeish = /^(sca|esc|belai:vulnetix-review|vulnesis fix|code-review-report\.md)$/;
+const parts = (s: string) => s.split(/(\bsca\b|\besc\b|belai:vulnetix-review|vulnesis fix|code-review-report\.md)/);
 ---
 
 <SealedSection label="vulnetix" sealText={sealText} id="vulnetix">

@@ -7,9 +7,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/clijobs"
-	"github.com/vulnetix/belai/internal/cron"
-	"github.com/vulnetix/belai/internal/kanban"
+	"github.com/vulnesis/belai/internal/clijobs"
+	"github.com/vulnesis/belai/internal/cron"
+	"github.com/vulnesis/belai/internal/kanban"
 )
 
 // ModeWorker is a fleet worker: it claims kanban items one at a time and

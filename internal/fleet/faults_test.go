@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/firewall"
-	"github.com/vulnetix/belai/internal/run"
+	"github.com/vulnesis/belai/internal/firewall"
+	"github.com/vulnesis/belai/internal/run"
 )
 
 func TestEndReason(t *testing.T) {

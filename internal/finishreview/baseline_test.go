@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/workdiff"
+	"github.com/vulnesis/belai/internal/workdiff"
 )
 
 func TestBaselineRoundTripIsPrivate(t *testing.T) {

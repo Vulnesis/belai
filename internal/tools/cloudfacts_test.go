@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/factspec"
+	"github.com/vulnesis/belai/internal/factspec"
 )
 
 // echoScript prints its arguments and the environment variables facts set, so
@@ -152,7 +152,7 @@ func TestVulnetixFactsSetItsEnvironment(t *testing.T) {
 		}
 	}
 	dir := t.TempDir()
-	bin := filepath.Join(dir, "vulnetix")
+	bin := filepath.Join(dir, "vulnesis")
 	if err := os.WriteFile(bin, []byte(echoScript), 0o755); err != nil {
 		t.Fatal(err)
 	}

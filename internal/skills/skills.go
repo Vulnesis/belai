@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/vulnetix/belai/internal/posture"
+	"github.com/vulnesis/belai/internal/posture"
 )
 
 // ValidateWithPosture runs ValidateSkill and applies the skill_invalid posture.

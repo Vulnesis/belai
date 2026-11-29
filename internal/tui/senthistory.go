@@ -4,9 +4,9 @@ import (
 	"crypto/sha256"
 	"encoding/json"
 
-	"github.com/vulnetix/belai/internal/agent"
-	"github.com/vulnetix/belai/internal/modes"
-	"github.com/vulnetix/belai/internal/run"
+	"github.com/vulnesis/belai/internal/agent"
+	"github.com/vulnesis/belai/internal/modes"
+	"github.com/vulnesis/belai/internal/run"
 )
 
 // sentHistory is the conversation as the agent's provider last saw it, kept

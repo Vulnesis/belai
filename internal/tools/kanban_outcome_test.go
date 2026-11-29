@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/kanban"
+	"github.com/vulnesis/belai/internal/kanban"
 )
 
 func outcomeSetup(t *testing.T) (KanbanOutcome, *WorkerClaim, *kanban.Store, kanban.Item) {

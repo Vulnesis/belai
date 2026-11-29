@@ -5,8 +5,8 @@ package run
 import (
 	"testing"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/mlclassify"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/mlclassify"
 )
 
 // TestResolveSecurityClassifierBertOnlyDeferred pins the BERT-only scenario:

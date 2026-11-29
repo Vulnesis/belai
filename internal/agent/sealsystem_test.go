@@ -3,9 +3,9 @@ package agent
 import (
 	"testing"
 
-	"github.com/vulnetix/belai/internal/nonce"
-	"github.com/vulnetix/belai/internal/prompt"
-	"github.com/vulnetix/belai/internal/run"
+	"github.com/vulnesis/belai/internal/nonce"
+	"github.com/vulnesis/belai/internal/prompt"
+	"github.com/vulnesis/belai/internal/run"
 )
 
 func TestSealSystemReusesBytesUntilAnInputChanges(t *testing.T) {

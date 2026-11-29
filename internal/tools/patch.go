@@ -10,9 +10,9 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/patchfmt"
-	"github.com/vulnetix/belai/internal/permissions"
-	"github.com/vulnetix/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/patchfmt"
+	"github.com/vulnesis/belai/internal/permissions"
+	"github.com/vulnesis/belai/internal/sanitize"
 )
 
 // ApplyPatchName is the apply_patch tool's name.

@@ -4,10 +4,10 @@ import (
 	"context"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/agentprofile"
-	"github.com/vulnetix/belai/internal/kanban"
-	"github.com/vulnetix/belai/internal/run"
-	"github.com/vulnetix/belai/internal/testdetect"
+	"github.com/vulnesis/belai/internal/agentprofile"
+	"github.com/vulnesis/belai/internal/kanban"
+	"github.com/vulnesis/belai/internal/run"
+	"github.com/vulnesis/belai/internal/testdetect"
 )
 
 func TestWorkerTellsTheHandoffToolWhatSuitesAreDetected(t *testing.T) {

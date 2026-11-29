@@ -7,8 +7,8 @@ package trustgate
 import (
 	"path/filepath"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/projectregistry"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/projectregistry"
 )
 
 // Status describes the trust state of one working directory.

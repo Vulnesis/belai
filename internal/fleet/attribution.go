@@ -4,7 +4,7 @@ import (
 	"context"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/attribution"
+	"github.com/vulnesis/belai/internal/attribution"
 )
 
 // ensureAttribution adds the attribution trailers to the commits this branch holds that lack them,

@@ -9,9 +9,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/filediff"
-	"github.com/vulnetix/belai/internal/gittest"
-	"github.com/vulnetix/belai/internal/workdiff"
+	"github.com/vulnesis/belai/internal/filediff"
+	"github.com/vulnesis/belai/internal/gittest"
+	"github.com/vulnesis/belai/internal/workdiff"
 )
 
 func TestMain(m *testing.M) {

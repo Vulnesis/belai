@@ -7,8 +7,8 @@ import (
 	"sort"
 	"time"
 
-	"github.com/vulnetix/belai/internal/decisions"
-	"github.com/vulnetix/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/decisions"
+	"github.com/vulnesis/belai/internal/sanitize"
 )
 
 // MaxPickOptions is the most options one Pick may rank: the local model reads

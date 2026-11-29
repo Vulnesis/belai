@@ -4,8 +4,8 @@ import (
 	"context"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/knowledge/tags"
-	"github.com/vulnetix/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/knowledge/tags"
+	"github.com/vulnesis/belai/internal/sanitize"
 )
 
 // SetTagger installs the tagger that labels documents as they are ingested.

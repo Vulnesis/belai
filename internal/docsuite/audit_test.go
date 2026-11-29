@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/audit"
-	"github.com/vulnetix/belai/internal/docparity"
+	"github.com/vulnesis/belai/internal/audit"
+	"github.com/vulnesis/belai/internal/docparity"
 )
 
 // siteAuditKinds expands the website's event list. An entry such as
