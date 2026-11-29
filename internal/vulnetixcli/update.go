@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/config"
+	"github.com/vulnesis/belai/internal/config"
 )
 
 // releaseCacheTTL is how long a GitHub release probe remains valid.

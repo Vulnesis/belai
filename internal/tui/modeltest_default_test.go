@@ -3,7 +3,7 @@ package tui
 import (
 	"context"
 
-	"github.com/vulnetix/belai/internal/modeltest"
+	"github.com/vulnesis/belai/internal/modeltest"
 )
 
 // The package's existing tests drive /model edits and assert the settings

@@ -8,9 +8,9 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/models"
-	"github.com/vulnetix/belai/internal/run"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/models"
+	"github.com/vulnesis/belai/internal/run"
 )
 
 // modelKey builds a rune key message, matching the key handlers' m.String()

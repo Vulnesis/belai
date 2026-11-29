@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/proserules"
+	"github.com/vulnesis/belai/internal/proserules"
 )
 
 func TestSystemCarriers(t *testing.T) {

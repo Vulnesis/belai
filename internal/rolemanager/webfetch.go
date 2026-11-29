@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/sanitize"
 )
 
 // WebFetchMaxPageChars bounds the page text the role is shown. A page longer

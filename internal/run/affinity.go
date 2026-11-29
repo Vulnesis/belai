@@ -4,9 +4,9 @@ import (
 	"context"
 	"net/http"
 
-	"github.com/vulnetix/belai/internal/calltrace"
-	"github.com/vulnetix/belai/internal/provider"
-	"github.com/vulnetix/belai/internal/wire"
+	"github.com/vulnesis/belai/internal/calltrace"
+	"github.com/vulnesis/belai/internal/provider"
+	"github.com/vulnesis/belai/internal/wire"
 )
 
 // Workers AI serves prompt-prefix caching per replica, and a request is

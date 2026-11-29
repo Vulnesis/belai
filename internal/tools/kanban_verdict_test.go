@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/kanban"
-	"github.com/vulnetix/belai/internal/vex"
+	"github.com/vulnesis/belai/internal/kanban"
+	"github.com/vulnesis/belai/internal/vex"
 )
 
 func verdictSetup(t *testing.T, verdicts []string, vexOn bool) (KanbanVerdict, *WorkerClaim, *kanban.Store, kanban.Item) {

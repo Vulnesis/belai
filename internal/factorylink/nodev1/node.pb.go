@@ -10926,7 +10926,7 @@ const file_keleustes_node_v1_node_proto_rawDesc = "" +
 	"\x05Nodes\x12\x1f.keleustes.node.v1.NodesRequest\x1a\x1b.keleustes.node.v1.NodeList\x12P\n" +
 	"\aRequest\x12\".keleustes.node.v1.DispatchRequest\x1a!.keleustes.node.v1.DispatchTicket\x12M\n" +
 	"\x05Watch\x12\x1f.keleustes.node.v1.WatchRequest\x1a!.keleustes.node.v1.DispatchStatus0\x01\x12J\n" +
-	"\x06Prompt\x12\x1d.keleustes.node.v1.PeerPrompt\x1a!.keleustes.node.v1.DispatchTicketB>Z<github.com/vulnetix/belai/internal/factorylink/nodev1;nodev1b\x06proto3"
+	"\x06Prompt\x12\x1d.keleustes.node.v1.PeerPrompt\x1a!.keleustes.node.v1.DispatchTicketB>Z<github.com/vulnesis/belai/internal/factorylink/nodev1;nodev1b\x06proto3"
 
 var (
 	file_keleustes_node_v1_node_proto_rawDescOnce sync.Once

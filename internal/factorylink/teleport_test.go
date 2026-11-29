@@ -9,7 +9,7 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	"github.com/vulnetix/belai/internal/factorylink/nodev1"
+	"github.com/vulnesis/belai/internal/factorylink/nodev1"
 )
 
 const testTeleport = "0190f0a2-6b7e-7c1d-8a52-0d9e4f1b7a33"

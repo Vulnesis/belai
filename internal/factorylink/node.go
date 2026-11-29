@@ -9,7 +9,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/vulnetix/belai/internal/factorylink/nodev1"
+	"github.com/vulnesis/belai/internal/factorylink/nodev1"
 )
 
 // One process per host owns the node link. Every belai process (each TUI,

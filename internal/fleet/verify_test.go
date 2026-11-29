@@ -8,12 +8,12 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/agentprofile"
-	"github.com/vulnetix/belai/internal/kanban"
-	"github.com/vulnetix/belai/internal/quality"
-	"github.com/vulnetix/belai/internal/run"
-	"github.com/vulnetix/belai/internal/testdetect"
-	"github.com/vulnetix/belai/internal/testrun"
+	"github.com/vulnesis/belai/internal/agentprofile"
+	"github.com/vulnesis/belai/internal/kanban"
+	"github.com/vulnesis/belai/internal/quality"
+	"github.com/vulnesis/belai/internal/run"
+	"github.com/vulnesis/belai/internal/testdetect"
+	"github.com/vulnesis/belai/internal/testrun"
 )
 
 // gatedBuilder is a builder that works in a worktree and verifies gates.

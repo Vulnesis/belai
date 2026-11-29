@@ -10,11 +10,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/docparity"
-	"github.com/vulnetix/belai/internal/factorylink"
-	"github.com/vulnetix/belai/internal/factorylink/nodev1"
-	"github.com/vulnetix/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/docparity"
+	"github.com/vulnesis/belai/internal/factorylink"
+	"github.com/vulnesis/belai/internal/factorylink/nodev1"
+	"github.com/vulnesis/belai/internal/sessionsync"
 )
 
 // fakeFactory delivers its dispatches once the daemon serves it and keeps

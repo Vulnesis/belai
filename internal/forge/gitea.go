@@ -15,7 +15,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/vaultenv"
+	"github.com/vulnesis/belai/internal/vaultenv"
 )
 
 // gitea drives the Gitea API (/api/v1), which Forgejo serves too. There is no

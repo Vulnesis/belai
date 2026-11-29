@@ -10,13 +10,13 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/deciderserver"
-	"github.com/vulnetix/belai/internal/decisions"
-	"github.com/vulnetix/belai/internal/decisionserver"
-	"github.com/vulnetix/belai/internal/httpclient"
-	"github.com/vulnetix/belai/internal/provider"
-	"github.com/vulnetix/belai/internal/rolemanager/jev"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/deciderserver"
+	"github.com/vulnesis/belai/internal/decisions"
+	"github.com/vulnesis/belai/internal/decisionserver"
+	"github.com/vulnesis/belai/internal/httpclient"
+	"github.com/vulnesis/belai/internal/provider"
+	"github.com/vulnesis/belai/internal/rolemanager/jev"
 )
 
 // DecisionsConfig is a resolved decision backend other than OpenRouter's

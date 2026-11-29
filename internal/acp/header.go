@@ -4,9 +4,9 @@ import (
 	"runtime"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/brand"
-	"github.com/vulnetix/belai/internal/sanitize"
-	"github.com/vulnetix/belai/internal/version"
+	"github.com/vulnesis/belai/internal/brand"
+	"github.com/vulnesis/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/version"
 )
 
 // tagline is the brand line the TUI's compact header carries.

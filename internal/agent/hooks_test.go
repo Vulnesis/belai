@@ -9,11 +9,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/hooks"
-	"github.com/vulnetix/belai/internal/posture"
-	"github.com/vulnetix/belai/internal/rolemanager"
-	"github.com/vulnetix/belai/internal/tools"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/hooks"
+	"github.com/vulnesis/belai/internal/posture"
+	"github.com/vulnesis/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/tools"
 )
 
 func hookSet(t *testing.T, event, body string) *hooks.Set {

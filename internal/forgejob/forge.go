@@ -35,9 +35,9 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/vulnetix/belai/internal/proc"
-	"github.com/vulnetix/belai/internal/sanitize"
-	"github.com/vulnetix/belai/internal/vaultenv"
+	"github.com/vulnesis/belai/internal/proc"
+	"github.com/vulnesis/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/vaultenv"
 )
 
 // KindForge is the job kind.

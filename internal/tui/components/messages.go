@@ -9,9 +9,9 @@ import (
 
 	"github.com/charmbracelet/lipgloss"
 	"github.com/charmbracelet/x/ansi"
-	"github.com/vulnetix/belai/internal/filediff"
-	"github.com/vulnetix/belai/internal/rolemanager"
-	"github.com/vulnetix/belai/internal/transcript"
+	"github.com/vulnesis/belai/internal/filediff"
+	"github.com/vulnesis/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/transcript"
 )
 
 // AgentToolCall records a tool call that belongs to an assistant turn. The

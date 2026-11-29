@@ -7,7 +7,7 @@ import (
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/x/ansi"
 
-	"github.com/vulnetix/belai/internal/config"
+	"github.com/vulnesis/belai/internal/config"
 )
 
 func settingsGroupedApp(t *testing.T, w, h int) *App {

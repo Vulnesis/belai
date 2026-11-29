@@ -4,13 +4,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/agent"
-	"github.com/vulnetix/belai/internal/budget"
-	"github.com/vulnetix/belai/internal/rolemanager"
-	"github.com/vulnetix/belai/internal/session"
-	"github.com/vulnetix/belai/internal/sessionmeasure"
-	"github.com/vulnetix/belai/internal/testrun"
-	"github.com/vulnetix/belai/internal/transcript"
+	"github.com/vulnesis/belai/internal/agent"
+	"github.com/vulnesis/belai/internal/budget"
+	"github.com/vulnesis/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/session"
+	"github.com/vulnesis/belai/internal/sessionmeasure"
+	"github.com/vulnesis/belai/internal/testrun"
+	"github.com/vulnesis/belai/internal/transcript"
 )
 
 func lastOf(t *testing.T, entries []session.Entry, typ string) session.Entry {

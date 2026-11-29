@@ -9,10 +9,10 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/imageguard"
-	"github.com/vulnetix/belai/internal/projectregistry"
-	"github.com/vulnetix/belai/internal/run"
-	"github.com/vulnetix/belai/internal/transcript"
+	"github.com/vulnesis/belai/internal/imageguard"
+	"github.com/vulnesis/belai/internal/projectregistry"
+	"github.com/vulnesis/belai/internal/run"
+	"github.com/vulnesis/belai/internal/transcript"
 )
 
 // The host's mime database does not always map markdown (minimal images ship

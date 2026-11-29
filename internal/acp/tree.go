@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/run"
-	"github.com/vulnetix/belai/internal/sanitize"
-	"github.com/vulnetix/belai/internal/session"
+	"github.com/vulnesis/belai/internal/run"
+	"github.com/vulnesis/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/session"
 )
 
 // turnSnap is the model-facing history on either side of one finished turn.

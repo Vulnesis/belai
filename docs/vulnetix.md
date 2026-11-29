@@ -134,7 +134,7 @@ Belai runs with its default settings until the file is fixed.
 | --- | --- | --- |
 | `vulnetix.subcommands` | every scanner | The scanners a review runs, from `sca`, `containers`, `sast`, `secrets`, `iac`, `malscan`, `sbom`, `aibom`, `cbom` and `fix`. They run in the fixed table order whatever order you list them, so `sca` still precedes `containers` in the `sbom` lane. `fix` is always reported: it is the post-scan activity, not a scanner. A name outside this list is refused. |
 | `vulnetix.timeout` | none | A Go duration such as `10m` or `1h30m`, longer than zero and at most `24h`. Each scan gets that long. `0s`, a negative value, a value over a day and text that is not a duration are refused. |
-| `vulnetix.autofix` | `false` | When true, the review runs `vulnetix fix --yes` after the SCA scan. When false it attaches the `--dry-run` plan to the triage turn and changes nothing. |
+| `vulnetix.autofix` | `false` | When true, the review runs `vulnesis fix --yes` after the SCA scan. When false it attaches the `--dry-run` plan to the triage turn and changes nothing. |
 | `vulnetix.gateway_url` | `https://guardrails.vulnetix.com` | The AI Firewall host for a self-hosted deployment. Your own layers only. |
 | `vulnetix.firewall_enabled` | off | The legacy firewall switch, read as `firewall.enabled` when that key is unset. Writers use `firewall.enabled`. |
 | `vulnetix.dep_watch` | `true` | The [dependency hook](#dependency-hook). |
@@ -185,10 +185,10 @@ reopen it.
    `/help`). Where the Mac form of an F key is on (see [macOS keyboard
    hints](settings.md#macos-keyboard-hints)), `f3` reads `f3 (Fn+Mission
    Control)`.
-2. **Vulnetix CLI** — when `vulnetix` is not on `PATH`, Belai shows the exact
-   command it would run: `brew install vulnetix/tap/vulnetix` on macOS and
-   Linux, or `scoop bucket add vulnetix https://github.com/Vulnetix/scoop-bucket`
-   then `scoop install vulnetix` on Windows. The default choice is *Skip*;
+2. **Vulnetix CLI** — when `vulnesis` is not on `PATH`, Belai shows the exact
+   command it would run: `brew install vulnesis/tap/vulnesis` on macOS and
+   Linux, or `scoop bucket add vulnesis https://github.com/Vulnesis/scoop-bucket`
+   then `scoop install vulnesis` on Windows. The default choice is *Skip*;
    the fixed command runs only when you pick *Install*, with the scrubbed
    environment and its own process group. With neither package manager the
    manual install command is shown instead.
@@ -206,7 +206,7 @@ reopen it.
    - *Log in* runs the CLI's RFC 8628 device flow against
      `www.vulnetix.com` (`vulnetixcli.DeviceLogin`), shows the code and opens
      the verification page. The resulting org id and API key go to
-     `vulnetix auth login --noninteractive --store home` through that child's
+     `vulnesis auth login --noninteractive --store home` through that child's
      environment only (never its argv), so the CLI stays the only writer of
      `~/.vulnetix/credentials.json`.
      The CLI checks the key against the Vulnetix API before saving it, and
@@ -217,7 +217,7 @@ reopen it.
      same command again after 5, 10, 20, 30 and 30 seconds (each run capped at
      60 seconds). Any other CLI failure is shown at once. If the key is still
      refused, the error keeps the CLI's own reason and suggests logging in
-     again in a minute, or running `vulnetix auth login` in a terminal and
+     again in a minute, or running `vulnesis auth login` in a terminal and
      then `/welcome`.
 4. **AI Firewall and MCP** — once a credential loads, Belai sets
    `vulnetix.firewall_enabled: true` in the **global** settings, adds the
@@ -250,7 +250,7 @@ in the running session:
 `vulnetix:cli` stands for the Vulnetix CLI's own credential. It is resolved each
 time the server is dialled (`vulnetixcreds.AuthHeader`: `ApiKey <org>:<key>`
 for an API-key or SigV4 login, `Bearer <token>` for a token login), so a later
-`vulnetix auth login` takes effect on `/mcp restart vulnetix`. The secret is
+`vulnesis auth login` takes effect on `/mcp restart vulnetix`. The secret is
 never written to settings. The reference expands only in the `Authorization`
 header of an `https` URL on `vulnetix.com` or a subdomain; anywhere else the
 server fails to start with the reason. The server's tools are ordinary MCP
@@ -259,12 +259,12 @@ tools (`mcp__vulnetix__*`), classified like every other MCP result.
 ## Provider keys (BYOK)
 
 The gateway forwards to a provider with the org's own key for it, which the
-org stores once (`vulnetix ai-firewall key set`). A provider with no stored
+org stores once (`vulnesis ai-firewall key set`). A provider with no stored
 key is refused with `provider_key_missing`. While the firewall is on, Belai
 stores the key for you in the background whenever one is saved in
 `/providers` (edit, add, or import) and when the firewall is turned on
 (`F10`, Getting started). It runs
-`vulnetix ai-firewall key set <provider> --stdin -o json` with the key on
+`vulnesis ai-firewall key set <provider> --stdin -o json` with the key on
 stdin — never in argv or the environment. The outcome is one chat line. A
 failure keeps that provider direct (unrouted) for the session, so no turn is
 sent to a gateway that would refuse it; a later successful sync routes it
@@ -365,7 +365,7 @@ looks idle while the scanners work (`internal/tui/review.go`).
     license issues, code issues, secrets, misconfigurations, a deprecated
     or quantum-vulnerable algorithm, a malicious verdict), red when the
     scanner failed, and teal otherwise.
-- **`fix`.** The post-scan fix gets one line, `■ vulnetix fix --dry-run done`
+- **`fix`.** The post-scan fix gets one line, `■ vulnesis fix --dry-run done`
   (`--yes` under autofix), or its timeout or failure.
 - **Scanner agents.** A scanner whose admitted report blocks are non-empty
   starts the read-only background agent `belai:vulnetix-scanner` at once,
@@ -425,7 +425,7 @@ session as one triage turn:
    profile's prompt carries the remediation contract. It stays engaged the way
    a picker choice does, so follow-up turns keep the review agent until the
    user clears it (`(none)` in the picker). Dependency findings route to
-   `vulnetix fix`: a dry-run plan by default, `--yes` only when
+   `vulnesis fix`: a dry-run plan by default, `--yes` only when
    `vulnetix.autofix` is true. Code findings (SAST, secrets, IaC, container,
    malscan) are patched in the session under the normal permission prompts.
 5. **Final report.** The model writes `.vulnetix/belai/code-review-report.md`
@@ -442,15 +442,15 @@ project, `l` history, `esc` back.
 
 ## The `Vulnetix` tool
 
-When `vulnetix` is on `PATH` the model gets a first-class `Vulnetix` tool, and
-Bash refuses any command that runs the `vulnetix` binary (a mention such as
-`grep vulnetix` is fine) with a pointer to the tool. Driving the CLI through
+When `vulnesis` is on `PATH` the model gets a first-class `Vulnetix` tool, and
+Bash refuses any command that runs the `vulnesis` binary (a mention such as
+`grep vulnesis` is fine) with a pointer to the tool. Driving the CLI through
 Bash wasted minutes per call: progress bars filled the output, every scan ran
 whole-repository reachability, the 120-second Bash default killed scans that
 take one to three minutes, `fix` without `--path` failed with "multiple
 manifests have autofix candidates", and `fix --yes` edited `go.mod`.
 
-The tool takes the arguments after `vulnetix` and builds the argv itself:
+The tool takes the arguments after `vulnesis` and builds the argv itself:
 
 - Only these subcommands run: `scan`, `sca`, `sast`, `secrets`, `iac`,
   `containers`, `malscan`, `sbom`, `aibom`, `cbom`, `license`, `fix`, `vdb`
@@ -506,14 +506,14 @@ no file is read.
    whole file) and answers `DEPS_CHANGED` or `DEPS_UNCHANGED`. It fails
    toward checking: a malformed reply, a transport error, or a file too large
    or binary to diff is checked anyway.
-3. **Check with the CLI.** `vulnetix sca` runs on the manifest's directory
+3. **Check with the CLI.** `vulnesis sca` runs on the manifest's directory
    with `--block-malware --block-eol --block-eol-severity low --exploits poc
    --severity low`, so its exit status says whether anything was found
    (vulnerabilities, public exploits, end-of-life components, malware). The
    CycloneDX output goes to `.vulnetix/belai/deps/`, outside the review's
    artifact list. Memory stays disabled, so `memory.yaml` keeps one writer. On
-   a Pro or Enterprise plan (read from `vulnetix auth status` once per
-   session) `vulnetix fix --dry-run` adds the Safe Harbour target versions.
+   a Pro or Enterprise plan (read from `vulnesis auth status` once per
+   session) `vulnesis fix --dry-run` adds the Safe Harbour target versions.
    The runs appear in the runs panel.
 4. **Triage in the background.** A clean or skipped check is one `deps:`
    line. When the check found something, its reports are sanitized and

@@ -3,7 +3,7 @@ package main
 import (
 	"testing"
 
-	"github.com/vulnetix/belai/internal/harness"
+	"github.com/vulnesis/belai/internal/harness"
 )
 
 func TestCheckProfile(t *testing.T) {

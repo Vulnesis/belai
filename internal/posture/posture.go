@@ -11,7 +11,7 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"github.com/vulnetix/belai/internal/config"
+	"github.com/vulnesis/belai/internal/config"
 )
 
 // Level is the enforcement posture for one gate.

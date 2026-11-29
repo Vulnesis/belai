@@ -6,8 +6,8 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/vulnetix/belai/internal/sanitize"
-	"github.com/vulnetix/belai/internal/sessionctl"
+	"github.com/vulnesis/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/sessionctl"
 )
 
 // Keleustes crew and step settings (Dispatch.options). Each maps onto a

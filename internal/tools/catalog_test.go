@@ -4,7 +4,7 @@ import (
 	"context"
 	"os"
 
-	"github.com/vulnetix/belai/internal/repoindex"
+	"github.com/vulnesis/belai/internal/repoindex"
 	"os/exec"
 	"path/filepath"
 	"strings"

@@ -6,7 +6,7 @@ import (
 
 	"github.com/charmbracelet/lipgloss"
 
-	"github.com/vulnetix/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/rolemanager"
 )
 
 // PermRole is the transcript role of the AI Firewall permission card
@@ -151,7 +151,7 @@ func permPanel(msg Message, width int) (string, LineMap) {
 	if len(c.Offer.Rules) > 0 {
 		var cmd rowBuilder
 		cmd.text("  runs  ", ColorLow)
-		cmd.text("vulnetix "+strings.Join(rolemanager.FirewallGuardrailArgs(c.Offer.Rules[0]), " "), ColorMuted)
+		cmd.text("vulnesis "+strings.Join(rolemanager.FirewallGuardrailArgs(c.Offer.Rules[0]), " "), ColorMuted)
 		if n := len(c.Offer.Rules) - 1; n > 0 {
 			cmd.text(fmt.Sprintf("  (+%d more)", n), ColorLow)
 		}

@@ -9,8 +9,8 @@ import (
 
 	"github.com/charmbracelet/x/ansi"
 
-	"github.com/vulnetix/belai/internal/commands"
-	"github.com/vulnetix/belai/internal/scanartifacts"
+	"github.com/vulnesis/belai/internal/commands"
+	"github.com/vulnesis/belai/internal/scanartifacts"
 )
 
 // reviewCard is one scanner's result, in that scanner's own terms: an SBOM

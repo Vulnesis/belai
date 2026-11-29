@@ -10,8 +10,8 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/vulnetix/belai/internal/hooks"
-	"github.com/vulnetix/belai/internal/notify"
+	"github.com/vulnesis/belai/internal/hooks"
+	"github.com/vulnesis/belai/internal/notify"
 )
 
 // notifyCmd tells the user Belai needs them: a desktop notification when

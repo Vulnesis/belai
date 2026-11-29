@@ -8,10 +8,10 @@ import (
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
 
-	"github.com/vulnetix/belai/internal/agentscan"
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/credentials"
-	"github.com/vulnetix/belai/internal/tui/components"
+	"github.com/vulnesis/belai/internal/agentscan"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/credentials"
+	"github.com/vulnesis/belai/internal/tui/components"
 )
 
 // importViewState tracks the credential import UI.

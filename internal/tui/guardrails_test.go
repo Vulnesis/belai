@@ -6,8 +6,8 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/vulnetix/belai/internal/agent"
-	"github.com/vulnetix/belai/internal/posture"
+	"github.com/vulnesis/belai/internal/agent"
+	"github.com/vulnesis/belai/internal/posture"
 )
 
 // TestToggleGuardrailsMovesLive pins the live-posture half of the f3 toggle:

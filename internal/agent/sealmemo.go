@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/vulnetix/belai/internal/prompt"
-	"github.com/vulnetix/belai/internal/run"
+	"github.com/vulnesis/belai/internal/prompt"
+	"github.com/vulnesis/belai/internal/run"
 )
 
 // SealMemo memoises the sealed system prompt. Sealing draws fresh nonces, so a

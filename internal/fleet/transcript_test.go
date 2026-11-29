@@ -13,11 +13,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/kanban"
-	"github.com/vulnetix/belai/internal/run"
-	"github.com/vulnetix/belai/internal/session"
-	"github.com/vulnetix/belai/internal/sessionsync"
-	"github.com/vulnetix/belai/internal/tools"
+	"github.com/vulnesis/belai/internal/kanban"
+	"github.com/vulnesis/belai/internal/run"
+	"github.com/vulnesis/belai/internal/session"
+	"github.com/vulnesis/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/tools"
 )
 
 // A worker turn's session ends with how the turn went, never a blanket

@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/kanban"
+	"github.com/vulnesis/belai/internal/kanban"
 )
 
 // A claim with HandoffList sends every handoff there, whatever list the

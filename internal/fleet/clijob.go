@@ -8,11 +8,11 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/clijobs"
-	"github.com/vulnetix/belai/internal/kanban"
-	"github.com/vulnetix/belai/internal/sanitize"
-	"github.com/vulnetix/belai/internal/testrun"
-	"github.com/vulnetix/belai/internal/vulnetixcli"
+	"github.com/vulnesis/belai/internal/clijobs"
+	"github.com/vulnesis/belai/internal/kanban"
+	"github.com/vulnesis/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/testrun"
+	"github.com/vulnesis/belai/internal/vulnetixcli"
 )
 
 // The CLI job duty of a worker (kanban.cli, docs/cli-jobs.md). A card labelled

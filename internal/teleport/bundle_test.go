@@ -10,9 +10,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/session"
-	"github.com/vulnetix/belai/internal/sessionsync"
-	"github.com/vulnetix/belai/internal/teleport/changes"
+	"github.com/vulnesis/belai/internal/session"
+	"github.com/vulnesis/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/teleport/changes"
 )
 
 // A teleport through Keleustes, end to end with real git: the origin builds

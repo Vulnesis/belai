@@ -7,10 +7,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/lsp"
-	"github.com/vulnetix/belai/internal/nonce"
-	"github.com/vulnetix/belai/internal/rolemanager"
-	"github.com/vulnetix/belai/internal/tools"
+	"github.com/vulnesis/belai/internal/lsp"
+	"github.com/vulnesis/belai/internal/nonce"
+	"github.com/vulnesis/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/tools"
 )
 
 type stubDiagnoser struct {

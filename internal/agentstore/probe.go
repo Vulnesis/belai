@@ -1,7 +1,7 @@
 package agentstore
 
 import (
-	"github.com/vulnetix/belai/internal/harness"
+	"github.com/vulnesis/belai/internal/harness"
 	"os"
 	"os/exec"
 	"path/filepath"

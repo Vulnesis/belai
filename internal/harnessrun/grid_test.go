@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/harness"
+	"github.com/vulnesis/belai/internal/harness"
 )
 
 // The recorded screens are real PTY output: Codex 0.164.0 asking to run a

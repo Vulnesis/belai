@@ -7,11 +7,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/audit"
-	"github.com/vulnetix/belai/internal/cron"
-	"github.com/vulnetix/belai/internal/fleet"
-	"github.com/vulnetix/belai/internal/schedule"
-	"github.com/vulnetix/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/audit"
+	"github.com/vulnesis/belai/internal/cron"
+	"github.com/vulnesis/belai/internal/fleet"
+	"github.com/vulnesis/belai/internal/schedule"
+	"github.com/vulnesis/belai/internal/sessionsync"
 )
 
 // Scheduled agents. A schedule is a worker profile, a cron expression and a

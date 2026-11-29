@@ -8,7 +8,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/vulnetix/belai/internal/forge"
+	"github.com/vulnesis/belai/internal/forge"
 )
 
 // The duplicate guard (kanban/guard.go) needs to know which pull requests are

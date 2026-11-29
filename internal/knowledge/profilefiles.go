@@ -8,9 +8,9 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/locate"
-	"github.com/vulnetix/belai/internal/scanartifacts"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/locate"
+	"github.com/vulnesis/belai/internal/scanartifacts"
 )
 
 // KnowledgeCopyDir is where, under a working directory, the harness places

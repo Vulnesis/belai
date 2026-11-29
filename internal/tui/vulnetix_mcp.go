@@ -7,10 +7,10 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/vulnetix/belai/internal/brand"
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/credentials"
-	"github.com/vulnetix/belai/internal/mcp"
+	"github.com/vulnesis/belai/internal/brand"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/credentials"
+	"github.com/vulnesis/belai/internal/mcp"
 )
 
 // vulnetixMCPDoneMsg reports a /vulnetix mcp install or removal.
@@ -60,7 +60,7 @@ func (a *App) vulnetixMCPCommand(args []string) tea.Cmd {
 // MCP manager resolves on every dial. It returns the server's tool count.
 func installVulnetixMCP(ctx context.Context, workdir string) (int, error) {
 	if _, err := credentials.VulnetixAuthHeader(workdir); err != nil {
-		return 0, fmt.Errorf("no Vulnetix CLI credential (%v) · run /vulnetix setup or `vulnetix auth login`", err)
+		return 0, fmt.Errorf("no Vulnetix CLI credential (%v) · run /vulnetix setup or `vulnesis auth login`", err)
 	}
 	entry := config.VulnetixMCPServer()
 	if err := config.Mutate(config.ScopeGlobal, workdir, func(s *config.Settings) error {

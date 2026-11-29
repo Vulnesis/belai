@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/permissions"
-	"github.com/vulnetix/belai/internal/proc"
+	"github.com/vulnesis/belai/internal/permissions"
+	"github.com/vulnesis/belai/internal/proc"
 )
 
 func run(t *testing.T, dir string, args ...string) {

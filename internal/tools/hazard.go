@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/shellsafe"
+	"github.com/vulnesis/belai/internal/shellsafe"
 )
 
 // Hazard classes for a file a write tool names. Like the shell hazards of

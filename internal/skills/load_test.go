@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/posture"
+	"github.com/vulnesis/belai/internal/posture"
 )
 
 func TestLoadDirFindsAndValidatesSkills(t *testing.T) {

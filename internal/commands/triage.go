@@ -5,8 +5,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/scanartifacts"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/scanartifacts"
 )
 
 // BuildTriageBlocks renders the model-facing report blocks from the artifacts

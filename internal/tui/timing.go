@@ -3,9 +3,9 @@ package tui
 import (
 	"time"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/session"
-	"github.com/vulnetix/belai/internal/tui/components"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/session"
+	"github.com/vulnesis/belai/internal/tui/components"
 )
 
 // Transcript timing. The session file used to be stamped when a turn's rows

@@ -4,7 +4,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/sanitize"
 )
 
 // Tier names how an old string was found in a body. The ladder is fixed and

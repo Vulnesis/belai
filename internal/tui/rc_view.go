@@ -12,11 +12,11 @@ import (
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/factorylink"
-	"github.com/vulnetix/belai/internal/rc"
-	"github.com/vulnetix/belai/internal/tui/components"
-	"github.com/vulnetix/belai/internal/vulnetixcli"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/factorylink"
+	"github.com/vulnesis/belai/internal/rc"
+	"github.com/vulnesis/belai/internal/tui/components"
+	"github.com/vulnesis/belai/internal/vulnetixcli"
 )
 
 // The remote control view (/rc) is a Getting started for `belai rc`: what
@@ -381,7 +381,7 @@ func (a *App) rcView() string {
 			{"where", "only in projects you already trust on this machine (/trusted manages them), and directories you pass with --dir"},
 			{"asks", "off: nobody is at this terminal, so the posture and permission rules decide"},
 			{"guardrails", "must stay on; remote control will not run without them"},
-			{"login", "needs a Vulnetix CLI browser login (vulnetix auth login); API-token logins cannot connect"},
+			{"login", "needs a Vulnetix CLI browser login (vulnesis auth login); API-token logins cannot connect"},
 			{"stop", "/rc stop, `belai rc --stop`, or Stop session on the website for one session"},
 		} {
 			line(fmt.Sprintf("  %s  %s", components.KeyStyle.Render(fmt.Sprintf("%-10s", c.term)), c.desc))

@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/docparity"
+	"github.com/vulnesis/belai/internal/docparity"
 )
 
 // docs/kanban.md is the contract for human checkpoints. These tests fail when

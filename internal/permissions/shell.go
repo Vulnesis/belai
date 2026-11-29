@@ -3,7 +3,7 @@ package permissions
 import (
 	"strings"
 
-	"github.com/vulnetix/belai/internal/shellsafe"
+	"github.com/vulnesis/belai/internal/shellsafe"
 )
 
 // bashTool is the tool whose subject is a shell command line.

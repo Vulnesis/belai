@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/sandbox"
+	"github.com/vulnesis/belai/internal/sandbox"
 )
 
 type fakeLauncher struct {
@@ -78,7 +78,7 @@ func TestBashRunInBackgroundRefusals(t *testing.T) {
 		t.Fatal("no launcher must refuse, not fall back to a foreground run")
 	}
 	vx := &Bash{Root: t.TempDir(), Vulnetix: true, Launcher: &fakeLauncher{}}
-	if _, err := vx.Execute(context.Background(), map[string]any{"command": "vulnetix scan", "run_in_background": true}); err == nil {
+	if _, err := vx.Execute(context.Background(), map[string]any{"command": "vulnesis scan", "run_in_background": true}); err == nil {
 		t.Fatal("the vulnetix redirect must apply to a background launch too")
 	}
 }

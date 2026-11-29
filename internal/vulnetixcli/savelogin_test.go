@@ -13,7 +13,7 @@ import (
 
 // Vulnetix/belai#40: the getting started login failed with "authentication
 // test failed" the moment the browser approved it, while a later
-// `vulnetix auth login` by hand worked. The CLI checks the key against the
+// `vulnesis auth login` by hand worked. The CLI checks the key against the
 // Vulnetix API before saving it, and the API can refuse a key it has just
 // issued for about a minute.
 
@@ -30,7 +30,7 @@ func refusingCLI(t *testing.T, refusals int, failure string) (CLI, func() int, s
 		"printf '%s|%s|%s\\n' \"$VULNETIX_ORG_ID\" \"$VULNETIX_API_KEY\" \"$*\" >> " + seen + "\n" +
 		"if [ $n -le " + strconv.Itoa(refusals) + " ]; then echo 'Testing authentication...'; echo '" + failure + "' >&2; exit 1; fi\n" +
 		"echo 'Credentials saved to home store'\n"
-	path := filepath.Join(dir, "vulnetix")
+	path := filepath.Join(dir, "vulnesis")
 	if err := os.WriteFile(path, []byte(script), 0o755); err != nil {
 		t.Fatal(err)
 	}
@@ -87,7 +87,7 @@ func TestSaveLoginGivesUpWithAReasonAndAWayOut(t *testing.T) {
 	if runs() != 3 {
 		t.Fatalf("runs = %d, want 1 + one per wait", runs())
 	}
-	for _, want := range []string{"Invalid API key", "vulnetix auth login in a terminal", "/welcome"} {
+	for _, want := range []string{"Invalid API key", "vulnesis auth login in a terminal", "/welcome"} {
 		if !strings.Contains(err.Error(), want) {
 			t.Errorf("error %q lacks %q", err, want)
 		}

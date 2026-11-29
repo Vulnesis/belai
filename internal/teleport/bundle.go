@@ -13,13 +13,13 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/agentprofile"
-	"github.com/vulnetix/belai/internal/forge"
-	"github.com/vulnetix/belai/internal/gitinfo"
-	"github.com/vulnetix/belai/internal/sanitize"
-	"github.com/vulnetix/belai/internal/session"
-	"github.com/vulnetix/belai/internal/sessionsync"
-	"github.com/vulnetix/belai/internal/version"
+	"github.com/vulnesis/belai/internal/agentprofile"
+	"github.com/vulnesis/belai/internal/forge"
+	"github.com/vulnesis/belai/internal/gitinfo"
+	"github.com/vulnesis/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/session"
+	"github.com/vulnesis/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/version"
 )
 
 // A teleport through Keleustes (docs/teleport.md#keleustes) has no website to

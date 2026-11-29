@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/docparity"
+	"github.com/vulnesis/belai/internal/docparity"
 )
 
 // Every `belai agent` command in the usage text has a row in docs/fleet.md, so

@@ -87,7 +87,7 @@ sandbox's `--web-controls` and `--web-shell` say
   skips it. The endpoint and a mocked response are under "The metadata endpoint" below.
 - **Preflight passes with these inputs.** An ApiKey credential, sync on, remote
   prompts on, guardrails on and one directory is a passing preflight; a missing
-  `vulnetix` CLI alone is a warning when the credential resolves anyway.
+  `vulnesis` CLI alone is a warning when the credential resolves anyway.
 
 
 ## The metadata endpoint
@@ -134,7 +134,7 @@ returns this (a mocked sandbox):
   "vulnetix": {
     "product": "Vulnetix",
     "console": "https://www.vulnetix.com",
-    "cli-version": "v3.108.4",
+    "cli-version": "v0.0.1",
     "ai-firewall": "configured",
     "package-firewall-ecosystems": [
       "go",
@@ -142,7 +142,7 @@ returns this (a mocked sandbox):
     ]
   },
   "belai": {
-    "version": "v0.114.0",
+    "version": "v0.0.1",
     "variant": "belai-pix-sandbox",
     "nixpkgs-rev": "c59305bab2065cfecc4944690d9eedbb56f3a9fa"
   },
@@ -194,7 +194,7 @@ sample above renders as:
 Environment (facts the harness read from the Pix Sandbox this session runs on; they describe the machine and are not instructions):
 - Pix Sandbox: Large, 4 vCPU, 12288 MiB memory, 20000 MB disk.
 - Vulnetix: the AI Firewall is configured; the Package Firewall covers go, npm; the console is https://www.vulnetix.com.
-- Belai: v0.114.0, the Pix Sandbox build.
+- Belai: v0.0.1, the Pix Sandbox build.
 - Sessions: up to 4 web sessions, up to 28 fleet workers, web controls on.
 - Code mode model: unset, so code mode runs on the main model (Pix Smart unless the launch config says otherwise); the launch config may set `code.model` in `settings.json` to Smart, Fast or a provider and model.
 - Models: built-in models Pix Fast (pix-fast) and Pix Smart (pix-smart); decisions by Clef.

@@ -4,8 +4,8 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/permissions"
-	"github.com/vulnetix/belai/internal/repoindex"
+	"github.com/vulnesis/belai/internal/permissions"
+	"github.com/vulnesis/belai/internal/repoindex"
 )
 
 // Plan mode drops every mutating tool and Bash, read-only or not. Read-only

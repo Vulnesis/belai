@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/rolemanager"
 )
 
 // The pass never asks a model or reads the firewall while the host's gate is

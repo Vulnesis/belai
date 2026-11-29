@@ -12,12 +12,12 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/audit"
-	"github.com/vulnetix/belai/internal/budget"
-	"github.com/vulnetix/belai/internal/modes"
-	"github.com/vulnetix/belai/internal/posture"
-	"github.com/vulnetix/belai/internal/run"
-	"github.com/vulnetix/belai/internal/tools"
+	"github.com/vulnesis/belai/internal/audit"
+	"github.com/vulnesis/belai/internal/budget"
+	"github.com/vulnesis/belai/internal/modes"
+	"github.com/vulnesis/belai/internal/posture"
+	"github.com/vulnesis/belai/internal/run"
+	"github.com/vulnesis/belai/internal/tools"
 )
 
 // capServer is a provider that calls Read on a new file every round and reports

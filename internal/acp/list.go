@@ -7,7 +7,7 @@ import (
 	"sort"
 	"time"
 
-	"github.com/vulnetix/belai/internal/jsonrpc"
+	"github.com/vulnesis/belai/internal/jsonrpc"
 )
 
 // listSessions answers session/list with the sessions open on this

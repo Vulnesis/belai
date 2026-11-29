@@ -59,36 +59,36 @@
 ── belai  1 tool · 1 failed ────
   ⌁ Bash  Exec(go test ./..  ✗
     FAIL
-    github.com/vulnetix/belai/
+    github.com/vulnesis/belai/
     internal/run    0.2s
     exit status 1
 === tool_error w=41
 ── belai  1 tool · 1 failed ─────────────
   ⌁ Bash  Exec(go test ./...)         ✗
     FAIL
-    github.com/vulnetix/belai/internal/
+    github.com/vulnesis/belai/internal/
     run    0.2s
     exit status 1
 === tool_error w=53
 ── belai  1 tool · 1 failed ─────────────────────────
   ⌁ Bash  Exec(go test ./...)                     ✗
-    FAIL    github.com/vulnetix/belai/internal/run
+    FAIL    github.com/vulnesis/belai/internal/run
     0.2s
     exit status 1
 === tool_error w=60
 ── belai  1 tool · 1 failed ────────────────────────────────
   ⌁ Bash  Exec(go test ./...)                            ✗
-    FAIL    github.com/vulnetix/belai/internal/run    0.2s
+    FAIL    github.com/vulnesis/belai/internal/run    0.2s
     exit status 1
 === tool_error w=80
 ── belai  1 tool · 1 failed ────────────────────────────────────────────────────
   ⌁ Bash  Exec(go test ./...)                                                ✗
-    FAIL    github.com/vulnetix/belai/internal/run    0.2s
+    FAIL    github.com/vulnesis/belai/internal/run    0.2s
     exit status 1
 === tool_error w=120
 ── belai  1 tool · 1 failed ────────────────────────────────────────────────────────────────────────────────────────────
   ⌁ Bash  Exec(go test ./...)                                                                                        ✗
-    FAIL    github.com/vulnetix/belai/internal/run    0.2s
+    FAIL    github.com/vulnesis/belai/internal/run    0.2s
     exit status 1
 === tool_collapsed_marker w=32
 ── belai  1 tool ───────────────
@@ -503,7 +503,7 @@
     ✓ pii_redact redact
       mask emails
     note  no allowlist form fo
-    runs  vulnetix ai-firewall
+    runs  vulnesis ai-firewall
     [ apply all ]  [ dismiss ]
 === permission_card w=41
 ── permission change detected ───────────
@@ -513,7 +513,7 @@
     ✓ pii_redact redact
       mask emails
     note  no allowlist form for never u
-    runs  vulnetix ai-firewall policy g
+    runs  vulnesis ai-firewall policy g
     [ apply all ]  [ dismiss ]  nothing
 === permission_card w=53
 ── permission change detected  AI Firewall ──────────
@@ -523,7 +523,7 @@
     ✓ pii_redact redact
       mask emails
     note  no allowlist form for never use Bash
-    runs  vulnetix ai-firewall policy guardrail bel
+    runs  vulnesis ai-firewall policy guardrail bel
     [ apply all ]  [ dismiss ]  nothing changes unt
 === permission_card w=60
 ── permission change detected  AI Firewall ─────────────────
@@ -533,7 +533,7 @@
     ✓ pii_redact redact
       mask emails
     note  no allowlist form for never use Bash
-    runs  vulnetix ai-firewall policy guardrail belai-deny
+    runs  vulnesis ai-firewall policy guardrail belai-deny
     [ apply all ]  [ dismiss ]  nothing changes until you
 === permission_card w=80
 ── permission change detected  AI Firewall ────────────── 2 rules · 1 applied ──
@@ -543,7 +543,7 @@
     ✓ pii_redact redact
       mask emails
     note  no allowlist form for never use Bash
-    runs  vulnetix ai-firewall policy guardrail belai-deny-bash --rule-type to
+    runs  vulnesis ai-firewall policy guardrail belai-deny-bash --rule-type to
     [ apply all ]  [ dismiss ]  nothing changes until you apply
 === permission_card w=120
 ── permission change detected  AI Firewall ────────────────────────────────────────────────────── 2 rules · 1 applied ──
@@ -553,5 +553,5 @@
     ✓ pii_redact redact
       mask emails
     note  no allowlist form for never use Bash
-    runs  vulnetix ai-firewall policy guardrail belai-deny-bash --rule-type tool_deny --action strip --pattern=Bash --
+    runs  vulnesis ai-firewall policy guardrail belai-deny-bash --rule-type tool_deny --action strip --pattern=Bash --
     [ apply all ]  [ dismiss ]  nothing changes until you apply

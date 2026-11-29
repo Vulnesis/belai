@@ -6,8 +6,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/fleet"
-	"github.com/vulnetix/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/fleet"
+	"github.com/vulnesis/belai/internal/sessionsync"
 )
 
 // A fleet worker whose model the provider refuses by policy (or whose quota

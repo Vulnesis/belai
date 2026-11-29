@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/docparity"
+	"github.com/vulnesis/belai/internal/docparity"
 )
 
 // TestEveryFlagIsDocumented keeps the documentation in step with the command

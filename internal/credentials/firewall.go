@@ -3,12 +3,12 @@ package credentials
 import (
 	"strings"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/decisions"
-	"github.com/vulnetix/belai/internal/firewall"
-	"github.com/vulnetix/belai/internal/provider"
-	"github.com/vulnetix/belai/internal/vulnetixcreds"
-	"github.com/vulnetix/belai/internal/wire"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/decisions"
+	"github.com/vulnesis/belai/internal/firewall"
+	"github.com/vulnesis/belai/internal/provider"
+	"github.com/vulnesis/belai/internal/vulnetixcreds"
+	"github.com/vulnesis/belai/internal/wire"
 )
 
 // FirewallState describes whether the active AI Firewall can route a

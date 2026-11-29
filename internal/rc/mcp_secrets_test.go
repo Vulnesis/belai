@@ -8,9 +8,9 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/libitem"
-	"github.com/vulnetix/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/libitem"
+	"github.com/vulnesis/belai/internal/sessionsync"
 )
 
 // memMCPStore records what a request tried to store, in memory.

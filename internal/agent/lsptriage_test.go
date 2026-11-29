@@ -8,14 +8,14 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/decisions"
-	"github.com/vulnetix/belai/internal/kanban"
-	"github.com/vulnetix/belai/internal/lsp"
-	"github.com/vulnetix/belai/internal/nonce"
-	"github.com/vulnetix/belai/internal/rolemanager"
-	"github.com/vulnetix/belai/internal/rolemanager/jev"
-	"github.com/vulnetix/belai/internal/tools"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/decisions"
+	"github.com/vulnesis/belai/internal/kanban"
+	"github.com/vulnesis/belai/internal/lsp"
+	"github.com/vulnesis/belai/internal/nonce"
+	"github.com/vulnesis/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/rolemanager/jev"
+	"github.com/vulnesis/belai/internal/tools"
 )
 
 // seqDiagnoser returns the next report in its list on each call, then the last.

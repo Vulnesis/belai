@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/rolemanager"
 )
 
 // TestContextOffloadPageStatesTheDefaults pins the settings table and the

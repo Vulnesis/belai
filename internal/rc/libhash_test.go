@@ -5,9 +5,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/agentprofile"
-	"github.com/vulnetix/belai/internal/libinstall"
-	"github.com/vulnetix/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/agentprofile"
+	"github.com/vulnesis/belai/internal/libinstall"
+	"github.com/vulnesis/belai/internal/sessionsync"
 )
 
 // consoleMarkdown is an agent as the website's editor writes it (profileMarkdown

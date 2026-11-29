@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/decisions"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/decisions"
 )
 
 func TestPickClarity(t *testing.T) {

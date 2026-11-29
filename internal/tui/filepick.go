@@ -11,8 +11,8 @@ import (
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
 
-	"github.com/vulnetix/belai/internal/tools"
-	"github.com/vulnetix/belai/internal/tui/components"
+	"github.com/vulnesis/belai/internal/tools"
+	"github.com/vulnesis/belai/internal/tui/components"
 )
 
 // noFileSelection is the fileIndex value meaning "no candidate is highlighted".

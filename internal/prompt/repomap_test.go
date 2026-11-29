@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/repomap"
-	"github.com/vulnetix/belai/internal/testdetect"
+	"github.com/vulnesis/belai/internal/repomap"
+	"github.com/vulnesis/belai/internal/testdetect"
 )
 
 func TestRepoMapBlockRendersFacts(t *testing.T) {

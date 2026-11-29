@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/sessionsync"
 )
 
 const goodVEX = ".vulnetix/vex/CVE-2026-9.openvex.json"

@@ -3,8 +3,8 @@ package run
 import (
 	"testing"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/mlclassify"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/mlclassify"
 )
 
 // phase2EmbeddedAvailable reports whether this build variant embeds the

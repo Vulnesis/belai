@@ -7,14 +7,14 @@ import (
 	"sync"
 	"time"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/credentials"
-	"github.com/vulnetix/belai/internal/factorylink"
-	"github.com/vulnetix/belai/internal/headless"
-	"github.com/vulnetix/belai/internal/httpclient"
-	"github.com/vulnetix/belai/internal/session"
-	"github.com/vulnetix/belai/internal/sessionsync"
-	"github.com/vulnetix/belai/internal/version"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/credentials"
+	"github.com/vulnesis/belai/internal/factorylink"
+	"github.com/vulnesis/belai/internal/headless"
+	"github.com/vulnesis/belai/internal/httpclient"
+	"github.com/vulnesis/belai/internal/session"
+	"github.com/vulnesis/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/version"
 )
 
 // acpMirror mirrors the editor sessions of one `belai acp` connection to the

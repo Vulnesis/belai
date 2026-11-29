@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/session"
-	"github.com/vulnetix/belai/internal/turnlog"
+	"github.com/vulnesis/belai/internal/session"
+	"github.com/vulnesis/belai/internal/turnlog"
 )
 
 func TestRCResumeAndFork(t *testing.T) {

@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/prompt"
+	"github.com/vulnesis/belai/internal/prompt"
 )
 
 const goodTree = `{

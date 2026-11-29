@@ -7,7 +7,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/brand"
+	"github.com/vulnesis/belai/internal/brand"
 )
 
 // Built-in MCP servers and the references an MCP server entry may hold.

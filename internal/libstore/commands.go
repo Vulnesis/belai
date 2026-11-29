@@ -6,8 +6,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/libitem"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/libitem"
 )
 
 func init() { register(libitem.Command, commandStore{}) }

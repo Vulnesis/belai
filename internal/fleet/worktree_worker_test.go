@@ -7,10 +7,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/agentprofile"
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/kanban"
-	"github.com/vulnetix/belai/internal/run"
+	"github.com/vulnesis/belai/internal/agentprofile"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/kanban"
+	"github.com/vulnesis/belai/internal/run"
 )
 
 func worktreeWorker(t *testing.T, ws config.WorktreeSettings, isolation string, runner TurnRunner) (*kanban.Store, kanban.Item, *Worker) {

@@ -8,17 +8,17 @@ import (
 	"io"
 	"os"
 
-	"github.com/vulnetix/belai/internal/agent"
-	"github.com/vulnetix/belai/internal/bgagent"
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/forge"
-	"github.com/vulnetix/belai/internal/httpclient"
-	"github.com/vulnetix/belai/internal/permissions"
-	"github.com/vulnetix/belai/internal/review"
-	"github.com/vulnetix/belai/internal/run"
-	"github.com/vulnetix/belai/internal/sanitize"
-	"github.com/vulnetix/belai/internal/session"
-	"github.com/vulnetix/belai/internal/workdiff"
+	"github.com/vulnesis/belai/internal/agent"
+	"github.com/vulnesis/belai/internal/bgagent"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/forge"
+	"github.com/vulnesis/belai/internal/httpclient"
+	"github.com/vulnesis/belai/internal/permissions"
+	"github.com/vulnesis/belai/internal/review"
+	"github.com/vulnesis/belai/internal/run"
+	"github.com/vulnesis/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/session"
+	"github.com/vulnesis/belai/internal/workdiff"
 )
 
 const reviewUsage = `usage: belai review [flags] [BRANCH]

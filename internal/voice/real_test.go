@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/voice/asr"
+	"github.com/vulnesis/belai/internal/voice/asr"
 )
 
 // wavSource plays a recording into the engine as a microphone would: silence,

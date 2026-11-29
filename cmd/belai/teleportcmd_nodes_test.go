@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/factorylink/nodev1"
+	"github.com/vulnesis/belai/internal/factorylink/nodev1"
 )
 
 // -teleport-to completes a node id, a name or a unique prefix from

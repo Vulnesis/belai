@@ -9,10 +9,10 @@ import (
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
 
-	"github.com/vulnetix/belai/internal/rolemanager"
-	"github.com/vulnetix/belai/internal/sanitize"
-	"github.com/vulnetix/belai/internal/tui/components"
-	"github.com/vulnetix/belai/internal/voice"
+	"github.com/vulnesis/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/tui/components"
+	"github.com/vulnesis/belai/internal/voice"
 )
 
 // /voice debug: a diagnostic screen for "I talked and nothing came out". It

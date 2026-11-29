@@ -10,13 +10,13 @@ import (
 
 	"google.golang.org/protobuf/encoding/protojson"
 
-	"github.com/vulnetix/belai/internal/budget"
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/factorylink"
-	"github.com/vulnetix/belai/internal/factorylink/nodev1"
-	"github.com/vulnetix/belai/internal/fleet"
-	"github.com/vulnetix/belai/internal/knowledge"
-	"github.com/vulnetix/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/budget"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/factorylink"
+	"github.com/vulnesis/belai/internal/factorylink/nodev1"
+	"github.com/vulnesis/belai/internal/fleet"
+	"github.com/vulnesis/belai/internal/knowledge"
+	"github.com/vulnesis/belai/internal/sessionsync"
 )
 
 // p6Daemon is a daemon over one offered directory with the fleet registry,

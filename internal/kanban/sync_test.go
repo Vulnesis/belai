@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/sessionsync"
 )
 
 // ackRemote acknowledges every push the way the backend does, echoing the

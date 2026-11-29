@@ -7,9 +7,9 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/vulnetix/belai/internal/resilience"
-	"github.com/vulnetix/belai/internal/rolemanager"
-	"github.com/vulnetix/belai/internal/run"
+	"github.com/vulnesis/belai/internal/resilience"
+	"github.com/vulnesis/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/run"
 )
 
 // sessionPipeline holds the classifier pipeline a session reuses across turns

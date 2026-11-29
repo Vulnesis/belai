@@ -3,7 +3,7 @@ package run
 import (
 	"testing"
 
-	"github.com/vulnetix/belai/internal/wire"
+	"github.com/vulnesis/belai/internal/wire"
 )
 
 func TestDetectToolMethodBuiltins(t *testing.T) {

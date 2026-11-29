@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/knowledge"
+	"github.com/vulnesis/belai/internal/knowledge"
 )
 
 func knowledgeProfile(paths ...string) AgentProfile {

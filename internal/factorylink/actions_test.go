@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/factorylink/nodev1"
-	"github.com/vulnetix/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/factorylink/nodev1"
+	"github.com/vulnesis/belai/internal/sessionsync"
 )
 
 // The console session actions map onto RemoteCommand.Action, each with the

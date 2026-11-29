@@ -85,7 +85,7 @@ bundles ([library items](library-items.md)), and you can write one by hand.
   "description": "Dependency and change guards",
   "hooks": {
     "PreToolUse": [
-      {"matcher": "Bash|Edit|Write", "hooks": [{"type": "command", "command": "vulnetix agent hook", "timeout": 30}]}
+      {"matcher": "Bash|Edit|Write", "hooks": [{"type": "command", "command": "vulnesis agent hook", "timeout": 30}]}
     ]
   }
 }
@@ -250,7 +250,7 @@ parsed and counts as `deny`.
 
 `enabled` defaults to `true`. The project layer may set `hooks.enabled` to `false`, never to `true`.
 
-`allowed_programs` lists the bare names of programs (for example `["vulnetix"]`)
+`allowed_programs` lists the bare names of programs (for example `["vulnesis"]`)
 a [bundle](#hook-bundles)'s commands may run from `PATH`; the default is none, so a
 bundle runs only the files it carries. It is read from your own settings only: a
 project layer's value is ignored with a note.

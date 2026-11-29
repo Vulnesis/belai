@@ -7,8 +7,8 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/modelfetch"
-	"github.com/vulnetix/belai/internal/models"
+	"github.com/vulnesis/belai/internal/modelfetch"
+	"github.com/vulnesis/belai/internal/models"
 )
 
 var errTestTargetUnresolved = errors.New("cloudflare-ai-gateway: account_id missing")

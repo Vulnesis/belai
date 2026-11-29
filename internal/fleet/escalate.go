@@ -13,11 +13,11 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/forge"
-	"github.com/vulnetix/belai/internal/kanban"
-	"github.com/vulnetix/belai/internal/sanitize"
-	"github.com/vulnetix/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/forge"
+	"github.com/vulnesis/belai/internal/kanban"
+	"github.com/vulnesis/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/sessionsync"
 )
 
 // MaxBundleBytes caps the git bundle a worker hands to the forge coordinator.

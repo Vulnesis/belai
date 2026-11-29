@@ -4,7 +4,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/kanban"
+	"github.com/vulnesis/belai/internal/kanban"
 )
 
 func card(id, title string, list kanban.List, updated int64, labels ...string) kanban.Item {

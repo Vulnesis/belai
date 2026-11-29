@@ -13,9 +13,9 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/knowledge"
-	"github.com/vulnetix/belai/internal/locate"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/knowledge"
+	"github.com/vulnesis/belai/internal/locate"
 )
 
 // The cache file is a magic line, one JSON document and the SHA-256 of both.

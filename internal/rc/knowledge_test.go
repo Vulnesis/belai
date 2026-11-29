@@ -9,9 +9,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/knowledge"
-	"github.com/vulnetix/belai/internal/knowledge/tags"
-	"github.com/vulnetix/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/knowledge"
+	"github.com/vulnesis/belai/internal/knowledge/tags"
+	"github.com/vulnesis/belai/internal/sessionsync"
 )
 
 const secretBody = "AKIAIOSFODNN7EXAMPLE the deploy key is hunter2"

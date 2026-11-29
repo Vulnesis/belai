@@ -17,9 +17,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/activity"
-	"github.com/vulnetix/belai/internal/deciderserver"
-	"github.com/vulnetix/belai/internal/decisionserver"
+	"github.com/vulnesis/belai/internal/activity"
+	"github.com/vulnesis/belai/internal/deciderserver"
+	"github.com/vulnesis/belai/internal/decisionserver"
 )
 
 // Status is a step's result.

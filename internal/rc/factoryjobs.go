@@ -13,14 +13,14 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/vulnetix/belai/internal/audit"
-	"github.com/vulnetix/belai/internal/factorylink"
-	"github.com/vulnetix/belai/internal/factorylink/nodev1"
-	"github.com/vulnetix/belai/internal/forgejob"
-	"github.com/vulnetix/belai/internal/libraryjob"
-	"github.com/vulnetix/belai/internal/proc"
-	"github.com/vulnetix/belai/internal/sanitize"
-	"github.com/vulnetix/belai/internal/vaultenv"
+	"github.com/vulnesis/belai/internal/audit"
+	"github.com/vulnesis/belai/internal/factorylink"
+	"github.com/vulnesis/belai/internal/factorylink/nodev1"
+	"github.com/vulnesis/belai/internal/forgejob"
+	"github.com/vulnesis/belai/internal/libraryjob"
+	"github.com/vulnesis/belai/internal/proc"
+	"github.com/vulnesis/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/vaultenv"
 )
 
 // Keleustes jobs (docs/keleustes.md#jobs): work the desktop Software Factory

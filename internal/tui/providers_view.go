@@ -8,12 +8,12 @@ import (
 	"github.com/charmbracelet/lipgloss"
 	"github.com/charmbracelet/x/ansi"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/credentials"
-	"github.com/vulnetix/belai/internal/decisions"
-	"github.com/vulnetix/belai/internal/provider"
-	"github.com/vulnetix/belai/internal/run"
-	"github.com/vulnetix/belai/internal/tui/components"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/credentials"
+	"github.com/vulnesis/belai/internal/decisions"
+	"github.com/vulnesis/belai/internal/provider"
+	"github.com/vulnesis/belai/internal/run"
+	"github.com/vulnesis/belai/internal/tui/components"
 )
 
 // providersViewState tracks the /providers master list.

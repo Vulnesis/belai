@@ -6,7 +6,7 @@ import (
 
 	"github.com/charmbracelet/lipgloss"
 
-	"github.com/vulnetix/belai/internal/tui/components"
+	"github.com/vulnesis/belai/internal/tui/components"
 )
 
 func TestRenderPickerHighlightsOnlyTheSelectedRow(t *testing.T) {

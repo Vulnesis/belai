@@ -13,10 +13,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/vulnetix/belai/internal/calltrace"
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/httpclient"
-	"github.com/vulnetix/belai/internal/version"
+	"github.com/vulnesis/belai/internal/calltrace"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/httpclient"
+	"github.com/vulnesis/belai/internal/version"
 )
 
 // WebSearch is the web-search tool.

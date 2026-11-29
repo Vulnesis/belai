@@ -8,11 +8,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/factorylink/nodev1"
-	"github.com/vulnetix/belai/internal/session"
-	"github.com/vulnetix/belai/internal/sessionctl"
-	"github.com/vulnetix/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/factorylink/nodev1"
+	"github.com/vulnesis/belai/internal/session"
+	"github.com/vulnesis/belai/internal/sessionctl"
+	"github.com/vulnesis/belai/internal/sessionsync"
 )
 
 func TestCheckFactoryExtras(t *testing.T) {

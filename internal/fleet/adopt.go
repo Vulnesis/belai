@@ -5,8 +5,8 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/vulnetix/belai/internal/audit"
-	"github.com/vulnetix/belai/internal/crewlog"
+	"github.com/vulnesis/belai/internal/audit"
+	"github.com/vulnesis/belai/internal/crewlog"
 )
 
 // A crew run outlives its supervisor. When the supervisor dies (a crash, an

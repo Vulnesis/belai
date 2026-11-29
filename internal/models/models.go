@@ -5,7 +5,7 @@ package models
 import (
 	"strings"
 
-	"github.com/vulnetix/belai/internal/provider"
+	"github.com/vulnesis/belai/internal/provider"
 )
 
 // Model is one selectable model in a provider's catalog.

@@ -33,9 +33,9 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/vulnetix/belai/internal/audit"
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/audit"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/sanitize"
 )
 
 // File names inside a run directory.

@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/sanitize"
 )
 
 // VoiceCleanupMaxChars bounds the transcript the role is shown. Dictation is

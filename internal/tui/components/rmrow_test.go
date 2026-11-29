@@ -6,8 +6,8 @@ import (
 
 	"github.com/charmbracelet/lipgloss"
 
-	"github.com/vulnetix/belai/internal/docparity"
-	"github.com/vulnetix/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/docparity"
+	"github.com/vulnesis/belai/internal/rolemanager"
 )
 
 func rmTestMsg(summary string, tone rolemanager.Tone, meta RMMeta, ms int64) Message {

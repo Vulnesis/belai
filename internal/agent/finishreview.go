@@ -6,11 +6,11 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/finishreview"
-	"github.com/vulnetix/belai/internal/run"
-	"github.com/vulnetix/belai/internal/testdetect"
-	"github.com/vulnetix/belai/internal/workdiff"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/finishreview"
+	"github.com/vulnesis/belai/internal/run"
+	"github.com/vulnesis/belai/internal/testdetect"
+	"github.com/vulnesis/belai/internal/workdiff"
 )
 
 // The finish review gate (docs/finish-review.md): after the verification gate

@@ -12,10 +12,10 @@ import (
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
 
-	"github.com/vulnetix/belai/internal/bgproc"
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/processlib"
-	"github.com/vulnetix/belai/internal/tui/components"
+	"github.com/vulnesis/belai/internal/bgproc"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/processlib"
+	"github.com/vulnesis/belai/internal/tui/components"
 )
 
 // processesViewState tracks the /processes manager UI.

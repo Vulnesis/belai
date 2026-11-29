@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/config"
+	"github.com/vulnesis/belai/internal/config"
 )
 
 // History import. The ledger counts every call from the moment a belai with

@@ -4,8 +4,8 @@ import (
 	"context"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/posture"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/posture"
 )
 
 // The policy rides on the context: WithPolicy stores it and FromContext

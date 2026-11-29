@@ -4,8 +4,8 @@ import (
 	"context"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/schedule"
-	"github.com/vulnetix/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/schedule"
+	"github.com/vulnesis/belai/internal/sessionsync"
 )
 
 var _ schedule.Remote = (*ScheduleRemote)(nil)

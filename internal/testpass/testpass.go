@@ -20,13 +20,13 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/permissions"
-	"github.com/vulnetix/belai/internal/repomap"
-	"github.com/vulnetix/belai/internal/rolemanager"
-	"github.com/vulnetix/belai/internal/sandbox"
-	"github.com/vulnetix/belai/internal/testdetect"
-	"github.com/vulnetix/belai/internal/testrun"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/permissions"
+	"github.com/vulnesis/belai/internal/repomap"
+	"github.com/vulnesis/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/sandbox"
+	"github.com/vulnesis/belai/internal/testdetect"
+	"github.com/vulnesis/belai/internal/testrun"
 )
 
 // Trigger is the moment that starts a pass.

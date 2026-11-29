@@ -3,7 +3,7 @@ package agent
 import (
 	"testing"
 
-	"github.com/vulnetix/belai/internal/run"
+	"github.com/vulnesis/belai/internal/run"
 )
 
 // The classifier pipeline is built once per config, not once per turn or per

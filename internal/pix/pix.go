@@ -12,7 +12,7 @@ package pix
 import (
 	_ "embed"
 
-	"github.com/vulnetix/belai/internal/brand"
+	"github.com/vulnesis/belai/internal/brand"
 )
 
 // SVG is the static Pix drawing, 320 by 320 units in the viewBox 96 26 320 320.

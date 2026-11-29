@@ -5,11 +5,11 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/vulnetix/belai/internal/factorylink/nodev1"
-	"github.com/vulnetix/belai/internal/sanitize"
-	"github.com/vulnetix/belai/internal/sessionctl"
-	"github.com/vulnetix/belai/internal/sessionmeasure"
-	"github.com/vulnetix/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/factorylink/nodev1"
+	"github.com/vulnesis/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/sessionctl"
+	"github.com/vulnesis/belai/internal/sessionmeasure"
+	"github.com/vulnesis/belai/internal/sessionsync"
 )
 
 // tracked is what a session's uploaded lines say beyond its registration:

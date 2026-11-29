@@ -11,11 +11,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/agentprofile"
-	"github.com/vulnetix/belai/internal/kanban"
-	"github.com/vulnetix/belai/internal/repoindex"
-	"github.com/vulnetix/belai/internal/run"
-	"github.com/vulnetix/belai/internal/tools"
+	"github.com/vulnesis/belai/internal/agentprofile"
+	"github.com/vulnesis/belai/internal/kanban"
+	"github.com/vulnesis/belai/internal/repoindex"
+	"github.com/vulnesis/belai/internal/run"
+	"github.com/vulnesis/belai/internal/tools"
 )
 
 func scoutProfile() agentprofile.AgentProfile {

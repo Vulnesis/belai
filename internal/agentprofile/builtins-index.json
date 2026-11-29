@@ -39,7 +39,7 @@
     {
       "name": "belai:container-fixer",
       "path": "internal/agentprofile/builtin/container-fixer.json",
-      "sha256": "324f8003f5b08d30d9f7a50530ec0fd451fe8d5bc6433022f9a686c36eb8ac3a"
+      "sha256": "5c914c904f4187b853d073b34fe33b6581baa5c9a80dc2beaddd5c7dc6354784"
     },
     {
       "name": "belai:debug",
@@ -164,12 +164,12 @@
     {
       "name": "belai:iac-fixer",
       "path": "internal/agentprofile/builtin/iac-fixer.json",
-      "sha256": "2afebad0df689fbefee74a91b2081e6e746ef77025afd74eb55d82ad8634ce9d"
+      "sha256": "1484511fb5f5493cad26d69300415e88d366c10731b7692fc3075684104b7af5"
     },
     {
       "name": "belai:license-fixer",
       "path": "internal/agentprofile/builtin/license-fixer.json",
-      "sha256": "506b3ec0eb323aa490214b0c71ef65041cb4f5dfc9b9884f4efdd0513440f4ef"
+      "sha256": "0a338012cc6e7a566405047751c7595e05902e0495a0b4e9be782f16a6c79e6c"
     },
     {
       "name": "belai:lint-fixer",
@@ -199,7 +199,7 @@
     {
       "name": "belai:pqc-fixer",
       "path": "internal/agentprofile/builtin/pqc-fixer.json",
-      "sha256": "d901db54ce9b26c4a1ec351d281d769d9762185dce6d78abb8f069645d3e9b16"
+      "sha256": "8d4023e7713a627c19460f02a3b19b82bc22e6cdad4c4264e486d62fbde2260d"
     },
     {
       "name": "belai:pr-reviewer",

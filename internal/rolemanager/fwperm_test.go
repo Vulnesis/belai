@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/decisions"
+	"github.com/vulnesis/belai/internal/decisions"
 )
 
 type fakePermDecider struct {

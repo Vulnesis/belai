@@ -1,6 +1,6 @@
 package fleet
 
-import "github.com/vulnetix/belai/internal/agentprofile"
+import "github.com/vulnesis/belai/internal/agentprofile"
 
 // FillCrew returns the profiles a crew start launches to bring the crew back to
 // what its file asks for in a repository: for each member, its replicas minus

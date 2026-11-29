@@ -3,10 +3,10 @@ package turnlog
 import (
 	"testing"
 
-	"github.com/vulnetix/belai/internal/agent"
-	"github.com/vulnetix/belai/internal/rolemanager"
-	"github.com/vulnetix/belai/internal/session"
-	"github.com/vulnetix/belai/internal/vulnid"
+	"github.com/vulnesis/belai/internal/agent"
+	"github.com/vulnesis/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/session"
+	"github.com/vulnesis/belai/internal/vulnid"
 )
 
 func vulnEntries(entries []session.Entry) []session.Entry {

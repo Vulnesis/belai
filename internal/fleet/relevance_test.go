@@ -6,12 +6,12 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/decisions"
-	"github.com/vulnetix/belai/internal/kanban"
-	"github.com/vulnetix/belai/internal/rolemanager/jev"
-	"github.com/vulnetix/belai/internal/run"
-	"github.com/vulnetix/belai/internal/tools"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/decisions"
+	"github.com/vulnesis/belai/internal/kanban"
+	"github.com/vulnesis/belai/internal/rolemanager/jev"
+	"github.com/vulnesis/belai/internal/run"
+	"github.com/vulnesis/belai/internal/tools"
 )
 
 // backend answers every question with one probability, or with none.

@@ -3,9 +3,9 @@ package tui
 import (
 	"github.com/charmbracelet/lipgloss"
 
-	"github.com/vulnetix/belai/internal/session"
-	"github.com/vulnetix/belai/internal/todos"
-	"github.com/vulnetix/belai/internal/tui/components"
+	"github.com/vulnesis/belai/internal/session"
+	"github.com/vulnesis/belai/internal/todos"
+	"github.com/vulnesis/belai/internal/tui/components"
 )
 
 // todosVisible gates the panel on the ui.show_todos setting and on there being

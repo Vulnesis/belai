@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/fleet"
-	"github.com/vulnetix/belai/internal/kanban"
+	"github.com/vulnesis/belai/internal/fleet"
+	"github.com/vulnesis/belai/internal/kanban"
 )
 
 // TestControlRoomGolden renders every tab of the control room at a narrow,

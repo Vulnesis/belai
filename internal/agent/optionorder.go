@@ -9,11 +9,11 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/vulnetix/belai/internal/clarify"
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/rolemanager"
-	"github.com/vulnetix/belai/internal/rolemanager/jev"
-	"github.com/vulnetix/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/clarify"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/rolemanager/jev"
+	"github.com/vulnesis/belai/internal/sanitize"
 )
 
 // recommendedSuffix marks the option the harness expects the user to pick.

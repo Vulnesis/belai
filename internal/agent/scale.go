@@ -4,9 +4,9 @@ import (
 	"context"
 	"time"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/rolemanager"
-	"github.com/vulnetix/belai/internal/rolemanager/jev"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/rolemanager/jev"
 )
 
 // Request scale. A goal turn carries ceremony that pays for itself on a staged

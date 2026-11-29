@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/posture"
+	"github.com/vulnesis/belai/internal/posture"
 )
 
 type stubClassifier struct {

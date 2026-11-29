@@ -6,14 +6,14 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/vulnetix/belai/internal/agentprofile"
-	"github.com/vulnetix/belai/internal/bgagent"
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/modes"
-	"github.com/vulnetix/belai/internal/profiles"
-	"github.com/vulnetix/belai/internal/rolemanager"
-	"github.com/vulnetix/belai/internal/run"
-	"github.com/vulnetix/belai/internal/session"
+	"github.com/vulnesis/belai/internal/agentprofile"
+	"github.com/vulnesis/belai/internal/bgagent"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/modes"
+	"github.com/vulnesis/belai/internal/profiles"
+	"github.com/vulnesis/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/run"
+	"github.com/vulnesis/belai/internal/session"
 )
 
 // saveProfile writes a user profile into the test's BELAI_HOME.

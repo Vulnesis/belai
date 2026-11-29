@@ -6,8 +6,8 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/vulnetix/belai/internal/mcp"
-	"github.com/vulnetix/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/mcp"
+	"github.com/vulnesis/belai/internal/sanitize"
 )
 
 // mcpDoneMsg reports a /mcp restart.

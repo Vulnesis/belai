@@ -5,9 +5,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/jsonrpc"
-	"github.com/vulnetix/belai/internal/tools"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/jsonrpc"
+	"github.com/vulnesis/belai/internal/tools"
 )
 
 func builtinOpts() Options {

@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/repoindex"
+	"github.com/vulnesis/belai/internal/repoindex"
 )
 
 const cfTestToken = "cf-test-token-0123456789abcdef"

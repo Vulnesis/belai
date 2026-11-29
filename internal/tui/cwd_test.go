@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/agent"
+	"github.com/vulnesis/belai/internal/agent"
 )
 
 // lastSystemMessage returns the text of the newest system line, or "".

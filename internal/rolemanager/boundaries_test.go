@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/delimiters"
+	"github.com/vulnesis/belai/internal/delimiters"
 )
 
 type mockNoncer struct {

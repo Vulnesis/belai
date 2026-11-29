@@ -12,10 +12,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/vulnetix/belai/internal/a2a"
-	"github.com/vulnetix/belai/internal/a2alink"
-	"github.com/vulnetix/belai/internal/agent"
-	"github.com/vulnetix/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/a2a"
+	"github.com/vulnesis/belai/internal/a2alink"
+	"github.com/vulnesis/belai/internal/agent"
+	"github.com/vulnesis/belai/internal/sanitize"
 )
 
 // MaxA2AText caps a message the harness sends (as tools.MaxA2AText).

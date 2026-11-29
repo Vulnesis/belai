@@ -3,7 +3,7 @@ package schedule
 import (
 	"context"
 
-	"github.com/vulnetix/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/sessionsync"
 )
 
 // Remote is the backend half of sync; *sessionsync.Client implements it.

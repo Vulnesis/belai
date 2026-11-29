@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/rolemanager"
 )
 
 func TestDetectIntentScoresAllIntents(t *testing.T) {

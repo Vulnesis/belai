@@ -11,12 +11,12 @@ import (
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
 
-	"github.com/vulnetix/belai/internal/brand"
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/credentials"
-	"github.com/vulnetix/belai/internal/tui/components"
-	"github.com/vulnetix/belai/internal/vulnetixcli"
-	"github.com/vulnetix/belai/internal/vulnetixenroll"
+	"github.com/vulnesis/belai/internal/brand"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/credentials"
+	"github.com/vulnesis/belai/internal/tui/components"
+	"github.com/vulnesis/belai/internal/vulnetixcli"
+	"github.com/vulnesis/belai/internal/vulnetixenroll"
 )
 
 // The Getting started view runs once per user on the first interactive

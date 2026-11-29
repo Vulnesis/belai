@@ -9,13 +9,13 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/factorylink"
-	"github.com/vulnetix/belai/internal/harness"
-	"github.com/vulnetix/belai/internal/harnessdetect"
-	"github.com/vulnetix/belai/internal/harnessrun"
-	"github.com/vulnetix/belai/internal/proc"
-	"github.com/vulnetix/belai/internal/session"
-	"github.com/vulnetix/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/factorylink"
+	"github.com/vulnesis/belai/internal/harness"
+	"github.com/vulnesis/belai/internal/harnessdetect"
+	"github.com/vulnesis/belai/internal/harnessrun"
+	"github.com/vulnesis/belai/internal/proc"
+	"github.com/vulnesis/belai/internal/session"
+	"github.com/vulnesis/belai/internal/sessionsync"
 )
 
 // HarnessStart is a Keleustes dispatch's third-party harness fields

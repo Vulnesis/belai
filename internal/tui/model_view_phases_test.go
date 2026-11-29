@@ -6,10 +6,10 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/mlclassify"
-	"github.com/vulnetix/belai/internal/models"
-	"github.com/vulnetix/belai/internal/rolemanager/jev"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/mlclassify"
+	"github.com/vulnesis/belai/internal/models"
+	"github.com/vulnesis/belai/internal/rolemanager/jev"
 )
 
 func modelScreen(t *testing.T) *App {

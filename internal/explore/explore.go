@@ -11,9 +11,9 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/clarify"
-	"github.com/vulnetix/belai/internal/modes"
-	"github.com/vulnetix/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/clarify"
+	"github.com/vulnesis/belai/internal/modes"
+	"github.com/vulnesis/belai/internal/rolemanager"
 )
 
 // MaxTasks is the hard cap on fan-out. Unbounded fan-out against a
@@ -422,7 +422,7 @@ func PlanReview(prompt string, reports []ReviewReport) []Task {
 		}
 		tasks = append(tasks, Task{
 			Index:         len(tasks),
-			Reference:     "vulnetix " + name,
+			Reference:     "vulnesis " + name,
 			Prompt:        fmt.Sprintf("The attached %q is one scanner's findings from a Vulnetix review of this repository. For each finding, read the flagged code and its callers (Grep/Read the reported location first), decide whether it is real, and name how it would be remediated in this codebase. Review goal: %s%s", r.Label, prompt, reviewContract),
 			Budget:        budgetReview,
 			Evidence:      r.Body,

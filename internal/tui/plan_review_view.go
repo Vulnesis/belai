@@ -12,14 +12,14 @@ import (
 	"github.com/charmbracelet/lipgloss"
 
 	"github.com/charmbracelet/bubbles/viewport"
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/filediff"
-	"github.com/vulnetix/belai/internal/modes"
-	"github.com/vulnetix/belai/internal/plans"
-	"github.com/vulnetix/belai/internal/session"
-	"github.com/vulnetix/belai/internal/todos"
-	"github.com/vulnetix/belai/internal/tui/components"
-	"github.com/vulnetix/belai/internal/webask"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/filediff"
+	"github.com/vulnesis/belai/internal/modes"
+	"github.com/vulnesis/belai/internal/plans"
+	"github.com/vulnesis/belai/internal/session"
+	"github.com/vulnesis/belai/internal/todos"
+	"github.com/vulnesis/belai/internal/tui/components"
+	"github.com/vulnesis/belai/internal/webask"
 )
 
 // Plan-review actions, in render order.

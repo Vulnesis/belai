@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/calltrace"
+	"github.com/vulnesis/belai/internal/calltrace"
 )
 
 func TestSessionAffinityOnlyForWorkersAI(t *testing.T) {

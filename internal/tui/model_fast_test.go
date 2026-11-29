@@ -6,8 +6,8 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/run"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/run"
 )
 
 func selectRow(t *testing.T, a *App, role modelRole, key string) {

@@ -3,11 +3,11 @@ package tui
 import (
 	"testing"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/models"
-	"github.com/vulnetix/belai/internal/rolemanager"
-	"github.com/vulnetix/belai/internal/rolemanager/jev"
-	"github.com/vulnetix/belai/internal/run"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/models"
+	"github.com/vulnesis/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/rolemanager/jev"
+	"github.com/vulnesis/belai/internal/run"
 )
 
 // TestModelPickerRoutingLeavesOutJev pins that routed use-case pickers never

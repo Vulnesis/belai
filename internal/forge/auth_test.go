@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/vaultenv"
+	"github.com/vulnesis/belai/internal/vaultenv"
 )
 
 func withVaultGitHubToken(t *testing.T, vars ...vaultenv.Var) {

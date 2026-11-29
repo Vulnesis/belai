@@ -9,7 +9,7 @@ import (
 	"sync"
 	"unicode/utf8"
 
-	"github.com/vulnetix/belai/internal/harness"
+	"github.com/vulnesis/belai/internal/harness"
 )
 
 // MaxPrompt caps one typed prompt.

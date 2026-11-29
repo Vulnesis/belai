@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/config"
+	"github.com/vulnesis/belai/internal/config"
 )
 
 // Rewrite limits, Belai's own (shellsafe.MaxRewriteWords, config.MaxBashRewriteRules).

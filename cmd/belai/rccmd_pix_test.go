@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/rc"
-	"github.com/vulnetix/belai/internal/tools"
+	"github.com/vulnesis/belai/internal/rc"
+	"github.com/vulnesis/belai/internal/tools"
 )
 
 // A pix-assistant session is refused before it reads a prompt unless it names

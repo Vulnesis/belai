@@ -13,9 +13,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/vulnetix/belai/internal/harness"
-	"github.com/vulnetix/belai/internal/harnesstail"
-	"github.com/vulnetix/belai/internal/proc"
+	"github.com/vulnesis/belai/internal/harness"
+	"github.com/vulnesis/belai/internal/harnesstail"
+	"github.com/vulnesis/belai/internal/proc"
 )
 
 // ErrContinuity is the closed refusal of a resume that could not be shown to

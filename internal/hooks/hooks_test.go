@@ -3,7 +3,7 @@ package hooks
 import (
 	"testing"
 
-	"github.com/vulnetix/belai/internal/posture"
+	"github.com/vulnesis/belai/internal/posture"
 )
 
 func TestValidateWithPostureIgnore(t *testing.T) {

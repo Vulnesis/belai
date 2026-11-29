@@ -23,9 +23,9 @@ import (
 	"github.com/creack/pty"
 	"github.com/muesli/termenv"
 
-	"github.com/vulnetix/belai/internal/filediff"
-	"github.com/vulnetix/belai/internal/rolemanager"
-	"github.com/vulnetix/belai/internal/tui/components"
+	"github.com/vulnesis/belai/internal/filediff"
+	"github.com/vulnesis/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/tui/components"
 )
 
 const width = 100
@@ -210,7 +210,7 @@ func agentTurn() string {
 		Role:       "tool",
 		ToolName:   "Bash",
 		Status:     "✓",
-		Content:    "internal/tools/read.go\nok  \tgithub.com/vulnetix/belai/internal/tools\t1.2s",
+		Content:    "internal/tools/read.go\nok  \tgithub.com/vulnesis/belai/internal/tools\t1.2s",
 		ToolCallID: "call_1",
 	}
 

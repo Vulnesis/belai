@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/docparity"
-	"github.com/vulnetix/belai/internal/rolemanager/jev"
+	"github.com/vulnesis/belai/internal/docparity"
+	"github.com/vulnesis/belai/internal/rolemanager/jev"
 )
 
 // TestJevJobsPageStatesTheTriageConstants keeps the LSP triage section of

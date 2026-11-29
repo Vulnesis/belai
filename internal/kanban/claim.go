@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/session"
+	"github.com/vulnesis/belai/internal/session"
 )
 
 // Claims let worker agents take items off the board without two of them ever

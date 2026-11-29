@@ -14,7 +14,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/vulnetix/belai/internal/provider"
+	"github.com/vulnesis/belai/internal/provider"
 )
 
 // AgentProfile is a named, reusable background-agent definition.

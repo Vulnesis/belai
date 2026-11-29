@@ -13,9 +13,9 @@ import (
 	"testing"
 	"unicode/utf8"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/jsonrpc"
-	"github.com/vulnetix/belai/internal/tools"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/jsonrpc"
+	"github.com/vulnesis/belai/internal/tools"
 )
 
 // fakeHandler is a tiny MCP server: one echo tool with a schema carrying a

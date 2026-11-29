@@ -5,9 +5,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/docparity"
-	"github.com/vulnetix/belai/internal/forge"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/docparity"
+	"github.com/vulnesis/belai/internal/forge"
 )
 
 // TestCommitWorkflowPageStatesTheModesAndLimits pins the page to the code.

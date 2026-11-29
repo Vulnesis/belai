@@ -6,12 +6,12 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/agentprofile"
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/libitem"
-	"github.com/vulnetix/belai/internal/libstore"
-	"github.com/vulnetix/belai/internal/sanitize"
-	"github.com/vulnetix/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/agentprofile"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/libitem"
+	"github.com/vulnesis/belai/internal/libstore"
+	"github.com/vulnesis/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/sessionsync"
 )
 
 // The item library (docs/library-items.md), the counterpart of the agent and crew

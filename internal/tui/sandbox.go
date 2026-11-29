@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/sandbox"
+	"github.com/vulnesis/belai/internal/sandbox"
 )
 
 // egressFallback says what a proxy request becomes where the backend cannot

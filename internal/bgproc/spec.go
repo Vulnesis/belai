@@ -11,8 +11,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/libitem"
-	"github.com/vulnetix/belai/internal/proc"
+	"github.com/vulnesis/belai/internal/libitem"
+	"github.com/vulnesis/belai/internal/proc"
 )
 
 // A structured process (libitem.ProcessDoc) runs as an argv: command, then each

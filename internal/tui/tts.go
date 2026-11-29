@@ -11,11 +11,11 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/sanitize"
-	"github.com/vulnetix/belai/internal/tts"
-	"github.com/vulnetix/belai/internal/tui/components"
-	"github.com/vulnetix/belai/internal/voicecmd"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/tts"
+	"github.com/vulnesis/belai/internal/tui/components"
+	"github.com/vulnesis/belai/internal/voicecmd"
 )
 
 // Reading aloud (docs/tts.md). internal/tts owns the service, the cache and

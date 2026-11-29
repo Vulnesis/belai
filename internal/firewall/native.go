@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/config"
+	"github.com/vulnesis/belai/internal/config"
 )
 
 var errNative = errors.New("provider-native guardrails are configured in the provider's dashboard and never route traffic")

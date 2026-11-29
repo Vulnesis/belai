@@ -12,7 +12,7 @@ import (
 	"math"
 	"time"
 
-	"github.com/vulnetix/belai/internal/config"
+	"github.com/vulnesis/belai/internal/config"
 )
 
 // State is a budget's colour state.

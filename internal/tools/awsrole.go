@@ -14,8 +14,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/factspec"
-	"github.com/vulnetix/belai/internal/proc"
+	"github.com/vulnesis/belai/internal/factspec"
+	"github.com/vulnesis/belai/internal/proc"
 )
 
 // This file is the AWS tool's optional role feature. A call may name an IAM

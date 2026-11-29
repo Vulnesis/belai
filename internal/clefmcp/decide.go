@@ -7,8 +7,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/decisions"
-	"github.com/vulnetix/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/decisions"
+	"github.com/vulnesis/belai/internal/sanitize"
 )
 
 // Input limits. The model only ever sees sanitized text, capped here.

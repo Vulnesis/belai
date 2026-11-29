@@ -8,9 +8,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/agentprofile"
-	"github.com/vulnetix/belai/internal/forge"
-	"github.com/vulnetix/belai/internal/kanban"
+	"github.com/vulnesis/belai/internal/agentprofile"
+	"github.com/vulnesis/belai/internal/forge"
+	"github.com/vulnesis/belai/internal/kanban"
 )
 
 const guardPR = "https://github.com/acme/web/pull/148"

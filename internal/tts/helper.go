@@ -10,7 +10,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/vulnetix/belai/internal/proc"
+	"github.com/vulnesis/belai/internal/proc"
 )
 
 // Opener starts one playback: it returns a writer that takes raw PCM. Closing

@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/filediff"
-	"github.com/vulnetix/belai/internal/workdiff"
+	"github.com/vulnesis/belai/internal/filediff"
+	"github.com/vulnesis/belai/internal/workdiff"
 )
 
 const sampleDiff = `diff --git a/internal/a.go b/internal/a.go

@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/sessionsync"
 )
 
 // bigPageRemote serves cards in version order but, like a page cut off by the client's response cap,

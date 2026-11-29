@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/config"
+	"github.com/vulnesis/belai/internal/config"
 )
 
 func openAt(t *testing.T, path, session string, now time.Time) *Recorder {

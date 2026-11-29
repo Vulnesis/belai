@@ -5,8 +5,8 @@ import (
 	"errors"
 	"time"
 
-	"github.com/vulnetix/belai/internal/sessionsync"
-	"github.com/vulnetix/belai/internal/vulnetixcli"
+	"github.com/vulnesis/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/vulnetixcli"
 )
 
 // Host requests. The daemon runs where nobody sits, so when it needs a person
@@ -83,7 +83,7 @@ func verbOf(kind string) string {
 // requestHint is what a person at this host can do instead.
 func requestHint(kind string) string {
 	if kind == sessionsync.RequestLogin {
-		return "run `vulnetix auth login` on this host"
+		return "run `vulnesis auth login` on this host"
 	}
 	return "approve it from the web console"
 }

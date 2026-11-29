@@ -10,13 +10,13 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/agentimport"
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/harness"
-	"github.com/vulnetix/belai/internal/hooks"
-	"github.com/vulnetix/belai/internal/libitem"
-	"github.com/vulnetix/belai/internal/projectregistry"
-	"github.com/vulnetix/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/agentimport"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/harness"
+	"github.com/vulnesis/belai/internal/hooks"
+	"github.com/vulnesis/belai/internal/libitem"
+	"github.com/vulnesis/belai/internal/projectregistry"
+	"github.com/vulnesis/belai/internal/sanitize"
 )
 
 // Harnesses is the registry a scan searches. Tests replace it with a fixture.

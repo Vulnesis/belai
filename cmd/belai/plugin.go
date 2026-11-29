@@ -9,11 +9,11 @@ import (
 	"io"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/agentprofile"
-	"github.com/vulnetix/belai/internal/hooks"
-	"github.com/vulnetix/belai/internal/plugins"
-	"github.com/vulnetix/belai/internal/promptlib"
-	"github.com/vulnetix/belai/internal/tools"
+	"github.com/vulnesis/belai/internal/agentprofile"
+	"github.com/vulnesis/belai/internal/hooks"
+	"github.com/vulnesis/belai/internal/plugins"
+	"github.com/vulnesis/belai/internal/promptlib"
+	"github.com/vulnesis/belai/internal/tools"
 )
 
 // activatePlugins points every component loader at the enabled plugins. It

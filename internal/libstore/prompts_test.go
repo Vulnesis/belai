@@ -8,9 +8,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/libitem"
-	"github.com/vulnetix/belai/internal/promptlib"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/libitem"
+	"github.com/vulnesis/belai/internal/promptlib"
 )
 
 func prompt(fm, body string) []byte { return []byte("---\n" + fm + "---\n\n" + body + "\n") }

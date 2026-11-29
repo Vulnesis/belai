@@ -26,7 +26,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/egress"
+	"github.com/vulnesis/belai/internal/egress"
 )
 
 // LandlockCommand is the hidden subcommand that applies a policy and execs.

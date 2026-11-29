@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/shellsafe"
+	"github.com/vulnesis/belai/internal/shellsafe"
 )
 
 // MaxBashRewriteRules bounds the rewrite table.

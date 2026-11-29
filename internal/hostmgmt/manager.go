@@ -49,11 +49,11 @@ import (
 	"google.golang.org/grpc"
 	"google.golang.org/protobuf/proto"
 
-	"github.com/vulnetix/belai/internal/a2a"
-	"github.com/vulnetix/belai/internal/factorylink"
-	"github.com/vulnetix/belai/internal/factorylink/nodev1"
-	"github.com/vulnetix/belai/internal/products"
-	"github.com/vulnetix/belai/internal/version"
+	"github.com/vulnesis/belai/internal/a2a"
+	"github.com/vulnesis/belai/internal/factorylink"
+	"github.com/vulnesis/belai/internal/factorylink/nodev1"
+	"github.com/vulnesis/belai/internal/products"
+	"github.com/vulnesis/belai/internal/version"
 )
 
 // Level is the host gate, --keleustes-manage.

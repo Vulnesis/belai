@@ -38,12 +38,12 @@ import (
 	"sync"
 	"time"
 
-	"github.com/vulnetix/belai/internal/activity"
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/decisions"
-	"github.com/vulnetix/belai/internal/decisionserver"
-	"github.com/vulnetix/belai/internal/localinfer"
-	"github.com/vulnetix/belai/internal/proc"
+	"github.com/vulnesis/belai/internal/activity"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/decisions"
+	"github.com/vulnesis/belai/internal/decisionserver"
+	"github.com/vulnesis/belai/internal/localinfer"
+	"github.com/vulnesis/belai/internal/proc"
 )
 
 // DefaultPort is the port a first launch tries; a busy port moves the server

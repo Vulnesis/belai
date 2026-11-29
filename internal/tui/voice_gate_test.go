@@ -4,9 +4,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/agent"
-	"github.com/vulnetix/belai/internal/clarify"
-	"github.com/vulnetix/belai/internal/config"
+	"github.com/vulnesis/belai/internal/agent"
+	"github.com/vulnesis/belai/internal/clarify"
+	"github.com/vulnesis/belai/internal/config"
 )
 
 func gateApp(t *testing.T, v config.VoiceSettings) *App {

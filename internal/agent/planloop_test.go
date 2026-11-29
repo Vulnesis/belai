@@ -14,14 +14,14 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/modes"
-	"github.com/vulnetix/belai/internal/posture"
-	"github.com/vulnetix/belai/internal/rolemanager"
-	"github.com/vulnetix/belai/internal/run"
-	"github.com/vulnetix/belai/internal/testutil"
-	"github.com/vulnetix/belai/internal/todos"
-	"github.com/vulnetix/belai/internal/tools"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/modes"
+	"github.com/vulnesis/belai/internal/posture"
+	"github.com/vulnesis/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/run"
+	"github.com/vulnesis/belai/internal/testutil"
+	"github.com/vulnesis/belai/internal/todos"
+	"github.com/vulnesis/belai/internal/tools"
 )
 
 // planPassOpts configures the scripted plan-pass mock server.

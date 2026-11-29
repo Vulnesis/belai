@@ -8,7 +8,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/vulnetix/belai/internal/activity"
+	"github.com/vulnesis/belai/internal/activity"
 )
 
 // makeStop returns a function that terminates cmd on Windows. Process groups

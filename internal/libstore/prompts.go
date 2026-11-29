@@ -8,10 +8,10 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/filelib"
-	"github.com/vulnetix/belai/internal/libitem"
-	"github.com/vulnetix/belai/internal/promptlib"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/filelib"
+	"github.com/vulnesis/belai/internal/libitem"
+	"github.com/vulnesis/belai/internal/promptlib"
 )
 
 func init() { register(libitem.Prompt, promptStore{}) }

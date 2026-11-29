@@ -9,16 +9,16 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/vulnetix/belai/internal/agentprofile"
-	"github.com/vulnetix/belai/internal/bgagent"
-	"github.com/vulnetix/belai/internal/depwatch"
-	"github.com/vulnetix/belai/internal/filediff"
-	"github.com/vulnetix/belai/internal/posture"
-	"github.com/vulnetix/belai/internal/rolemanager"
-	"github.com/vulnetix/belai/internal/run"
-	"github.com/vulnetix/belai/internal/sanitize"
-	"github.com/vulnetix/belai/internal/tools"
-	"github.com/vulnetix/belai/internal/vulnetixcli"
+	"github.com/vulnesis/belai/internal/agentprofile"
+	"github.com/vulnesis/belai/internal/bgagent"
+	"github.com/vulnesis/belai/internal/depwatch"
+	"github.com/vulnesis/belai/internal/filediff"
+	"github.com/vulnesis/belai/internal/posture"
+	"github.com/vulnesis/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/run"
+	"github.com/vulnesis/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/tools"
+	"github.com/vulnesis/belai/internal/vulnetixcli"
 )
 
 // depCheckMsg carries one finished dependency check back to the UI loop,
@@ -143,9 +143,9 @@ func depAttachments(ctx context.Context, r depwatch.Report, guarded bool, pipe *
 		}
 		atts = append(atts, run.Attachment{Kind: "file", Label: label, Body: body})
 	}
-	add("vulnetix sca "+r.Change.Path, r.SCA)
-	add("vulnetix findings "+r.Change.Path, strings.Join(r.Findings, "\n"))
-	add("vulnetix fix --dry-run "+r.Change.Path, r.FixPlan)
+	add("vulnesis sca "+r.Change.Path, r.SCA)
+	add("vulnesis findings "+r.Change.Path, strings.Join(r.Findings, "\n"))
+	add("vulnesis fix --dry-run "+r.Change.Path, r.FixPlan)
 	return atts, withheld
 }
 

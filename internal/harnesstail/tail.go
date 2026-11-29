@@ -25,8 +25,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/agentstore"
-	"github.com/vulnetix/belai/internal/harness"
+	"github.com/vulnesis/belai/internal/agentstore"
+	"github.com/vulnesis/belai/internal/harness"
 )
 
 // Dialects this package follows beyond agentstore's JSONL ones.

@@ -6,7 +6,7 @@ import (
 	"os"
 	"strconv"
 
-	"github.com/vulnetix/belai/internal/egress"
+	"github.com/vulnesis/belai/internal/egress"
 )
 
 // planEgress starts (or reuses) the egress proxy for p's allowlist and returns

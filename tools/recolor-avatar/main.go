@@ -22,7 +22,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/svgguard"
+	"github.com/vulnesis/belai/internal/svgguard"
 )
 
 type lab struct{ L, a, b float64 }

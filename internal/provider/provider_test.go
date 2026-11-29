@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/wire"
+	"github.com/vulnesis/belai/internal/wire"
 )
 
 func readBody(t *testing.T, req *http.Request) map[string]any {

@@ -7,13 +7,13 @@ import (
 	"sync"
 	"time"
 
-	"github.com/vulnetix/belai/internal/agent"
-	"github.com/vulnetix/belai/internal/clarify"
-	"github.com/vulnetix/belai/internal/planest"
-	"github.com/vulnetix/belai/internal/session"
-	"github.com/vulnetix/belai/internal/sessionsync"
-	"github.com/vulnetix/belai/internal/turnlog"
-	"github.com/vulnetix/belai/internal/webask"
+	"github.com/vulnesis/belai/internal/agent"
+	"github.com/vulnesis/belai/internal/clarify"
+	"github.com/vulnesis/belai/internal/planest"
+	"github.com/vulnesis/belai/internal/session"
+	"github.com/vulnesis/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/turnlog"
+	"github.com/vulnesis/belai/internal/webask"
 )
 
 // DefaultAskWait is how long a remote session waits for a web answer before

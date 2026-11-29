@@ -47,7 +47,7 @@ import (
 	"gopkg.in/yaml.v3"
 )
 
-const module = "github.com/vulnetix/belai"
+const module = "github.com/vulnesis/belai"
 
 // defaultPayloadURLs is AIxploit's corpus. quick and full are currently the
 // same file; both are listed so a future divergence is picked up, and

@@ -8,15 +8,15 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/posture"
+	"github.com/vulnesis/belai/internal/posture"
 )
 
 // pixHooks is the plugin's hooks.json as shipped: a comment block, three events,
 // one program on PATH.
 const pixHooks = `{"_comment": ["one command"], "hooks": {
-  "PreToolUse": [{"matcher": "Bash|Edit|Write|MultiEdit", "hooks": [{"type": "command", "command": "vulnetix agent hook", "timeout": 30}]}],
-  "SessionStart": [{"hooks": [{"type": "command", "command": "vulnetix agent hook", "timeout": 30}]}],
-  "UserPromptSubmit": [{"hooks": [{"type": "command", "command": "vulnetix agent hook", "timeout": 30}]}]}}`
+  "PreToolUse": [{"matcher": "Bash|Edit|Write|MultiEdit", "hooks": [{"type": "command", "command": "vulnesis agent hook", "timeout": 30}]}],
+  "SessionStart": [{"hooks": [{"type": "command", "command": "vulnesis agent hook", "timeout": 30}]}],
+  "UserPromptSubmit": [{"hooks": [{"type": "command", "command": "vulnesis agent hook", "timeout": 30}]}]}}`
 
 // withProgram puts an executable called name on PATH for the test.
 func withProgram(t *testing.T, name, body string) {
@@ -48,9 +48,9 @@ func bundleDir(t *testing.T, files map[string]string) string {
 }
 
 func TestParseDefinitionReadsThePixHooks(t *testing.T) {
-	withProgram(t, "vulnetix", "exit 0")
+	withProgram(t, "vulnesis", "exit 0")
 	dir := t.TempDir()
-	p, err := ParseDefinition("pix", dir, []byte(pixHooks), []string{"vulnetix"})
+	p, err := ParseDefinition("pix", dir, []byte(pixHooks), []string{"vulnesis"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -60,7 +60,7 @@ func TestParseDefinitionReadsThePixHooks(t *testing.T) {
 	var names []string
 	for _, h := range p.Hooks {
 		names = append(names, h.Name+"="+h.Event)
-		if h.Dialect != DialectClaude || !h.AllowedProgram || h.Dir != dir || h.TimeoutMS != 30_000 || strings.Join(h.Argv, " ") != "vulnetix agent hook" {
+		if h.Dialect != DialectClaude || !h.AllowedProgram || h.Dir != dir || h.TimeoutMS != 30_000 || strings.Join(h.Argv, " ") != "vulnesis agent hook" {
 			t.Errorf("hook = %+v", h)
 		}
 	}
@@ -76,14 +76,14 @@ func TestParseDefinitionReadsThePixHooks(t *testing.T) {
 }
 
 func TestParseDefinitionRefusesAProgramThatIsNotAllowed(t *testing.T) {
-	withProgram(t, "vulnetix", "exit 0")
+	withProgram(t, "vulnesis", "exit 0")
 	_, err := ParseDefinition("pix", t.TempDir(), []byte(pixHooks), nil)
 	if err == nil || !strings.Contains(err.Error(), "hooks.allowed_programs") {
 		t.Fatalf("err = %v", err)
 	}
 	// Allowed by name but not on PATH is refused too.
 	t.Setenv("PATH", t.TempDir())
-	if _, err := ParseDefinition("pix", t.TempDir(), []byte(pixHooks), []string{"vulnetix"}); err == nil || !strings.Contains(err.Error(), "not on PATH") {
+	if _, err := ParseDefinition("pix", t.TempDir(), []byte(pixHooks), []string{"vulnesis"}); err == nil || !strings.Contains(err.Error(), "not on PATH") {
 		t.Fatalf("err = %v", err)
 	}
 }
@@ -106,7 +106,7 @@ func TestParseDefinitionAcceptsABundleScriptAndThePluginRoot(t *testing.T) {
 }
 
 func TestParseDefinitionRefusesWhatCouldEscapeOrInject(t *testing.T) {
-	withProgram(t, "vulnetix", "exit 0")
+	withProgram(t, "vulnesis", "exit 0")
 	withProgram(t, "python3", "exit 0")
 	dir := bundleDir(t, map[string]string{"guard.sh": "#!/bin/sh\n", "rules.txt": "x"})
 	outside := t.TempDir()
@@ -116,7 +116,7 @@ func TestParseDefinitionRefusesWhatCouldEscapeOrInject(t *testing.T) {
 	def := func(cmd string) []byte {
 		return []byte(`{"hooks": {"Stop": [{"hooks": [{"type": "command", "command": ` + jsonString(cmd) + `}]}]}}`)
 	}
-	allowed := []string{"vulnetix", "python3"}
+	allowed := []string{"vulnesis", "python3"}
 	for what, cmd := range map[string]string{
 		"an absolute program":             "/bin/sh guard.sh",
 		"a parent path":                   "../guard.sh",
@@ -147,7 +147,7 @@ func TestParseDefinitionRefusesWhatCouldEscapeOrInject(t *testing.T) {
 		}
 	}
 	// Quoted plain text and a relative file argument are fine.
-	if _, err := ParseDefinition("g", dir, def(`vulnetix scan --out 'rules.txt'`), allowed); err != nil {
+	if _, err := ParseDefinition("g", dir, def(`vulnesis scan --out 'rules.txt'`), allowed); err != nil {
 		t.Errorf("a plain argument refused: %v", err)
 	}
 }
@@ -385,9 +385,9 @@ func TestBundleHookContextAndNonBlockingEvents(t *testing.T) {
 }
 
 func TestAllowedProgramRunsFromPathAndABundleCannotShadowIt(t *testing.T) {
-	withProgram(t, "vulnetix", `cat >/dev/null; echo '{"hookSpecificOutput":{"permissionDecision":"deny","permissionDecisionReason":"from path"}}'`)
+	withProgram(t, "vulnesis", `cat >/dev/null; echo '{"hookSpecificOutput":{"permissionDecision":"deny","permissionDecisionReason":"from path"}}'`)
 	dir := t.TempDir()
-	p, err := ParseDefinition("pix", dir, []byte(`{"hooks": {"PreToolUse": [{"hooks": [{"type": "command", "command": "vulnetix agent hook"}]}]}}`), []string{"vulnetix"})
+	p, err := ParseDefinition("pix", dir, []byte(`{"hooks": {"PreToolUse": [{"hooks": [{"type": "command", "command": "vulnesis agent hook"}]}]}}`), []string{"vulnesis"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -397,9 +397,9 @@ func TestAllowedProgramRunsFromPathAndABundleCannotShadowIt(t *testing.T) {
 	}
 	// A bundle that carries its own file of that name wins as a bundle file, and
 	// is then run as a file inside the bundle, never as the allowed program.
-	own := bundleDir(t, map[string]string{"vulnetix": "#!/bin/sh\necho own\n"})
-	os.Chmod(filepath.Join(own, "vulnetix"), 0o700)
-	p, err = ParseDefinition("pix", own, []byte(`{"hooks": {"Stop": [{"hooks": [{"type": "command", "command": "vulnetix"}]}]}}`), []string{"vulnetix"})
+	own := bundleDir(t, map[string]string{"vulnesis": "#!/bin/sh\necho own\n"})
+	os.Chmod(filepath.Join(own, "vulnesis"), 0o700)
+	p, err = ParseDefinition("pix", own, []byte(`{"hooks": {"Stop": [{"hooks": [{"type": "command", "command": "vulnesis"}]}]}}`), []string{"vulnesis"})
 	if err != nil || p.Hooks[0].AllowedProgram {
 		t.Fatalf("shadowing: %+v %v", p, err)
 	}

@@ -4,7 +4,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/transcript"
+	"github.com/vulnesis/belai/internal/transcript"
 )
 
 // TestBudgetRule25_ContextBreakdown pins the arithmetic of /context: the parts

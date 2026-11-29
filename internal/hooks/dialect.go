@@ -24,7 +24,7 @@ import (
 //
 //	{"name": "pix", "description": "…",
 //	 "hooks": {"PreToolUse": [{"matcher": "Bash|Edit",
-//	           "hooks": [{"type": "command", "command": "vulnetix agent hook", "timeout": 30}]}]}}
+//	           "hooks": [{"type": "command", "command": "vulnesis agent hook", "timeout": 30}]}]}}
 //
 // Belai's own flat hook files (validate.go) keep working unchanged. A bundle
 // differs in three ways, each held to the same invariants:

@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/provider"
+	"github.com/vulnesis/belai/internal/provider"
 )
 
 // ValidateRouting validates the routing settings. An invalid value fails the

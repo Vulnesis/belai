@@ -5,10 +5,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/agent"
-	"github.com/vulnetix/belai/internal/rolemanager"
-	"github.com/vulnetix/belai/internal/session"
-	"github.com/vulnetix/belai/internal/tui/components"
+	"github.com/vulnesis/belai/internal/agent"
+	"github.com/vulnesis/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/session"
+	"github.com/vulnesis/belai/internal/tui/components"
 )
 
 // newPersistApp builds an App with an isolated store and a workdir. Startup

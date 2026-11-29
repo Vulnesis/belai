@@ -9,8 +9,8 @@ import (
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/x/ansi"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/voice"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/voice"
 )
 
 func TestMicVerdict(t *testing.T) {

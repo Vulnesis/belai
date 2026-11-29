@@ -3,8 +3,8 @@ package turnlog
 import (
 	"sync"
 
-	"github.com/vulnetix/belai/internal/rolemanager"
-	"github.com/vulnetix/belai/internal/session"
+	"github.com/vulnesis/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/session"
 )
 
 // roleSink writes role-manager decisions to a transcript from its own

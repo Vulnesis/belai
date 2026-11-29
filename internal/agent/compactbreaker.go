@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/vulnetix/belai/internal/session"
+	"github.com/vulnesis/belai/internal/session"
 )
 
 // compactBreaker stops a session from paying for a summary that keeps failing.

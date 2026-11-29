@@ -10,9 +10,9 @@ import (
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/promptlib"
-	"github.com/vulnetix/belai/internal/tui/components"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/promptlib"
+	"github.com/vulnesis/belai/internal/tui/components"
 )
 
 // promptsViewState tracks the /prompts manager UI. Rows are derived from

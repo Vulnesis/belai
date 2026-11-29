@@ -5,9 +5,9 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/filediff"
-	"github.com/vulnetix/belai/internal/sanitize"
-	"github.com/vulnetix/belai/internal/workdiff"
+	"github.com/vulnesis/belai/internal/filediff"
+	"github.com/vulnesis/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/workdiff"
 )
 
 // Limits bound what one review covers.

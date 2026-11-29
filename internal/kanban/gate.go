@@ -8,7 +8,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/vulnetix/belai/internal/session"
+	"github.com/vulnesis/belai/internal/session"
 )
 
 // Acceptance gates. A gate is one observable outcome a card must show before

@@ -5,4 +5,4 @@
 [38;2;73;95;91m── [0m[1;38;2;125;145;141mbelai[0m[38;2;73;95;91m  1 tool[0m[38;2;47;67;64m ───────────────────────────────────────────────────────────────────────────────────[0m
   [38;2;73;95;91m⌁ [0m[38;2;201;214;210mBash[0m                                                                                         [38;2;58;195;179m✓[0m
     internal/tools/read.go
-    ok      github.com/vulnetix/belai/internal/tools    1.2s
+    ok      github.com/vulnesis/belai/internal/tools    1.2s

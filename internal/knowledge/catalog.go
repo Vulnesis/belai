@@ -8,7 +8,7 @@ import (
 	"sort"
 	"time"
 
-	"github.com/vulnetix/belai/internal/config"
+	"github.com/vulnesis/belai/internal/config"
 )
 
 // Scope names for IndexInfo.

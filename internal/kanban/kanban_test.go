@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/sessionsync"
 )
 
 func testStore(t *testing.T) *Store {

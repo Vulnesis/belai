@@ -4,9 +4,9 @@ import (
 	"context"
 	"time"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/headless"
-	"github.com/vulnetix/belai/internal/kanban"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/headless"
+	"github.com/vulnesis/belai/internal/kanban"
 )
 
 // cliKanban opens the global board for a headless or ACP session, or returns

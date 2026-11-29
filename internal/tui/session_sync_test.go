@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/sessionsync"
 )
 
 // ackRecorder is a minimal /v1/belai that records prompt acks and accepts

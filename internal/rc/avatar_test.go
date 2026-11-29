@@ -7,10 +7,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/avatar"
-	"github.com/vulnetix/belai/internal/pix"
-	"github.com/vulnetix/belai/internal/sessionsync"
-	"github.com/vulnetix/belai/internal/svgguard"
+	"github.com/vulnesis/belai/internal/avatar"
+	"github.com/vulnesis/belai/internal/pix"
+	"github.com/vulnesis/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/svgguard"
 )
 
 const creatorID = "cccccccc-cccc-4ccc-8ccc-cccccccccccc"

@@ -4,9 +4,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/clarify"
-	"github.com/vulnetix/belai/internal/modes"
-	"github.com/vulnetix/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/clarify"
+	"github.com/vulnesis/belai/internal/modes"
+	"github.com/vulnesis/belai/internal/rolemanager"
 )
 
 func TestModeChoicePanelStartsOnRecommended(t *testing.T) {

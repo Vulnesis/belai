@@ -6,7 +6,7 @@ import (
 	"sort"
 	"time"
 
-	"github.com/vulnetix/belai/internal/config"
+	"github.com/vulnesis/belai/internal/config"
 )
 
 // Session intelligence: roll-ups, pace, trend and runway computed from the

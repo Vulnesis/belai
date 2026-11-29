@@ -13,7 +13,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/kanban"
+	"github.com/vulnesis/belai/internal/kanban"
 )
 
 // Kind says why a card is waiting. The order is the queue's order: a checkpoint

@@ -11,9 +11,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/decisions"
-	"github.com/vulnetix/belai/internal/decisionserver"
-	"github.com/vulnetix/belai/internal/localinfer"
+	"github.com/vulnesis/belai/internal/decisions"
+	"github.com/vulnesis/belai/internal/decisionserver"
+	"github.com/vulnesis/belai/internal/localinfer"
 )
 
 // ensureHFWeights makes sure repo/file is on disk, downloading it after the

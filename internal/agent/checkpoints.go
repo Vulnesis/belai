@@ -4,11 +4,11 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/vulnetix/belai/internal/checkpoint"
-	"github.com/vulnetix/belai/internal/filediff"
-	"github.com/vulnetix/belai/internal/rolemanager"
-	"github.com/vulnetix/belai/internal/sanitize"
-	"github.com/vulnetix/belai/internal/tools"
+	"github.com/vulnesis/belai/internal/checkpoint"
+	"github.com/vulnesis/belai/internal/filediff"
+	"github.com/vulnesis/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/tools"
 )
 
 // File checkpoints (docs/checkpoints.md). Before a call changes a file the

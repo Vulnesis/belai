@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/kanban"
+	"github.com/vulnesis/belai/internal/kanban"
 )
 
 func gateReviewSetup(t *testing.T) (KanbanGate, *WorkerClaim, *kanban.Store, kanban.Item) {

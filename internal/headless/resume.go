@@ -6,9 +6,9 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/rolemanager"
-	"github.com/vulnetix/belai/internal/run"
-	"github.com/vulnetix/belai/internal/session"
+	"github.com/vulnesis/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/run"
+	"github.com/vulnesis/belai/internal/session"
 )
 
 // Resumed is a stored session loaded for a noninteractive run: the

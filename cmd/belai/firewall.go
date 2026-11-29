@@ -5,8 +5,8 @@ import (
 	"io"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/firewall"
-	"github.com/vulnetix/belai/internal/run"
+	"github.com/vulnesis/belai/internal/firewall"
+	"github.com/vulnesis/belai/internal/run"
 )
 
 // forceFirewall is set by -firewall or BELAI_FIREWALL: the active AI

@@ -3,7 +3,7 @@ package rolemanager
 import (
 	"context"
 
-	"github.com/vulnetix/belai/internal/tools"
+	"github.com/vulnesis/belai/internal/tools"
 )
 
 // ProcessRead classifies a result, reading only as much of a Read's file as

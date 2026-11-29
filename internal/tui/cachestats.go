@@ -3,8 +3,8 @@ package tui
 import (
 	"fmt"
 
-	"github.com/vulnetix/belai/internal/run"
-	"github.com/vulnetix/belai/internal/tui/components"
+	"github.com/vulnesis/belai/internal/run"
+	"github.com/vulnesis/belai/internal/tui/components"
 )
 
 // cacheStats sums how much of this session's agent prompts the provider

@@ -5,9 +5,9 @@ import (
 	"errors"
 	"sync"
 
-	"github.com/vulnetix/belai/internal/modes"
-	"github.com/vulnetix/belai/internal/sessionctl"
-	"github.com/vulnetix/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/modes"
+	"github.com/vulnesis/belai/internal/sessionctl"
+	"github.com/vulnesis/belai/internal/sessionsync"
 )
 
 // Session controls from the web (`belai rc --web-controls`). A command the

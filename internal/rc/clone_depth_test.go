@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/repos"
+	"github.com/vulnesis/belai/internal/repos"
 )
 
 // A host repo_clone (cloneAt) puts the checkout at dir under the parent it

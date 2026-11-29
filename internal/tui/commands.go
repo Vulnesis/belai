@@ -10,15 +10,15 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/vulnetix/belai/internal/agentprofile"
-	"github.com/vulnetix/belai/internal/commands"
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/fleet"
-	"github.com/vulnetix/belai/internal/fuzzy"
-	"github.com/vulnetix/belai/internal/profiles"
-	"github.com/vulnetix/belai/internal/provider"
-	"github.com/vulnetix/belai/internal/tools"
-	"github.com/vulnetix/belai/internal/vulnetixcli"
+	"github.com/vulnesis/belai/internal/agentprofile"
+	"github.com/vulnesis/belai/internal/commands"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/fleet"
+	"github.com/vulnesis/belai/internal/fuzzy"
+	"github.com/vulnesis/belai/internal/profiles"
+	"github.com/vulnesis/belai/internal/provider"
+	"github.com/vulnesis/belai/internal/tools"
+	"github.com/vulnesis/belai/internal/vulnetixcli"
 )
 
 // Handler runs a slash command with its argument.

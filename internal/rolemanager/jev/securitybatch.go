@@ -6,8 +6,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/vulnetix/belai/internal/decisions"
-	"github.com/vulnetix/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/decisions"
+	"github.com/vulnesis/belai/internal/rolemanager"
 )
 
 // Security checks against a SystemOne decision backend are batched: checks

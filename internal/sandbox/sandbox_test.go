@@ -10,9 +10,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/posture"
-	"github.com/vulnetix/belai/internal/vaultenv"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/posture"
+	"github.com/vulnesis/belai/internal/vaultenv"
 )
 
 func TestFromSettingsDefaults(t *testing.T) {

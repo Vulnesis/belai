@@ -21,9 +21,9 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/provider"
-	"github.com/vulnetix/belai/internal/wire"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/provider"
+	"github.com/vulnesis/belai/internal/wire"
 )
 
 // Stability says how far an adapter is trusted to work.

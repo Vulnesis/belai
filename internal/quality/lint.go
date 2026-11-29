@@ -10,8 +10,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/lintdetect"
-	"github.com/vulnetix/belai/internal/testrun"
+	"github.com/vulnesis/belai/internal/lintdetect"
+	"github.com/vulnesis/belai/internal/testrun"
 )
 
 // The lint sweep's facts. A linter run is raw process text, so, like a test

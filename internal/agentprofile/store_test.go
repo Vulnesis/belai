@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/tools"
+	"github.com/vulnesis/belai/internal/tools"
 )
 
 func TestSaveLoadRoundTrip(t *testing.T) {

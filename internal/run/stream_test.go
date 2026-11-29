@@ -12,13 +12,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/delimiters"
-	"github.com/vulnetix/belai/internal/nonce"
-	"github.com/vulnetix/belai/internal/provider"
-	"github.com/vulnetix/belai/internal/resilience"
-	"github.com/vulnetix/belai/internal/testutil"
-	"github.com/vulnetix/belai/internal/transcript"
-	"github.com/vulnetix/belai/internal/wire"
+	"github.com/vulnesis/belai/internal/delimiters"
+	"github.com/vulnesis/belai/internal/nonce"
+	"github.com/vulnesis/belai/internal/provider"
+	"github.com/vulnesis/belai/internal/resilience"
+	"github.com/vulnesis/belai/internal/testutil"
+	"github.com/vulnesis/belai/internal/transcript"
+	"github.com/vulnesis/belai/internal/wire"
 )
 
 func TestStreamOpenAIChatDeltas(t *testing.T) {

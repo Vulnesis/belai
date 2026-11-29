@@ -3,7 +3,7 @@ package modeltest
 import (
 	"runtime"
 
-	"github.com/vulnetix/belai/internal/deciderserver"
+	"github.com/vulnesis/belai/internal/deciderserver"
 )
 
 func retryHint() Hint {

@@ -3,9 +3,9 @@ package tui
 import (
 	"testing"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/session"
-	"github.com/vulnetix/belai/internal/todos"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/session"
+	"github.com/vulnesis/belai/internal/todos"
 )
 
 func testList() todos.List {

@@ -14,8 +14,8 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/localinfer"
-	"github.com/vulnetix/belai/internal/testenv"
+	"github.com/vulnesis/belai/internal/localinfer"
+	"github.com/vulnesis/belai/internal/testenv"
 )
 
 // isolate points every model cache at a temp dir so no host file can satisfy

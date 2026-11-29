@@ -7,7 +7,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/forge"
+	"github.com/vulnesis/belai/internal/forge"
 )
 
 // BranchPrefix is where a teleport branch lives on the forge. The branch is the

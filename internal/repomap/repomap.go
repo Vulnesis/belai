@@ -15,10 +15,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/gitinfo"
-	"github.com/vulnetix/belai/internal/lintdetect"
-	"github.com/vulnetix/belai/internal/repoindex"
-	"github.com/vulnetix/belai/internal/testdetect"
+	"github.com/vulnesis/belai/internal/gitinfo"
+	"github.com/vulnesis/belai/internal/lintdetect"
+	"github.com/vulnesis/belai/internal/repoindex"
+	"github.com/vulnesis/belai/internal/testdetect"
 )
 
 // Scan bounds: never walk unboundedly.

@@ -7,12 +7,12 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/vulnetix/belai/internal/bgproc"
-	"github.com/vulnetix/belai/internal/commandlib"
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/fuzzy"
-	"github.com/vulnetix/belai/internal/processlib"
-	"github.com/vulnetix/belai/internal/promptlib"
+	"github.com/vulnesis/belai/internal/bgproc"
+	"github.com/vulnesis/belai/internal/commandlib"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/fuzzy"
+	"github.com/vulnesis/belai/internal/processlib"
+	"github.com/vulnesis/belai/internal/promptlib"
 )
 
 // The slash popup offers the saved libraries next to the commands: a prompt

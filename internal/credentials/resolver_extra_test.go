@@ -7,9 +7,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/vulnetixcreds"
-	"github.com/vulnetix/belai/internal/wire"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/vulnetixcreds"
+	"github.com/vulnesis/belai/internal/wire"
 )
 
 // mapEnv adapts a map to the Resolver's env accessor.

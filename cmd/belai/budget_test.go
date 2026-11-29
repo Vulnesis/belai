@@ -6,9 +6,9 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/budget"
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/run"
+	"github.com/vulnesis/belai/internal/budget"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/run"
 )
 
 // R13: a headless run records its usage in the shared ledger, so day and month

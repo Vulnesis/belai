@@ -10,10 +10,10 @@ import (
 
 	"google.golang.org/protobuf/encoding/protojson"
 
-	"github.com/vulnetix/belai/internal/factorylink"
-	"github.com/vulnetix/belai/internal/factorylink/nodev1"
-	"github.com/vulnetix/belai/internal/gitinfo"
-	"github.com/vulnetix/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/factorylink"
+	"github.com/vulnesis/belai/internal/factorylink/nodev1"
+	"github.com/vulnesis/belai/internal/gitinfo"
+	"github.com/vulnesis/belai/internal/sanitize"
 )
 
 // The AGENTS.md draft job (Keleustes job kind "init_draft", belai-counterparts

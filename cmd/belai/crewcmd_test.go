@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/audit"
-	"github.com/vulnetix/belai/internal/crewlog"
+	"github.com/vulnesis/belai/internal/audit"
+	"github.com/vulnesis/belai/internal/crewlog"
 )
 
 // crewHome makes a global dir with one run of the security crew holding two

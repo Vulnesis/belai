@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/rolemanager"
 )
 
 // hfInferenceEndpoint is the HuggingFace serverless inference API for

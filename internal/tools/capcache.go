@@ -10,7 +10,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/vulnetix/belai/internal/config"
+	"github.com/vulnesis/belai/internal/config"
 )
 
 // Cloud-CLI auth probes (`gh auth status`, `aws sts get-caller-identity`,

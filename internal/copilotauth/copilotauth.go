@@ -9,7 +9,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"github.com/vulnetix/belai/internal/httpclient"
+	"github.com/vulnesis/belai/internal/httpclient"
 	"io"
 	"net/http"
 	"strings"

@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/libitem"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/libitem"
 )
 
 const budgetDoc = `{"name":"team","budgets":[{"provider":"anthropic","model":"claude-sonnet-5-5","scope":"day","tokens":1000000},{"provider":"openai","model":"gpt-5","scope":"session","tokens":50000}],"cycle_seconds":15,"warn":true}`

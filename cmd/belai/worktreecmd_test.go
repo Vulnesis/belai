@@ -9,10 +9,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/fleet"
-	"github.com/vulnetix/belai/internal/kanban"
-	"github.com/vulnetix/belai/internal/sandbox"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/fleet"
+	"github.com/vulnesis/belai/internal/kanban"
+	"github.com/vulnesis/belai/internal/sandbox"
 )
 
 // worktreeRepo makes a trusted git repository with one harness-made worktree

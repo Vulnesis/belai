@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/posture"
-	"github.com/vulnetix/belai/internal/skills"
+	"github.com/vulnesis/belai/internal/posture"
+	"github.com/vulnesis/belai/internal/skills"
 )
 
 func skillRoot(t *testing.T, files map[string]string) []skills.Entry {

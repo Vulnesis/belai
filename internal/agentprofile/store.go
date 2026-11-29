@@ -8,7 +8,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/config"
+	"github.com/vulnesis/belai/internal/config"
 )
 
 // Dir returns the agent-profiles directory (~/.belai/profiles/agents).

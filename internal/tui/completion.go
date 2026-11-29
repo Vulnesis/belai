@@ -5,9 +5,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/modes"
-	"github.com/vulnetix/belai/internal/run"
-	"github.com/vulnetix/belai/internal/tui/components"
+	"github.com/vulnesis/belai/internal/modes"
+	"github.com/vulnesis/belai/internal/run"
+	"github.com/vulnesis/belai/internal/tui/components"
 )
 
 // completionRole is the transcript role of the agent-mode completion panel.

@@ -4,8 +4,8 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/activity"
-	"github.com/vulnetix/belai/internal/agent"
+	"github.com/vulnesis/belai/internal/activity"
+	"github.com/vulnesis/belai/internal/agent"
 )
 
 func agentActivity(t *testing.T, a *App, key string) activity.Activity {

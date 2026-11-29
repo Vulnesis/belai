@@ -9,7 +9,7 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/vulnetix/belai/internal/lsp"
+	"github.com/vulnesis/belai/internal/lsp"
 )
 
 // lspProbeMsg carries the result of one detection run.

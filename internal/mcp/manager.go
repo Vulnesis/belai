@@ -12,11 +12,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/vulnetix/belai/internal/brand"
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/jsonrpc"
-	"github.com/vulnetix/belai/internal/sandbox"
-	"github.com/vulnetix/belai/internal/tools"
+	"github.com/vulnesis/belai/internal/brand"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/jsonrpc"
+	"github.com/vulnesis/belai/internal/sandbox"
+	"github.com/vulnesis/belai/internal/tools"
 )
 
 const (
@@ -121,7 +121,7 @@ func (m *Manager) resolveHeaders(server, rawURL string, headers map[string]strin
 		}
 		h, err := m.opts.VulnetixAuth()
 		if err != nil {
-			return nil, fmt.Errorf("vulnetix credential: %w (run /vulnetix setup or `vulnetix auth login`)", err)
+			return nil, fmt.Errorf("vulnetix credential: %w (run /vulnetix setup or `vulnesis auth login`)", err)
 		}
 		out[k] = h
 	}

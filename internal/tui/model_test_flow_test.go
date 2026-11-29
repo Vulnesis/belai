@@ -8,11 +8,11 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/decisions"
-	"github.com/vulnetix/belai/internal/models"
-	"github.com/vulnetix/belai/internal/modeltest"
-	"github.com/vulnetix/belai/internal/testenv"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/decisions"
+	"github.com/vulnesis/belai/internal/models"
+	"github.com/vulnesis/belai/internal/modeltest"
+	"github.com/vulnesis/belai/internal/testenv"
 )
 
 // flowScreen is a /model screen whose tests run in the background through a

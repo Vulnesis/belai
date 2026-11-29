@@ -11,8 +11,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/vaultenv"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/vaultenv"
 )
 
 // maxListBytes is the largest session file SessionsIn will parse for its

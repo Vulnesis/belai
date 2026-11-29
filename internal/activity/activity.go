@@ -47,7 +47,7 @@ const ringLines = 32
 type Activity struct {
 	ID          string
 	Kind        Kind
-	Label       string   // harness-composed, e.g. "vulnetix scan", "!git status"
+	Label       string   // harness-composed, e.g. "vulnesis scan", "!git status"
 	Argv        []string // exactly what was exec'd, hardening flags included
 	Dir         string
 	ProjectRoot string // for the triage hand-off

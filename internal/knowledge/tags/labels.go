@@ -5,8 +5,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/depwatch"
-	"github.com/vulnetix/belai/internal/locate"
+	"github.com/vulnesis/belai/internal/depwatch"
+	"github.com/vulnesis/belai/internal/locate"
 )
 
 // maxLabels bounds the static labels of one document.

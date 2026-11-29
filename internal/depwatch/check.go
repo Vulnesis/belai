@@ -9,10 +9,10 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/rolemanager"
-	"github.com/vulnetix/belai/internal/scanartifacts"
-	"github.com/vulnetix/belai/internal/vulnetixcli"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/scanartifacts"
+	"github.com/vulnesis/belai/internal/vulnetixcli"
 )
 
 // ExecResult is one Vulnetix CLI run.
@@ -53,7 +53,7 @@ type Report struct {
 	ExitCode int
 	// Findings are the bounded finding lines from the scan's CycloneDX output.
 	Findings []string
-	// FixPlan is `vulnetix fix --dry-run` for the manifest, run only on a plan
+	// FixPlan is `vulnesis fix --dry-run` for the manifest, run only on a plan
 	// with Safe Harbour.
 	FixPlan string
 	Plan    vulnetixcli.Plan
@@ -93,7 +93,7 @@ func (c Checker) Check(ctx context.Context, ch Change) Report {
 	}
 	_ = os.Remove(out) // a stale file must never stand in for this run
 
-	res, err := c.Exec(ctx, "vulnetix sca "+ch.Path, ScanArgs(scanDir, out)...)
+	res, err := c.Exec(ctx, "vulnesis sca "+ch.Path, ScanArgs(scanDir, out)...)
 	r.ExitCode = res.ExitCode
 	r.SCA = bound(res.Stdout)
 	if err != nil {
@@ -101,7 +101,7 @@ func (c Checker) Check(ctx context.Context, ch Change) Report {
 		return r
 	}
 	if res.ExitCode > 1 {
-		r.Err = fmt.Errorf("vulnetix sca exited %d", res.ExitCode)
+		r.Err = fmt.Errorf("vulnesis sca exited %d", res.ExitCode)
 		return r
 	}
 	if lines, err := scanartifacts.CycloneDXFindingLines(ctx, out, scanartifacts.DefaultMaxBytes); err == nil {
@@ -109,7 +109,7 @@ func (c Checker) Check(ctx context.Context, ch Change) Report {
 	}
 
 	if c.Plan.SafeHarbour() && !r.Clean() {
-		fres, ferr := c.Exec(ctx, "vulnetix fix --dry-run "+ch.Path, FixArgs(scanDir, ch)...)
+		fres, ferr := c.Exec(ctx, "vulnesis fix --dry-run "+ch.Path, FixArgs(scanDir, ch)...)
 		if ferr == nil || fres.Stdout != "" {
 			r.FixPlan = bound(fres.Stdout)
 		}
@@ -117,7 +117,7 @@ func (c Checker) Check(ctx context.Context, ch Change) Report {
 	return r
 }
 
-// ScanArgs is the fixed `vulnetix sca` argv for one manifest's directory. The
+// ScanArgs is the fixed `vulnesis sca` argv for one manifest's directory. The
 // gates make the exit status say whether anything was found: malware, any
 // end-of-life component, any public exploit, any severity. Memory stays
 // disabled so memory.yaml keeps a single writer (the full review's sca).

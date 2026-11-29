@@ -6,9 +6,9 @@ import (
 	"sync"
 	"sync/atomic"
 
-	"github.com/vulnetix/belai/internal/budget"
-	"github.com/vulnetix/belai/internal/transcript"
-	"github.com/vulnetix/belai/internal/wire"
+	"github.com/vulnesis/belai/internal/budget"
+	"github.com/vulnesis/belai/internal/transcript"
+	"github.com/vulnesis/belai/internal/wire"
 )
 
 // UsageEvent reports the tokens one completed model call spent, keyed by the

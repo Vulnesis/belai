@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/audit"
+	"github.com/vulnesis/belai/internal/audit"
 )
 
 // auditRecorder installs a Recorder for the test and returns a reader of what it

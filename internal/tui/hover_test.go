@@ -8,7 +8,7 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/vulnetix/belai/internal/tui/components"
+	"github.com/vulnesis/belai/internal/tui/components"
 )
 
 // renderFrame renders a.messages into a.lastFrame the way chatView does, so

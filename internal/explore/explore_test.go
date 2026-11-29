@@ -5,9 +5,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/clarify"
-	"github.com/vulnetix/belai/internal/modes"
-	"github.com/vulnetix/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/clarify"
+	"github.com/vulnesis/belai/internal/modes"
+	"github.com/vulnesis/belai/internal/rolemanager"
 )
 
 func TestPlanExploreModes(t *testing.T) {
@@ -375,10 +375,10 @@ func TestPlanReview(t *testing.T) {
 			}
 		}
 	}
-	if tasks[0].Reference != "vulnetix sast" || tasks[0].Evidence != "S1 high a.go:1" || tasks[0].EvidenceLabel != "sast report" {
+	if tasks[0].Reference != "vulnesis sast" || tasks[0].Evidence != "S1 high a.go:1" || tasks[0].EvidenceLabel != "sast report" {
 		t.Errorf("sast task = %+v", tasks[0])
 	}
-	if tasks[1].Reference != "vulnetix sbom report" {
+	if tasks[1].Reference != "vulnesis sbom report" {
 		t.Errorf("a report with no scanner name falls back to its label, got %q", tasks[1].Reference)
 	}
 

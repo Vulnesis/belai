@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/repomemory"
+	"github.com/vulnesis/belai/internal/repomemory"
 )
 
 // fakeMemoryServer is the server's half: notes kept by noteId, newest change

@@ -3,7 +3,7 @@ package vulnid
 import (
 	"testing"
 
-	"github.com/vulnetix/belai/internal/brand"
+	"github.com/vulnesis/belai/internal/brand"
 )
 
 // TestURLFollowsBrand: the console link is vulnetix.com by default and moves

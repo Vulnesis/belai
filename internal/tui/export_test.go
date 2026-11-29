@@ -5,8 +5,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/session"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/session"
 )
 
 func TestExportCommandWritesMarkdown(t *testing.T) {

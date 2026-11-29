@@ -9,13 +9,13 @@ import (
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/x/ansi"
 
-	"github.com/vulnetix/belai/internal/commands"
-	"github.com/vulnetix/belai/internal/explore"
-	"github.com/vulnetix/belai/internal/rolemanager"
-	"github.com/vulnetix/belai/internal/run"
-	"github.com/vulnetix/belai/internal/scanartifacts"
-	"github.com/vulnetix/belai/internal/session"
-	"github.com/vulnetix/belai/internal/tui/components"
+	"github.com/vulnesis/belai/internal/commands"
+	"github.com/vulnesis/belai/internal/explore"
+	"github.com/vulnesis/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/run"
+	"github.com/vulnesis/belai/internal/scanartifacts"
+	"github.com/vulnesis/belai/internal/session"
+	"github.com/vulnesis/belai/internal/tui/components"
 )
 
 // testReview installs a running review the way startReview does, without
@@ -58,7 +58,7 @@ func TestReviewScanShowsCardImmediately(t *testing.T) {
 	if !ok {
 		t.Fatal("a finished scanner must add a report card")
 	}
-	if card.ToolName != "vulnetix sast" || !strings.Contains(card.Content, "3 code issues") || !strings.Contains(card.Content, "2 high · 1 low") || !strings.Contains(card.Content, ".vulnetix/sast.sarif") {
+	if card.ToolName != "vulnesis sast" || !strings.Contains(card.Content, "3 code issues") || !strings.Contains(card.Content, "2 high · 1 low") || !strings.Contains(card.Content, ".vulnetix/sast.sarif") {
 		t.Fatalf("card = %+v", card)
 	}
 	if strings.Contains(card.Content, "a.go:1") {
@@ -159,7 +159,7 @@ func TestReportCardsNeverReachTheModel(t *testing.T) {
 	a := New(Options{})
 	a.messages = append(a.messages,
 		components.Message{Role: "user", Content: "hello"},
-		components.Message{Role: components.ReportRole, ToolName: "vulnetix sast", Content: "- 3 findings"},
+		components.Message{Role: components.ReportRole, ToolName: "vulnesis sast", Content: "- 3 findings"},
 	)
 	for _, turn := range a.buildTurns() {
 		if strings.Contains(turn.Content, "3 findings") {

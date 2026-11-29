@@ -11,7 +11,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/vulnetix/belai/internal/offload"
+	"github.com/vulnesis/belai/internal/offload"
 )
 
 // File format: magic, version (uint32, big endian), a gob payload, and the

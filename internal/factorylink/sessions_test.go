@@ -10,9 +10,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/factorylink/nodev1"
-	"github.com/vulnetix/belai/internal/sessionsync"
-	"github.com/vulnetix/belai/internal/webask"
+	"github.com/vulnesis/belai/internal/factorylink/nodev1"
+	"github.com/vulnesis/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/webask"
 )
 
 func waitFor(t *testing.T, what string, ok func() bool) {

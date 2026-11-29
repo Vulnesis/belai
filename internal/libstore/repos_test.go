@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/libitem"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/libitem"
 )
 
 const repoJSON = `{"name":"app","url":"https://github.com/acme/app.git","visibility":"public","auth":"none","refs":[{"kind":"branch","name":"main"},{"kind":"tag","name":"v1"}],"dir":"acme/app","depth":50,"submodules":true,"enabled":true}`

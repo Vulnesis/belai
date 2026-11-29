@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/knowledge/tags"
+	"github.com/vulnesis/belai/internal/knowledge/tags"
 )
 
 // countingTagger records what it was asked and answers with fixed topics.

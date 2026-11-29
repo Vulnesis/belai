@@ -6,9 +6,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/agent"
-	"github.com/vulnetix/belai/internal/clarify"
-	"github.com/vulnetix/belai/internal/planest"
+	"github.com/vulnesis/belai/internal/agent"
+	"github.com/vulnesis/belai/internal/clarify"
+	"github.com/vulnesis/belai/internal/planest"
 )
 
 func TestPermissionAskRecordsTheRuleAndCapsArgs(t *testing.T) {

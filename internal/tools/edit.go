@@ -7,7 +7,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/fuzzy"
+	"github.com/vulnesis/belai/internal/fuzzy"
 )
 
 // Edit is the file-edit tool. It replaces a byte string. An exact match always

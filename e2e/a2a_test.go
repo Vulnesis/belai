@@ -17,7 +17,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/testutil"
+	"github.com/vulnesis/belai/internal/testutil"
 )
 
 // A2A messaging end to end (docs/a2a.md): two headless runs on one host and

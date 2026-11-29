@@ -4,8 +4,8 @@ import (
 	"os"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/gittest"
-	"github.com/vulnetix/belai/internal/sandbox"
+	"github.com/vulnesis/belai/internal/gittest"
+	"github.com/vulnesis/belai/internal/sandbox"
 )
 
 // TestMain lets this test binary act as the Landlock helper: a sandboxed

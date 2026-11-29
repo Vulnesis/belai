@@ -16,8 +16,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/kanban"
-	"github.com/vulnetix/belai/internal/testutil"
+	"github.com/vulnesis/belai/internal/kanban"
+	"github.com/vulnesis/belai/internal/testutil"
 )
 
 // fleetAnswer is what the scripted model says to one request: plain text, or a

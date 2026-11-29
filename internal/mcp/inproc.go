@@ -4,7 +4,7 @@ import (
 	"context"
 	"io"
 
-	"github.com/vulnetix/belai/internal/jsonrpc"
+	"github.com/vulnesis/belai/internal/jsonrpc"
 )
 
 // BuiltinTransport is the transport name Status reports for an in-process

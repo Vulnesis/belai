@@ -1,8 +1,8 @@
 package sessionmeasure
 
 import (
-	"github.com/vulnetix/belai/internal/budget"
-	"github.com/vulnetix/belai/internal/transcript"
+	"github.com/vulnesis/belai/internal/budget"
+	"github.com/vulnesis/belai/internal/transcript"
 )
 
 // AddUsage writes one model call's usage into an assistant entry's meta:

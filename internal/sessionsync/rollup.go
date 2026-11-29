@@ -1,6 +1,6 @@
 package sessionsync
 
-import "github.com/vulnetix/belai/internal/sessionmeasure"
+import "github.com/vulnesis/belai/internal/sessionmeasure"
 
 // rollupOf adds up the session file at path for the end call
 // (docs/session-measures.md). A session whose file cannot be read ends without

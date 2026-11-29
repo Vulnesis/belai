@@ -7,7 +7,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/kanban"
+	"github.com/vulnesis/belai/internal/kanban"
 )
 
 // KanbanGateName is the reviewer's manual-gate tool.

@@ -3,8 +3,8 @@ package tui
 import (
 	"testing"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/wire"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/wire"
 )
 
 func saveProvidersForTest(t *testing.T, providers map[string]config.ProviderProfile) {

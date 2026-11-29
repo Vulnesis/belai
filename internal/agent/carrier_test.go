@@ -4,13 +4,13 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/agentprofile"
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/goals"
-	"github.com/vulnetix/belai/internal/modes"
-	"github.com/vulnetix/belai/internal/profiles"
-	"github.com/vulnetix/belai/internal/prompt"
-	"github.com/vulnetix/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/agentprofile"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/goals"
+	"github.com/vulnesis/belai/internal/modes"
+	"github.com/vulnesis/belai/internal/profiles"
+	"github.com/vulnesis/belai/internal/prompt"
+	"github.com/vulnesis/belai/internal/rolemanager"
 )
 
 // An engaged agent profile becomes the system prompt's carrier block: its text

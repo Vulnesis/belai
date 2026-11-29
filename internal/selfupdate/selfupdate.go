@@ -24,9 +24,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/version"
-	"github.com/vulnetix/belai/internal/vulnetixcli"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/version"
+	"github.com/vulnesis/belai/internal/vulnetixcli"
 )
 
 // releaseCacheTTL is how long a release probe stays valid. GitHub's
@@ -148,11 +148,22 @@ func Check(ctx context.Context, opts Options) Status {
 	st.Latest = latest
 	st.Tag = tag
 	st.URL = url
-	st.Available = latest.Compare(current) > 0
+	st.Available = compareBelai(latest, current) > 0
 	if st.Available {
 		st.Command, st.AssetURL = upgradeHint(st.Method, tag, opts)
 	}
 	return st
+}
+
+// compareBelai orders two belai versions: a version of the retired line (0.MINOR
+// with MINOR >= 100, before the restart at v0.0.1) ranks below any version of
+// the new line, and semver decides within a line. So a v0.0.1 build is not told
+// to "upgrade" to a cached v0.176.3, and a v0.176.3 build counts v0.0.1 as newer.
+func compareBelai(a, b vulnetixcli.Version) int {
+	if c := version.LineCompare(a.Major, a.Minor, b.Major, b.Minor); c != 0 {
+		return c
+	}
+	return a.Compare(b)
 }
 
 // isLocalBuild reports whether the version stamp came from a working tree
@@ -196,11 +207,11 @@ func upgradeHint(m vulnetixcli.InstallMethod, tag string, opts Options) (string,
 	case vulnetixcli.InstallBrew:
 		// The tapped name, not bare "belai": Homebrew also knows an
 		// unrelated cask by that name.
-		return "brew upgrade --formula vulnetix/tap/belai", ""
+		return "brew upgrade --formula vulnesis/tap/belai", ""
 	case vulnetixcli.InstallScoop:
 		return "scoop update belai", ""
 	case vulnetixcli.InstallGo:
-		return "go install github.com/vulnetix/belai/cmd/belai@latest", ""
+		return "go install github.com/vulnesis/belai/cmd/belai@latest", ""
 	}
 
 	asset := AssetURL(tag, goos, goarch)
@@ -296,7 +307,7 @@ func cacheFresh(c *releaseCache, current vulnetixcli.Version) bool {
 	if age >= releaseCacheTTL {
 		return false
 	}
-	if latest, ok := vulnetixcli.ParseVersion(c.Tag); ok && latest.Compare(current) > 0 {
+	if latest, ok := vulnetixcli.ParseVersion(c.Tag); ok && compareBelai(latest, current) > 0 {
 		return true
 	}
 	return age < releaseCurrentTTL

@@ -16,7 +16,7 @@ func fakeCLI(t *testing.T, out string, code int) (CLI, string) {
 	dir := t.TempDir()
 	argsFile := filepath.Join(dir, "args")
 	script := "#!/bin/sh\nprintf '%s\\n' \"$@\" > " + argsFile + "\ncat <<'EOF'\n" + out + "\nEOF\nexit " + string(rune('0'+code)) + "\n"
-	path := filepath.Join(dir, "vulnetix")
+	path := filepath.Join(dir, "vulnesis")
 	if err := os.WriteFile(path, []byte(script), 0o755); err != nil {
 		t.Fatal(err)
 	}

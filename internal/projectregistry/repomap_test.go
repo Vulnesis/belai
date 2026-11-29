@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/repomap"
+	"github.com/vulnesis/belai/internal/repomap"
 )
 
 func TestRepoMapClaimSingleFlight(t *testing.T) {

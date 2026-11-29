@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/tools"
+	"github.com/vulnesis/belai/internal/tools"
 )
 
 // A built-in profile's prose is persona and judgement. The mechanics (which

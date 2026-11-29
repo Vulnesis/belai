@@ -13,8 +13,8 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/vulnetix/belai/internal/calltrace"
-	"github.com/vulnetix/belai/internal/jsonrpc"
+	"github.com/vulnesis/belai/internal/calltrace"
+	"github.com/vulnesis/belai/internal/jsonrpc"
 )
 
 // maxHTTPBody caps one response from an http server.

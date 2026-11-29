@@ -8,10 +8,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/factorylink/nodev1"
-	"github.com/vulnetix/belai/internal/session"
-	"github.com/vulnetix/belai/internal/sessionsync"
-	"github.com/vulnetix/belai/internal/teleport"
+	"github.com/vulnesis/belai/internal/factorylink/nodev1"
+	"github.com/vulnesis/belai/internal/session"
+	"github.com/vulnesis/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/teleport"
 )
 
 const (
@@ -33,6 +33,11 @@ func tpOrigin(t *testing.T) (dir string, store *session.Store) {
 	bare, origin := filepath.Join(root, "bare.git"), filepath.Join(root, "origin")
 	tcGit(t, root, "init", "--bare", "-b", "main", bare)
 	tcGit(t, root, "clone", bare, origin)
+	// The same for the git the daemon runs in these repositories (see tcGit).
+	for _, repo := range []string{bare, origin} {
+		tcGit(t, repo, "config", "gc.auto", "0")
+		tcGit(t, repo, "config", "maintenance.auto", "false")
+	}
 	tcWrite(t, origin, "main.go", "package main\n\nfunc main() {}\n")
 	tcGit(t, origin, "add", "-A")
 	tcGit(t, origin, "commit", "--no-gpg-sign", "-m", "init")

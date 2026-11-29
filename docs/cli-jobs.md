@@ -41,12 +41,12 @@ manifest when the CLI checkout is next to this one.
 A read-only job changes nothing outside `.vulnetix`. A mutating job changes a
 file in the repository, the forge or a Vulnetix organisation.
 
-| Job | Kind | Fixed argv (after `vulnetix`) | Artifacts read |
+| Job | Kind | Fixed argv (after `vulnesis`) | Artifacts read |
 | --- | --- | --- | --- |
-| `ai-firewall-apply` | mutating | `vulnetix ai-firewall apply --file .vulnetix/ai-firewall.yaml` | none |
-| `ai-firewall-status` | read-only | `vulnetix ai-firewall status` | none |
-| `aibom` | read-only | `vulnetix aibom --disable-memory --no-upload` | `ai-bom.cdx.json` |
-| `analyze` | read-only | `vulnetix analyze --no-upload --output-file .vulnetix/analyze.report.json` | `analyze.report.json` |
+| `ai-firewall-apply` | mutating | `vulnesis ai-firewall apply --file .vulnetix/ai-firewall.yaml` | none |
+| `ai-firewall-status` | read-only | `vulnesis ai-firewall status` | none |
+| `aibom` | read-only | `vulnesis aibom --disable-memory --no-upload` | `ai-bom.cdx.json` |
+| `analyze` | read-only | `vulnesis analyze --no-upload --output-file .vulnetix/analyze.report.json` | `analyze.report.json` |
 | `api-discover` | read-only | `vulnetix api discover --no-upload` | none |
 | `api-upload` | mutating | `vulnetix api upload` | none |
 | `attest-verify` | read-only | `vulnetix attest verify .vulnetix/inventory.cdx.json --envelope .vulnetix/attestation.json` | none |
@@ -55,34 +55,34 @@ file in the repository, the forge or a Vulnetix organisation.
 | `bom-merge` | mutating | `vulnetix bom merge --out .vulnetix/merged.cdx.json .vulnetix/sbom.cdx.json .vulnetix/inventory.cdx.json` | `merged.cdx.json` |
 | `bom-skew` | read-only | `vulnetix bom skew --from .vulnetix` | none |
 | `bom-validate` | read-only | `vulnetix bom validate .vulnetix/inventory.cdx.json` | none |
-| `cbom` | read-only | `vulnetix cbom --disable-memory --no-upload` | `cbom.cdx.json` |
+| `cbom` | read-only | `vulnesis cbom --disable-memory --no-upload` | `cbom.cdx.json` |
 | `config-apply` | mutating | `vulnetix config apply --file .vulnetix/config.yaml --auto-approve` | none |
 | `config-plan` | read-only | `vulnetix config plan --file .vulnetix/config.yaml` | none |
-| `containers` | read-only | `vulnetix containers --disable-memory -o .vulnetix/containers.cdx.json` | `containers.sarif`, `containers.cdx.json` |
-| `fix` | mutating | `vulnetix fix --yes` | none |
-| `gha-audit` | read-only | `vulnetix gha audit --offline --format sarif --output .vulnetix/gha-audit.sarif` | `gha-audit.sarif` |
-| `gha-advisories` | mutating | `vulnetix gha publish advisories` | none |
-| `gha-code-scanning` | mutating | `vulnetix gha publish code-scanning` | none |
-| `gha-dep-graph` | mutating | `vulnetix gha publish dependency-graph` | none |
-| `gha-init` | mutating | `vulnetix gha init` | none |
-| `gha-setup` | mutating | `vulnetix gha setup --all` | none |
-| `iac` | read-only | `vulnetix iac --disable-memory` | `iac.sarif` |
+| `containers` | read-only | `vulnesis containers --disable-memory -o .vulnetix/containers.cdx.json` | `containers.sarif`, `containers.cdx.json` |
+| `fix` | mutating | `vulnesis fix --yes` | none |
+| `gha-audit` | read-only | `vulnesis gha audit --offline --format sarif --output .vulnetix/gha-audit.sarif` | `gha-audit.sarif` |
+| `gha-advisories` | mutating | `vulnesis gha publish advisories` | none |
+| `gha-code-scanning` | mutating | `vulnesis gha publish code-scanning` | none |
+| `gha-dep-graph` | mutating | `vulnesis gha publish dependency-graph` | none |
+| `gha-init` | mutating | `vulnesis gha init` | none |
+| `gha-setup` | mutating | `vulnesis gha setup --all` | none |
+| `iac` | read-only | `vulnesis iac --disable-memory` | `iac.sarif` |
 | `ignore-sync` | mutating | `vulnetix ignore sync` | none |
 | `image` | read-only | `vulnetix image .vulnetix/image.tar --disable-memory --no-upload --output .vulnetix/image.cdx.json` | `image.cdx.json` |
 | `jail` | read-only | `vulnetix jail` | `jail.sarif`, `jail.vex.json` |
 | `jail-explain` | read-only | `vulnetix jail explain` | none |
-| `license` | read-only | `vulnetix license` | `license.sarif` |
-| `malscan` | read-only | `vulnetix malscan --disable-memory --no-upload` | `malscan.sarif` |
+| `license` | read-only | `vulnesis license` | `license.sarif` |
+| `malscan` | read-only | `vulnesis malscan --disable-memory --no-upload` | `malscan.sarif` |
 | `report` | read-only | `vulnetix report` | none |
-| `sast` | read-only | `vulnetix sast --disable-memory` | `sast.sarif` |
-| `sbom` | read-only | `vulnetix sbom --output-file .vulnetix/inventory.cdx.json` | `inventory.cdx.json` |
-| `sca` | read-only | `vulnetix sca` | `memory.yaml`, `sbom.cdx.json` |
-| `scan` | read-only | `vulnetix scan` | `memory.yaml`, `sast.sarif`, `secrets.sarif`, `iac.sarif`, `malscan.sarif`, `sbom.cdx.json` |
-| `scout` | read-only | `vulnetix agent capabilities`; `vulnetix scan --dry-run --show-detected`; `vulnetix analyze --no-upload --output-file .vulnetix/analyze.report.json` | `capabilities.yaml`, `analyze.report.json` |
-| `secrets` | read-only | `vulnetix secrets --disable-memory --ignore-git` | `secrets.sarif` |
+| `sast` | read-only | `vulnesis sast --disable-memory` | `sast.sarif` |
+| `sbom` | read-only | `vulnesis sbom --output-file .vulnetix/inventory.cdx.json` | `inventory.cdx.json` |
+| `sca` | read-only | `vulnesis sca` | `memory.yaml`, `sbom.cdx.json` |
+| `scan` | read-only | `vulnesis scan` | `memory.yaml`, `sast.sarif`, `secrets.sarif`, `iac.sarif`, `malscan.sarif`, `sbom.cdx.json` |
+| `scout` | read-only | `vulnesis agent capabilities`; `vulnesis scan --dry-run --show-detected`; `vulnesis analyze --no-upload --output-file .vulnetix/analyze.report.json` | `capabilities.yaml`, `analyze.report.json` |
+| `secrets` | read-only | `vulnesis secrets --disable-memory --ignore-git` | `secrets.sarif` |
 | `surface-liveness` | read-only | `vulnetix surface liveness` | none |
-| `tea-release` | mutating | `vulnetix tea release --auto-version` | none |
-| `triage` | read-only | `vulnetix triage --format json --vex-format json --vex-output .vulnetix/triage.json` | `triage.json` |
+| `tea-release` | mutating | `vulnesis tea release --auto-version` | none |
+| `triage` | read-only | `vulnesis triage --format json --vex-format json --vex-output .vulnetix/triage.json` | `triage.json` |
 | `vex-apply` | mutating | `vulnetix vex apply --bom .vulnetix/sbom.cdx.json --vex .vulnetix/vex --out .vulnetix/sbom.effective.cdx.json` | `sbom.effective.cdx.json` |
 
 `scout` is a composite: it runs the three steps in order and emits `signals`

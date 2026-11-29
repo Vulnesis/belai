@@ -5,7 +5,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/agentstore"
+	"github.com/vulnesis/belai/internal/agentstore"
 )
 
 // lastReply is the final assistant text of a recorded native transcript and

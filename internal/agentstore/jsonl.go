@@ -14,7 +14,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/session"
+	"github.com/vulnesis/belai/internal/session"
 )
 
 // scanJSONL streams a JSONL file line by line, calling fn for each non-empty

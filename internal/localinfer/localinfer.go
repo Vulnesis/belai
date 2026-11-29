@@ -11,9 +11,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/activity"
-	"github.com/vulnetix/belai/internal/httpclient"
-	"github.com/vulnetix/belai/internal/proc"
+	"github.com/vulnesis/belai/internal/activity"
+	"github.com/vulnesis/belai/internal/httpclient"
+	"github.com/vulnesis/belai/internal/proc"
 )
 
 // Binary is a launchable local inference server.

@@ -25,8 +25,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/teleport/changes"
-	"github.com/vulnetix/belai/internal/workdiff"
+	"github.com/vulnesis/belai/internal/teleport/changes"
+	"github.com/vulnesis/belai/internal/workdiff"
 )
 
 // Kind is the closed set of things the review reports.

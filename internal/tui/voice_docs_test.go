@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/docparity"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/docparity"
 )
 
 // TestVoicePageStatesTheComposerLimits pins the tap window, the held text and

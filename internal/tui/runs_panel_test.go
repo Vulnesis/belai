@@ -9,14 +9,14 @@ import (
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
 
-	"github.com/vulnetix/belai/internal/activity"
-	"github.com/vulnetix/belai/internal/commands"
-	"github.com/vulnetix/belai/internal/explore"
-	"github.com/vulnetix/belai/internal/modes"
-	"github.com/vulnetix/belai/internal/posture"
-	"github.com/vulnetix/belai/internal/profiles"
-	"github.com/vulnetix/belai/internal/run"
-	"github.com/vulnetix/belai/internal/tui/components"
+	"github.com/vulnesis/belai/internal/activity"
+	"github.com/vulnesis/belai/internal/commands"
+	"github.com/vulnesis/belai/internal/explore"
+	"github.com/vulnesis/belai/internal/modes"
+	"github.com/vulnesis/belai/internal/posture"
+	"github.com/vulnesis/belai/internal/profiles"
+	"github.com/vulnesis/belai/internal/run"
+	"github.com/vulnesis/belai/internal/tui/components"
 )
 
 func TestRunsPanelHeightClosedZero(t *testing.T) {
@@ -400,11 +400,11 @@ func TestRunsPanelFrameDoesNotOverflow(t *testing.T) {
 func TestActivityDirective(t *testing.T) {
 	start := time.Unix(1000, 0)
 	failed := activity.Activity{
-		Kind: activity.KindVulnetix, Label: "vulnetix fix", Argv: []string{"/bin/vulnetix", "--no-banner", "fix", "--dry-run"},
+		Kind: activity.KindVulnetix, Label: "vulnesis fix", Argv: []string{"/bin/vulnetix", "--no-banner", "fix", "--dry-run"},
 		Dir: "/repo", State: activity.StateFailed, ExitCode: 1, Started: start, Ended: start.Add(95 * time.Second),
 	}
 	d := activityDirective(failed)
-	for _, want := range []string{"`vulnetix fix` ran as `/bin/vulnetix --no-banner fix --dry-run` in /repo", "exited 1", "after 1m35s", "Diagnose the failure", "Vulnetix tool"} {
+	for _, want := range []string{"`vulnesis fix` ran as `/bin/vulnetix --no-banner fix --dry-run` in /repo", "exited 1", "after 1m35s", "Diagnose the failure", "Vulnetix tool"} {
 		if !strings.Contains(d, want) {
 			t.Errorf("directive lacks %q: %s", want, d)
 		}

@@ -5,8 +5,8 @@ import (
 	"os"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/brand"
-	"github.com/vulnetix/belai/internal/svgguard"
+	"github.com/vulnesis/belai/internal/brand"
+	"github.com/vulnesis/belai/internal/svgguard"
 )
 
 // The drawing a model is shown must itself be admitted, or every variant of it

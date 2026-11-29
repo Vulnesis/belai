@@ -3,8 +3,8 @@ package tui
 import (
 	"strings"
 
-	"github.com/vulnetix/belai/internal/agentprofile"
-	"github.com/vulnetix/belai/internal/tui/components"
+	"github.com/vulnesis/belai/internal/agentprofile"
+	"github.com/vulnesis/belai/internal/tui/components"
 )
 
 // agentLook is how an agent presents itself: the display name and colours its

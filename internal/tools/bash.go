@@ -7,13 +7,13 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/calltrace"
-	"github.com/vulnetix/belai/internal/egress"
-	"github.com/vulnetix/belai/internal/proc"
-	"github.com/vulnetix/belai/internal/sandbox"
-	"github.com/vulnetix/belai/internal/sanitize"
-	"github.com/vulnetix/belai/internal/shellsafe"
-	"github.com/vulnetix/belai/internal/vaultenv"
+	"github.com/vulnesis/belai/internal/calltrace"
+	"github.com/vulnesis/belai/internal/egress"
+	"github.com/vulnesis/belai/internal/proc"
+	"github.com/vulnesis/belai/internal/sandbox"
+	"github.com/vulnesis/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/shellsafe"
+	"github.com/vulnesis/belai/internal/vaultenv"
 )
 
 // ShellMetacharacters are shell syntax that would let a command escape a

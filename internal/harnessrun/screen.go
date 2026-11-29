@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/vulnetix/belai/internal/factorylink/nodev1"
+	"github.com/vulnesis/belai/internal/factorylink/nodev1"
 )
 
 // ScreenStream is one Screen.Stream call (node to Keleustes).

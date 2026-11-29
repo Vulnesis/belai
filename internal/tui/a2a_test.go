@@ -6,11 +6,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/a2a"
-	"github.com/vulnetix/belai/internal/a2alink"
-	"github.com/vulnetix/belai/internal/gitsync"
-	"github.com/vulnetix/belai/internal/session"
-	"github.com/vulnetix/belai/internal/tui/components"
+	"github.com/vulnesis/belai/internal/a2a"
+	"github.com/vulnesis/belai/internal/a2alink"
+	"github.com/vulnesis/belai/internal/gitsync"
+	"github.com/vulnesis/belai/internal/session"
+	"github.com/vulnesis/belai/internal/tui/components"
 )
 
 const (

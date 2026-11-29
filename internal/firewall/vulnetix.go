@@ -6,8 +6,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/brand"
-	"github.com/vulnetix/belai/internal/config"
+	"github.com/vulnesis/belai/internal/brand"
+	"github.com/vulnesis/belai/internal/config"
 )
 
 // DefaultGateway is the production Vulnetix AI Firewall host.
@@ -43,7 +43,7 @@ var slugs = map[string]string{
 	"moonshot":   "moonshot",
 	"minimax":    "minimax",
 	// Kiro has no API key: the gateway mints its token from the Kiro sign-in
-	// the org keeps in the secrets vault (`vulnetix ai-firewall kiro login`),
+	// the org keeps in the secrets vault (`vulnesis ai-firewall kiro login`),
 	// so Belai sends only the Vulnetix key and never mints one itself.
 	"kiro": "kiro",
 }
@@ -146,7 +146,7 @@ func (vulnetixAdapter) Route(in RouteInput) (Route, error) {
 		return Route{}, fmt.Errorf("provider %q cannot be routed through the Vulnetix AI Firewall", in.Target.Provider)
 	}
 	if in.Account == "" || in.Secret == "" {
-		return Route{}, fmt.Errorf("no Vulnetix API key: run `vulnetix auth login` with an API key")
+		return Route{}, fmt.Errorf("no Vulnetix API key: run `vulnesis auth login` with an API key")
 	}
 	gw := in.Instance.URL
 	if gw == "" {
@@ -160,22 +160,22 @@ func (vulnetixAdapter) Route(in RouteInput) (Route, error) {
 
 func (vulnetixAdapter) Instructions() []string {
 	return []string{
-		"Sign in with `vulnetix auth login` using an API key; Belai reads the key and organisation from the Vulnetix CLI.",
-		"Provider keys you save in /providers are pushed to the firewall (BYOK) with `vulnetix ai-firewall key set`, so they are no longer sent from this machine.",
-		"Kiro is signed in once for the organisation with `vulnetix ai-firewall kiro login`; the firewall mints Kiro's tokens, so this machine's Kiro sign-in is not used while routed.",
-		brand.Text("Guardrails are managed with `vulnetix ai-firewall guardrails` or at https://www.vulnetix.com/vdb-ai-firewall."),
+		"Sign in with `vulnesis auth login` using an API key; Belai reads the key and organisation from the Vulnetix CLI.",
+		"Provider keys you save in /providers are pushed to the firewall (BYOK) with `vulnesis ai-firewall key set`, so they are no longer sent from this machine.",
+		"Kiro is signed in once for the organisation with `vulnesis ai-firewall kiro login`; the firewall mints Kiro's tokens, so this machine's Kiro sign-in is not used while routed.",
+		brand.Text("Guardrails are managed with `vulnesis ai-firewall guardrails` or at https://www.vulnetix.com/vdb-ai-firewall."),
 	}
 }
 
 // vulnetixHints explains the gateway's refusal codes.
 var vulnetixHints = map[string]string{
-	"provider_key_missing": "the firewall has no key for this provider — save it again in /providers to sync it, or run `vulnetix ai-firewall key set` (for Kiro, `vulnetix ai-firewall kiro login`)",
-	"vault_kiro_relogin":   "the Kiro sign-in in your organisation's secrets vault has expired — run `vulnetix ai-firewall kiro login`",
+	"provider_key_missing": "the firewall has no key for this provider — save it again in /providers to sync it, or run `vulnesis ai-firewall key set` (for Kiro, `vulnesis ai-firewall kiro login`)",
+	"vault_kiro_relogin":   "the Kiro sign-in in your organisation's secrets vault has expired — run `vulnesis ai-firewall kiro login`",
 	"provider_denied":      "your organisation's AI Firewall policy denies this provider",
 	"provider_disabled":    "this provider is disabled on the AI Firewall",
 	"model_denied":         "your organisation's AI Firewall policy denies this model — pick another in /model",
 	"model_not_allowed":    "this model is not on your organisation's allow list — pick another in /model",
-	"invalid_api_key":      "the gateway refused the Vulnetix key — run `vulnetix auth login` with an API key",
+	"invalid_api_key":      "the gateway refused the Vulnetix key — run `vulnesis auth login` with an API key",
 	"unsupported_api":      "the gateway does not relay this wire for this provider",
 	"unknown_provider":     "the gateway does not know this provider",
 	"request_too_large":    "the gateway accepts requests up to 8 MiB",

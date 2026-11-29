@@ -11,7 +11,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/libitem"
+	"github.com/vulnesis/belai/internal/libitem"
 )
 
 type itemSite struct {

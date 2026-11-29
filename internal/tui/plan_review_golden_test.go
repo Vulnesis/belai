@@ -11,8 +11,8 @@ import (
 	"github.com/charmbracelet/lipgloss"
 	"github.com/muesli/termenv"
 
-	"github.com/vulnetix/belai/internal/plans"
-	"github.com/vulnetix/belai/internal/webask"
+	"github.com/vulnesis/belai/internal/plans"
+	"github.com/vulnesis/belai/internal/webask"
 )
 
 // goldenPlanReviewDoc is the fixed structured plan the golden fixture renders,

@@ -7,7 +7,7 @@ import (
 
 	"golang.org/x/text/unicode/norm"
 
-	"github.com/vulnetix/belai/internal/delimiters"
+	"github.com/vulnesis/belai/internal/delimiters"
 )
 
 // TestMarkupRunesMatchUnicode recomputes the set of non-ASCII runes whose

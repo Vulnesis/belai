@@ -6,8 +6,8 @@ import (
 
 	"github.com/charmbracelet/x/ansi"
 
-	"github.com/vulnetix/belai/internal/attention"
-	"github.com/vulnetix/belai/internal/kanban"
+	"github.com/vulnesis/belai/internal/attention"
+	"github.com/vulnesis/belai/internal/kanban"
 )
 
 func addHeld(t *testing.T, a *App, title, reason string) kanban.Item {

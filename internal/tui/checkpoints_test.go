@@ -8,9 +8,9 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/vulnetix/belai/internal/checkpoint"
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/sessionctl"
+	"github.com/vulnesis/belai/internal/checkpoint"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/sessionctl"
 )
 
 // ckptApp is treeApp (u1 a1 u2 a2 in session "sess-1") with a file the second

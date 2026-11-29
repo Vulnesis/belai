@@ -6,8 +6,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/vulnetix/belai/internal/otel"
-	"github.com/vulnetix/belai/internal/trace"
+	"github.com/vulnesis/belai/internal/otel"
+	"github.com/vulnesis/belai/internal/trace"
 )
 
 var (

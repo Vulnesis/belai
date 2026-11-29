@@ -4,8 +4,8 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/agentprofile"
-	"github.com/vulnetix/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/agentprofile"
+	"github.com/vulnesis/belai/internal/sessionsync"
 )
 
 // The catalogue carries how an agent is presented, so the console can draw it,

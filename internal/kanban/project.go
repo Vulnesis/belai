@@ -5,9 +5,9 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/forge"
-	"github.com/vulnetix/belai/internal/gitinfo"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/forge"
+	"github.com/vulnesis/belai/internal/gitinfo"
 )
 
 // ProjectFor derives the project fields of a Provenance for workdir: the name

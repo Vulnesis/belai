@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/todos"
+	"github.com/vulnesis/belai/internal/todos"
 )
 
 func TestUpdatePlanStatusMapping(t *testing.T) {

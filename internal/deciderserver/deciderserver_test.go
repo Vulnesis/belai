@@ -17,8 +17,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/decisions"
-	"github.com/vulnetix/belai/internal/localinfer"
+	"github.com/vulnesis/belai/internal/decisions"
+	"github.com/vulnesis/belai/internal/localinfer"
 )
 
 // TestMain doubles as a stand-in strands-decider: when the launch test runs

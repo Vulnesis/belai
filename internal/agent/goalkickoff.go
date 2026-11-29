@@ -6,10 +6,10 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/vulnetix/belai/internal/explore"
-	"github.com/vulnetix/belai/internal/modes"
-	"github.com/vulnetix/belai/internal/rolemanager"
-	"github.com/vulnetix/belai/internal/run"
+	"github.com/vulnesis/belai/internal/explore"
+	"github.com/vulnesis/belai/internal/modes"
+	"github.com/vulnesis/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/run"
 )
 
 // The goal kickoff runs three things at once when a goal starts, so neither

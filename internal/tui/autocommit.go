@@ -3,9 +3,9 @@ package tui
 import (
 	"path/filepath"
 
-	"github.com/vulnetix/belai/internal/filediff"
-	"github.com/vulnetix/belai/internal/forge"
-	"github.com/vulnetix/belai/internal/sessionmeasure"
+	"github.com/vulnesis/belai/internal/filediff"
+	"github.com/vulnesis/belai/internal/forge"
+	"github.com/vulnesis/belai/internal/sessionmeasure"
 )
 
 // maxTaskPaths caps the number of distinct paths one goal turn collects for

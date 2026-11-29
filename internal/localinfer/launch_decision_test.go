@@ -17,7 +17,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/gittest"
+	"github.com/vulnesis/belai/internal/gittest"
 )
 
 // TestMain lets the test binary double as a fake llama-server: with

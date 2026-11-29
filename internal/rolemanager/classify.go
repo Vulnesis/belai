@@ -1,8 +1,8 @@
 package rolemanager
 
 import (
-	"github.com/vulnetix/belai/internal/prompt"
-	"github.com/vulnetix/belai/internal/wire"
+	"github.com/vulnesis/belai/internal/prompt"
+	"github.com/vulnesis/belai/internal/wire"
 )
 
 // classifierSystemPrompt instructs the classifier model to answer with exactly

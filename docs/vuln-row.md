@@ -11,8 +11,8 @@ identifier. The website shows the same row for a synced session.
 ```
 ─ vulnerability  CVE-2021-44228                                drag to copy ─
   console  https://www.vulnetix.com/vuln/CVE-2021-44228
-  vdb      vulnetix vdb vuln CVE-2021-44228
-           vulnetix vdb --help lists the remediation lookups
+  vdb      vulnesis vdb vuln CVE-2021-44228
+           vulnesis vdb --help lists the remediation lookups
            [ remediate ]  [ launch belai:triage ]
            [ open link ]  [ copy link ]  [ copy command ]
 ```
@@ -66,8 +66,8 @@ reply. It is built from the canonical identifier and nothing around it:
   copy it (a release copies, as everywhere in the thread). Click `[ open link ]`,
   or hover the row and press `ctrl+y`, to open it in your browser; only `https`
   is ever opened. `[ copy link ]` copies it without selecting.
-- **Command.** `vulnetix vdb vuln <id>` (`vulnid.Command`), also plain text to
-  select, with `[ copy command ]`. The line under it names `vulnetix vdb --help`
+- **Command.** `vulnesis vdb vuln <id>` (`vulnid.Command`), also plain text to
+  select, with `[ copy command ]`. The line under it names `vulnesis vdb --help`
   for the other remediation lookups. A selection over the whole card copies the
   link and the command and nothing else: the labels, the note and the buttons
   are interface.
@@ -80,7 +80,7 @@ reply. It is built from the canonical identifier and nothing around it:
 of your own: it is echoed in the thread, admitted (sanitised and classified) and
 run like one you typed, in the mode the session is in. The prompt names the
 identifier as one `vulnerability_id:` line it calls data, then asks the model to
-look the advisory up (the Vulnetix tool or `vulnetix vdb vuln <id>`), find out
+look the advisory up (the Vulnetix tool or `vulnesis vdb vuln <id>`), find out
 whether this repository's manifests and lockfiles are affected, apply the
 smallest safe fix and run the tests when they are, and finish with the verdict,
 the evidence, what changed and how it was checked. The identifier is its only

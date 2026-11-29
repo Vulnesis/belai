@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/forge"
-	"github.com/vulnetix/belai/internal/vaultenv"
+	"github.com/vulnesis/belai/internal/forge"
+	"github.com/vulnesis/belai/internal/vaultenv"
 )
 
 // g runs git in dir and fails the test on error; it returns trimmed stdout.

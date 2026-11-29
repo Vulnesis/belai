@@ -22,8 +22,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/testdetect"
-	"github.com/vulnetix/belai/internal/testrun"
+	"github.com/vulnesis/belai/internal/testdetect"
+	"github.com/vulnesis/belai/internal/testrun"
 )
 
 // Dir is where records live, relative to the repository root.

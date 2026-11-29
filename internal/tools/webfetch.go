@@ -10,12 +10,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/calltrace"
-	"github.com/vulnetix/belai/internal/forge"
-	"github.com/vulnetix/belai/internal/httpclient"
-	"github.com/vulnetix/belai/internal/netguard"
-	"github.com/vulnetix/belai/internal/vaultenv"
-	"github.com/vulnetix/belai/internal/version"
+	"github.com/vulnesis/belai/internal/calltrace"
+	"github.com/vulnesis/belai/internal/forge"
+	"github.com/vulnesis/belai/internal/httpclient"
+	"github.com/vulnesis/belai/internal/netguard"
+	"github.com/vulnesis/belai/internal/vaultenv"
+	"github.com/vulnesis/belai/internal/version"
 )
 
 // WebFetch is the web-fetch tool with SSRF protection.

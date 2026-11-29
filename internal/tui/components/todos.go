@@ -6,7 +6,7 @@ import (
 
 	"github.com/charmbracelet/lipgloss"
 
-	"github.com/vulnetix/belai/internal/todos"
+	"github.com/vulnesis/belai/internal/todos"
 )
 
 // TodoPanel renders the shared goal/plan todo list: the previous completed

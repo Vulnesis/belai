@@ -91,10 +91,10 @@ const faqs = [
   {
     q: 'How do I install or update Belai?',
     steps: [
-      { text: 'macOS / Linux with Homebrew:', cmd: 'brew install vulnetix/tap/belai' },
-      { text: 'Windows with Scoop:', cmd: 'scoop bucket add vulnetix https://github.com/Vulnetix/scoop-bucket && scoop install belai' },
+      { text: 'macOS / Linux with Homebrew:', cmd: 'brew install vulnesis/tap/belai' },
+      { text: 'Windows with Scoop:', cmd: 'scoop bucket add vulnesis https://github.com/Vulnesis/scoop-bucket && scoop install belai' },
       { text: 'Any platform with the shell installer (checksum-verified):', cmd: 'curl -fsSL https://raw.githubusercontent.com/vulnetix/belai/main/install.sh | sh' },
-      { text: 'Update Homebrew installs:', cmd: 'brew update && brew upgrade --formula vulnetix/tap/belai' },
+      { text: 'Update Homebrew installs:', cmd: 'brew update && brew upgrade --formula vulnesis/tap/belai' },
       { text: 'Update Scoop installs:', cmd: 'scoop update belai' },
       { text: 'Re-run install.sh to update a script install:', cmd: 'curl -fsSL https://raw.githubusercontent.com/vulnetix/belai/main/install.sh | sh' },
     ],
@@ -120,7 +120,7 @@ const faqs = [
   {
     q: 'How do I install or update on Windows?',
     steps: [
-      { text: 'Add the Vulnetix bucket and install:', cmd: 'scoop bucket add vulnetix https://github.com/Vulnetix/scoop-bucket && scoop install belai' },
+      { text: 'Add the Vulnesis bucket and install:', cmd: 'scoop bucket add vulnesis https://github.com/Vulnesis/scoop-bucket && scoop install belai' },
       { text: 'Update to the latest release:', cmd: 'scoop update belai' },
       { text: 'Check the installed version:', cmd: 'belai -version' },
     ],
@@ -128,18 +128,18 @@ const faqs = [
   {
     q: 'How do I install from GitHub Releases or build from source?',
     steps: [
-      { text: 'Download a pre-built binary from the release assets:', cmd: 'https://github.com/vulnetix/belai/releases' },
-      { text: 'Install the latest release with go:', cmd: 'go install github.com/vulnetix/belai/cmd/belai@latest' },
-      { text: 'Build a development binary from a clone:', cmd: 'git clone https://github.com/vulnetix/belai && cd belai && go build ./cmd/belai' },
-      { text: 'Build a stamped release binary with just:', cmd: 'git clone https://github.com/vulnetix/belai && cd belai && just build' },
+      { text: 'Download a pre-built binary from the release assets:', cmd: 'https://github.com/vulnesis/belai/releases' },
+      { text: 'Install the latest release with go:', cmd: 'go install github.com/vulnesis/belai/cmd/belai@latest' },
+      { text: 'Build a development binary from a clone:', cmd: 'git clone https://github.com/vulnesis/belai && cd belai && go build ./cmd/belai' },
+      { text: 'Build a stamped release binary with just:', cmd: 'git clone https://github.com/vulnesis/belai && cd belai && just build' },
     ],
   },
   {
     q: 'What if Homebrew fails or reports a stale formula?',
     steps: [
-      { text: 'Make sure the Vulnetix tap is present:', cmd: 'brew tap vulnetix/tap' },
+      { text: 'Make sure the Vulnesis tap is present:', cmd: 'brew tap vulnesis/tap' },
       { text: 'Force a fresh fetch of the tap metadata:', cmd: 'brew update --force' },
-      { text: 'Reinstall directly from the tap:', cmd: 'brew install vulnetix/tap/belai' },
+      { text: 'Reinstall directly from the tap:', cmd: 'brew install vulnesis/tap/belai' },
       { text: 'Clear caches and start over:', cmd: 'brew uninstall belai 2>/dev/null; brew cleanup -s belai' },
     ],
   },
@@ -148,16 +148,16 @@ const faqs = [
     steps: [
       { text: 'Uninstall the previous package name if it is still present:', cmd: 'brew uninstall signet' },
       { text: 'Clean up any leftover signet cache:', cmd: 'brew cleanup -s signet' },
-      { text: 'Remove the old tap alias if it is still listed:', cmd: 'brew untap vulnetix/tap/signet' },
-      { text: 'Install Belai and verify the version:', cmd: 'brew install vulnetix/tap/belai && belai -version' },
+      { text: 'Remove the old tap alias if it is still listed:', cmd: 'brew untap vulnesis/tap/signet' },
+      { text: 'Install Belai and verify the version:', cmd: 'brew install vulnesis/tap/belai && belai -version' },
     ],
   },
   {
     q: 'How do I fully reset the Homebrew side?',
     steps: [
       { text: 'Uninstall both names and clear caches:', cmd: 'brew uninstall belai signet 2>/dev/null; brew cleanup -s belai signet' },
-      { text: 'Re-tap Vulnetix cleanly:', cmd: 'brew untap vulnetix/tap; brew tap vulnetix/tap' },
-      { text: 'Install fresh and check the version:', cmd: 'brew install vulnetix/tap/belai && belai -version' },
+      { text: 'Re-tap Vulnesis cleanly:', cmd: 'brew untap vulnesis/tap; brew tap vulnesis/tap' },
+      { text: 'Install fresh and check the version:', cmd: 'brew install vulnesis/tap/belai && belai -version' },
     ],
   },
   {
@@ -228,7 +228,7 @@ const faqs = [
 
   <p class="prose-measure mt-8 text-vx-ink/80">
     Still stuck? Open an issue on{' '}
-    <a class="underline" href="https://github.com/vulnetix/belai">github.com/vulnetix/belai</a>{' '}
+    <a class="underline" href="https://github.com/vulnesis/belai">github.com/vulnesis/belai</a>{' '}
     and include <code class="mono">belai -version</code>, the install method you
     used, and any platform or package-manager diagnostics (for example{' '}
     <code class="mono">brew config</code> and <code class="mono">brew doctor</code>{' '}

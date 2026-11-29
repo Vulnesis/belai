@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/budget"
+	"github.com/vulnesis/belai/internal/budget"
 )
 
 func hdr(kv ...string) http.Header {

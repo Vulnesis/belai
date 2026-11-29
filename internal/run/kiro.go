@@ -12,12 +12,12 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/firewall"
-	"github.com/vulnetix/belai/internal/kiroauth"
-	"github.com/vulnetix/belai/internal/kiromodels"
-	"github.com/vulnetix/belai/internal/rolemanager"
-	"github.com/vulnetix/belai/internal/transcript"
-	"github.com/vulnetix/belai/internal/wire"
+	"github.com/vulnesis/belai/internal/firewall"
+	"github.com/vulnesis/belai/internal/kiroauth"
+	"github.com/vulnesis/belai/internal/kiromodels"
+	"github.com/vulnesis/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/transcript"
+	"github.com/vulnesis/belai/internal/wire"
 )
 
 // kiroRefresher trades the stored Kiro login for an access token inside the

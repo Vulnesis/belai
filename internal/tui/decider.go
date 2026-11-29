@@ -7,8 +7,8 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/vulnetix/belai/internal/deciderserver"
-	"github.com/vulnetix/belai/internal/decisions"
+	"github.com/vulnesis/belai/internal/deciderserver"
+	"github.com/vulnesis/belai/internal/decisions"
 )
 
 // deciderInfo is what /providers and /model know about Strands Decider-2B

@@ -6,8 +6,8 @@ import (
 	"sort"
 	"time"
 
-	"github.com/vulnetix/belai/internal/credentials"
-	"github.com/vulnetix/belai/internal/harness"
+	"github.com/vulnesis/belai/internal/credentials"
+	"github.com/vulnesis/belai/internal/harness"
 )
 
 // Key modes: how a Keleustes vault key may reach a third-party harness

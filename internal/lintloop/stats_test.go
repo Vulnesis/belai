@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/lsp"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/lsp"
 )
 
 func TestRecordKeepsCountsOnly(t *testing.T) {

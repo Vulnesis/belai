@@ -30,10 +30,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/vulnetix/belai/internal/agentscan"
-	"github.com/vulnetix/belai/internal/harness"
-	"github.com/vulnetix/belai/internal/proc"
-	"github.com/vulnetix/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/agentscan"
+	"github.com/vulnesis/belai/internal/harness"
+	"github.com/vulnesis/belai/internal/proc"
+	"github.com/vulnesis/belai/internal/sanitize"
 )
 
 // States a detected harness can be in.

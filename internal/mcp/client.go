@@ -13,7 +13,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/version"
+	"github.com/vulnesis/belai/internal/version"
 )
 
 // ProtocolVersion is the MCP revision Belai speaks.

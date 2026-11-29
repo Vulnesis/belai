@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/acp"
-	"github.com/vulnetix/belai/internal/config"
+	"github.com/vulnesis/belai/internal/acp"
+	"github.com/vulnesis/belai/internal/config"
 )
 
 // An editor cannot open a session in a directory the user never trusted:

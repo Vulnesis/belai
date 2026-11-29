@@ -10,10 +10,10 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/agent"
-	"github.com/vulnetix/belai/internal/run"
-	"github.com/vulnetix/belai/internal/testutil"
-	"github.com/vulnetix/belai/internal/tui/components"
+	"github.com/vulnesis/belai/internal/agent"
+	"github.com/vulnesis/belai/internal/run"
+	"github.com/vulnesis/belai/internal/testutil"
+	"github.com/vulnesis/belai/internal/tui/components"
 )
 
 // The second prompt's request continues the first prompt's exactly: the

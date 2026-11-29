@@ -9,9 +9,9 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/vulnetix/belai/internal/agent"
-	"github.com/vulnetix/belai/internal/clarify"
-	"github.com/vulnetix/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/agent"
+	"github.com/vulnesis/belai/internal/clarify"
+	"github.com/vulnesis/belai/internal/sanitize"
 )
 
 // answersPath is the -answers flag: a headless -prompt run answers the

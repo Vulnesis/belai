@@ -9,8 +9,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/vulnetix/belai/internal/factspec"
-	"github.com/vulnetix/belai/internal/proc"
+	"github.com/vulnesis/belai/internal/factspec"
+	"github.com/vulnesis/belai/internal/proc"
 )
 
 // Capabilities is the set of native tools detected at session construction.
@@ -167,7 +167,7 @@ func Detect(ctx context.Context, probe CapabilityProbe, timeout time.Duration) C
 	}
 
 	// Partition cloud CLIs into presence-only and auth-probe groups.
-	if _, ok := probe.LookPath("vulnetix"); ok {
+	if _, ok := probe.LookPath("vulnesis"); ok {
 		caps.local["Vulnetix"] = true
 	}
 

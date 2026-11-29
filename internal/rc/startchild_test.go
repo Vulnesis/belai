@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/factorylink"
+	"github.com/vulnesis/belai/internal/factorylink"
 )
 
 // startChild once failed every dispatched start with "exec: command with a

@@ -1,7 +1,7 @@
 package tools
 
 import (
-	"github.com/vulnetix/belai/internal/wire"
+	"github.com/vulnesis/belai/internal/wire"
 )
 
 // propertySchema converts one Property into its JSON-schema form, recursing

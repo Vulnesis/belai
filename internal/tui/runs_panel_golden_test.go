@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/activity"
+	"github.com/vulnesis/belai/internal/activity"
 )
 
 func TestRunsPanelGolden(t *testing.T) {
@@ -14,7 +14,7 @@ func TestRunsPanelGolden(t *testing.T) {
 	a.width = 80
 	a.height = 24
 	a.activity = activity.NewRegistry()
-	for _, label := range []string{"vulnetix scan", "vulnetix bom", "!go test ./..."} {
+	for _, label := range []string{"vulnesis scan", "vulnetix bom", "!go test ./..."} {
 		a.activity.Add(activity.Activity{Kind: activity.KindShell, Label: label, State: activity.StateDone}, func() {})
 	}
 	a.runsOpen = true

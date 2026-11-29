@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/agent"
+	"github.com/vulnesis/belai/internal/agent"
 )
 
 // TestRetryLineShowsLayerBudget pins that the retry system line renders the

@@ -15,8 +15,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/vulnetix/belai/internal/audit"
-	"github.com/vulnetix/belai/internal/proc"
+	"github.com/vulnesis/belai/internal/audit"
+	"github.com/vulnesis/belai/internal/proc"
 )
 
 // ─────────────────────────────────────────────────────────────────────────

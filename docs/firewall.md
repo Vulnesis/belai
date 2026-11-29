@@ -88,7 +88,7 @@ consulted for a firewall key.
   `firewall.permission_auto_apply` to `false`, never to `true`.
 - **Permission offers write policy only on a click.** When a prompt states a
   permission the gateway can enforce, belai offers guardrail rules on a card
-  and runs `vulnetix ai-firewall policy guardrail` only when you apply them
+  and runs `vulnesis ai-firewall policy guardrail` only when you apply them
   (or with `firewall.permission_auto_apply` on). The offer does not depend on
   `firewall.enabled`. See [firewall-permissions.md](firewall-permissions.md).
 - **A firewall key goes only to its own URL.** It is sent only in the
@@ -100,7 +100,7 @@ consulted for a firewall key.
     firewall.
   - Kiro is routed only through the Vulnetix AI Firewall. That gateway mints
     Kiro's token from the organisation's secrets vault
-    (`vulnetix ai-firewall kiro login`), and Belai sends only its Vulnetix key.
+    (`vulnesis ai-firewall kiro login`), and Belai sends only its Vulnetix key.
   - Every other adapter refuses Kiro. See [Kiro](kiro.md#through-the-vulnetix-ai-firewall).
 - **Decision backends are never routed.** The local decision model
   (`decision-local`), Strands Decider-2B (`strands-decider`), the hosted

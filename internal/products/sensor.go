@@ -5,10 +5,10 @@ import (
 	"encoding/json"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/factorylink/nodev1"
+	"github.com/vulnesis/belai/internal/factorylink/nodev1"
 )
 
-// sensorDoc is `vulnetix-sensor status -o json` (exit 3 when the service is
+// sensorDoc is `vulnesis-sensor status -o json` (exit 3 when the service is
 // not active, with the document printed first).
 type sensorDoc struct {
 	Installed  bool   `json:"installed"`
@@ -44,7 +44,7 @@ func (p *Prober) probeSensor(ctx context.Context) *nodev1.ProductStatus {
 		return &nodev1.ProductStatus{State: "unsupported"}
 	}
 	st := &nodev1.ProductStatus{State: "absent"}
-	path, ok := p.lookPath("vulnetix-sensor")
+	path, ok := p.lookPath("vulnesis-sensor")
 	if !ok {
 		return st
 	}

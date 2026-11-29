@@ -7,10 +7,10 @@ import (
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
 
-	"github.com/vulnetix/belai/internal/modelinfo"
-	"github.com/vulnetix/belai/internal/planest"
-	"github.com/vulnetix/belai/internal/tui/components"
-	"github.com/vulnetix/belai/internal/webask"
+	"github.com/vulnesis/belai/internal/modelinfo"
+	"github.com/vulnesis/belai/internal/planest"
+	"github.com/vulnesis/belai/internal/tui/components"
+	"github.com/vulnesis/belai/internal/webask"
 )
 
 // The plan review offers a model to execute the plan on, and estimates what

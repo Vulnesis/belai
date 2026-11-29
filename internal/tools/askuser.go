@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/clarify"
+	"github.com/vulnesis/belai/internal/clarify"
 )
 
 // AskUserQuestion lets the model ask the user multiple-choice questions

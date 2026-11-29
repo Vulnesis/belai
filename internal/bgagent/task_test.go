@@ -9,11 +9,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/agentprofile"
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/posture"
-	"github.com/vulnetix/belai/internal/run"
-	"github.com/vulnetix/belai/internal/testutil"
+	"github.com/vulnesis/belai/internal/agentprofile"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/posture"
+	"github.com/vulnesis/belai/internal/run"
+	"github.com/vulnesis/belai/internal/testutil"
 )
 
 // A task's prompt and attachments reach the agent's first turn, after the
@@ -36,7 +36,7 @@ func TestStartTaskCarriesPromptAndAttachments(t *testing.T) {
 	m := NewManager(t.TempDir(), run.Config{Provider: "openai", BaseURL: srv.URL + "/v1", APIKey: "k", Model: "m"}, srv.Client(), config.Settings{}, posture.Defaults())
 
 	profile := agentprofile.AgentProfile{Name: "deps", Description: "d", SystemPrompt: "You triage npm.", Mode: agentprofile.ModeSingle, MaxIterations: 6}
-	task := Task{Prompt: "Check web/package.json.", Attachments: []run.Attachment{{Kind: "file", Label: "vulnetix sca", Body: "CVE-2021-23337 high pkg:npm/lodash@4.17.20"}}}
+	task := Task{Prompt: "Check web/package.json.", Attachments: []run.Attachment{{Kind: "file", Label: "vulnesis sca", Body: "CVE-2021-23337 high pkg:npm/lodash@4.17.20"}}}
 	if err := m.StartTask(t.TempDir(), "deps#1", profile, task); err != nil {
 		t.Fatalf("StartTask: %v", err)
 	}

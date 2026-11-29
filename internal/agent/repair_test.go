@@ -8,9 +8,9 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/posture"
-	"github.com/vulnetix/belai/internal/run"
-	"github.com/vulnetix/belai/internal/testutil"
+	"github.com/vulnesis/belai/internal/posture"
+	"github.com/vulnesis/belai/internal/run"
+	"github.com/vulnesis/belai/internal/testutil"
 )
 
 func TestLengthStopReasonRefusesTools(t *testing.T) {

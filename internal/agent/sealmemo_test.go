@@ -3,9 +3,9 @@ package agent
 import (
 	"testing"
 
-	"github.com/vulnetix/belai/internal/nonce"
-	"github.com/vulnetix/belai/internal/prompt"
-	"github.com/vulnetix/belai/internal/run"
+	"github.com/vulnesis/belai/internal/nonce"
+	"github.com/vulnesis/belai/internal/prompt"
+	"github.com/vulnesis/belai/internal/run"
 )
 
 // A rebuilt session that keeps the pool and the memo sends the same sealed

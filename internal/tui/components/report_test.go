@@ -67,9 +67,9 @@ func TestReportPanelAccentFollowsStatus(t *testing.T) {
 	old := lipgloss.ColorProfile()
 	lipgloss.SetColorProfile(termenv.TrueColor)
 	defer lipgloss.SetColorProfile(old)
-	plain, _ := reportPanel(Message{Role: ReportRole, ToolName: "vulnetix cbom", Content: "- ok"}, 60, false)
-	attention, _ := reportPanel(Message{Role: ReportRole, ToolName: "vulnetix cbom", Content: "- ok", Status: ReportAttention}, 60, false)
-	failed, _ := reportPanel(Message{Role: ReportRole, ToolName: "vulnetix cbom", Content: "- ok", Status: ReportFailed}, 60, false)
+	plain, _ := reportPanel(Message{Role: ReportRole, ToolName: "vulnesis cbom", Content: "- ok"}, 60, false)
+	attention, _ := reportPanel(Message{Role: ReportRole, ToolName: "vulnesis cbom", Content: "- ok", Status: ReportAttention}, 60, false)
+	failed, _ := reportPanel(Message{Role: ReportRole, ToolName: "vulnesis cbom", Content: "- ok", Status: ReportFailed}, 60, false)
 	if plain == attention || attention == failed || plain == failed {
 		t.Fatal("each status must draw its own accent")
 	}

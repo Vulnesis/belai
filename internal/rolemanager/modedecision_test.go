@@ -5,8 +5,8 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/modes"
-	"github.com/vulnetix/belai/internal/prompt"
+	"github.com/vulnesis/belai/internal/modes"
+	"github.com/vulnesis/belai/internal/prompt"
 )
 
 func TestDecideMode(t *testing.T) {

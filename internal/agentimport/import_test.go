@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/agentprofile"
+	"github.com/vulnesis/belai/internal/agentprofile"
 )
 
 func write(t *testing.T, dir string, files map[string]string) {

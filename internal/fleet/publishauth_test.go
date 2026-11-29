@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/forge"
-	"github.com/vulnetix/belai/internal/vaultenv"
+	"github.com/vulnesis/belai/internal/forge"
+	"github.com/vulnesis/belai/internal/vaultenv"
 )
 
 func withVaultToken(t *testing.T, vars ...vaultenv.Var) {

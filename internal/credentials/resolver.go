@@ -7,9 +7,9 @@ import (
 	"sort"
 	"sync"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/provider"
-	"github.com/vulnetix/belai/internal/vulnetixcreds"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/provider"
+	"github.com/vulnesis/belai/internal/vulnetixcreds"
 )
 
 // Resolver resolves provider credentials from a stack of sources.

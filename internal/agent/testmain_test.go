@@ -4,7 +4,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/gittest"
+	"github.com/vulnesis/belai/internal/gittest"
 )
 
 // TestMain drops inherited git redirection (a Belai sandbox's GIT_DIR and

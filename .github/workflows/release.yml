@@ -136,7 +136,7 @@ jobs:
           VERSION=${{ needs.version.outputs.version }}
           COMMIT=$(git rev-parse --short HEAD)
           BUILD_DATE=$(date -u +%Y-%m-%dT%H:%M:%SZ)
-          LDFLAGS="-s -w -X github.com/vulnetix/belai/internal/version.Version=${VERSION} -X github.com/vulnetix/belai/internal/version.Commit=${COMMIT} -X github.com/vulnetix/belai/internal/version.BuildDate=${BUILD_DATE}"
+          LDFLAGS="-s -w -X github.com/vulnesis/belai/internal/version.Version=${VERSION} -X github.com/vulnesis/belai/internal/version.Commit=${COMMIT} -X github.com/vulnesis/belai/internal/version.BuildDate=${BUILD_DATE}"
           mkdir -p bin
 
           # variant: vanilla, no-classifier, bert-guardrails, bert-guardrails-jailbreak, pix-sandbox
@@ -149,22 +149,22 @@ jobs:
               no-classifier)
                 name="belai-no-classifier"
                 tags="-tags belai_voice"
-                extra="-X github.com/vulnetix/belai/internal/version.Variant=no-classifier"
+                extra="-X github.com/vulnesis/belai/internal/version.Variant=no-classifier"
                 ;;
               bert-guardrails)
                 name="belai-bert-guardrails"
                 tags="-tags belai_bert,belai_voice"
-                extra="-X github.com/vulnetix/belai/internal/version.Variant=bert-guardrails"
+                extra="-X github.com/vulnesis/belai/internal/version.Variant=bert-guardrails"
                 ;;
               bert-guardrails-jailbreak)
                 name="belai-bert-guardrails-jailbreak"
                 tags="-tags belai_bert_jailbreak,belai_voice"
-                extra="-X github.com/vulnetix/belai/internal/version.Variant=bert-guardrails-jailbreak"
+                extra="-X github.com/vulnesis/belai/internal/version.Variant=bert-guardrails-jailbreak"
                 ;;
               pix-sandbox)
                 name="belai-pix-sandbox"
                 tags="-tags belai_voice,belai_sandbox"
-                extra="-X github.com/vulnetix/belai/internal/version.Variant=pix-sandbox"
+                extra="-X github.com/vulnesis/belai/internal/version.Variant=pix-sandbox"
                 ;;
             esac
             echo "  bin/${name}-${goos}-${goarch}${suffix}"
@@ -282,7 +282,7 @@ jobs:
       VULNETIX_API_KEY: ${{ secrets.VULNETIX_API_KEY }}
       # Pinned, not latest: a CLI regression must not stop belai releases
       # publishing with no way to roll back short of a CLI release.
-      CLI_VERSION: v4.26.4
+      CLI_VERSION: v0.0.1
     steps:
       # Without these the CLI falls back to the shared community organisation,
       # which persists nothing, so a missing secret must stop the job instead
@@ -296,13 +296,13 @@ jobs:
 
       - uses: actions/checkout@v7.0.1
 
-      - name: Install the Vulnetix CLI
+      - name: Install the Vulnesis CLI
         run: |
           # Download to a file, never `curl | sh`: a failed download would
           # otherwise run an empty script and pass the step.
           curl -fsSL --retry 5 --retry-all-errors --retry-delay 5 \
-            -o "$RUNNER_TEMP/vulnetix-install.sh" https://cli.vulnes.is/install.sh
-          sh "$RUNNER_TEMP/vulnetix-install.sh" --install-dir "$HOME/.local/bin" --version "$CLI_VERSION"
+            -o "$RUNNER_TEMP/vulnesis-install.sh" https://cli.vulnes.is/install.sh
+          sh "$RUNNER_TEMP/vulnesis-install.sh" --install-dir "$HOME/.local/bin" --version "$CLI_VERSION"
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
       # Not fatal: `tea release` drops a file it cannot read and says so.
@@ -326,7 +326,7 @@ jobs:
       # transparency log silent about it.
       - name: Generate the release SBOM
         continue-on-error: true
-        run: vulnetix sca --no-banner --no-progress -o belai.cdx.json
+        run: vulnesis sca --no-banner --no-progress -o belai.cdx.json
 
       - name: Report what was produced
         run: |
@@ -394,12 +394,12 @@ jobs:
 
           # --checksums turns every published asset into a distribution, with
           # the digests from the file a user verifies a download against.
-          vulnetix tea release belai.cdx.json provenance/provenance.sigstore.json \
+          vulnesis tea release belai.cdx.json provenance/provenance.sigstore.json \
             --version "$VERSION" \
             --checksums checksums.txt \
             --exclude checksums.txt \
             --channel "name=Homebrew: brew install vulnesis/tap/belai,url=https://github.com/Vulnesis/homebrew-tap" \
             --channel "name=Scoop: scoop bucket add vulnesis https://github.com/Vulnesis/scoop-bucket && scoop install belai,url=https://github.com/Vulnesis/scoop-bucket" \
-            --channel "name=go install github.com/vulnetix/belai/cmd/belai@${VERSION},purl=pkg:golang/github.com/vulnetix/belai@${VERSION}" \
+            --channel "name=go install github.com/vulnesis/belai/cmd/belai@${VERSION},purl=pkg:golang/github.com/vulnesis/belai@${VERSION}" \
             --channel "name=Install script: curl -fsSL https://raw.githubusercontent.com/Vulnesis/belai/main/install.sh | sh,url=https://raw.githubusercontent.com/Vulnesis/belai/main/install.sh" \
             --visibility public

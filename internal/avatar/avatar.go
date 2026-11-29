@@ -21,10 +21,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/pix"
-	"github.com/vulnetix/belai/internal/rolemanager"
-	"github.com/vulnetix/belai/internal/sanitize"
-	"github.com/vulnetix/belai/internal/svgguard"
+	"github.com/vulnesis/belai/internal/pix"
+	"github.com/vulnesis/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/svgguard"
 )
 
 // Limits on a request's text, matching the profile fields they come from.

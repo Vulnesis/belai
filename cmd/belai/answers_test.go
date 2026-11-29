@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/clarify"
+	"github.com/vulnesis/belai/internal/clarify"
 )
 
 func questionnaire(context string) clarify.Questionnaire {

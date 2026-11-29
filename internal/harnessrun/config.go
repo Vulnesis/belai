@@ -8,8 +8,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/harness"
-	"github.com/vulnetix/belai/internal/proc"
+	"github.com/vulnesis/belai/internal/harness"
+	"github.com/vulnesis/belai/internal/proc"
 )
 
 // SockEnv names the per-session socket for the hook and bridge commands.

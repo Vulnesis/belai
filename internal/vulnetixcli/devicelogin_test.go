@@ -128,7 +128,7 @@ func TestSaveLoginKeepsKeyOutOfArgv(t *testing.T) {
 	dir := t.TempDir()
 	out := filepath.Join(dir, "out")
 	script := "#!/bin/sh\necho \"ARGV $*\" > " + out + "\necho \"KEY $VULNETIX_API_KEY ORG $VULNETIX_ORG_ID\" >> " + out + "\n"
-	bin := filepath.Join(dir, "vulnetix")
+	bin := filepath.Join(dir, "vulnesis")
 	if err := os.WriteFile(bin, []byte(script), 0o755); err != nil {
 		t.Fatal(err)
 	}
@@ -157,11 +157,11 @@ func TestPlanInstall(t *testing.T) {
 		}
 	}
 	p, ok := PlanInstall("linux", has("brew"))
-	if !ok || p.Manager != InstallBrew || p.Commands() != "brew install vulnetix/tap/vulnetix" {
+	if !ok || p.Manager != InstallBrew || p.Commands() != "brew install vulnesis/tap/vulnesis" {
 		t.Fatalf("linux brew: %+v %v", p, ok)
 	}
 	p, ok = PlanInstall("windows", has("scoop"))
-	if !ok || p.Manager != InstallScoop || len(p.Steps) != 2 || p.Steps[1].String() != "scoop install vulnetix" {
+	if !ok || p.Manager != InstallScoop || len(p.Steps) != 2 || p.Steps[1].String() != "scoop install vulnesis" {
 		t.Fatalf("windows scoop: %+v %v", p, ok)
 	}
 	if _, ok := PlanInstall("windows", has("brew")); ok {

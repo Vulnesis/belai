@@ -7,7 +7,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/kanban"
+	"github.com/vulnesis/belai/internal/kanban"
 )
 
 // KanbanOutcomeName is the tool a worker records how its item ends with.

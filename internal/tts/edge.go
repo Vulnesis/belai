@@ -17,7 +17,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/vulnetix/belai/internal/netguard"
+	"github.com/vulnesis/belai/internal/netguard"
 )
 
 // Edge speaks to Microsoft's read-aloud service, the endpoint the Edge browser

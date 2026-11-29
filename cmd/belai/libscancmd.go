@@ -10,8 +10,8 @@ import (
 	"strings"
 	"text/tabwriter"
 
-	"github.com/vulnetix/belai/internal/agentimport"
-	"github.com/vulnetix/belai/internal/libscan"
+	"github.com/vulnesis/belai/internal/agentimport"
+	"github.com/vulnesis/belai/internal/libscan"
 )
 
 const libraryScanUsage = `usage: belai library scan [-kind KIND] [-json]

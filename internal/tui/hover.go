@@ -8,8 +8,8 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/vulnetix/belai/internal/clipboard"
-	"github.com/vulnetix/belai/internal/tui/components"
+	"github.com/vulnesis/belai/internal/clipboard"
+	"github.com/vulnesis/belai/internal/tui/components"
 )
 
 // hoverTarget records what the pointer is over. It is derived every frame

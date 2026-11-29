@@ -24,7 +24,7 @@ import (
 	"strings"
 	"sync/atomic"
 
-	"github.com/vulnetix/belai/internal/version"
+	"github.com/vulnesis/belai/internal/version"
 )
 
 // Header names stamped onto outbound HTTP requests.

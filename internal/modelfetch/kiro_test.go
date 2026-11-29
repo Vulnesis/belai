@@ -8,9 +8,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/kiroauth"
-	"github.com/vulnetix/belai/internal/kiromodels"
-	"github.com/vulnetix/belai/internal/provider"
+	"github.com/vulnesis/belai/internal/kiroauth"
+	"github.com/vulnesis/belai/internal/kiromodels"
+	"github.com/vulnesis/belai/internal/provider"
 )
 
 func TestListKiroMintsATokenAndRemembers(t *testing.T) {

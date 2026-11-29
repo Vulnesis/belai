@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	sess "github.com/vulnetix/belai/internal/session"
+	sess "github.com/vulnesis/belai/internal/session"
 )
 
 // EntryTypeIntelState is the session entry type carrying a snapshot of the

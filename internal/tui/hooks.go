@@ -4,8 +4,8 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/vulnetix/belai/internal/agent"
-	"github.com/vulnetix/belai/internal/hooks"
+	"github.com/vulnesis/belai/internal/agent"
+	"github.com/vulnesis/belai/internal/hooks"
 )
 
 // sessionHooks returns the hooks the TUI fires itself (session_start,

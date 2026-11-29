@@ -3,7 +3,7 @@ package libitem
 import (
 	"strings"
 
-	"github.com/vulnetix/belai/internal/skills"
+	"github.com/vulnesis/belai/internal/skills"
 )
 
 // MaxCommandArgumentHint is the longest argument-hint of a custom slash command,

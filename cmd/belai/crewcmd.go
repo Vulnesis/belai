@@ -13,10 +13,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/audit"
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/crewlog"
-	"github.com/vulnetix/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/audit"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/crewlog"
+	"github.com/vulnesis/belai/internal/sanitize"
 )
 
 const crewUsage = `usage: belai crew log [-run ID|-crew NAME] [-follow] [-class C] [-worker W]

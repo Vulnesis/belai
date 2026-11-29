@@ -6,10 +6,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/depwatch"
-	"github.com/vulnetix/belai/internal/filediff"
-	"github.com/vulnetix/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/depwatch"
+	"github.com/vulnesis/belai/internal/filediff"
+	"github.com/vulnesis/belai/internal/rolemanager"
 )
 
 func depChange(path string) depwatch.Change {
@@ -67,7 +67,7 @@ func TestHandleDepCheckQuietOutcomes(t *testing.T) {
 func TestHandleDepCheckAllWithheld(t *testing.T) {
 	a := New(Options{})
 	r := depwatch.Report{Change: depChange("go.mod"), ExitCode: 1}
-	if cmd := a.handleDepCheck(depCheckMsg{report: r, withheld: []string{"vulnetix sca go.mod (possible prompt injection detected)"}}); cmd != nil {
+	if cmd := a.handleDepCheck(depCheckMsg{report: r, withheld: []string{"vulnesis sca go.mod (possible prompt injection detected)"}}); cmd != nil {
 		t.Fatal("an all-withheld check must not start an agent")
 	}
 	var saw bool

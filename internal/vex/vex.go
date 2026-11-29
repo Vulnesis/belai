@@ -22,8 +22,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/kanban"
-	"github.com/vulnetix/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/kanban"
+	"github.com/vulnesis/belai/internal/sanitize"
 )
 
 // Dir is where documents go, relative to the repository root.

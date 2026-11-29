@@ -10,8 +10,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/agentprofile"
-	"github.com/vulnetix/belai/internal/knowledge"
+	"github.com/vulnesis/belai/internal/agentprofile"
+	"github.com/vulnesis/belai/internal/knowledge"
 )
 
 // syncTestFiles are the test files that hold the sync behaviour. Every test in

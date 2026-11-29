@@ -5,7 +5,7 @@ package rc
 import (
 	"testing"
 
-	"github.com/vulnetix/belai/internal/config"
+	"github.com/vulnesis/belai/internal/config"
 )
 
 // The default build runs a web session with nothing configured on openai.

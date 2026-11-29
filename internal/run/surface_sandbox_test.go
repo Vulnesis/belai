@@ -7,8 +7,8 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/calltrace"
-	"github.com/vulnetix/belai/internal/wire"
+	"github.com/vulnesis/belai/internal/calltrace"
+	"github.com/vulnesis/belai/internal/wire"
 )
 
 func TestSandboxBuiltinResolvesToWorkersAIRoute(t *testing.T) {

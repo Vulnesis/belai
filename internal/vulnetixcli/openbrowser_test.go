@@ -4,7 +4,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/desktop"
+	"github.com/vulnesis/belai/internal/desktop"
 )
 
 // stubOpener replaces the process launcher and the environment for one test

@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/voice/asr/asrtest"
+	"github.com/vulnesis/belai/internal/voice/asr/asrtest"
 )
 
 // pinFixture makes the tiny model the pinned model for the test and puts it

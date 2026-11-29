@@ -6,7 +6,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/kanban"
+	"github.com/vulnesis/belai/internal/kanban"
 )
 
 // A claim with HandoffCheckpoint holds every handoff for a person, and the

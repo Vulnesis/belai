@@ -10,7 +10,7 @@ import (
 	"net/url"
 	"time"
 
-	"github.com/vulnetix/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/sanitize"
 )
 
 // The teleport routes (docs/teleport.md) sit beside the session routes and

@@ -15,9 +15,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/egress"
-	"github.com/vulnetix/belai/internal/posture"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/egress"
+	"github.com/vulnesis/belai/internal/posture"
 )
 
 func TestFromSettingsMapsTheNetworkSetting(t *testing.T) {

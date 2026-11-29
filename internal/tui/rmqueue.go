@@ -3,7 +3,7 @@ package tui
 import (
 	"sync"
 
-	"github.com/vulnetix/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/rolemanager"
 )
 
 // rmQueue carries role-manager activity from the recording goroutines to the

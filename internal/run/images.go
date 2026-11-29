@@ -6,10 +6,10 @@ import (
 	_ "image/jpeg"
 	_ "image/png"
 
-	"github.com/vulnetix/belai/internal/kiromodels"
-	"github.com/vulnetix/belai/internal/models"
-	"github.com/vulnetix/belai/internal/provider"
-	"github.com/vulnetix/belai/internal/wire"
+	"github.com/vulnesis/belai/internal/kiromodels"
+	"github.com/vulnesis/belai/internal/models"
+	"github.com/vulnesis/belai/internal/provider"
+	"github.com/vulnesis/belai/internal/wire"
 )
 
 // An image reaches a turn in one of two ways: a capture tool returned it on a

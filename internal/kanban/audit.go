@@ -4,7 +4,7 @@ import (
 	"slices"
 	"strconv"
 
-	"github.com/vulnetix/belai/internal/audit"
+	"github.com/vulnesis/belai/internal/audit"
 )
 
 // The board's audit facts (internal/audit, docs/audit.md). The store records

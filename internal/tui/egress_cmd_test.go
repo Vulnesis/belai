@@ -4,9 +4,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/egress"
-	"github.com/vulnetix/belai/internal/sandbox"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/egress"
+	"github.com/vulnesis/belai/internal/sandbox"
 )
 
 func withEgressRegistry(t *testing.T) *egress.Registry {

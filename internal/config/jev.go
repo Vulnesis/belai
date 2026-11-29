@@ -5,7 +5,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/decisions"
+	"github.com/vulnesis/belai/internal/decisions"
 )
 
 // JevJob names one of the relevance jobs that use a decision backend. Each is

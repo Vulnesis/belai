@@ -12,8 +12,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/copilotauth"
-	"github.com/vulnetix/belai/internal/provider"
+	"github.com/vulnesis/belai/internal/copilotauth"
+	"github.com/vulnesis/belai/internal/provider"
 )
 
 func userImgTurn(text string, data string) Turn {

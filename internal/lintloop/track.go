@@ -5,8 +5,8 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/vulnetix/belai/internal/lsp"
-	"github.com/vulnetix/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/lsp"
+	"github.com/vulnesis/belai/internal/sanitize"
 )
 
 // maxTrackedFiles bounds the per-file history one session keeps.

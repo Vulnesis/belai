@@ -10,9 +10,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/libitem"
-	"github.com/vulnetix/belai/internal/proc"
-	"github.com/vulnetix/belai/internal/repos"
+	"github.com/vulnesis/belai/internal/libitem"
+	"github.com/vulnesis/belai/internal/proc"
+	"github.com/vulnesis/belai/internal/repos"
 )
 
 const cliRepoURL = "https://example.test/acme/app.git"

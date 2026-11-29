@@ -3,7 +3,7 @@ package fleet
 import (
 	"testing"
 
-	"github.com/vulnetix/belai/internal/agentprofile"
+	"github.com/vulnesis/belai/internal/agentprofile"
 )
 
 func TestTightenOnlyLowersCaps(t *testing.T) {

@@ -5,11 +5,11 @@ import (
 	"runtime"
 	"time"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/headless"
-	"github.com/vulnetix/belai/internal/repomemory"
-	"github.com/vulnetix/belai/internal/sessionsync"
-	"github.com/vulnetix/belai/internal/version"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/headless"
+	"github.com/vulnesis/belai/internal/repomemory"
+	"github.com/vulnesis/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/version"
 )
 
 // FactorySync is a Keleustes server's backends for a worker: its session

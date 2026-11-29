@@ -3,8 +3,8 @@ package libinstall
 import (
 	"fmt"
 
-	"github.com/vulnetix/belai/internal/agentprofile"
-	"github.com/vulnetix/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/agentprofile"
+	"github.com/vulnesis/belai/internal/sanitize"
 )
 
 // SaveCrew writes a crew whose document the caller has already parsed

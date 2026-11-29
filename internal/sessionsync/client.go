@@ -33,9 +33,9 @@ import (
 
 	"github.com/charmbracelet/x/ansi"
 
-	"github.com/vulnetix/belai/internal/brand"
-	"github.com/vulnetix/belai/internal/netguard"
-	"github.com/vulnetix/belai/internal/sessionmeasure"
+	"github.com/vulnesis/belai/internal/brand"
+	"github.com/vulnesis/belai/internal/netguard"
+	"github.com/vulnesis/belai/internal/sessionmeasure"
 )
 
 // DefaultWebURL is the Vulnetix console origin; $VULNETIX_WEB_URL overrides it

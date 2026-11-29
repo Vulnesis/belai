@@ -3,7 +3,7 @@ package rolemanager
 import (
 	"strings"
 
-	"github.com/vulnetix/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/sanitize"
 )
 
 // commitDraftSystemPrompt asks for the words of one commit message. The facts

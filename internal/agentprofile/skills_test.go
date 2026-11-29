@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/skills"
+	"github.com/vulnesis/belai/internal/skills"
 )
 
 // Every builtin worker names exactly its own builtin skill, keeps the Skill

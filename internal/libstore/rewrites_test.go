@@ -5,9 +5,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/libitem"
-	"github.com/vulnetix/belai/internal/shellsafe"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/libitem"
+	"github.com/vulnesis/belai/internal/shellsafe"
 )
 
 const rewriteDoc = `{"name":"bash_rewrite","enabled":false,"rules":[{"match":"npm install","replace":"pnpm add"},{"match":"npm","replace":"pnpm"}]}`

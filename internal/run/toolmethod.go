@@ -3,8 +3,8 @@ package run
 import (
 	"fmt"
 
-	"github.com/vulnetix/belai/internal/provider"
-	"github.com/vulnetix/belai/internal/wire"
+	"github.com/vulnesis/belai/internal/provider"
+	"github.com/vulnesis/belai/internal/wire"
 )
 
 // ToolMethod is the wire method for serialising tool-call arguments. It is an

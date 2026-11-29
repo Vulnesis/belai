@@ -10,8 +10,8 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/vulnetix/belai/internal/calltrace"
-	"github.com/vulnetix/belai/internal/proc"
+	"github.com/vulnesis/belai/internal/calltrace"
+	"github.com/vulnesis/belai/internal/proc"
 )
 
 // Grep searches files under Root for a pattern, preferring ripgrep and falling

@@ -10,9 +10,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/vulnetix/belai/internal/calltrace"
-	"github.com/vulnetix/belai/internal/factspec"
-	"github.com/vulnetix/belai/internal/proc"
+	"github.com/vulnesis/belai/internal/calltrace"
+	"github.com/vulnesis/belai/internal/factspec"
+	"github.com/vulnesis/belai/internal/proc"
 )
 
 // Vulnetix is the first-class Vulnetix CLI tool. Driving the CLI through Bash
@@ -42,7 +42,7 @@ import (
 type Vulnetix struct {
 	Cwd      *Cwd
 	Root     string
-	Binary   string // empty means "vulnetix" on PATH
+	Binary   string // empty means "vulnesis" on PATH
 	Timeout  time.Duration
 	MaxBytes int
 	// Cloud supplies the profile's vulnetix_* facts; nil means none.
@@ -149,7 +149,7 @@ func (v *Vulnetix) Execute(ctx context.Context, args map[string]any) (Result, er
 
 	bin := v.Binary
 	if bin == "" {
-		bin = "vulnetix"
+		bin = "vulnesis"
 	}
 	ec := exec.CommandContext(ctx, bin, argv...)
 	ec.Dir = baseDir(v.Root, v.Cwd)
@@ -199,7 +199,13 @@ func (v *Vulnetix) Execute(ctx context.Context, args map[string]any) (Result, er
 // whether the call is a scan (serialised) and a note about anything the
 // harness changed, so the model is told rather than surprised.
 func (v *Vulnetix) buildArgv(raw string) (argv []string, scan bool, note string, err error) {
-	raw = strings.TrimSpace(strings.TrimPrefix(strings.TrimSpace(raw), "vulnetix "))
+	// A model may name the binary first, by its current name or the one the CLI had
+	// before v0.0.1; either is dropped, and nothing runs under the old name.
+	raw = strings.TrimSpace(raw)
+	for _, p := range []string{"vulnesis ", "vulnetix "} {
+		raw = strings.TrimPrefix(raw, p)
+	}
+	raw = strings.TrimSpace(raw)
 	if raw == "" {
 		return nil, false, "", fmt.Errorf("missing command argument")
 	}
@@ -417,7 +423,7 @@ func VulnetixInCommand(cmd string) bool {
 			}
 			break
 		}
-		if len(fields) > 0 && filepath.Base(fields[0]) == "vulnetix" {
+		if len(fields) > 0 && filepath.Base(fields[0]) == "vulnesis" {
 			return true
 		}
 	}

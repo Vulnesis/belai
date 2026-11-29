@@ -7,12 +7,12 @@ import (
 	"sync"
 	"time"
 
-	"github.com/vulnetix/belai/internal/knowledge"
-	"github.com/vulnetix/belai/internal/knowledge/kbgate"
-	"github.com/vulnetix/belai/internal/offload"
-	"github.com/vulnetix/belai/internal/permissions"
-	"github.com/vulnetix/belai/internal/posture"
-	"github.com/vulnetix/belai/internal/tools"
+	"github.com/vulnesis/belai/internal/knowledge"
+	"github.com/vulnesis/belai/internal/knowledge/kbgate"
+	"github.com/vulnesis/belai/internal/offload"
+	"github.com/vulnesis/belai/internal/permissions"
+	"github.com/vulnesis/belai/internal/posture"
+	"github.com/vulnesis/belai/internal/tools"
 )
 
 // webIndex is the session's search index over the pages WebFetch returned

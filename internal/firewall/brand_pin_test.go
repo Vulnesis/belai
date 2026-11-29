@@ -4,7 +4,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/brand"
+	"github.com/vulnesis/belai/internal/brand"
 )
 
 // These tests assert Vulnetix URLs. Vulnesis is the default brand

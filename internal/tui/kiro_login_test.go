@@ -6,8 +6,8 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/vulnetix/belai/internal/credentials"
-	"github.com/vulnetix/belai/internal/kiroauth"
+	"github.com/vulnesis/belai/internal/credentials"
+	"github.com/vulnesis/belai/internal/kiroauth"
 )
 
 func TestKiroProfilePickerStoresTheChoice(t *testing.T) {

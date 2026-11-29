@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/rc"
+	"github.com/vulnesis/belai/internal/rc"
 )
 
 // rcFlags is the slice of `belai rc`'s flag set the worker-cap helpers read.

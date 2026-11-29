@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/commands"
-	"github.com/vulnetix/belai/internal/tui/components"
+	"github.com/vulnesis/belai/internal/commands"
+	"github.com/vulnesis/belai/internal/tui/components"
 )
 
 func TestLinkAtColumn(t *testing.T) {
@@ -119,7 +119,7 @@ func TestRCFooterAndCommand(t *testing.T) {
 		t.Fatalf("view = %v page = %v", a.view, a.rcState.page)
 	}
 	out := a.rcView()
-	for _, want := range []string{"Remote control", "belai-sessions", "vulnetix auth login", "asks"} {
+	for _, want := range []string{"Remote control", "belai-sessions", "vulnesis auth login", "asks"} {
 		if !strings.Contains(out, want) {
 			t.Fatalf("intro lacks %q", want)
 		}

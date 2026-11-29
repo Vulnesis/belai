@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/testrun"
+	"github.com/vulnesis/belai/internal/testrun"
 )
 
 func TestBashExit(t *testing.T) {

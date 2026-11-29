@@ -1,7 +1,7 @@
 package components
 
 import (
-	"github.com/vulnetix/belai/internal/docparity"
+	"github.com/vulnesis/belai/internal/docparity"
 	"regexp"
 	"strconv"
 	"strings"
@@ -10,7 +10,7 @@ import (
 	"github.com/charmbracelet/lipgloss"
 	"github.com/muesli/termenv"
 
-	"github.com/vulnetix/belai/internal/agentprofile"
+	"github.com/vulnesis/belai/internal/agentprofile"
 )
 
 // withTrueColor renders in truecolour for the test, so the style assertions

@@ -11,7 +11,7 @@ import (
 func TestRegistryLifecycle(t *testing.T) {
 	r := NewRegistry()
 	cancelled := false
-	h := r.Add(Activity{Kind: KindVulnetix, Label: "vulnetix scan", Argv: []string{"vulnetix", "scan"}}, func() { cancelled = true })
+	h := r.Add(Activity{Kind: KindVulnetix, Label: "vulnesis scan", Argv: []string{"vulnetix", "scan"}}, func() { cancelled = true })
 	if h.Activity.State != StateQueued {
 		t.Fatalf("state = %q, want queued", h.Activity.State)
 	}

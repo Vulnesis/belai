@@ -8,9 +8,9 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/rc"
-	"github.com/vulnetix/belai/internal/review"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/rc"
+	"github.com/vulnesis/belai/internal/review"
 )
 
 // The daemon's closed lists are the review's.

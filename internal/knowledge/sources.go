@@ -13,8 +13,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/locate"
-	"github.com/vulnetix/belai/internal/scanartifacts"
+	"github.com/vulnesis/belai/internal/locate"
+	"github.com/vulnesis/belai/internal/scanartifacts"
 )
 
 // Address prefixes. A hit row's path begins with one of these, which no

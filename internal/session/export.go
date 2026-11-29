@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/transcript"
+	"github.com/vulnesis/belai/internal/transcript"
 )
 
 // ExportOptions configures ExportMarkdown.

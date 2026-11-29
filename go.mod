@@ -1,4 +1,4 @@
-module github.com/vulnetix/belai
+module github.com/vulnesis/belai
 
 go 1.26.10
 

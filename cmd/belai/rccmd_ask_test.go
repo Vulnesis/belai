@@ -8,9 +8,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/calltrace"
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/sessionctl"
+	"github.com/vulnesis/belai/internal/calltrace"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/sessionctl"
 )
 
 // Without web controls: an unset ask leaves AskDisabled to the settings (nil),

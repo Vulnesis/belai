@@ -3,7 +3,7 @@ package rc
 import (
 	"testing"
 
-	"github.com/vulnetix/belai/internal/agentprofile"
+	"github.com/vulnesis/belai/internal/agentprofile"
 )
 
 // Golden vectors for the hash a host reports for a profile and a crew. The

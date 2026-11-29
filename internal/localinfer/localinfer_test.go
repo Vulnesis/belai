@@ -14,7 +14,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/activity"
+	"github.com/vulnesis/belai/internal/activity"
 )
 
 func TestProbeRunningFindsHealthyServer(t *testing.T) {

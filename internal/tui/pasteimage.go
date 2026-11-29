@@ -9,8 +9,8 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"github.com/vulnetix/belai/internal/clipboard"
-	"github.com/vulnetix/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/clipboard"
+	"github.com/vulnesis/belai/internal/rolemanager"
 )
 
 // clipboardImageMsg carries the result of reading an image off the clipboard.

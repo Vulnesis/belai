@@ -5,8 +5,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/forge"
-	"github.com/vulnetix/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/forge"
+	"github.com/vulnesis/belai/internal/sanitize"
 )
 
 // maxForgeWorktrees caps the worktrees the forge block lists.

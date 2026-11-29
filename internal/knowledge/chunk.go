@@ -3,7 +3,7 @@ package knowledge
 import (
 	"strings"
 
-	"github.com/vulnetix/belai/internal/offload"
+	"github.com/vulnesis/belai/internal/offload"
 )
 
 // Chunking bounds, in estimated tokens (offload.Tokens: four characters each).

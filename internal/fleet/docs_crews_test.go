@@ -7,13 +7,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/agentprofile"
-	"github.com/vulnetix/belai/internal/docparity"
-	"github.com/vulnetix/belai/internal/kanban"
-	"github.com/vulnetix/belai/internal/quality"
-	"github.com/vulnetix/belai/internal/testrun"
-	"github.com/vulnetix/belai/internal/tools"
-	"github.com/vulnetix/belai/internal/vex"
+	"github.com/vulnesis/belai/internal/agentprofile"
+	"github.com/vulnesis/belai/internal/docparity"
+	"github.com/vulnesis/belai/internal/kanban"
+	"github.com/vulnesis/belai/internal/quality"
+	"github.com/vulnesis/belai/internal/testrun"
+	"github.com/vulnesis/belai/internal/tools"
+	"github.com/vulnesis/belai/internal/vex"
 )
 
 // jsonKeys returns the JSON keys of a struct's exported fields.

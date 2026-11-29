@@ -15,10 +15,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/rc"
-	"github.com/vulnetix/belai/internal/schedule"
-	"github.com/vulnetix/belai/internal/sessionsync"
-	"github.com/vulnetix/belai/internal/trustgate"
+	"github.com/vulnesis/belai/internal/rc"
+	"github.com/vulnesis/belai/internal/schedule"
+	"github.com/vulnesis/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/trustgate"
 )
 
 const scheduleHost = "11111111-1111-4111-8111-111111111111"

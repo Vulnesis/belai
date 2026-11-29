@@ -25,8 +25,8 @@ each failure with the one thing to do about it:
 
 | Check | Needs |
 | --- | --- |
-| Vulnetix CLI | `vulnetix` on your PATH. It is how you log in; a credential from the environment works without it, so a missing CLI is only a warning then. |
-| Vulnetix login | A browser login: `vulnetix auth login`. An API-token login (`--token`, `VULNETIX_API_TOKEN`) is refused, because the website does not accept it for session sync. |
+| Vulnetix CLI | `vulnesis` on your PATH. It is how you log in; a credential from the environment works without it, so a missing CLI is only a warning then. |
+| Vulnetix login | A browser login: `vulnesis auth login`. An API-token login (`--token`, `VULNETIX_API_TOKEN`) is refused, because the website does not accept it for session sync. |
 | Session sync | `sync.enabled` on (the default). With `sync.remote_prompts` off, sessions still start from the website but take no follow-up prompts. |
 | Guardrails | On. Remote control never runs a session nobody is watching without them. |
 | Directories | At least one directory to offer. |
@@ -89,12 +89,12 @@ heartbeat.
 - **A login request** returns a device code for a grant the server minted for
   this host's own principal. Nobody types a code anywhere. Once the heartbeat
   reports the request approved, the daemon redeems the code once and stores the
-  login through `vulnetix auth login --noninteractive --store home`. It picks the
+  login through `vulnesis auth login --noninteractive --store home`. It picks the
   new login up within five minutes. If the old login came from
   `VULNETIX_API_TOKEN`, that variable still wins, so unset it.
 - **Which logins it can serve.** Only one the website still accepts. A host whose
   login is already rejected cannot be told apart from anyone else, so the website
-  does not take its request; the daemon logs `run vulnetix auth login on this
+  does not take its request; the daemon logs `run vulnesis auth login on this
   host` and the host shows as offline. The same hint is logged when the website
   predates host requests.
 - **A refused model.** A fleet worker whose model the provider refuses by

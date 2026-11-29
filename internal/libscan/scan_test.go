@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/agentimport"
-	"github.com/vulnetix/belai/internal/harness"
+	"github.com/vulnesis/belai/internal/agentimport"
+	"github.com/vulnesis/belai/internal/harness"
 )
 
 // fixture is a small registry: three installed harnesses, one that is not

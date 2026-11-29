@@ -1,17 +1,19 @@
 package products
 
 import (
+	"github.com/vulnesis/belai/internal/vulnetixcli"
+
 	"context"
 	"encoding/json"
 	"os"
 	"path/filepath"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/factorylink/nodev1"
-	"github.com/vulnetix/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/factorylink/nodev1"
+	"github.com/vulnesis/belai/internal/sanitize"
 )
 
-// pkgfwDoc is `vulnetix package-firewall status -o json`.
+// pkgfwDoc is `vulnesis package-firewall status -o json`.
 type pkgfwDoc struct {
 	ProxyHost  string `json:"proxyHost"`
 	Ecosystems []struct {
@@ -44,7 +46,7 @@ var pkgfwFiles = []struct{ id, label, rel string }{
 // add-on entitlement as the CLI reports it.
 func (p *Prober) probePkgFW(ctx context.Context) *nodev1.ProductStatus {
 	st := &nodev1.ProductStatus{}
-	path, haveCLI := p.lookPath("vulnetix")
+	path, haveCLI := p.lookPath(vulnetixcli.Binary)
 	if haveCLI {
 		if out, err := p.run(ctx, path, "--disable-memory", "package-firewall", "status", "-o", "json"); err == nil && out.Exit == 0 && looksJSONObject(out.Stdout) {
 			var doc pkgfwDoc

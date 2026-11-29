@@ -3,7 +3,7 @@ package fleet
 import (
 	"time"
 
-	"github.com/vulnetix/belai/internal/agentprofile"
+	"github.com/vulnesis/belai/internal/agentprofile"
 )
 
 // Budget pushes from the Software Factory (belai rc budget_update) lower a

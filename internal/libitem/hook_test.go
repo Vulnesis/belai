@@ -9,7 +9,7 @@ import (
 func hookDoc(t *testing.T, edit func(m map[string]any)) []byte {
 	t.Helper()
 	m := map[string]any{"name": "pix", "hooks": map[string]any{
-		"PreToolUse": []any{map[string]any{"matcher": "Bash|Edit", "hooks": []any{map[string]any{"type": "command", "command": "vulnetix agent hook", "timeout": 30}}}},
+		"PreToolUse": []any{map[string]any{"matcher": "Bash|Edit", "hooks": []any{map[string]any{"type": "command", "command": "vulnesis agent hook", "timeout": 30}}}},
 	}}
 	if edit != nil {
 		edit(m)

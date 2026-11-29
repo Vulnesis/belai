@@ -5,11 +5,11 @@ import (
 	"encoding/json"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/factorylink/nodev1"
-	"github.com/vulnetix/belai/internal/vulnetixcli"
+	"github.com/vulnesis/belai/internal/factorylink/nodev1"
+	"github.com/vulnesis/belai/internal/vulnetixcli"
 )
 
-// cliAuthDoc is `vulnetix auth status -o json`. Only these fields are read.
+// cliAuthDoc is `vulnesis auth status -o json`. Only these fields are read.
 type cliAuthDoc struct {
 	Authenticated bool   `json:"authenticated"`
 	OrgID         string `json:"orgId"`
@@ -21,7 +21,7 @@ type cliAuthDoc struct {
 // install method, and whether it is signed in and with which source.
 func (p *Prober) probeCLI(ctx context.Context) *nodev1.ProductStatus {
 	st := &nodev1.ProductStatus{State: "absent"}
-	path, ok := p.lookPath("vulnetix")
+	path, ok := p.lookPath(vulnetixcli.Binary)
 	if !ok {
 		return st
 	}

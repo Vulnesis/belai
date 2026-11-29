@@ -10,12 +10,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/vulnetix/belai/internal/calltrace"
-	"github.com/vulnetix/belai/internal/factspec"
-	"github.com/vulnetix/belai/internal/proc"
-	"github.com/vulnetix/belai/internal/repoindex"
-	"github.com/vulnetix/belai/internal/shellsafe"
-	"github.com/vulnetix/belai/internal/vaultenv"
+	"github.com/vulnesis/belai/internal/calltrace"
+	"github.com/vulnesis/belai/internal/factspec"
+	"github.com/vulnesis/belai/internal/proc"
+	"github.com/vulnesis/belai/internal/repoindex"
+	"github.com/vulnesis/belai/internal/shellsafe"
+	"github.com/vulnesis/belai/internal/vaultenv"
 )
 
 // This file implements the native tool catalogue: first-class read-only tools

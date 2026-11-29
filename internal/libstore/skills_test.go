@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/libitem"
-	"github.com/vulnetix/belai/internal/skills"
+	"github.com/vulnesis/belai/internal/libitem"
+	"github.com/vulnesis/belai/internal/skills"
 )
 
 // home points Belai's state at a fresh directory.

@@ -6,10 +6,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/rolemanager"
-	"github.com/vulnetix/belai/internal/session"
-	"github.com/vulnetix/belai/internal/tui/components"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/session"
+	"github.com/vulnesis/belai/internal/tui/components"
 )
 
 // fakeVulnetix puts a vulnetix script on PATH that answers `ai-firewall get`
@@ -25,7 +25,7 @@ case "$*" in
   *) echo '{"guardrail":{"uuid":"g-1"}}' ;;
 esac
 `
-	if err := os.WriteFile(filepath.Join(dir, "vulnetix"), []byte(script), 0o755); err != nil {
+	if err := os.WriteFile(filepath.Join(dir, "vulnesis"), []byte(script), 0o755); err != nil {
 		t.Fatal(err)
 	}
 	t.Setenv("PATH", dir+string(os.PathListSeparator)+os.Getenv("PATH"))

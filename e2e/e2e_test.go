@@ -17,11 +17,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/gittest"
-	"github.com/vulnetix/belai/internal/rolemanager"
-	"github.com/vulnetix/belai/internal/sandbox"
-	"github.com/vulnetix/belai/internal/testenv"
-	"github.com/vulnetix/belai/internal/testutil"
+	"github.com/vulnesis/belai/internal/gittest"
+	"github.com/vulnesis/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/sandbox"
+	"github.com/vulnesis/belai/internal/testenv"
+	"github.com/vulnesis/belai/internal/testutil"
 )
 
 var belaiBin string

@@ -3,7 +3,7 @@ package tui
 import (
 	"context"
 
-	"github.com/vulnetix/belai/internal/calltrace"
+	"github.com/vulnesis/belai/internal/calltrace"
 )
 
 // publishSessionID pushes the current session id into the background agent

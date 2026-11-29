@@ -9,10 +9,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/hooks"
-	"github.com/vulnetix/belai/internal/libitem"
-	"github.com/vulnetix/belai/internal/posture"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/hooks"
+	"github.com/vulnesis/belai/internal/libitem"
+	"github.com/vulnesis/belai/internal/posture"
 )
 
 func hookJSON(name, command string) string {
@@ -114,7 +114,7 @@ func TestHookBundleRefusesWhatCannotRun(t *testing.T) {
 		files   map[string]string
 		want    string
 	}{
-		"a program that is not allowed": {"vulnetix agent hook", nil, "hooks.allowed_programs"},
+		"a program that is not allowed": {"vulnesis agent hook", nil, "hooks.allowed_programs"},
 		"a script that is not carried":  {"missing.sh", nil, "missing.sh"},
 		"a shell word":                  {"a.sh $HOME", map[string]string{"a.sh": "x\n"}, "plain text"},
 		"a path outside":                {"a.sh ../x", map[string]string{"a.sh": "x\n"}, "outside the bundle"},
@@ -132,14 +132,14 @@ func TestHookBundleRefusesWhatCannotRun(t *testing.T) {
 func TestHookBundleAllowedProgramInstallsOnceListed(t *testing.T) {
 	home(t)
 	bin := t.TempDir()
-	if err := os.WriteFile(filepath.Join(bin, "vulnetix"), []byte("#!/bin/sh\nexit 0\n"), 0o755); err != nil {
+	if err := os.WriteFile(filepath.Join(bin, "vulnesis"), []byte("#!/bin/sh\nexit 0\n"), 0o755); err != nil {
 		t.Fatal(err)
 	}
 	t.Setenv("PATH", bin+string(os.PathListSeparator)+os.Getenv("PATH"))
-	if err := config.SaveGlobal(config.Settings{Hooks: &config.HooksSettings{AllowedPrograms: []string{"vulnetix"}}}); err != nil {
+	if err := config.SaveGlobal(config.Settings{Hooks: &config.HooksSettings{AllowedPrograms: []string{"vulnesis"}}}); err != nil {
 		t.Fatal(err)
 	}
-	res, err := InstallBundle(libitem.Hook, []byte(hookJSON("pix", "vulnetix agent hook")), nil, InstallOptions{Name: "pix"})
+	res, err := InstallBundle(libitem.Hook, []byte(hookJSON("pix", "vulnesis agent hook")), nil, InstallOptions{Name: "pix"})
 	if err != nil {
 		t.Fatalf("install: %+v %v", res, err)
 	}

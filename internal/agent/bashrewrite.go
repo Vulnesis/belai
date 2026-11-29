@@ -1,8 +1,8 @@
 package agent
 
 import (
-	"github.com/vulnetix/belai/internal/permissions"
-	"github.com/vulnetix/belai/internal/tools"
+	"github.com/vulnesis/belai/internal/permissions"
+	"github.com/vulnesis/belai/internal/tools"
 )
 
 // rewriteBashArgs applies the user's bash_rewrite table (docs/bash-rewrite.md)

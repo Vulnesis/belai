@@ -6,7 +6,7 @@ import (
 	"regexp"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/agentprofile"
+	"github.com/vulnesis/belai/internal/agentprofile"
 )
 
 func TestDetect(t *testing.T) {

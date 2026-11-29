@@ -4,7 +4,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/vulnetix/belai/internal/fuzzy"
+	"github.com/vulnesis/belai/internal/fuzzy"
 )
 
 // foldRune maps typographic punctuation to the ASCII a writer would have typed.

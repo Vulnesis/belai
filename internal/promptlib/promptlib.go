@@ -10,8 +10,8 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/filelib"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/filelib"
 )
 
 // Entry is one named prompt in a library.

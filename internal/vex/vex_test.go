@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/kanban"
-	"github.com/vulnetix/belai/internal/scanartifacts"
+	"github.com/vulnesis/belai/internal/kanban"
+	"github.com/vulnesis/belai/internal/scanartifacts"
 )
 
 var fixedNow = time.Date(2026, 9, 30, 12, 0, 0, 0, time.UTC)

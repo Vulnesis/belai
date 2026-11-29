@@ -15,7 +15,7 @@ import (
 //
 //	{"name": "pix", "description": "…",
 //	 "hooks": {"PreToolUse": [{"matcher": "Bash|Edit",
-//	           "hooks": [{"type": "command", "command": "vulnetix agent hook", "timeout": 30}]}]}}
+//	           "hooks": [{"type": "command", "command": "vulnesis agent hook", "timeout": 30}]}]}}
 //
 // The document is only shape. Whether a command can run on this host (a file the
 // bundle carries, or a program the user allowed) is decided when the bundle is

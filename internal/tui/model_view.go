@@ -13,16 +13,16 @@ import (
 	"github.com/charmbracelet/lipgloss"
 	"github.com/charmbracelet/x/ansi"
 
-	"github.com/vulnetix/belai/internal/config"
-	"github.com/vulnetix/belai/internal/decisions"
-	"github.com/vulnetix/belai/internal/mlclassify"
-	"github.com/vulnetix/belai/internal/modelfetch"
-	"github.com/vulnetix/belai/internal/models"
-	"github.com/vulnetix/belai/internal/provider"
-	"github.com/vulnetix/belai/internal/rolemanager"
-	"github.com/vulnetix/belai/internal/rolemanager/jev"
-	"github.com/vulnetix/belai/internal/run"
-	"github.com/vulnetix/belai/internal/tui/components"
+	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/decisions"
+	"github.com/vulnesis/belai/internal/mlclassify"
+	"github.com/vulnesis/belai/internal/modelfetch"
+	"github.com/vulnesis/belai/internal/models"
+	"github.com/vulnesis/belai/internal/provider"
+	"github.com/vulnesis/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/rolemanager/jev"
+	"github.com/vulnesis/belai/internal/run"
+	"github.com/vulnesis/belai/internal/tui/components"
 )
 
 // modelRole selects which role is being edited on the /model screen.

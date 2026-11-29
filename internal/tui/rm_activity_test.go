@@ -3,8 +3,8 @@ package tui
 import (
 	"testing"
 
-	"github.com/vulnetix/belai/internal/rolemanager"
-	"github.com/vulnetix/belai/internal/tui/components"
+	"github.com/vulnesis/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/tui/components"
 )
 
 // TestRMActivityObserverFeedsPanel pins the transport wiring: New registers

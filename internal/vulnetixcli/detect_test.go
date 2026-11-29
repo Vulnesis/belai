@@ -15,7 +15,7 @@ import (
 func fakeScript(t *testing.T) string {
 	t.Helper()
 	dir := t.TempDir()
-	path := filepath.Join(dir, "vulnetix")
+	path := filepath.Join(dir, "vulnesis")
 	script := `#!/bin/sh
 # consume hardening flags
 while [ $# -gt 0 ]; do
@@ -46,7 +46,7 @@ func TestDetectFindsVulnetix(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Detect: %v", err)
 	}
-	if filepath.Base(c.Path) != "vulnetix" {
+	if filepath.Base(c.Path) != "vulnesis" {
 		t.Fatalf("Path = %q", c.Path)
 	}
 }
@@ -84,7 +84,7 @@ func TestTimeoutOrDefaultNoTimeoutSkipsDeadline(t *testing.T) {
 
 func TestNoTimeoutIsCancelledByParentContext(t *testing.T) {
 	dir := t.TempDir()
-	path := filepath.Join(dir, "vulnetix")
+	path := filepath.Join(dir, "vulnesis")
 	script := `#!/bin/sh
 sleep 1
 `

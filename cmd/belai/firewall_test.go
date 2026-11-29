@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/vulnetix/belai/internal/firewall"
+	"github.com/vulnesis/belai/internal/firewall"
 )
 
 func TestFirewallLine(t *testing.T) {

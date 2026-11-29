@@ -11,13 +11,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/a2a"
-	"github.com/vulnetix/belai/internal/clijobs"
-	"github.com/vulnetix/belai/internal/credentials"
-	"github.com/vulnetix/belai/internal/factorylink/nodev1"
-	"github.com/vulnetix/belai/internal/kanban"
-	"github.com/vulnetix/belai/internal/repomemory"
-	"github.com/vulnetix/belai/internal/sessionsync"
+	"github.com/vulnesis/belai/internal/a2a"
+	"github.com/vulnesis/belai/internal/clijobs"
+	"github.com/vulnesis/belai/internal/credentials"
+	"github.com/vulnesis/belai/internal/factorylink/nodev1"
+	"github.com/vulnesis/belai/internal/kanban"
+	"github.com/vulnesis/belai/internal/repomemory"
+	"github.com/vulnesis/belai/internal/sessionsync"
 )
 
 var _ kanban.Remote = (*KanbanRemote)(nil)

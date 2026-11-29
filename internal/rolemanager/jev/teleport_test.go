@@ -3,7 +3,7 @@ package jev
 import (
 	"testing"
 
-	"github.com/vulnetix/belai/internal/config"
+	"github.com/vulnesis/belai/internal/config"
 )
 
 func TestPickTeleport(t *testing.T) {

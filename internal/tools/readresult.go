@@ -6,7 +6,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/offload"
+	"github.com/vulnesis/belai/internal/offload"
 )
 
 // ReadResultName is the tool's name.

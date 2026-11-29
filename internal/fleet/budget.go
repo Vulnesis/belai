@@ -6,10 +6,10 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/vulnetix/belai/internal/agent"
-	"github.com/vulnetix/belai/internal/budget"
-	"github.com/vulnetix/belai/internal/run"
-	tx "github.com/vulnetix/belai/internal/transcript"
+	"github.com/vulnesis/belai/internal/agent"
+	"github.com/vulnesis/belai/internal/budget"
+	"github.com/vulnesis/belai/internal/run"
+	tx "github.com/vulnesis/belai/internal/transcript"
 )
 
 // The per-item budgets end a claim; before any of them does, the worker is told

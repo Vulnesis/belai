@@ -5,8 +5,8 @@ import (
 	"path"
 	"strings"
 
-	"github.com/vulnetix/belai/internal/agentprofile"
-	"github.com/vulnetix/belai/internal/tools"
+	"github.com/vulnesis/belai/internal/agentprofile"
+	"github.com/vulnesis/belai/internal/tools"
 )
 
 // The operating contract is what the harness tells a worker about how a run

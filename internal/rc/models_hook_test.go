@@ -3,7 +3,7 @@ package rc
 import (
 	"testing"
 
-	"github.com/vulnetix/belai/internal/config"
+	"github.com/vulnesis/belai/internal/config"
 )
 
 func advertised(t *testing.T, configured []string) []string {

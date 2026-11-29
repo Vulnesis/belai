@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/vulnetix/belai/internal/config"
+	"github.com/vulnesis/belai/internal/config"
 )
 
 const testProfileID = "0b8f6a2e-3c1d-4e5f-8a9b-1c2d3e4f5a6b"
