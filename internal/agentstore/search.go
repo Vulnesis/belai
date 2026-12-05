@@ -35,6 +35,8 @@ func (r *Registry) adapterFor(a Agent) Adapter {
 		return vscodeAdapter{}
 	case FormatJSONGeneric:
 		return genericAdapter{}
+	case FormatJSONGemini, FormatMarkdownAider:
+		return docAdapter{format: a.Format}
 	default:
 		return nil
 	}

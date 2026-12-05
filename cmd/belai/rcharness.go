@@ -23,6 +23,7 @@ import (
 	"github.com/vulnesis/belai/internal/headless"
 	"github.com/vulnesis/belai/internal/httpclient"
 	"github.com/vulnesis/belai/internal/posture"
+	"github.com/vulnesis/belai/internal/proc"
 	"github.com/vulnesis/belai/internal/rolemanager"
 	"github.com/vulnesis/belai/internal/run"
 	"github.com/vulnesis/belai/internal/sanitize"
@@ -48,12 +49,27 @@ func runRCHarnessCLI(ctx context.Context, args []string, stdin io.Reader, stderr
 	resume := fs.String("resume", "", "a native session id to resume")
 	keys := fs.String("keys", harnessrun.KeysOwnLogin, "vault key mode: own_login, handoff or always")
 	controls := fs.Bool("controls", false, "take stop, interrupt and keys from Keleustes (belai rc --web-controls)")
+	follow := fs.Bool("follow", false, "mirror a running native session read-only (native adoption)")
+	nativeID := fs.String("native-id", "", "with -follow: the native session id")
+	nativePath := fs.String("native-path", "", "with -follow: the session's store, as the daemon listed it")
+	livePid := fs.Int("live-pid", 0, "with -follow: the process running the session (0: unknown)")
 	if err := fs.Parse(args); err != nil {
 		return 2
 	}
 	if *sid == "" || *dispatch == "" || *id == "" {
 		fmt.Fprintln(stderr, "belai rc-harness: -session-id, -dispatch and -harness are required (the rc daemon starts this)")
 		return 2
+	}
+	if *follow {
+		if *nativeID == "" || *nativePath == "" {
+			fmt.Fprintln(stderr, "belai rc-harness: -follow needs -native-id and -native-path")
+			return 2
+		}
+		if err := runRCFollow(ctx, rcFollowArgs{dispatch: *dispatch, sid: *sid, id: *id, nativeID: *nativeID, path: *nativePath, pid: *livePid}, stderr); err != nil {
+			fmt.Fprintln(stderr, "belai rc-harness:", err)
+			return 1
+		}
+		return 0
 	}
 	if !harnessrun.ValidKeyMode(*keys) {
 		fmt.Fprintf(stderr, "belai rc-harness: unknown key mode %q\n", *keys)
@@ -185,6 +201,68 @@ func runRCHarness(ctx context.Context, a rcHarnessArgs, stderr io.Writer) error 
 		}
 	}
 	return harnessrun.Run(ctx, cfg)
+}
+
+type rcFollowArgs struct {
+	dispatch, sid, id, nativeID, path string
+	pid                               int
+}
+
+// runRCFollow is `belai rc-harness -follow`: a running native session
+// mirrored to Keleustes read-only. Nothing is launched or typed, so no key,
+// prompt, classifier or A2A is involved; the directory is checked for trust
+// like a harness session's.
+func runRCFollow(ctx context.Context, a rcFollowArgs, stderr io.Writer) error {
+	if !harnessrun.Supported {
+		return errors.New("harness sessions are not supported on this platform")
+	}
+	cwd, err := os.Getwd()
+	if err != nil {
+		return err
+	}
+	st, err := trustgate.Check(cwd)
+	if err != nil {
+		return fmt.Errorf("check trust for %s: %w", cwd, err)
+	}
+	if !st.Trusted {
+		return fmt.Errorf("%s is not trusted on this host", cwd)
+	}
+	h, ok := harness.ByID(a.id)
+	if !ok {
+		return fmt.Errorf("%q is not a harness belai knows", a.id)
+	}
+	userHome, err := os.UserHomeDir()
+	if err != nil {
+		return err
+	}
+	home, prof := rcKeleustes()
+	if prof == nil {
+		return errors.New("this host has not joined a Keleustes server")
+	}
+	be, err := factorylink.ActiveBackend(home, "harness")
+	if err != nil {
+		return err
+	}
+	defer be.Close()
+	if au, err := factorylink.ActiveAudit(home); err == nil {
+		host := sessionsync.Host{Hostname: sessionsync.Hostname(), OS: runtime.GOOS, BelaiVersion: version.Version}
+		if s := sessionsync.StartAuditOn(context.Background(), au, headless.HostID(), host, home); s != nil {
+			defer s.Close(5 * time.Second)
+		}
+		defer au.Close()
+	}
+	sqlite, _ := exec.LookPath("sqlite3")
+	fc := harnessrun.FollowConfig{SessionID: a.sid, DispatchID: a.dispatch, Harness: h, Cwd: cwd, Home: userHome,
+		NativeID: a.nativeID, Path: a.path, HostID: headless.HostID(), Mirror: be, SQLite: sqlite, Log: stderr,
+		Stopped: func() (bool, string) { return factorylink.FactoryStopped(home) },
+		Dir:     filepath.Join(home, "harness", a.sid),
+		Ledger:  filepath.Join(home, "harness", "ledgers", a.sid+".jsonl"),
+	}
+	if a.pid > 0 {
+		pid := a.pid
+		fc.Alive = func() bool { return proc.Alive(pid) }
+	}
+	return harnessrun.Follow(ctx, fc)
 }
 
 // rcHarnessClassifier resolves the host's security classifier for a harness

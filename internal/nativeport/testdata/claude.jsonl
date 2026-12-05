@@ -1,0 +1,2 @@
+{"type":"user","message":{"role":"user","content":"please find the nonce rule"},"sessionId":"aaaa1111-2222-3333-4444-555566667777","cwd":"/home/u/proj/belai","timestamp":"2026-09-08T22:31:00Z","gitBranch":"main"}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"The delimiters carry a nonce plus a SHA-256 integrity hash."}]},"sessionId":"aaaa1111-2222-3333-4444-555566667777","cwd":"/home/u/proj/belai","timestamp":"2026-09-08T22:31:05Z","gitBranch":"main"}

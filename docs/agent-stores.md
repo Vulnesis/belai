@@ -47,6 +47,8 @@ working directory.
 | `opencode` | `~/.local/share/opencode/opencode.db`, `~/.opencode/opencode.db` | — | `~/.config/opencode/AGENTS.md` |
 | `copilot-vscode` | `~/.config/Code*/User/workspaceStorage/*/chatSessions/*.json`, `~/.config/Code*/User/globalStorage/emptyWindowChatSessions/*.json` | — | — |
 | `copilot-cli` | `~/.copilot/session-state/*.json` | — | — |
+| `gemini` | `~/.gemini/tmp/*/chats/session-*.json` | — | — |
+| `aider` | workspace-root `.aider.chat.history.md` | — | — |
 | `antigravity` | `~/.gemini/antigravity-cli/conversations/*` | `~/.gemini/antigravity-cli/history.jsonl` | `~/.gemini/antigravity-cli/brain/*/*.md` |
 | `generic` | — | — | `~/CLAUDE.md`, `~/AGENTS.md`, `~/.cursorrules`, `~/.config/*/AGENTS.md`, workspace-root `CLAUDE.md`/`AGENTS.md` |
 

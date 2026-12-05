@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"github.com/vulnesis/belai/internal/factorylink/nodev1"
+	"github.com/vulnesis/belai/internal/sanitize"
 )
 
 // Teleport through Keleustes (docs/teleport.md#keleustes): the origin node
@@ -62,6 +63,9 @@ type TeleportUpload struct {
 	// list it (names only, never a built-in), so Keleustes can back them up
 	// and the target can install what it lacks.
 	Needs []TeleportNeed
+	// Native names a native harness session the bundle carries in place of a
+	// belai session (TeleportHeader.native); SessionID is then empty.
+	Native *nodev1.NativeBundleMeta
 }
 
 // TeleportNeed is one profile or crew a teleported session needs.
@@ -115,6 +119,28 @@ func CleanTeleportNeeds(in []TeleportNeed) []TeleportNeed {
 	return out
 }
 
+// nativeKeyShape is a NativeSession.key: a hex sha256.
+var nativeKeyShape = regexp.MustCompile(`^[0-9a-f]{64}$`)
+
+// ValidNativeKey reports whether s has the shape of a native session key.
+func ValidNativeKey(s string) bool { return nativeKeyShape.MatchString(s) }
+
+// CleanNativeMeta keeps a native bundle header's fields in shape: the
+// identifiers as identifiers, the directories as one line each and the key
+// only when it is one. nil stays nil. Every value stays untrusted.
+func CleanNativeMeta(m *nodev1.NativeBundleMeta) *nodev1.NativeBundleMeta {
+	if m == nil {
+		return nil
+	}
+	out := &nodev1.NativeBundleMeta{Harness: sanitize.Ident(m.GetHarness(), 64), Format: sanitize.Ident(m.GetFormat(), 40),
+		NativeId: sanitize.Ident(m.GetNativeId(), 64), SrcCwd: sanitize.Line(m.GetSrcCwd(), 1024),
+		DstCwd: sanitize.Line(m.GetDstCwd(), 1024), SchemaVersion: sanitize.Line(m.GetSchemaVersion(), 128)}
+	if ValidNativeKey(m.GetKey()) {
+		out.Key = m.GetKey()
+	}
+	return out
+}
+
 // needsPB is the upload header's needs: kinds and names only.
 func needsPB(in []TeleportNeed) []*nodev1.LibraryRef {
 	var out []*nodev1.LibraryRef
@@ -144,6 +170,9 @@ type TeleportBundle struct {
 	// Needs are the profiles and crews the session needs, as Keleustes's
 	// library holds them.
 	Needs []TeleportNeed
+	// Native is the header's native session, cleaned (nil for a belai
+	// session).
+	Native *nodev1.NativeBundleMeta
 	// Data is the bundle, already checked against the header's size and
 	// SHA-256.
 	Data []byte
@@ -176,7 +205,7 @@ func (c *Client) UploadTeleport(ctx context.Context, u TeleportUpload, data []by
 	header := &nodev1.TeleportHeader{
 		SessionId: u.SessionID, FromNode: c.p.NodeID, ToNode: u.ToNode,
 		Title: u.Title, Size: int64(len(data)), Sha256: hex.EncodeToString(sum[:]),
-		Needs: needsPB(u.Needs),
+		Needs: needsPB(u.Needs), Native: CleanNativeMeta(u.Native),
 	}
 	conn, err := c.cc()
 	if err != nil {
@@ -280,7 +309,7 @@ func (c *Client) DownloadTeleport(ctx context.Context, id string) (TeleportBundl
 			want = hd.GetSize()
 			buf = make([]byte, 0, want)
 			out = TeleportBundle{TeleportID: id, SessionID: hd.GetSessionId(), FromNode: hd.GetFromNode(),
-				ToNode: hd.GetToNode(), Title: hd.GetTitle(), Needs: needsOf(hd.GetNeeds())}
+				ToNode: hd.GetToNode(), Title: hd.GetTitle(), Needs: needsOf(hd.GetNeeds()), Native: CleanNativeMeta(hd.GetNative())}
 		}
 		if int64(len(buf))+int64(len(p.GetChunk())) > want {
 			return TeleportBundle{}, errors.New("the bundle is larger than its header says")

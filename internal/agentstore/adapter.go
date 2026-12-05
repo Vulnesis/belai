@@ -14,6 +14,13 @@ type Source struct {
 	SessionID string    // "" until resolved for multi-session stores
 	Project   string    // recorded cwd, "" when unknown
 	ModTime   time.Time // file mtime
+	// Title, Turns and Size are filled by ListSessions only: the harness's own
+	// name for the session or its first user line (harness text, untrusted;
+	// cleaned to one line of at most MaxTitle runes), the user and assistant
+	// turns counted, and the bytes the session takes in its store.
+	Title string
+	Turns int
+	Size  int64
 }
 
 // Turn is one attributed message in a transcript.

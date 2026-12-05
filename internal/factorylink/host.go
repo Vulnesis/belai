@@ -46,6 +46,9 @@ type HostOptions struct {
 	// A2AAnnounce: this process's sessions take A2A announces and ack them
 	// (an A2A link runs here).
 	A2AAnnounce bool
+	// NativeSessions: this process sends NativeSessions frames and takes
+	// Dispatch.native_adopt (native adoption).
+	NativeSessions bool
 	// Inventory is the host's library: kinds, names and hashes only.
 	Inventory []*nodev1.LibraryRef
 }
@@ -89,6 +92,7 @@ func HostAdvert(ctx context.Context, home string, o HostOptions) *nodev1.HostAdv
 			Models:           o.Models,
 			HarnessSessions:  o.HarnessSessions,
 			A2AAnnounce:      o.A2AAnnounce,
+			NativeSessions:   o.NativeSessions,
 		},
 		AgentRoutes:         o.Routes,
 		Harnesses:           o.Harnesses,

@@ -355,8 +355,8 @@ func runRCCLI(ctx context.Context, args []string, stdout, stderr io.Writer) int 
 	}
 	d, err := rc.New(rc.Options{
 		Exe: exe, Client: client, Factory: factory, HostID: hostID, Host: host, Dirs: offered,
-		HarnessDetect: true,
-		Max:           *max, MaxWorkers: workerOverride(fs, *max, *maxWorkers), ReservedWorkers: reservedOverride(fs, *reservedWorkers), Idle: *idle, URL: url, Out: stderr, LogPath: logPath,
+		HarnessDetect: true, NativeSessions: true,
+		Max: *max, MaxWorkers: workerOverride(fs, *max, *maxWorkers), ReservedWorkers: reservedOverride(fs, *reservedWorkers), Idle: *idle, URL: url, Out: stderr, LogPath: logPath,
 		ScheduleRemote: scheduleRemote,
 		Schedules:      schedules, DrawAvatar: rcDrawAvatar(wd), Distill: rcDistill(wd), TeleportPush: teleportPushPolicy(wd),
 		ModelJob: rcModelJob(wd), InitDraft: rcInitDraft, ReviewJob: rcReviewJob,

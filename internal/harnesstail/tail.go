@@ -112,6 +112,24 @@ func root(p string) string {
 	return filepath.Dir(p[:i])
 }
 
+// SourceAt is a session's store at a path already found (a native session
+// listed on this host): the root it must stay under is the static prefix of
+// the profile's transcript path with its placeholders as wildcards, so a path
+// outside the harness's own store is refused here and again by Follow.
+func SourceAt(t harness.Transcript, home, cwd, nativeID, path string) (Source, error) {
+	pat := strings.NewReplacer("{native_id}", "*", "{cwd_slug}", "*").Replace(t.Path)
+	if rest, ok := strings.CutPrefix(pat, "{cwd}/"); ok {
+		pat = filepath.Join(cwd, rest)
+	} else {
+		pat = harness.ExpandHarness(home, pat, os.Getenv)
+	}
+	src := Source{Dialect: t.Dialect, Path: path, SessionID: nativeID, Root: root(pat)}
+	if err := checkRoot(path, src.Root); err != nil {
+		return Source{}, err
+	}
+	return src, nil
+}
+
 // ErrNotFound means no native session matched within LocateWait.
 var ErrNotFound = errors.New("harnesstail: native session not found")
 
