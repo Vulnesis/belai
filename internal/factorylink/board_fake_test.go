@@ -176,6 +176,10 @@ func (f *fakeKeleustes) A2ASend(_ context.Context, e *nodev1.A2AEnvelope) (*node
 	if !strings.HasPrefix(e.GetFrom(), "node-1:") {
 		return nil, status.Error(codes.PermissionDenied, "from must be an agent on this node")
 	}
+	if e.GetKind() == "ack" && e.GetReplyTo() == refusedReplyTo {
+		// As Keleustes refuses an ack that names no announce it holds.
+		return nil, status.Error(codes.InvalidArgument, "a noop ack answers an announce: name it in reply_to")
+	}
 	e = proto.Clone(e).(*nodev1.A2AEnvelope)
 	e.Seq = uint64(len(b.a2a) + 1)
 	b.a2a = append(b.a2a, e)

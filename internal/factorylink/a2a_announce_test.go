@@ -109,3 +109,36 @@ func TestA2AAnnounceThroughKeleustes(t *testing.T) {
 		t.Errorf("broadcast kind = %q", s.GetKind())
 	}
 }
+
+// refusedReplyTo is a reply_to the fake Keleustes refuses an ack for.
+const refusedReplyTo = "a2a-0000000000000000000000000z"
+
+// An envelope Keleustes refuses for good is dropped rather than returned as
+// an error: the relay would retry it at the head of its queue for ever and
+// hold back every envelope behind it (a valid ack after a refused one).
+func TestA2ARelayDropsAnEnvelopeKeleustesRefuses(t *testing.T) {
+	f := newFakeKeleustes(t)
+	c, _ := NewClient(f.p)
+	r := NewA2ARelay(c)
+	defer r.Close()
+	hostID, _ := sessionsync.HostID(f.home)
+	s1 := "11111111-2222-4333-8444-555555555551"
+	ack := func(ref string) json.RawMessage {
+		b, _ := json.Marshal(a2a.Envelope{MessageID: a2a.NewMessageID(time.Now()), Kind: a2a.KindAck, TS: time.Now().UnixMilli(),
+			Agent: a2a.AgentCard{HostID: hostID, SessionID: s1}, To: OwnerBelaiID, ReferenceMessageID: ref,
+			Decision: a2a.DecisionNoop})
+		return b
+	}
+	good := a2a.NewMessageID(time.Now())
+	res, err := r.PostA2A(context.Background(), "", []json.RawMessage{ack(refusedReplyTo), ack(good)})
+	if err != nil {
+		t.Fatalf("a refused envelope failed the batch: %v", err)
+	}
+	if res.Refused != 1 || res.Accepted != 1 {
+		t.Fatalf("result %+v", res)
+	}
+	sent := f.sentA2A()
+	if len(sent) != 1 || sent[0].GetReplyTo() != good || sent[0].GetTo() != OwnerAgent {
+		t.Fatalf("sent %v", sent)
+	}
+}

@@ -2,6 +2,8 @@ package factorylink
 
 import (
 	"google.golang.org/grpc"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 
 	"context"
 	"crypto/sha256"
@@ -98,6 +100,14 @@ func (r *A2ARelay) PostA2A(ctx context.Context, _ string, envelopes []json.RawMe
 		}
 		out, err := r.c.A2ASend(ctx, pb)
 		if err != nil {
+			if refusedEnvelope(err) {
+				// Keleustes will never take this envelope (an ack naming no
+				// announce, say). Returning the error would keep it at the
+				// head of the relay's queue, retried for ever, and hold back
+				// every envelope behind it; it is dropped instead.
+				res.Refused++
+				continue
+			}
 			return res, mapErr(err)
 		}
 		if out.GetRefused() == blackoutRefusal {
@@ -202,6 +212,17 @@ func (r *A2ARelay) receiveOnce(ctx context.Context, relay *a2a.Relay, sid string
 			relay.Deliver([]sessionsync.A2AItem{item})
 		}
 	}
+}
+
+// refusedEnvelope reports whether Keleustes refused this one envelope for
+// what it is, as opposed to the link or the server failing: sending it again
+// cannot succeed.
+func refusedEnvelope(err error) bool {
+	switch status.Code(err) {
+	case codes.InvalidArgument, codes.FailedPrecondition, codes.AlreadyExists, codes.ResourceExhausted:
+		return true
+	}
+	return false
 }
 
 // protoKind is the proto kind of a belai envelope kind: "" for the

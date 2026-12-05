@@ -1326,6 +1326,9 @@ func (c *Client) InboxBatchA2A(ctx context.Context, hostID, sessionID string, wa
 type A2APostResult struct {
 	Accepted int  `json:"accepted"`
 	Blackout bool `json:"blackout"`
+	// Refused counts envelopes the server refused for good and the client
+	// dropped (Keleustes); the website reports none.
+	Refused int `json:"refused,omitempty"`
 }
 
 // PostA2A relays a batch of A2A envelopes from this host. The server stores
