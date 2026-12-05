@@ -2195,7 +2195,7 @@ func newRequestFactory(cfg Config, system string, turns []Turn, stream bool, ope
 		}
 		var p *provider.Provider
 		if cfg.API != "" && !provider.Builtin(cfg.Provider) {
-			p, err = provider.NewFromProfile(cfg.Provider, provider.Profile{BaseURL: cfg.BaseURL, API: cfg.API, Auth: cfg.Auth}, key)
+			p, err = provider.NewFromProfile(cfg.Provider, provider.Profile{BaseURL: cfg.BaseURL, API: cfg.API, Auth: cfg.Auth, Kind: cfg.Kind}, key)
 		} else {
 			p, err = provider.New(cfg.Provider, cfg.BaseURL, key)
 		}

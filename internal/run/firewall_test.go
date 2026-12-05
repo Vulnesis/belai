@@ -97,3 +97,30 @@ func TestBrokerNonceMode(t *testing.T) {
 		}
 	}
 }
+
+// A keleustes-broker provider with a relay base URL builds its request
+// through the run path (the profile carries its kind), and the same URL on
+// any other kind is refused.
+func TestRelayBaseURLReachesTheRequestFactory(t *testing.T) {
+	cfg := Config{Provider: "local-gemma", Kind: provider.KindKeleustesBroker, BaseURL: "keleustes-relay://gemma/v1", APIKey: "k", API: wire.SurfaceOpenAIChat, Auth: provider.AuthBearer, Model: "gemma"}
+	factory, _, err := newRequestFactory(cfg, "sys", []Turn{{Role: "user", Content: "hi"}}, true, nil, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	req, err := factory(context.Background())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if req.URL.Scheme != "keleustes-relay" || req.URL.Host != "gemma" || req.URL.Path != "/v1/chat/completions" {
+		t.Errorf("url = %s", req.URL)
+	}
+	other := cfg
+	other.Kind = "openai-compatible"
+	bad, _, err := newRequestFactory(other, "sys", []Turn{{Role: "user", Content: "hi"}}, true, nil, nil)
+	if err == nil {
+		_, err = bad(context.Background())
+	}
+	if err == nil {
+		t.Error("a relay url on another kind was accepted")
+	}
+}
