@@ -12,6 +12,7 @@ import (
 	"github.com/vulnesis/belai/internal/config"
 	"github.com/vulnesis/belai/internal/factorylink"
 	"github.com/vulnesis/belai/internal/factorylink/nodev1"
+	"github.com/vulnesis/belai/internal/harnessdetect"
 )
 
 // Keleustes (the desktop Software Factory) link: /connect <token> joins
@@ -25,9 +26,14 @@ type connectJoinedMsg struct {
 
 func (a *App) factoryHome() (string, error) { return config.GlobalDir() }
 
+// factoryAdvert is the TUI's host advert: the harnesses this host last
+// detected (it runs none itself, so HarnessSessions stays false), and the
+// announce capability when the A2A node runs.
 func (a *App) factoryAdvert(ctx context.Context) *nodev1.HostAdvert {
 	home, _ := a.factoryHome()
-	return factorylink.HostAdvert(ctx, home, factorylink.HostOptions{Terminal: true})
+	o := factorylink.HostOptions{Terminal: true, A2AAnnounce: a.a2a != nil}
+	o.Harnesses, o.HarnessesProbedAt = harnessdetect.DefaultAdvert(home)
+	return factorylink.HostAdvert(ctx, home, o)
 }
 
 // startFactoryLink opens the link to the active Keleustes profile, if any.

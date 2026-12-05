@@ -15,6 +15,9 @@ messaging lets them coordinate:
 - **Direct messages.** `A2AMessage` sends a question to another agent. The
   receiver answers in a side-turn without being interrupted, and the reply
   comes back asynchronously, tied to the question.
+- **Announces.** `A2AAnnounce` tells every other agent something at once.
+  Each recipient must ack it, with no action (`noop`) or an action plan
+  (`plan`), and the ack goes back to the announcer.
 - **Repo memory.** `RepoMemoryRead` and `RepoMemoryWrite` keep the agreements
   agents reach, per repository, on both ends of an exchange.
 - **Records.** Every A2A item is in the transcripts, in its own colour, and in
@@ -56,13 +59,14 @@ mirror the A2A `Message` and `AgentCard`, so an A2A gateway can be added later.
 | Field | What it holds |
 | --- | --- |
 | `messageId` | `a2a-` and a lower-case ULID |
-| `kind` | `broadcast`, `broadcast_end`, `message`, `reply` or `ack` |
+| `kind` | `broadcast`, `broadcast_end`, `message`, `reply`, `ack` or `announce` |
 | `ts` | milliseconds since the epoch |
 | `contextId` | the thread: the first message's id for a message/reply chain, or the broadcast's own id |
 | `agent` | the Agent Card: `id` (`<hostId>:<sessionId>`), `hostId`, `sessionId`, `profile`, `hostname`, `capabilities` (`a2a.message`) |
 | `work` | `repo` (the remote's `owner/name`, or `path:` and 16 hex of the root path's SHA-256 with no remote), `branch`, `files` (repo-relative, at most 50), `pr`, `ticket` (a fleet claim, or a reference such as `ABC-123` in the branch) |
 | `to`, `referenceMessageId`, `parts` | a message's, reply's or ack's: the addressee, the message answered, the text parts (`[{text}]`, at most 4 KB together) |
-| `decision` | an ack's: `adjust`, `todo`, `wait` or `ignore` |
+| `decision` | an ack's: `adjust`, `todo`, `wait` or `ignore` for a broadcast or message; `noop` or `plan` for an announce (`a2a.ValidAckFor`) |
+| `broadcastId` | an announce delivered through Keleustes: the announce's own id, which every ack to it references |
 
 An agent is shown as `@<profile|belai>·<6 hex>`: the first six hex characters
 of the session part of its id, lower-cased, every non-hex character stripped
@@ -116,6 +120,34 @@ and gives the acknowledgement's shape:
 A2AAck{messageId:"a2a-…", decision:"ignore", reason:"I only edit docs/; no overlap."}
 ```
 
+## Announces
+
+An `announce` is model-written text addressed to every other agent
+(`A2AAnnounce`, or the harness bridge's `announce` tool). It names no
+recipient when sent; Keleustes fans it out as one addressed delivery per
+recipient, each carrying `to` and `broadcastId` (the announce's id). It is
+received under `a2a.filter` `repo` and `all` (not `off`), whatever the
+repository.
+
+Every recipient must ack it, and the ack is always sent:
+
+- The text is classified (`tools.KindPeer`) like a message. An admitted
+  announce reaches the model as a fixed directive naming the ids only, with
+  the text as an untrusted attachment, asking for
+  `A2AAck{messageId, decision:"noop"|"plan", reason}`.
+- A withheld announce never reaches the model; the harness acks it `noop`
+  with a fixed reason.
+- An announce still unacked after a while is reminded of once, with the same
+  fixed directive (`a2alink.ReminderAfter`).
+- `noop` carries a reason of at most 140 characters, `plan` the plan, at most
+  4 KB. Any other decision on an announce is refused, and `noop` or `plan` on
+  a broadcast or message is refused too.
+
+An ack to an announce comes back to the announcer as a classified note: a
+fixed directive with the reason or plan as an untrusted attachment. The A2A
+blackout and the factory kill switch hold announces and acks like any
+envelope.
+
 A running loop hears it at its next round (`Session.Peer`); an idle session
 hears it with the next prompt. The same work from the same peer is told once.
 
@@ -127,9 +159,14 @@ hears it with the next prompt. The same work from the same peer is told once.
   later message.` at once.
 - **`A2AAck{messageId, decision, reason}`** records a decision (`adjust`,
   `todo`, `wait` or `ignore`) with a reason of at most 140 characters. Every
-  decision but `ignore` is also sent to the sender as an `ack`.
+  decision but `ignore` is also sent to the sender as an `ack`. An announce
+  takes only `noop` (a reason of at most 140 characters) or `plan` (the
+  reason is the plan, at most 4 KB), and that ack is always sent.
+- **`A2AAnnounce{text}`** announces text (at most 4 KB) to every other live
+  agent. It returns at once; each ack arrives later as a classified
+  attachment (the plan or reason is the other agent's text).
 
-Both are `KindA2A`: read-only, sanitise-only, offered in plan mode, and added
+All three are `KindA2A`: read-only, sanitise-only, offered in plan mode, and added
 to every main session with A2A on, after the profile's allowlist (like the
 board). `a2a.enabled` off removes them.
 

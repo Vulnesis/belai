@@ -15,6 +15,85 @@ func (nopA2AHub) A2AMessage(context.Context, string, string) (string, string, er
 	return "a2a-0", "@belai·000000", nil
 }
 func (nopA2AHub) A2AAck(context.Context, string, string, string) (bool, error) { return false, nil }
+func (nopA2AHub) A2AAnnounce(context.Context, string) (string, error)          { return "a2a-0", nil }
+
+// msgOnlyHub takes messages and acks but does not announce.
+type msgOnlyHub struct{}
+
+func (msgOnlyHub) A2AMessage(context.Context, string, string) (string, string, error) {
+	return "a2a-0", "@belai·000000", nil
+}
+func (msgOnlyHub) A2AAck(context.Context, string, string, string) (bool, error) { return false, nil }
+
+type fakeAnnouncer struct {
+	text string
+	err  error
+}
+
+func (f *fakeAnnouncer) A2AAnnounce(_ context.Context, text string) (string, error) {
+	f.text = text
+	return "a2a-01k8z3m5x6y7z8a9b0c1d2e3f4", f.err
+}
+
+func TestA2AAnnounceTool(t *testing.T) {
+	hub := &fakeAnnouncer{}
+	tool := A2AAnnounce{Hub: hub}
+	res, err := tool.Execute(context.Background(), map[string]any{"text": "I am rewriting go.mod; hold dependency changes."})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if hub.text != "I am rewriting go.mod; hold dependency changes." || res.Kind != KindA2A ||
+		!strings.Contains(res.Content, "Announced a2a-01k8z3m5x6y7z8a9b0c1d2e3f4 to every agent") {
+		t.Fatalf("hub %q result %+v", hub.text, res)
+	}
+	for _, args := range []map[string]any{{}, {"text": "  "}, {"text": strings.Repeat("a", MaxA2AText+1)}} {
+		if _, err := tool.Execute(context.Background(), args); err == nil {
+			t.Errorf("accepted %v", args)
+		}
+	}
+	hub.err = errors.New("closed")
+	if _, err := tool.Execute(context.Background(), map[string]any{"text": "x"}); err == nil {
+		t.Fatal("hub error swallowed")
+	}
+	if _, err := (A2AAnnounce{}).Execute(context.Background(), map[string]any{"text": "x"}); err == nil {
+		t.Fatal("a nil hub announced")
+	}
+	if Mutates(tool) || !tool.Kind().ReadOnly() {
+		t.Fatal("A2AAnnounce must be read-only")
+	}
+}
+
+// A2AAnnounce is offered only when the endpoint announces.
+func TestWithA2AAnnounceGate(t *testing.T) {
+	r := Default(t.TempDir(), false)
+	if _, ok := r.WithA2A(nopA2AHub{}).Find(A2AAnnounceName); !ok {
+		t.Fatal("an announcing hub has no A2AAnnounce")
+	}
+	if _, ok := r.WithA2A(msgOnlyHub{}).Find(A2AAnnounceName); ok {
+		t.Fatal("a hub that does not announce got A2AAnnounce")
+	}
+}
+
+// A plan ack carries up to 4 KB; every other decision one short sentence.
+func TestA2AAckPlanCap(t *testing.T) {
+	hub := &fakeA2AHub{}
+	tool := A2AAck{Hub: hub}
+	plan := strings.Repeat("step. ", 200)
+	if _, err := tool.Execute(context.Background(), map[string]any{"messageId": "a2a-x", "decision": "plan", "reason": plan}); err != nil {
+		t.Fatalf("plan refused: %v", err)
+	}
+	if hub.decision != "plan" || hub.reason != strings.TrimSpace(plan) {
+		t.Fatalf("hub got %q %q", hub.decision, hub.reason)
+	}
+	for _, args := range []map[string]any{
+		{"messageId": "a2a-x", "decision": "plan", "reason": strings.Repeat("a", MaxA2AText+1)},
+		{"messageId": "a2a-x", "decision": "noop", "reason": strings.Repeat("a", MaxA2AReason+1)},
+	} {
+		if _, err := tool.Execute(context.Background(), args); err == nil {
+			t.Errorf("accepted %v", args["decision"])
+		}
+	}
+}
 
 type fakeA2AHub struct {
 	to, text, id, decision, reason string

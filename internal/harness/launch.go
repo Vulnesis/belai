@@ -126,7 +126,16 @@ type Wire struct {
 	Env  string `json:"env,omitempty"`
 	// Dialect is the config dialect written for the file ("claude", "codex").
 	Dialect string `json:"dialect,omitempty"`
+	// Conf is ConfUnverified when the wiring is from vendor docs not yet
+	// checked on any install, "" when it is as sure as the profile. An
+	// unverified flag wiring is kept only when the installed binary's help
+	// names its flag (CheckInstall); it never blocks the launch, and without
+	// it the session reaches A2A through the belai a2a command instead.
+	Conf string `json:"conf,omitempty"`
 }
+
+// Unverified reports whether the wiring is from vendor docs only.
+func (w *Wire) Unverified() bool { return w != nil && w.Conf == ConfUnverified }
 
 // Input is how a prompt is typed.
 type Input struct {
@@ -220,7 +229,7 @@ func (l *Launch) Flags() []string {
 		lists = append(lists, l.Modes[m])
 	}
 	for _, w := range []*Wire{l.MCP, l.Hooks} {
-		if w != nil && w.Flag != "" {
+		if w != nil && w.Flag != "" && !w.Unverified() {
 			lists = append(lists, []string{w.Flag})
 		}
 	}
@@ -261,6 +270,11 @@ func (l *Launch) CheckInstall(help string) (*Launch, error) {
 	}
 	c := *l
 	c.installChecked = true
+	// An unverified MCP flag the help does not name is dropped: the session
+	// then has the CLI route only.
+	if w := c.MCP; w.Unverified() && w.Flag != "" && !helpNames(help, w.Flag) {
+		c.MCP = nil
+	}
 	return &c, nil
 }
 
@@ -425,6 +439,11 @@ func (l *Launch) Validate() error {
 	for _, w := range []*Wire{l.MCP, l.Hooks} {
 		if w == nil {
 			continue
+		}
+		switch w.Conf {
+		case "", ConfUnverified:
+		default:
+			return fmt.Errorf("wiring conf %q", w.Conf)
 		}
 		switch w.How {
 		case "flag-file", "flag-json", "flag-cmd":
@@ -635,10 +654,34 @@ type Caveat struct {
 	Note string `json:"note"`
 }
 
+// How a harness session reaches A2A (Harness.a2a_via in the advert).
+const (
+	// A2AViaMCP: the bridge is an MCP server in the harness's own config.
+	A2AViaMCP = "mcp"
+	// A2AViaCLI: the harness's agent runs the belai a2a command, which talks
+	// to the session socket (BELAI_A2A_SOCK).
+	A2AViaCLI = "cli"
+)
+
 // Capabilities are what a launchable profile supports, for the advert.
 type Capabilities struct {
 	Resume, Kill, Asks, A2A, Name bool
-	Continuity                    []string
+	// A2AVia is A2AViaMCP or A2AViaCLI when A2A is set.
+	A2AVia     string
+	Continuity []string
+}
+
+// A2AVia is how a session of this profile reaches A2A: through its MCP
+// config when the profile wires one, else through the belai a2a command,
+// which every PTY session can run. "" for a profile with no PTY session.
+func (l *Launch) A2AVia() string {
+	switch {
+	case l == nil || l.Tier != TierPTY:
+		return ""
+	case l.MCP != nil:
+		return A2AViaMCP
+	}
+	return A2AViaCLI
 }
 
 // Caps derives the profile's capabilities. Kill is the process-group stop,
@@ -647,6 +690,7 @@ func (l *Launch) Caps(posix bool) Capabilities {
 	if l == nil {
 		return Capabilities{}
 	}
+	via := l.A2AVia()
 	return Capabilities{Resume: len(l.ResumeArgv) > 0, Kill: posix && l.Tier == TierPTY, Asks: len(l.Dialogs) > 0,
-		A2A: l.MCP != nil, Name: len(l.NameFlag) > 0, Continuity: l.Continuity}
+		A2A: via != "", A2AVia: via, Name: len(l.NameFlag) > 0, Continuity: l.Continuity}
 }

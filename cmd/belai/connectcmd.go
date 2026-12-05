@@ -12,6 +12,7 @@ import (
 	"github.com/vulnesis/belai/internal/config"
 	"github.com/vulnesis/belai/internal/factorylink"
 	"github.com/vulnesis/belai/internal/factorylink/nodev1"
+	"github.com/vulnesis/belai/internal/harnessdetect"
 )
 
 const connectUsage = `usage: belai connect <token> | status | serve | leave | nodes | dispatch | prompt
@@ -46,8 +47,12 @@ func runConnectCLI(ctx context.Context, args []string, stdout, stderr io.Writer)
 		fmt.Fprintln(stderr, "connect:", err)
 		return 1
 	}
+	// connect runs no sessions: it advertises the harnesses this host last
+	// detected (HarnessSessions false) and no A2A announce capability.
 	advert := func(ctx context.Context) *nodev1.HostAdvert {
-		return factorylink.HostAdvert(ctx, home, factorylink.HostOptions{})
+		o := factorylink.HostOptions{}
+		o.Harnesses, o.HarnessesProbedAt = harnessdetect.DefaultAdvert(home)
+		return factorylink.HostAdvert(ctx, home, o)
 	}
 	switch cmd := args[0]; cmd {
 	case "-h", "-help", "--help", "help":

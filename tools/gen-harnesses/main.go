@@ -133,6 +133,7 @@ func run(cli, overlayPath, launchPath, out, table string) error {
 	if err := ApplyLaunch(hs, launchPath, env); err != nil {
 		return err
 	}
+	fmt.Fprintln(os.Stderr, "gen-harnesses:", TierCounts(hs))
 	data, err := Marshal(hs)
 	if err != nil {
 		return err

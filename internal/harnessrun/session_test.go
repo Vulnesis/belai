@@ -413,8 +413,11 @@ func TestHandoffRefusedWhileStopped(t *testing.T) {
 
 // fakeA2A is the bridge's peer side.
 type fakeA2A struct {
-	blackout atomic.Bool
-	sent     atomic.Int32
+	blackout  atomic.Bool
+	sent      atomic.Int32
+	announced atomic.Int32
+	mu        sync.Mutex
+	acks      []string
 }
 
 func (f *fakeA2A) Peers() []Peer { return []Peer{{ID: "n2:s9", Display: "@belai·abc"}} }
@@ -422,9 +425,21 @@ func (f *fakeA2A) Send(context.Context, string, string) (string, string, error) 
 	f.sent.Add(1)
 	return "a2a-1", "n2:s9", nil
 }
-func (f *fakeA2A) Reply(context.Context, string, string) (string, error)     { return "a2a-2", nil }
-func (f *fakeA2A) Ack(context.Context, string, string, string) (bool, error) { return true, nil }
-func (f *fakeA2A) Blackout() bool                                            { return f.blackout.Load() }
+func (f *fakeA2A) Reply(context.Context, string, string) (string, error) { return "a2a-2", nil }
+func (f *fakeA2A) Ack(_ context.Context, id, decision, reason string) (bool, error) {
+	f.mu.Lock()
+	f.acks = append(f.acks, id+"|"+decision+"|"+reason)
+	f.mu.Unlock()
+	return true, nil
+}
+func (f *fakeA2A) Announce(context.Context, string) (string, error) {
+	f.announced.Add(1)
+	return "a2a-3", nil
+}
+func (f *fakeA2A) PendingAcks() []PendingAck {
+	return []PendingAck{{MessageID: "a2a-ann", From: "@peer·dddddd"}}
+}
+func (f *fakeA2A) Blackout() bool { return f.blackout.Load() }
 
 func TestBridge(t *testing.T) {
 	fa := &fakeA2A{}

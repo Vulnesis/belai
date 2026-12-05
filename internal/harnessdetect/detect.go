@@ -71,14 +71,16 @@ type Harness struct {
 	// Path is the resolved absolute binary; launches exec it, not a lookup.
 	Path string `json:"path,omitempty"`
 	// VersionHash is the sha256 of the probe's output (provenance).
-	VersionHash string   `json:"versionHash,omitempty"`
-	ProbedAt    int64    `json:"probedAt,omitempty"`
-	Conf        string   `json:"conf,omitempty"`
-	Resume      bool     `json:"resume,omitempty"`
-	A2A         bool     `json:"a2a,omitempty"`
-	LoggedIn    bool     `json:"loggedIn,omitempty"`
-	Modes       []string `json:"modes,omitempty"`
-	AllowKeys   []string `json:"allowKeys,omitempty"`
+	VersionHash string `json:"versionHash,omitempty"`
+	ProbedAt    int64  `json:"probedAt,omitempty"`
+	Conf        string `json:"conf,omitempty"`
+	Resume      bool   `json:"resume,omitempty"`
+	A2A         bool   `json:"a2a,omitempty"`
+	// A2AVia is how a session reaches A2A: harness.A2AViaMCP or A2AViaCLI.
+	A2AVia    string   `json:"a2aVia,omitempty"`
+	LoggedIn  bool     `json:"loggedIn,omitempty"`
+	Modes     []string `json:"modes,omitempty"`
+	AllowKeys []string `json:"allowKeys,omitempty"`
 	// Transcript is the native dialect; "" means the screen is the only view.
 	Transcript string `json:"transcript,omitempty"`
 	// Capability flags and caveats of the profile.
@@ -200,7 +202,7 @@ func detectOne(ctx context.Context, o Options, dirs []string, h harness.Harness)
 				caps := l.Caps(runtime.GOOS != "windows")
 				d.Kill, d.Asks, d.Named, d.Continuity = caps.Kill, caps.Asks, caps.Name, caps.Continuity
 				d.StartupP50MS, d.StartupP95MS, d.Samples, d.MeasuredAt = startup(o.TimingFile, h.ID)
-				d.A2A = l.MCP != nil
+				d.A2A, d.A2AVia = caps.A2A, caps.A2AVia
 				d.Modes = l.ModeNames()
 				d.AllowKeys = slices.Clone(l.Keys.Allow)
 				if l.Transcript != nil {
@@ -418,6 +420,10 @@ func Watch(ctx context.Context, o Options, every time.Duration, kick <-chan stru
 type Catalog struct {
 	mu   sync.Mutex
 	list []Harness
+	// at is when the list was detected (ms); set is whether this process
+	// detected or loaded one.
+	at  int64
+	set bool
 }
 
 // Default is the process's catalog.
@@ -427,7 +433,94 @@ var Default = &Catalog{}
 func (c *Catalog) Set(h []Harness) {
 	c.mu.Lock()
 	c.list = slices.Clone(h)
+	c.at, c.set = time.Now().UnixMilli(), true
+	for _, x := range h {
+		c.at = max(c.at, x.ProbedAt)
+	}
 	c.mu.Unlock()
+}
+
+// ProbedAt is when the list was detected (ms since the epoch), 0 when never.
+// A list loaded from the file keeps the time it was detected.
+func (c *Catalog) ProbedAt() int64 {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	return c.at
+}
+
+// DetectFile is where the last detection is kept, under the global
+// directory: a process that has not detected yet (a fresh daemon, connect
+// serve, the TUI) advertises it instead of an empty list.
+func DetectFile(globalDir string) string { return filepath.Join(globalDir, "harness", "detect.json") }
+
+// savedDetection is DetectFile's content.
+type savedDetection struct {
+	ProbedAt  int64     `json:"probedAtMs"`
+	Harnesses []Harness `json:"harnesses"`
+}
+
+// maxDetectFile bounds the file Load reads.
+const maxDetectFile = 1 << 20
+
+// Save writes the catalog to path (0600, atomically, its directory 0700).
+func (c *Catalog) Save(path string) error {
+	c.mu.Lock()
+	data, err := json.Marshal(savedDetection{ProbedAt: c.at, Harnesses: c.list})
+	c.mu.Unlock()
+	if err != nil {
+		return err
+	}
+	if err := os.MkdirAll(filepath.Dir(path), 0o700); err != nil {
+		return err
+	}
+	tmp, err := os.CreateTemp(filepath.Dir(path), ".detect-*")
+	if err != nil {
+		return err
+	}
+	_, werr := tmp.Write(data)
+	cerr := tmp.Close()
+	if werr != nil || cerr != nil {
+		_ = os.Remove(tmp.Name())
+		return errors.Join(werr, cerr)
+	}
+	return os.Rename(tmp.Name(), path)
+}
+
+// Preload loads path into the catalog when this process has neither
+// detected nor loaded a list yet, and reports whether it did. The file is
+// this host's own; every string is still cleaned to its advertised shape,
+// and a loaded harness carries no checked launch profile (a start always
+// detects afresh).
+func (c *Catalog) Preload(path string) bool {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	if c.set {
+		return false
+	}
+	c.set = true
+	f, err := os.Open(path)
+	if err != nil {
+		return false
+	}
+	defer f.Close()
+	var saved savedDetection
+	if json.NewDecoder(io.LimitReader(f, maxDetectFile)).Decode(&saved) != nil {
+		return false
+	}
+	var list []Harness
+	for _, h := range saved.Harnesses {
+		r, ok := harness.ByID(h.ID)
+		if !ok || rank(h.State) < 0 {
+			continue
+		}
+		h.Name = r.Name
+		h.Version = sanitize.Line(h.Version, VersionMax)
+		h.Detail = sanitize.Line(h.Detail, DetailMax)
+		h.Launch = nil
+		list = append(list, h)
+	}
+	c.list, c.at = list, max(saved.ProbedAt, 0)
+	return true
 }
 
 // All is the latest detection.

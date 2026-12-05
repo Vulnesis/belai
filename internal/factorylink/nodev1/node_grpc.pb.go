@@ -595,6 +595,7 @@ const (
 	Board_State_FullMethodName        = "/keleustes.node.v1.Board/State"
 	Board_Attention_FullMethodName    = "/keleustes.node.v1.Board/Attention"
 	Board_A2APeers_FullMethodName     = "/keleustes.node.v1.Board/A2APeers"
+	Board_A2AAckStatus_FullMethodName = "/keleustes.node.v1.Board/A2AAckStatus"
 	Board_SchedulePull_FullMethodName = "/keleustes.node.v1.Board/SchedulePull"
 	Board_SchedulePush_FullMethodName = "/keleustes.node.v1.Board/SchedulePush"
 )
@@ -620,6 +621,8 @@ type BoardClient interface {
 	Attention(ctx context.Context, in *AttentionRequest, opts ...grpc.CallOption) (*AttentionReceipt, error)
 	// Live sessions any node may message, newest first (harnesses.md).
 	A2APeers(ctx context.Context, in *A2APeersRequest, opts ...grpc.CallOption) (*A2APeerList, error)
+	// Where each recipient of an announce stands (sender's node only).
+	A2AAckStatus(ctx context.Context, in *A2AAckStatusRequest, opts ...grpc.CallOption) (*A2AAckStatusList, error)
 	// Host schedules (WP-G): the host's scheduled workers, versioned like
 	// cards. The owner may edit them in Keleustes; only the host fires them
 	// and writes the run record.
@@ -734,6 +737,16 @@ func (c *boardClient) A2APeers(ctx context.Context, in *A2APeersRequest, opts ..
 	return out, nil
 }
 
+func (c *boardClient) A2AAckStatus(ctx context.Context, in *A2AAckStatusRequest, opts ...grpc.CallOption) (*A2AAckStatusList, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(A2AAckStatusList)
+	err := c.cc.Invoke(ctx, Board_A2AAckStatus_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *boardClient) SchedulePull(ctx context.Context, in *SchedulePullRequest, opts ...grpc.CallOption) (*SchedulePage, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(SchedulePage)
@@ -775,6 +788,8 @@ type BoardServer interface {
 	Attention(context.Context, *AttentionRequest) (*AttentionReceipt, error)
 	// Live sessions any node may message, newest first (harnesses.md).
 	A2APeers(context.Context, *A2APeersRequest) (*A2APeerList, error)
+	// Where each recipient of an announce stands (sender's node only).
+	A2AAckStatus(context.Context, *A2AAckStatusRequest) (*A2AAckStatusList, error)
 	// Host schedules (WP-G): the host's scheduled workers, versioned like
 	// cards. The owner may edit them in Keleustes; only the host fires them
 	// and writes the run record.
@@ -816,6 +831,9 @@ func (UnimplementedBoardServer) Attention(context.Context, *AttentionRequest) (*
 }
 func (UnimplementedBoardServer) A2APeers(context.Context, *A2APeersRequest) (*A2APeerList, error) {
 	return nil, status.Error(codes.Unimplemented, "method A2APeers not implemented")
+}
+func (UnimplementedBoardServer) A2AAckStatus(context.Context, *A2AAckStatusRequest) (*A2AAckStatusList, error) {
+	return nil, status.Error(codes.Unimplemented, "method A2AAckStatus not implemented")
 }
 func (UnimplementedBoardServer) SchedulePull(context.Context, *SchedulePullRequest) (*SchedulePage, error) {
 	return nil, status.Error(codes.Unimplemented, "method SchedulePull not implemented")
@@ -999,6 +1017,24 @@ func _Board_A2APeers_Handler(srv interface{}, ctx context.Context, dec func(inte
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Board_A2AAckStatus_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(A2AAckStatusRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BoardServer).A2AAckStatus(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Board_A2AAckStatus_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BoardServer).A2AAckStatus(ctx, req.(*A2AAckStatusRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _Board_SchedulePull_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(SchedulePullRequest)
 	if err := dec(in); err != nil {
@@ -1073,6 +1109,10 @@ var Board_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "A2APeers",
 			Handler:    _Board_A2APeers_Handler,
+		},
+		{
+			MethodName: "A2AAckStatus",
+			Handler:    _Board_A2AAckStatus_Handler,
 		},
 		{
 			MethodName: "SchedulePull",

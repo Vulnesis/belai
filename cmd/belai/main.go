@@ -149,6 +149,11 @@ func main() {
 	if len(os.Args) > 1 && os.Args[1] == "a2a-mcp" {
 		exitProcess(runA2AMCPCLI(ctx, os.Args[2:], os.Stdin, os.Stdout))
 	}
+	// `belai a2a` is the CLI route to A2A for a harness session's agent whose
+	// harness has no MCP (hidden; docs/harness-sessions.md).
+	if len(os.Args) > 1 && os.Args[1] == "a2a" {
+		exitProcess(runA2ACLI(ctx, os.Args[2:], os.Getenv, os.Stdin, os.Stdout, os.Stderr))
+	}
 	// `belai plugin …` is a subcommand with its own flags.
 	if len(os.Args) > 1 && os.Args[1] == "plugin" {
 		exitProcess(runPluginCLI(ctx, os.Args[2:], os.Stdin, os.Stdout, os.Stderr, isCharDevice(os.Stdin)))

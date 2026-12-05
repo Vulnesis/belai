@@ -45,7 +45,7 @@ var topCommands = []topCommand{
 }
 
 // hiddenCommands are dispatched in main but not listed.
-var hiddenCommands = []string{"rc-session", "rc-harness", "harness-hook", "a2a-mcp", "help", "__landlock-exec"}
+var hiddenCommands = []string{"rc-session", "rc-harness", "harness-hook", "a2a-mcp", "a2a", "help", "__landlock-exec"}
 
 // helpExamples are real invocations, one per line.
 var helpExamples = []struct{ cmd, note string }{

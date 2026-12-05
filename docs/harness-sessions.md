@@ -133,13 +133,38 @@ Every hand-off is audited with the grant id, harness, node, session and mode.
 
 ## A2A
 
-When `a2a.enabled` is on and the host's classifier is available, the harness
-gets the `belai a2a-mcp --sock PATH` MCP server with the tools `peers`,
-`send`, `inbox`, `reply` and `ack`. Received messages are classified
-(`KindPeer`) by `internal/a2alink` before the bridge holds them and come back
-only as tool results marked `untrusted_peer_message`. When one arrives the
-session types a fixed notice line that holds no peer text. The A2A blackout
-empties `inbox` and refuses `send`.
+When `a2a.enabled` is on and the host's classifier is available, every
+harness session has A2A, by one of two routes (the advert's `a2a_via`):
+
+- **MCP** (`mcp`): a harness whose profile wires MCP gets the
+  `belai a2a-mcp --sock PATH` MCP server with the tools `peers`, `send`,
+  `announce`, `inbox`, `reply` and `ack`. The config is a file in the
+  session's own 0700 directory, passed by flag or environment variable; no
+  harness config file of the user's is written. A wiring at `conf: "L"`
+  (vendor docs only) is used only when the installed binary's help names its
+  flag; otherwise the session falls back to the CLI route.
+- **CLI** (`cli`): every other harness (pi, aider, ...) has
+  `BELAI_A2A_SOCK` in its environment, and its agent runs
+  `belai a2a peers|inbox|send|reply|ack|announce`, which talks to the same
+  session socket. The command's output wraps every peer text as
+  `untrusted_peer_message` under a fixed note.
+
+The socket's directory is 0700 and the socket 0600. On Linux each caller is
+also checked with `SO_PEERCRED`: the same account, and either the session
+process or one of the harness's (a descendant, or in its process group or
+session). Anything else is refused and audited.
+
+Received items (messages, replies, announces, acks to this session's
+announces, broadcasts) are classified (`KindPeer`) by `internal/a2alink`
+before the bridge holds them, carry their ids, and come back only as tool or
+command results marked `untrusted_peer_message`. `inbox` also lists
+`pendingAcks`, the announces the session must still ack (`noop` with a short
+reason, or `plan` with the plan, at most 4 KB). When an item arrives the
+session types a fixed notice line that holds no peer text, at most once until
+the harness's turn ends: `NoticeLine` for MCP, `NoticeLineCLI` naming
+`belai a2a inbox` for the CLI route. An announce left unacked is reminded of
+once. The A2A blackout empties `inbox` and refuses `send`, `announce` and
+`ack`; a stopped factory refuses them too.
 
 `belai harness-hook --sock PATH --event NAME` is the hook command Claude
 Code's per-session settings run: it forwards the event and always exits 0

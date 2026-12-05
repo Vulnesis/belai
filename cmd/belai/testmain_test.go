@@ -1,7 +1,9 @@
 package main
 
 import (
+	"fmt"
 	"os"
+	"path/filepath"
 	"testing"
 
 	"github.com/vulnesis/belai/internal/brand"
@@ -17,9 +19,21 @@ import (
 // ("Check the branch", "Survey tests") to the developer's own board. A closed
 // loopback port is an allowed origin that never answers. sessionsync also
 // refuses any non-loopback origin from a test binary, as a second line.
+//
+// It also points BELAI_HOME and HOME at a scratch directory, as internal/rc
+// does: the rc and connect tests start daemon code that writes rc.json and
+// the node files, which must never land in the developer's
+// ~/.vulnetix/belai (rc.recordPath panics in a test binary that resolves it).
 func TestMain(m *testing.M) {
 	// The binary is also the Landlock helper for the commands its tests sandbox.
 	sandbox.HelperMain()
+	home, err := os.MkdirTemp("", "belai-cmd-test-home-")
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "cmd/belai tests: scratch home:", err)
+		os.Exit(1)
+	}
+	os.Setenv("BELAI_HOME", filepath.Join(home, "belai"))
+	os.Setenv("HOME", home)
 	os.Setenv("VULNETIX_WEB_URL", testenv.OfflineWebURL)
 	// These tests exercise the CLI's outside-the-sandbox path; the marker
 	// leaks in when `go test` itself runs inside a Belai sandbox.
@@ -32,5 +46,7 @@ func TestMain(m *testing.M) {
 	// (internal/brand covers it); pin Vulnetix before anything reads the brand.
 	os.Setenv("VULNETIX_BRAND", "vulnetix")
 	brand.Set(brand.Vulnetix)
-	os.Exit(m.Run())
+	code := m.Run()
+	_ = os.RemoveAll(home)
+	os.Exit(code)
 }

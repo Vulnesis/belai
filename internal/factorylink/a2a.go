@@ -80,9 +80,17 @@ func (r *A2ARelay) PostA2A(ctx context.Context, _ string, envelopes []json.RawMe
 		pb := &nodev1.A2AEnvelope{
 			Id: env.MessageID, From: r.AgentID(env.Agent.SessionID), To: env.To,
 			ThreadId: env.ContextID, Text: env.Text(), AtMs: env.TS, MetaJson: string(raw),
+			Kind: protoKind(env.Kind), ReplyTo: env.ReferenceMessageID,
+		}
+		if env.Kind == a2a.KindAck {
+			pb.Decision = env.Decision
+			if a2a.ValidAckFor(a2a.KindAnnounce, env.Decision) {
+				// An ack to an announce names the announce it answers.
+				pb.BroadcastId = env.ReferenceMessageID
+			}
 		}
 		if !env.Directed() {
-			pb.To = "" // a broadcast reaches every agent
+			pb.To = "" // a broadcast or announce reaches every agent
 		} else if env.To == OwnerBelaiID {
 			pb.To = OwnerAgent // a reply to the Keleustes owner
 		} else if h, s, ok := strings.Cut(env.To, ":"); ok && h == r.hostID() {
@@ -196,6 +204,16 @@ func (r *A2ARelay) receiveOnce(ctx context.Context, relay *a2a.Relay, sid string
 	}
 }
 
+// protoKind is the proto kind of a belai envelope kind: "" for the
+// broadcasts, which Keleustes carries as before.
+func protoKind(kind string) string {
+	switch kind {
+	case a2a.KindMessage, a2a.KindReply, a2a.KindAck, a2a.KindAnnounce:
+		return kind
+	}
+	return ""
+}
+
 // inbound turns a Keleustes envelope into the relay's item. The item's seq
 // is left zero: Keleustes's cursor is kept apart from the website's.
 func (r *A2ARelay) inbound(e *nodev1.A2AEnvelope) (sessionsync.A2AItem, bool) {
@@ -211,19 +229,25 @@ func (r *A2ARelay) inbound(e *nodev1.A2AEnvelope) (sessionsync.A2AItem, bool) {
 	}
 	var env a2a.Envelope
 	if e.GetMetaJson() == "" || json.Unmarshal([]byte(e.GetMetaJson()), &env) != nil || env.Kind == "" {
-		// Not a belai envelope: a plain message to one of this host's agents.
-		if e.GetTo() == "" || strings.TrimSpace(e.GetText()) == "" {
+		// Not a belai envelope: a plain message to one of this host's agents,
+		// or an announce (the owner's, say) that may name no recipient.
+		announce := e.GetKind() == a2a.KindAnnounce
+		if (e.GetTo() == "" && !announce) || strings.TrimSpace(e.GetText()) == "" {
 			return sessionsync.A2AItem{}, false
 		}
 		env = a2a.Envelope{Kind: a2a.KindMessage, To: e.GetTo(), Parts: []a2a.Part{{Text: e.GetText()}}}
+		if announce {
+			env.Kind = a2a.KindAnnounce
+		}
 		env.MessageID = e.GetId()
 		if !a2a.ValidMessageID(env.MessageID) {
 			env.MessageID = derivedMessageID(e.GetId(), e.GetFrom())
 		}
-		if a2a.ValidMessageID(e.GetThreadId()) {
-			env.ContextID = e.GetThreadId()
-		}
+		env.ContextID = threadID(e.GetThreadId(), e.GetFrom())
 		env.TS = e.GetAtMs()
+	}
+	if env.Kind == a2a.KindAnnounce {
+		r.announceDelivery(e, &env)
 	}
 	// An agent of this host is addressed by its Keleustes id; the local bus
 	// knows it by this host's id.
@@ -240,6 +264,48 @@ func (r *A2ARelay) inbound(e *nodev1.A2AEnvelope) (sessionsync.A2AItem, bool) {
 		return sessionsync.A2AItem{}, false
 	}
 	return sessionsync.A2AItem{Envelope: b}, true
+}
+
+// announceDelivery fits a fanned-out announce row to the local bus: the row
+// names its recipient (to) and the announce (broadcast_id). Each recipient's
+// row gets its own message id, so two sessions of this host that both
+// receive the announce are not de-duplicated into one on the shared bus,
+// and the announce id rides in BroadcastID for the acks.
+func (r *A2ARelay) announceDelivery(e *nodev1.A2AEnvelope, env *a2a.Envelope) {
+	bid := env.MessageID
+	if b := e.GetBroadcastId(); a2a.ValidMessageID(b) {
+		bid = b
+	} else if b != "" {
+		bid = derivedMessageID(b, e.GetFrom())
+	}
+	if e.GetTo() == "" {
+		// A to-less announce (one row for every agent): kept as it came.
+		env.To = ""
+		if bid != env.MessageID {
+			env.BroadcastID = bid
+		}
+		return
+	}
+	env.To = e.GetTo()
+	env.BroadcastID = bid
+	if id := e.GetId(); a2a.ValidMessageID(id) && id != bid {
+		env.MessageID = id
+	} else {
+		env.MessageID = derivedMessageID(e.GetId()+"\x00"+e.GetTo(), e.GetFrom())
+	}
+}
+
+// threadID keeps a Keleustes thread id on the local bus: a2a-<ulid> as it
+// is, anything else ("crew:<name>", an owner thread) as a stable derived id,
+// so every envelope of that thread shares one context. "" stays "".
+func threadID(id, from string) string {
+	switch {
+	case id == "":
+		return ""
+	case a2a.ValidMessageID(id):
+		return id
+	}
+	return derivedMessageID("thread:"+id, "")
 }
 
 // derivedMessageID is a stable "a2a-<26 crockford>" id for an envelope whose

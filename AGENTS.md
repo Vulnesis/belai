@@ -1802,8 +1802,32 @@ See [docs/development.md](docs/development.md) for the full local and QA workflo
     most four rounds, and the settings that would add a tool turned off.
   - **The A2A tools grant nothing.** `A2AMessage` reaches only an agent whose
     live card or broadcast is in the mailbox, and is asynchronous. `A2AAck`
-    takes an enum and 140 characters. Both are `KindA2A`, harness-composed
-    confirmations. No argument names a path, a host or a URL.
+    takes an enum and 140 characters (a `plan` ack to an announce: 4 KB).
+    `A2AAnnounce` sends one text part to every agent. All three are
+    `KindA2A`, harness-composed confirmations. No argument names a path, a
+    host or a URL.
+  - **Announces and harness-session A2A (pending owner sign-off).** These five
+    rules are proposed with the announce work and are not yet signed off by
+    the owner; treat them as binding until they are, and do not weaken them:
+    1. **An ack to an announce is mandatory and always sent.** Every announce
+       a session receives is held as pending until it is acked `noop` or
+       `plan`; a withheld announce is acked `noop` by the harness with a
+       fixed reason, and an unacked one is reminded of once.
+    2. **Peer text never reaches a PTY.** A harness session's terminal gets
+       only the fixed notice lines (`harnessrun.NoticeLine`,
+       `NoticeLineCLI`, `NoticeLineEither`), at most once per idle period;
+       peer text, announces, plans and acks are read only through the
+       `inbox` tool or `belai a2a inbox`, wrapped `untrusted_peer_message`.
+    3. **The CLI socket is per session, same account and process group.**
+       `BELAI_A2A_SOCK` names the session's own socket in a 0700 directory,
+       mode 0600; on Linux `SO_PEERCRED` must show this uid and either the
+       session process or one of the harness's (descendant, process group or
+       session). A refused caller is audited.
+    4. **A plan is at most 4 KiB**, checked at the tool, the bridge and
+       `Envelope.Clean`; a `noop` reason is one sanitised line.
+    5. **The blackout and the kill switch cover announces and acks.** Neither
+       an announce nor an ack leaves during the A2A blackout or while the
+       factory is stopped; each refusal is audited.
   - **Relay is sync's, and the blackout stops it.** Cross-host relay runs only
     while sync is on, to `https://*.vulnes.is` with the CLI credential, and
     stops in both directions during the organisation's A2A blackout; the local

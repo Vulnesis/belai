@@ -197,7 +197,8 @@ func (d *Daemon) factoryAdvert() factorylink.HostOptions {
 	for _, p := range inv.Profiles {
 		o.Routes = append(o.Routes, &nodev1.AgentRoute{Name: p.Name, Mode: "worker", Lists: p.Lists, Labels: p.Labels})
 	}
-	o.Harnesses, o.HarnessSessions = harnessAdvert()
+	o.Harnesses, o.HarnessesProbedAt, o.HarnessSessions = harnessAdvert()
+	o.A2AAnnounce = a2aAnnounce(o.TrustedDirs)
 	o.Inventory = libraryInventory(inv)
 	return o
 }

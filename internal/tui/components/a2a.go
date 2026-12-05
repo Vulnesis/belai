@@ -23,10 +23,13 @@ const (
 	A2AReplyIn      = "a2a_reply_in"
 	A2AAck          = "a2a_ack"
 	A2AState        = "a2a_state"
+	A2AAnnounceOut  = "a2a_announce_out"
+	A2AAnnounceIn   = "a2a_announce_in"
 )
 
 // A2AEntryTypes lists the A2A entry types.
-var A2AEntryTypes = []string{A2ABroadcastOut, A2ABroadcastIn, A2AMessageOut, A2AMessageIn, A2AReplyOut, A2AReplyIn, A2AAck, A2AState}
+var A2AEntryTypes = []string{A2ABroadcastOut, A2ABroadcastIn, A2AMessageOut, A2AMessageIn, A2AReplyOut, A2AReplyIn, A2AAck, A2AState,
+	A2AAnnounceOut, A2AAnnounceIn}
 
 // IsA2AEntry reports whether an entry type is an A2A row's.
 func IsA2AEntry(t string) bool {
@@ -44,6 +47,8 @@ func a2aGlyph(kind string) string {
 	switch kind {
 	case A2ABroadcastOut, A2ABroadcastIn:
 		return "⇄"
+	case A2AAnnounceOut, A2AAnnounceIn:
+		return "⇶"
 	case A2AMessageOut:
 		return "→"
 	case A2AMessageIn:
@@ -70,6 +75,10 @@ func a2aTitle(kind string) string {
 		return "reply from"
 	case A2AAck:
 		return "ack"
+	case A2AAnnounceOut:
+		return "announce"
+	case A2AAnnounceIn:
+		return "announce from"
 	case A2AState:
 		return "A2A"
 	}
@@ -90,7 +99,7 @@ func metaStr(m map[string]any, k string) string {
 func a2aPanel(msg Message, width int, expandAll bool) (string, LineMap) {
 	kind := msg.ToolName
 	title := a2aGlyph(kind) + " " + a2aTitle(kind)
-	if peer := metaStr(msg.Meta, "peerDisplay"); peer != "" && kind != A2ABroadcastOut && kind != A2AState {
+	if peer := metaStr(msg.Meta, "peerDisplay"); peer != "" && kind != A2ABroadcastOut && kind != A2AAnnounceOut && kind != A2AState {
 		title += " " + peer
 	}
 	var meta []string

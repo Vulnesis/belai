@@ -4,7 +4,10 @@ import (
 	"encoding/json"
 	"errors"
 	"os"
+	"os/user"
 	"path/filepath"
+	"strings"
+	"testing"
 	"time"
 
 	"github.com/vulnesis/belai/internal/config"
@@ -59,7 +62,28 @@ func recordPath() (string, error) {
 	if err != nil {
 		return "", err
 	}
-	return filepath.Join(d, "rc.json"), nil
+	p := filepath.Join(d, "rc.json")
+	if testing.Testing() {
+		guardTestRecord(p)
+	}
+	return p, nil
+}
+
+// guardTestRecord stops a test binary that resolved the developer's real
+// daemon record (~/.vulnetix/belai/rc/rc.json, found through the account's
+// home, not $HOME): a test that writes it has replaced a live daemon's
+// state. Every package whose tests reach the daemon points BELAI_HOME and
+// HOME at a scratch directory in its TestMain (internal/rc,
+// cmd/belai).
+func guardTestRecord(p string) {
+	u, err := user.Current()
+	if err != nil || u.HomeDir == "" {
+		return
+	}
+	realDir := filepath.Join(u.HomeDir, ".vulnetix")
+	if rel, err := filepath.Rel(realDir, p); err == nil && rel != ".." && !strings.HasPrefix(rel, ".."+string(filepath.Separator)) {
+		panic("rc: a test resolved the real daemon record " + p + "; set BELAI_HOME and HOME in the package's TestMain")
+	}
 }
 
 // ReadRecord returns the daemon record and whether that daemon is running.

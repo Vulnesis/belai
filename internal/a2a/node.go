@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"sort"
 	"strings"
 	"sync"
 	"time"
@@ -56,8 +57,8 @@ type Event struct {
 	Tell bool
 	// Overlap is a received broadcast's files that this session also changed.
 	Overlap []string
-	// Question is the message a received reply answers, when this session
-	// still holds it.
+	// Question is the message a received reply answers, or the announce a
+	// received ack answers, when this session still holds it (it sent it).
 	Question *Envelope
 	// State is set on a relay state event: StateLocalOnly, StateRelay or
 	// StateBlackout.
@@ -80,7 +81,21 @@ type Node struct {
 	last    *Envelope // the last broadcast sent
 	closed  bool
 	lastGit string
+	// pending are the announces this session received and has not acked,
+	// by AnnounceID.
+	pending map[string]*pendingAnnounce
 }
+
+// pendingAnnounce is an announce awaiting this session's ack.
+type pendingAnnounce struct {
+	env      Envelope
+	at       time.Time
+	reminded bool
+}
+
+// maxPending bounds the announces a session holds for an ack; the oldest is
+// dropped past it.
+const maxPending = 64
 
 // Errors the message tools report to the model.
 var (
@@ -112,7 +127,7 @@ func Open(opts Options) (*Node, error) {
 	}
 	opts.Filter = NormalizeFilter(opts.Filter)
 	n := &Node{opts: opts, bus: bus, audit: au, mailbox: NewMailbox(), bc: &Broadcaster{Debounce: opts.Debounce},
-		events: make(chan Event, 256), now: now}
+		events: make(chan Event, 256), now: now, pending: map[string]*pendingAnnounce{}}
 	n.self = n.card(opts.SessionID, opts.Profile)
 	_ = n.putCard()
 	n.mailbox.SetLocal(bus.Cards(), n.self.ID, now())
@@ -283,6 +298,12 @@ func (n *Node) receive(ctx context.Context, env Envelope) {
 		if q, ok := n.mailbox.Message(env.ReferenceMessageID); ok && q.Agent.ID == self.ID {
 			ev.Question = &q
 		}
+	case KindAck:
+		if q, ok := n.mailbox.Message(env.ReferenceMessageID); ok && q.Agent.ID == self.ID && q.Kind == KindAnnounce {
+			ev.Question = &q
+		}
+	case KindAnnounce:
+		n.hold(env)
 	case KindBroadcastEnd:
 		// A peer that left: recorded, never told to the model.
 	}
@@ -393,17 +414,121 @@ func (n *Node) Reply(question Envelope, text string) (Envelope, error) {
 		ContextID: ctxID, Parts: []Part{{Text: text}}})
 }
 
-// Ack records the session's decision on a broadcast or message it received.
-// A decision other than ignore is also sent to the sender as an ack. The
-// returned envelope is the ack (sent or not) for the transcript.
+// Announce sends text to every other agent. Each must answer it with an ack
+// (noop or plan), which comes back to this session. It never waits.
+func (n *Node) Announce(text string) (Envelope, error) {
+	if strings.TrimSpace(text) == "" {
+		return Envelope{}, errors.New("the announce has no text")
+	}
+	return n.send(Envelope{Kind: KindAnnounce, Parts: []Part{{Text: text}}})
+}
+
+// hold records a received announce as awaiting this session's ack.
+func (n *Node) hold(env Envelope) {
+	n.mu.Lock()
+	defer n.mu.Unlock()
+	id := env.AnnounceID()
+	if _, ok := n.pending[id]; ok {
+		return
+	}
+	if len(n.pending) >= maxPending {
+		var oldest string
+		var at time.Time
+		for k, p := range n.pending {
+			if oldest == "" || p.at.Before(at) {
+				oldest, at = k, p.at
+			}
+		}
+		delete(n.pending, oldest)
+	}
+	n.pending[id] = &pendingAnnounce{env: env, at: n.now()}
+}
+
+// PendingAnnounces lists the announces this session received and has not
+// acked, oldest first.
+func (n *Node) PendingAnnounces() []Envelope {
+	n.mu.Lock()
+	defer n.mu.Unlock()
+	return n.pendingLocked(func(*pendingAnnounce) bool { return true })
+}
+
+// DueReminders returns the pending announces held at least after and not
+// yet reminded of, and marks them reminded: each announce is reminded of
+// once.
+func (n *Node) DueReminders(after time.Duration) []Envelope {
+	n.mu.Lock()
+	defer n.mu.Unlock()
+	now := n.now()
+	out := n.pendingLocked(func(p *pendingAnnounce) bool { return !p.reminded && now.Sub(p.at) >= after })
+	for _, e := range out {
+		n.pending[e.AnnounceID()].reminded = true
+	}
+	return out
+}
+
+func (n *Node) pendingLocked(keep func(*pendingAnnounce) bool) []Envelope {
+	var ps []*pendingAnnounce
+	for _, p := range n.pending {
+		if keep(p) {
+			ps = append(ps, p)
+		}
+	}
+	sort.Slice(ps, func(i, j int) bool {
+		if !ps[i].at.Equal(ps[j].at) {
+			return ps[i].at.Before(ps[j].at)
+		}
+		return ps[i].env.MessageID < ps[j].env.MessageID
+	})
+	out := make([]Envelope, len(ps))
+	for i, p := range ps {
+		out[i] = p.env
+	}
+	return out
+}
+
+// announceRef finds a received announce by its delivery id or its announce id.
+func (n *Node) announceRef(id string) (Envelope, bool) {
+	n.mu.Lock()
+	defer n.mu.Unlock()
+	if p, ok := n.pending[id]; ok {
+		return p.env, true
+	}
+	for _, p := range n.pending {
+		if p.env.MessageID == id {
+			return p.env, true
+		}
+	}
+	return Envelope{}, false
+}
+
+// Ack records the session's decision on a broadcast, message or announce it
+// received. On a broadcast or message a decision other than ignore is also
+// sent to the sender as an ack. On an announce the decision is noop (reason:
+// one line of at most MaxReasonRunes) or plan (reason: the plan, at most
+// MaxTextBytes), and the ack is always sent. The returned envelope is the ack
+// (sent or not) for the transcript.
 func (n *Node) Ack(messageID, decision, reason string) (Envelope, bool, error) {
 	if !ValidDecision(decision) {
 		return Envelope{}, false, fmt.Errorf("decision must be one of %s", strings.Join(Decisions(), ", "))
 	}
 	ref, ok := n.mailbox.Message(messageID)
+	if !ok || ref.Kind == KindAnnounce {
+		if a, held := n.announceRef(messageID); held {
+			ref, ok = a, true
+		}
+	}
 	self := n.Self()
 	if !ok || ref.Agent.ID == self.ID {
 		return Envelope{}, false, ErrNoMessage
+	}
+	if !ValidAckFor(ref.Kind, decision) {
+		if ref.Kind == KindAnnounce {
+			return Envelope{}, false, fmt.Errorf("an announce is acked with %s", strings.Join(AnnounceDecisions(), " or "))
+		}
+		return Envelope{}, false, fmt.Errorf("decision must be one of %s", strings.Join(LegacyDecisions(), ", "))
+	}
+	if ref.Kind == KindAnnounce {
+		return n.ackAnnounce(ref, decision, reason)
 	}
 	reason = sanitize.Line(reason, MaxReasonRunes)
 	ctxID := ref.ContextID
@@ -428,6 +553,37 @@ func (n *Node) Ack(messageID, decision, reason string) (Envelope, bool, error) {
 	}
 	sent, err := n.send(env)
 	return sent, err == nil, err
+}
+
+// ackAnnounce sends the ack to an announce: always, never local only.
+func (n *Node) ackAnnounce(ref Envelope, decision, text string) (Envelope, bool, error) {
+	if decision == DecisionPlan {
+		text = strings.TrimSpace(text)
+		if text == "" {
+			return Envelope{}, false, errors.New("a plan ack carries the plan")
+		}
+		if len(text) > MaxTextBytes {
+			return Envelope{}, false, fmt.Errorf("the plan is %d bytes; the limit is %d", len(text), MaxTextBytes)
+		}
+	} else {
+		text = sanitize.Line(text, MaxReasonRunes)
+	}
+	ctxID := ref.ContextID
+	if ctxID == "" {
+		ctxID = ref.AnnounceID()
+	}
+	env := Envelope{Kind: KindAck, To: ref.Agent.ID, ReferenceMessageID: ref.AnnounceID(), ContextID: ctxID, Decision: decision}
+	if text != "" {
+		env.Parts = []Part{{Text: text}}
+	}
+	sent, err := n.send(env)
+	if err != nil {
+		return Envelope{}, false, err
+	}
+	n.mu.Lock()
+	delete(n.pending, ref.AnnounceID())
+	n.mu.Unlock()
+	return sent, true, nil
 }
 
 // end broadcasts the end of card's work and removes its card.

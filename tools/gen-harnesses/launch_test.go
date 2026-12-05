@@ -1,6 +1,10 @@
 package main
 
 import (
+	"bytes"
+	"encoding/json"
+	"os"
+	"strings"
 	"testing"
 
 	"github.com/vulnesis/belai/internal/harness"
@@ -35,5 +39,37 @@ func TestCheckProfile(t *testing.T) {
 		if err := checkProfile("cc", l, env); err == nil {
 			t.Errorf("%s: passed", name)
 		}
+	}
+}
+
+// Every T2 harness has a PTY launch profile in launch.json, and every
+// profile there validates.
+func TestTier2HaveProfiles(t *testing.T) {
+	raw, err := os.ReadFile("launch.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var profiles map[string]*harness.Launch
+	dec := json.NewDecoder(bytes.NewReader(raw))
+	dec.DisallowUnknownFields()
+	if err := dec.Decode(&profiles); err != nil {
+		t.Fatal(err)
+	}
+	var hs []harness.Harness
+	for id, l := range profiles {
+		if err := l.Validate(); err != nil {
+			t.Errorf("%s: %v", id, err)
+		}
+		hs = append(hs, harness.Harness{ID: id, Launch: l})
+	}
+	if missing := missingTier2(hs); len(missing) > 0 {
+		t.Fatalf("T2 harnesses with no PTY launch profile: %s", strings.Join(missing, ", "))
+	}
+	if got := TierCounts(hs); !strings.Contains(got, "T2 41 (0 without a profile)") {
+		t.Fatalf("counts %q", got)
+	}
+	// The generator's own rule set holds the missing ones.
+	if m := missingTier2([]harness.Harness{{ID: "kode"}}); len(m) != len(tier2) {
+		t.Fatalf("missing %d of %d with no profiles", len(m), len(tier2))
 	}
 }

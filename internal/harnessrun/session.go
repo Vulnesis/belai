@@ -11,6 +11,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 	"sync"
@@ -50,6 +51,18 @@ const (
 // NoticeLine is what the session types when a peer message waits. It holds
 // no peer text: the harness reads the message through its belai inbox tool.
 const NoticeLine = "[belai] 1 peer message waiting. Call the belai inbox tool to read it."
+
+// NoticeLineCLI is the notice for a session whose harness has no belai MCP
+// tools: its agent reads the inbox with the belai a2a command (the CLI
+// route). Fixed text, never peer bytes, at most once per idle period.
+const NoticeLineCLI = "[belai] A2A peer messages are waiting. Run: belai a2a inbox"
+
+// NoticeLineEither is the notice for a session whose MCP wiring is from
+// vendor docs only: the tool may be missing, so the command is named too.
+const NoticeLineEither = "[belai] A2A peer messages are waiting. Call the belai inbox tool, or run: belai a2a inbox"
+
+// noticeLines are the fixed notices; none is classified (no remote text).
+var noticeLines = []string{NoticeLine, NoticeLineCLI, NoticeLineEither}
 
 // Config is one harness session.
 type Config struct {
@@ -178,6 +191,11 @@ type Session struct {
 	usageMu  sync.Mutex
 	seenMsg  map[string]bool
 	model    string
+	// harnessPID is the harness's pid once started (the socket's peer check).
+	harnessPID atomic.Int64
+	// noticed is set when a notice line is queued and cleared when the turn
+	// ends: at most one notice per idle period.
+	noticed atomic.Bool
 }
 
 // Run runs the session until the harness exits, a stop arrives, the kill
@@ -269,7 +287,13 @@ func Run(ctx context.Context, c Config) error {
 	if err != nil {
 		return s.refuse(ctx, err.Error())
 	}
-	env := Env(c.BaseEnv, c.Bin, sock, append(append([]string{}, w.Env...), h.Env...))
+	extra := append([]string{}, w.Env...)
+	if c.A2A != nil {
+		// The CLI route: belai a2a, run by the harness's agent, finds the
+		// session socket here. Every PTY session has it, MCP or not.
+		extra = append(extra, A2ASockEnv+"="+sock)
+	}
+	env := Env(c.BaseEnv, c.Bin, sock, append(extra, h.Env...))
 
 	if _, _, err := c.Mirror.PutSessionControls(ctx, c.SessionID, s.meta()); err != nil {
 		fmt.Fprintln(c.Log, "rc-harness: register:", err)
@@ -297,6 +321,7 @@ func Run(ctx context.Context, c Config) error {
 		return s.refuse(ctx, "could not start the harness: "+err.Error())
 	}
 	s.r = r
+	s.harnessPID.Store(int64(r.PID()))
 	fmt.Fprintf(c.Log, "rc-harness: %s pid %d\n", c.Harness.ID, r.PID())
 
 	runCtx, cancel := context.WithCancel(ctx)
@@ -707,6 +732,7 @@ func screenText(b []byte, lines int) string {
 }
 
 func (s *Session) idle() {
+	s.noticed.Store(false)
 	if s.busy.CompareAndSwap(true, false) {
 		s.own("turn_state", "turn_state", "", map[string]any{"state": "ended"})
 		select {
@@ -842,7 +868,7 @@ func (s *Session) typeOne(ctx context.Context, q queued) {
 // acked, recorded as an own error line and audited with the text's hash
 // only. The notice line is harness text and skips it.
 func (s *Session) admit(ctx context.Context, q queued, text string) (string, bool) {
-	if q.origin == OriginNotice && text == NoticeLine {
+	if q.origin == OriginNotice && slices.Contains(noticeLines, text) {
 		return "harness", true
 	}
 	verdict, err := s.c.Admit(ctx, text)
@@ -859,15 +885,31 @@ func (s *Session) admit(ctx context.Context, q queued, text string) (string, boo
 	return "", false
 }
 
-// Notify queues the peer-message notice line (no peer text).
+// notify queues the peer-message notice line (no peer text), at most once
+// until the harness's turn ends: one notice per idle period.
 func (s *Session) notify() {
 	if stopped, _ := s.c.Stopped(); stopped {
 		return
 	}
-	select {
-	case s.prompts <- queued{text: NoticeLine, origin: OriginNotice}:
-	default:
+	if !s.noticed.CompareAndSwap(false, true) {
+		return
 	}
+	select {
+	case s.prompts <- queued{text: s.noticeLine(), origin: OriginNotice}:
+	default:
+		s.noticed.Store(false)
+	}
+}
+
+// noticeLine is the notice for how this session reaches A2A.
+func (s *Session) noticeLine() string {
+	switch {
+	case !s.wiring.A2A:
+		return NoticeLineCLI
+	case s.l.MCP.Unverified():
+		return NoticeLineEither
+	}
+	return NoticeLine
 }
 
 // ---- inbox -----------------------------------------------------------------
