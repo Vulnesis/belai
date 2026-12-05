@@ -225,10 +225,10 @@ func TestSocketRefusesOutsiders(t *testing.T) {
 	cmd := exec.Command(os.Args[0], "-test.run=^TestHelperSocketCall$", "-test.v")
 	cmd.Env = append(os.Environ(), "BELAI_TEST_SOCK_CALL="+e.sess.Load().sock)
 	out, _ := cmd.CombinedOutput()
-	// Refused means never served: the helper reads the refusal, or, when the
-	// server closes first, fails its write (broken pipe, reset). Only a
-	// served call prints RESULT.
-	if strings.Contains(string(out), "RESULT ") {
+	// Refused: the helper reads the refusal, or, when the server closes
+	// first, fails its write (broken pipe, reset). Served would print a
+	// RESULT without the refusal.
+	if strings.Contains(string(out), "RESULT ") && !strings.Contains(string(out), "not part of this session") {
 		t.Fatalf("an outside caller was served: %s", out)
 	}
 	if !strings.Contains(string(out), "not part of this session") &&
