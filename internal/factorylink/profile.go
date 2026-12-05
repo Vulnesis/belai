@@ -44,7 +44,20 @@ var keychain = func() credentials.Keychain { return credentials.NewKeyringBacken
 
 func factoryDir(home string) string { return filepath.Join(home, "factory") }
 
-func keyAccount(serverID string) string { return "keleustes-node:" + serverID }
+// keyAccount is the keychain account of one node's key: the server and the
+// node, since two belai homes of one user (a sandbox, a second node on the
+// same machine) can join the same server, and an account named for the
+// server alone let the second join overwrite the first node's key.
+func keyAccount(serverID, nodeID string) string {
+	if nodeID == "" {
+		return legacyKeyAccount(serverID)
+	}
+	return "keleustes-node:" + serverID + ":" + nodeID
+}
+
+// legacyKeyAccount is where belai kept the key before keyAccount named the
+// node; a profile saved then is read from it once and moved.
+func legacyKeyAccount(serverID string) string { return "keleustes-node:" + serverID }
 
 // Dir is the profile's directory.
 func (p *Profile) Dir() string { return p.dir }
@@ -113,7 +126,7 @@ func save(home string, p *Profile, key ed25519.PrivateKey, certDER, caDER []byte
 	kc := keychain()
 	p.KeyInFile = true
 	if kc.Available() {
-		if err := kc.Set(keyAccount(p.ServerID), string(keyPEM)); err == nil {
+		if err := kc.Set(keyAccount(p.ServerID, p.NodeID), string(keyPEM)); err == nil {
 			p.KeyInFile = false
 			_ = os.Remove(filepath.Join(dir, "node.key"))
 		}
@@ -158,7 +171,17 @@ func Remove(home string, p *Profile) error {
 		return errors.New("profile has no directory")
 	}
 	if !p.KeyInFile {
-		_ = keychain().Delete(keyAccount(p.ServerID))
+		kc := keychain()
+		_ = kc.Delete(keyAccount(p.ServerID, p.NodeID))
+		// The legacy account goes only when it holds this node's key: it
+		// may be another home's node of the same server.
+		if certPEM, err := os.ReadFile(filepath.Join(p.dir, "node.crt")); err == nil && p.NodeID != "" {
+			if old, err := kc.Get(legacyKeyAccount(p.ServerID)); err == nil {
+				if _, err := tls.X509KeyPair(certPEM, []byte(old)); err == nil {
+					_ = kc.Delete(legacyKeyAccount(p.ServerID))
+				}
+			}
+		}
 	}
 	if err := os.RemoveAll(p.dir); err != nil {
 		return err
@@ -180,8 +203,21 @@ func (p *Profile) certificate() (tls.Certificate, error) {
 	if p.KeyInFile {
 		keyPEM, err = os.ReadFile(filepath.Join(p.dir, "node.key"))
 	} else {
+		kc := keychain()
 		var s string
-		s, err = keychain().Get(keyAccount(p.ServerID))
+		s, err = kc.Get(keyAccount(p.ServerID, p.NodeID))
+		if err != nil && p.NodeID != "" {
+			// Saved before the account named the node: use the legacy
+			// account only if it holds this node's key, then move it.
+			if old, lerr := kc.Get(legacyKeyAccount(p.ServerID)); lerr == nil {
+				if c, perr := tls.X509KeyPair(certPEM, []byte(old)); perr == nil {
+					if kc.Set(keyAccount(p.ServerID, p.NodeID), old) == nil {
+						_ = kc.Delete(legacyKeyAccount(p.ServerID))
+					}
+					return c, nil
+				}
+			}
+		}
 		keyPEM = []byte(s)
 	}
 	if err != nil {
