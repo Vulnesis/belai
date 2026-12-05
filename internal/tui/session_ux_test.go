@@ -47,6 +47,14 @@ func TestPrependBannerLineMapAlignment(t *testing.T) {
 // TestBannerPresentAfterManyMessages pins the new contract: the banner is never
 // hidden by message count; it scrolls away as the first transcript entry.
 func TestBannerPresentAfterManyMessages(t *testing.T) {
+	// The one-line header asserted below is shown only past a first run, and
+	// New decides that from the global state file. Give the test its own home
+	// holding a returning user's state instead of relying on whichever earlier
+	// test happened to write one into the package-wide home.
+	agentTestHome(t)
+	if err := config.SaveState(config.State{LastMode: "agent"}); err != nil {
+		t.Fatal(err)
+	}
 	a := New(Options{Workdir: t.TempDir()})
 	a.width = 120
 	a.height = 40

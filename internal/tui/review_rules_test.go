@@ -14,7 +14,7 @@ import (
 
 // A review with no admitted report block ends without a triage turn.
 func TestReviewNothingToTriage(t *testing.T) {
-	a := New(Options{})
+	a := reviewTestApp(t)
 	r := testReview(a, "sast", "fix")
 	r.scansDone = true
 	a.maybeSendReview()
@@ -29,7 +29,7 @@ func TestReviewNothingToTriage(t *testing.T) {
 
 // The closing line counts actionable issues only, never inventories.
 func TestReviewCloseCountsIssuesOnly(t *testing.T) {
-	a := New(Options{})
+	a := reviewTestApp(t)
 	a.preSend = true
 	testReview(a, "sbom", "sast", "fix")
 	a.handleReviewScan(reviewScanMsg{outcome: commands.ScanOutcome{Name: "sbom", BOM: &scanartifacts.BOMFacts{Components: 558}}})

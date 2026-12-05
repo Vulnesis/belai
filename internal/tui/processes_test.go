@@ -21,9 +21,22 @@ func TestIsProcessInput(t *testing.T) {
 	}
 }
 
-func TestHandleProcessCreatesLibraryEntry(t *testing.T) {
+// processTestApp builds an App that starts real supervised processes. It
+// gets its own BELAI_HOME because New restores the mode from the global
+// state file, and a test elsewhere in the package that leaves last_mode at
+// "plan" there makes the plan-mode gate refuse every `!!` command. The
+// cleanup stops the processes so a `sleep 30` never outlives its test.
+func processTestApp(t *testing.T) (*App, string) {
+	t.Helper()
+	agentTestHome(t)
 	dir := t.TempDir()
 	a := New(Options{Workdir: dir})
+	t.Cleanup(a.procManager.Shutdown)
+	return a, dir
+}
+
+func TestHandleProcessCreatesLibraryEntry(t *testing.T) {
+	a, dir := processTestApp(t)
 	cmd := "echo hello"
 	// handleProcess returns a tea.Cmd; executing it arms the watcher and may
 	// emit the start event.
@@ -97,8 +110,7 @@ func TestProcessProgressAppendsToToolRow(t *testing.T) {
 }
 
 func TestProcessProgressAppendsToActivityRegistry(t *testing.T) {
-	dir := t.TempDir()
-	a := New(Options{Workdir: dir})
+	a, _ := processTestApp(t)
 	cmd := "echo activity line"
 	_ = a.handleProcess("!!" + cmd)()
 	// Find the runtime id from the running process list.
