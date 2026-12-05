@@ -656,25 +656,28 @@ func TestAnnounceAckRoundTrip(t *testing.T) {
 			t.Fatalf("a never got the %s ack: %v", want, as.kinds)
 		}
 	}
-	// A third agent's ack is not one c must answer; c acked, so no reminder
-	// for c, and b neither. A fresh announce left unacked is reminded once.
+	// A fresh announce left unacked is reminded of once. b may also have been
+	// reminded of the first announce before its ack landed (the test's
+	// reminder delay is short), so only reminders for id2 count.
 	id2, err := a.Hub().(Hub).A2AAnnounce(context.Background(), "Second.")
 	if err != nil {
 		t.Fatal(err)
 	}
-	rem, _ := bs.got(t, DeliverReminder)
-	if rem.MessageID != id2 {
-		t.Fatalf("reminder for %s, want %s", rem.MessageID, id2)
+	remindersFor := func(id string) int {
+		bs.mu.Lock()
+		defer bs.mu.Unlock()
+		n := 0
+		for i, k := range bs.kinds {
+			if k == DeliverReminder && bs.envs[i].MessageID == id {
+				n++
+			}
+		}
+		return n
+	}
+	for deadline := time.Now().Add(5 * time.Second); remindersFor(id2) == 0 && time.Now().Before(deadline); time.Sleep(10 * time.Millisecond) {
 	}
 	time.Sleep(150 * time.Millisecond)
-	bs.mu.Lock()
-	n := 0
-	for _, k := range bs.kinds {
-		if k == DeliverReminder {
-			n++
-		}
-	}
-	bs.mu.Unlock()
+	n := remindersFor(id2)
 	if n != 1 {
 		t.Fatalf("%d reminders, want 1", n)
 	}

@@ -169,6 +169,10 @@ type Link struct {
 	ready   chan struct{}
 	stop    chan struct{}
 	waiting sync.WaitGroup
+	// harnessAcks holds the ids of announces this harness acks on its own
+	// (a withheld announce): handle records that outbound ack once, flagged
+	// as the harness's.
+	harnessAcks sync.Map
 }
 
 // Open opens the session's A2A endpoint and starts it, or returns nil when
@@ -509,7 +513,11 @@ func (l *Link) handle(ctx context.Context, ev a2a.Event) {
 		case a2a.KindMessage:
 			l.record(EntryMessageOut, env.Text(), env, nil)
 		case a2a.KindAck:
-			l.record(EntryAck, AckLine(env), env, map[string]any{"direction": "out"})
+			extra := map[string]any{"direction": "out"}
+			if _, mine := l.harnessAcks.LoadAndDelete(env.ReferenceMessageID); mine {
+				extra["harness"] = true
+			}
+			l.record(EntryAck, AckLine(env), env, extra)
 		case a2a.KindAnnounce:
 			l.record(EntryAnnounceOut, env.Text(), env, nil)
 		}
@@ -585,8 +593,10 @@ func (l *Link) announceIn(ctx context.Context, env a2a.Envelope) {
 		}
 		l.record(EntryAnnounceIn, "(withheld by the security classifier: "+label+")", env, map[string]any{"withheld": true})
 		l.node.Audit().Record(audit.A2AWithheld, a2a.OutcomeWithheld, l.node.Self().SessionID, env, true)
-		if ack, sent, err := l.node.Ack(env.MessageID, a2a.DecisionNoop, WithheldAckReason); err == nil && sent {
-			l.record(EntryAck, AckLine(ack), ack, map[string]any{"direction": "out", "harness": true})
+		// Marked before sending: the outbound ack event records it.
+		l.harnessAcks.Store(env.MessageID, true)
+		if _, sent, err := l.node.Ack(env.MessageID, a2a.DecisionNoop, WithheldAckReason); err != nil || !sent {
+			l.harnessAcks.Delete(env.MessageID)
 		}
 		return
 	}
