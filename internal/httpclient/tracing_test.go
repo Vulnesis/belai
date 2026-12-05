@@ -110,6 +110,9 @@ func unwrapTransport(rt http.RoundTripper) (*http.Transport, bool) {
 	if tt, ok := rt.(*tracingTransport); ok {
 		rt = tt.next
 	}
+	if rr, ok := rt.(relayRouter); ok {
+		rt = rr.next
+	}
 	tr, ok := rt.(*http.Transport)
 	return tr, ok
 }

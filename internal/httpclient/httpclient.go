@@ -38,8 +38,8 @@ const (
 
 var (
 	sharedTransport = buildTransport()
-	sharedClient    = &http.Client{Transport: withTracing(sharedTransport)}
-	blockingClient  = &http.Client{Transport: withTracing(buildTransportWith(BlockingResponseTimeout))}
+	sharedClient    = &http.Client{Transport: withTracing(relayRouter{sharedTransport})}
+	blockingClient  = &http.Client{Transport: withTracing(relayRouter{buildTransportWith(BlockingResponseTimeout)})}
 )
 
 // buildTransport returns the tuned transport. MaxIdleConnsPerHost is raised

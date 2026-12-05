@@ -2308,6 +2308,16 @@ func newRequestFactory(cfg Config, system string, turns []Turn, stream bool, ope
 			return req, err
 		}
 	}
+	if cfg.Firewall == nil && cfg.Kind == provider.KindKeleustesBroker {
+		inner := factory
+		factory = func(ctx context.Context) (*http.Request, error) {
+			req, err := inner(ctx)
+			if err == nil {
+				applyBrokerNonceMode(ctx, cfg, req.Header)
+			}
+			return req, err
+		}
+	}
 	return factory, d, nil
 }
 

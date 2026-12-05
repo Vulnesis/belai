@@ -9,6 +9,8 @@ import (
 
 	"github.com/vulnesis/belai/internal/firewall"
 	"github.com/vulnesis/belai/internal/nonce"
+	"github.com/vulnesis/belai/internal/provider"
+	"github.com/vulnesis/belai/internal/wire"
 )
 
 // The nonce-mode header goes out only on a Vulnetix route whose gateway
@@ -52,6 +54,45 @@ func TestApplyFirewallNonceMode(t *testing.T) {
 		h := http.Header{}
 		applyFirewall(withNoncePool(context.Background(), tc.pool), tc.cfg, h)
 		if got := h.Get(firewall.HeaderNonceMode); got != tc.want {
+			t.Errorf("%s: nonce mode = %q, want %q", tc.name, got, tc.want)
+		}
+	}
+}
+
+// A Keleustes broker serves the nonce protocol itself: its provider sends the
+// mode only when the pool came from that broker's own /v1/nonces, and never
+// through a firewall route.
+func TestBrokerNonceMode(t *testing.T) {
+	br := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		_ = json.NewEncoder(w).Encode(nonce.NonceResponse{Nonces: []string{"n1"}, Modes: []string{"observe", "enforce", "canonical"}})
+	}))
+	defer br.Close()
+	pool := nonce.New()
+	if _, err := pool.SeedFromEndpoints(br.Client(), []nonce.Endpoint{nonce.BearerEndpoint("local-gemma", br.URL+"/v1", "k")}, 1); err != nil {
+		t.Fatal(err)
+	}
+	local := nonce.New()
+	_ = local.Seed(1)
+	cfg := Config{Provider: "local-gemma", Kind: provider.KindKeleustesBroker, BaseURL: br.URL + "/v1", APIKey: "k", API: wire.SurfaceOpenAIChat, Auth: provider.AuthBearer, Model: "gemma"}
+	for _, tc := range []struct {
+		name string
+		cfg  Config
+		pool *nonce.Pool
+		want string
+	}{
+		{"broker pool", cfg, pool, "canonical"},
+		{"local pool", cfg, local, ""},
+		{"other kind", func() Config { c := cfg; c.Kind = "openai-compatible"; return c }(), pool, ""},
+	} {
+		factory, _, err := newRequestFactory(tc.cfg, "sys", []Turn{{Role: "user", Content: "hi"}}, true, nil, nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		req, err := factory(withNoncePool(context.Background(), tc.pool))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got := req.Header.Get(firewall.HeaderNonceMode); got != tc.want {
 			t.Errorf("%s: nonce mode = %q, want %q", tc.name, got, tc.want)
 		}
 	}

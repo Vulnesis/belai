@@ -10,6 +10,7 @@ import (
 	"unicode"
 
 	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/provider"
 )
 
 // Provider limits, shared with the website and the server.
@@ -46,7 +47,7 @@ var (
 	}
 	surfaces         = map[string]bool{"openai-chat": true, "openai-responses": true, "anthropic-messages": true}
 	providerAuths    = map[string]bool{"bearer": true, "x-api-key": true, "cf-aig": true}
-	providerKinds    = map[string]bool{"": true, "ollama": true, "llama-server": true, "openai-compatible": true, "systemone": true, "jev": true}
+	providerKinds    = map[string]bool{"": true, "ollama": true, "llama-server": true, "openai-compatible": true, "keleustes-broker": true, "systemone": true, "jev": true}
 	firewallAdapters = []string{"vulnetix", "fastly", "kong", "aisg", "custom"}
 
 	customProviderRE = regexp.MustCompile(`^[a-z0-9][a-z0-9._-]*$`)
@@ -191,7 +192,7 @@ func validateProviderProfile(key string, p map[string]any) error {
 		return err
 	}
 	if !providerKinds[kind] {
-		return refuse(`%s.kind %q is unknown (want "ollama", "llama-server", "openai-compatible", "systemone" or empty)`, where, cleanForMessage(kind))
+		return refuse(`%s.kind %q is unknown (want "ollama", "llama-server", "openai-compatible", "keleustes-broker", "systemone" or empty)`, where, cleanForMessage(kind))
 	}
 	// "jev" is systemone's name before the rename: a document the library
 	// already holds keeps validating, and ParseProvider installs it as
@@ -201,6 +202,8 @@ func validateProviderProfile(key string, p map[string]any) error {
 		if err := checkJevURL(baseURL, where+".base_url"); err != nil {
 			return err
 		}
+	} else if kind == provider.KindKeleustesBroker && provider.ValidRelayBaseURL(baseURL) {
+		// A Keleustes-managed local model reached over the host's link.
 	} else if err := checkBaseURL(baseURL, where+".base_url"); err != nil {
 		return err
 	}
