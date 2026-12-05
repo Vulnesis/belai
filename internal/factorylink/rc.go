@@ -123,14 +123,22 @@ func (r *RC) Serve(ctx context.Context, h RCHooks) error {
 	// connection, so the server never keeps rows of a list it missed).
 	nativeFull, wasOnline := true, false
 	for {
+		// retry: a frame this pass could not send (the link said online but
+		// its stream was not up yet) is tried again shortly, not at the next
+		// 15 s wake.
+		retry := false
 		st := n.Status()
 		online := st.Owner && st.State == StateOnline
 		if online && !wasOnline {
 			nativeFull = true
 		}
 		wasOnline = online
-		if readvert && online && n.Send(&nodev1.NodeFrame{Body: &nodev1.NodeFrame_Host{Host: advert(ctx)}}) {
-			readvert = false
+		if readvert && online {
+			if n.Send(&nodev1.NodeFrame{Body: &nodev1.NodeFrame_Host{Host: advert(ctx)}}) {
+				readvert = false
+			} else {
+				retry = true
+			}
 		}
 		if online && h.Native != nil {
 			if frame, commit := h.Native(nativeFull); frame != nil {
@@ -139,6 +147,8 @@ func (r *RC) Serve(ctx context.Context, h RCHooks) error {
 					if commit != nil {
 						commit()
 					}
+				} else {
+					retry = true
 				}
 			}
 		}
@@ -163,9 +173,18 @@ func (r *RC) Serve(ctx context.Context, h RCHooks) error {
 		case <-h.Readvert:
 			readvert = true
 		case <-h.NativeChanged:
-		case <-time.After(15 * time.Second):
+		case <-time.After(wake(retry)):
 		}
 	}
+}
+
+// wake is how long the serve loop sleeps without an event: shortly while a
+// frame waits to be sent, else 15 s.
+func wake(retry bool) time.Duration {
+	if retry {
+		return 250 * time.Millisecond
+	}
+	return 15 * time.Second
 }
 
 // sameStatus compares two statuses apart from their time.
