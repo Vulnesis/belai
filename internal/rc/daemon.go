@@ -351,6 +351,8 @@ type Child struct {
 	// AttachmentsPath is the 0600 file holding the first prompt's admitted
 	// attachments (-attachments, row 53), or "".
 	AttachmentsPath string
+	// Title is a Keleustes dispatch's session name, passed in TitleEnv.
+	Title string
 	// Grant is a Keleustes vault grant for this session alone, or nil. It
 	// reaches the child on an inherited pipe (startChild), never in argv or the
 	// environment; its String shows no value.
@@ -1140,6 +1142,7 @@ func (d *Daemon) startGrant(r sessionsync.Dispatch, grant *factorylink.Grant) (s
 		Options: options,
 		Grant:   grant,
 		Resume:  r.Resume, Fork: r.Fork,
+		Title: r.Title,
 	}
 	if answers != nil {
 		c.AnswersPath = d.answersPath(sid)
@@ -1359,7 +1362,7 @@ func childArgs(c Child) []string {
 func startChild(c Child) (int, func() error, error) {
 	cmd := exec.Command(c.Exe, childArgs(c)...)
 	cmd.Dir = c.Cwd
-	cmd.Env = TriggerEnv(withoutGrantFD(os.Environ()), c.Trigger)
+	cmd.Env = withTitle(TriggerEnv(withoutGrantFD(os.Environ()), c.Trigger), c.Title)
 	cmd.Stdin = strings.NewReader(c.Prompt)
 	// A vault grant goes over its own pipe: the child reads it from the
 	// descriptor GrantFDEnv names (a number, not a secret) and the parent

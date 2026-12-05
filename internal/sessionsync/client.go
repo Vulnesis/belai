@@ -580,6 +580,9 @@ type Dispatch struct {
 	Mode      string `json:"mode"`
 	Prompt    string `json:"prompt"`
 	SessionID string `json:"sessionId"`
+	// Title is a Keleustes dispatch's session name (Dispatch.title), applied
+	// only when it fits harness.ThreadNameShape (rc.CleanTitle).
+	Title string `json:"title,omitempty"`
 	// Dirs are the extra workspace directories a "start" request adds beyond
 	// Cwd (/add-dir): each is one the host offers, checked again by the daemon.
 	Dirs []string `json:"dirs,omitempty"`

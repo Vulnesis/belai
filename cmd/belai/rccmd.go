@@ -994,6 +994,9 @@ func runRCSession(ctx context.Context, dispatch, sessionID string, mode modes.Mo
 	name := "web · " + firstLine(prompt, 60)
 	if pick.Pix != nil {
 		name = "pix · " + firstLine(prompt, 60)
+	} else if t := rc.TakeTitle(); t != "" {
+		// A Keleustes dispatch's title, held to ThreadNameShape.
+		name = t
 	}
 	w.Name(name)
 
