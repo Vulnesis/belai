@@ -130,3 +130,56 @@ func realDir(p string) string {
 	}
 	return p
 }
+
+// The owner can stop a follow (the mirror, not the followed session); every
+// other inbox item is refused, since a follow types nothing.
+func TestFollowTakesTheOwnersStopOnly(t *testing.T) {
+	h, ok := harness.ByID("claude-code")
+	if !ok || h.Launch == nil || h.Launch.Transcript == nil {
+		t.Skip("no claude-code profile")
+	}
+	home, cwd := t.TempDir(), t.TempDir()
+	const id = "bbbb1111-2222-4333-8444-555566667777"
+	dir := filepath.Join(home, ".claude", "projects", harness.CwdSlug(realDir(cwd)))
+	if err := os.MkdirAll(dir, 0o700); err != nil {
+		t.Fatal(err)
+	}
+	path := filepath.Join(dir, id+".jsonl")
+	if err := os.WriteFile(path, []byte(`{"type":"user","sessionId":"`+id+`","message":{"role":"user","content":"hi"}}`+"\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	m := newMirror()
+	done := make(chan error, 1)
+	go func() {
+		done <- Follow(context.Background(), FollowConfig{SessionID: "s-follow-2", DispatchID: "d2", Harness: h, Cwd: cwd, Home: home,
+			NativeID: id, Path: path, Mirror: m, Poll: 20 * time.Millisecond,
+			Dir: filepath.Join(t.TempDir(), "s"), Ledger: filepath.Join(t.TempDir(), "l.jsonl")})
+	}()
+	waitFor(t, func() bool { return m.has("", "hi") })
+	m.inbox <- sessionsync.Inbox{
+		Prompts:  []sessionsync.RemotePrompt{{ID: "p1", Content: "type this"}},
+		Commands: []sessionsync.RemoteCommand{{ID: "k1", Key: "enter"}},
+	}
+	waitFor(t, func() bool { return m.ackOf("p1") != "" && m.ackOf("k1") != "" })
+	if a := m.ackOf("p1"); a[:len(sessionsync.AckRefused)] != sessionsync.AckRefused {
+		t.Errorf("prompt ack %q", a)
+	}
+	if a := m.ackOf("k1"); a[:len(sessionsync.AckRefused)] != sessionsync.AckRefused {
+		t.Errorf("key ack %q", a)
+	}
+	m.inbox <- sessionsync.Inbox{Commands: []sessionsync.RemoteCommand{{ID: "s1", Signal: sessionsync.SignalStop}}}
+	select {
+	case err := <-done:
+		if err != nil {
+			t.Fatal(err)
+		}
+	case <-time.After(5 * time.Second):
+		t.Fatal("the follow did not stop")
+	}
+	if a := m.ackOf("s1"); a != sessionsync.AckAccepted+":" {
+		t.Errorf("stop ack %q", a)
+	}
+	if r := m.endReason(); r != "stopped by the owner" {
+		t.Errorf("end reason %q", r)
+	}
+}
