@@ -813,8 +813,15 @@ audit event with the action's origin. Actions run one at a time, and the
 queue in `rc/hostactions/` means a replayed action is answered again and
 never run twice. `product_auth` passes `VULNETIX_API_KEY` and
 `VULNETIX_ORG_ID` from the action's vault grant to the CLI's environment
-only. Steps that need root are handed to a person with the exact command;
-belai never runs `sudo`.
+only. A `product_install` of `broker` (Keleustes's local model broker,
+[Local models](#local-models)) downloads the pinned `kls-broker` asset from
+the Keleustes release and checks it against `checksums.txt`, then runs
+`kls-broker join` with the single-use broker token Keleustes mints for that
+send (`KLS_BROKER_TOKEN` in the action's grant, written to the child's stdin,
+never argv, a file or the queue) and `kls-broker service install`, which runs
+the broker as this user's systemd unit or launchd agent. A preview carries no
+token, and no other action's grant is read. Steps that need root are handed to
+a person with the exact command; belai never runs `sudo`.
 
 ## Commands
 

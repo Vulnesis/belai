@@ -711,7 +711,7 @@ func TestInventoryFacts(t *testing.T) {
 	if len(inv.Repos) != 1 || inv.Repos[0].Path != "~/src/api" {
 		t.Fatalf("repos = %+v", inv.Repos)
 	}
-	if len(inv.Products) != 4 || len(inv.BuiltinAgents) == 0 {
+	if len(inv.Products) != len(products.Names()) || len(inv.BuiltinAgents) == 0 {
 		t.Fatalf("products %d, builtins %d", len(inv.Products), len(inv.BuiltinAgents))
 	}
 }
