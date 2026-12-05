@@ -268,3 +268,39 @@ func TestHostCheckedProfilesPinMinVersion(t *testing.T) {
 		}
 	}
 }
+
+// An unverified MCP wiring is not part of the install check; a help that
+// does not name its flag drops it, and the session falls back to the CLI
+// route.
+func TestUnverifiedMCPWiringFallsBackToCLI(t *testing.T) {
+	l := &Launch{Tier: TierPTY, Conf: ConfDocs, Bins: []string{"x"}, Argv: []string{"{bin}"},
+		MCP: &Wire{How: "flag-file", Flag: "--mcp-config", Dialect: "claude", Conf: ConfUnverified}}
+	if err := l.Validate(); err != nil {
+		t.Fatal(err)
+	}
+	if slices.Contains(l.Flags(), "--mcp-config") {
+		t.Fatal("an unverified wire is required by the install check")
+	}
+	if l.A2AVia() != A2AViaMCP {
+		t.Fatal(l.A2AVia())
+	}
+	c, err := l.CheckInstall("usage: x [--model M]")
+	if err != nil || c.MCP != nil || c.A2AVia() != A2AViaCLI || !c.Caps(true).A2A {
+		t.Fatalf("%+v %v", c, err)
+	}
+	c, err = l.CheckInstall("usage: x [--mcp-config FILE]")
+	if err != nil || c.MCP == nil || c.A2AVia() != A2AViaMCP {
+		t.Fatalf("%+v %v", c, err)
+	}
+	gui := &Launch{Tier: TierGUI, Conf: ConfDocs, AppBins: []string{"z"}}
+	if gui.A2AVia() != "" || gui.Caps(true).A2A {
+		t.Fatal("a GUI profile has A2A")
+	}
+	bad := *l
+	w := *l.MCP
+	w.Conf = "Z"
+	bad.MCP = &w
+	if bad.Validate() == nil {
+		t.Fatal("a bad wire conf validated")
+	}
+}

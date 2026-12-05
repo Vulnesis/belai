@@ -83,7 +83,9 @@ func TestLinksBroadcastAndAnswerWithoutASession(t *testing.T) {
 	for deadline := time.Now().Add(5 * time.Second); directive == "" && time.Now().Before(deadline); time.Sleep(10 * time.Millisecond) {
 		b.mu.Lock()
 		if len(b.pending) > 0 {
-			directive = b.pending[0].Directive
+			fs := &fakeSession{}
+			b.pending[0](fs)
+			directive = fs.lastNote.Directive
 		}
 		b.mu.Unlock()
 	}

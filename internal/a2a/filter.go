@@ -30,8 +30,10 @@ type Self struct {
 
 // Match reports whether a session should receive env under mode. A
 // self-echo is always dropped. Off receives nothing. A message, reply or ack
-// is received only by the agent it names. A broadcast is received under all,
-// and under repo only when both sides know the repo and it is the same.
+// is received only by the agent it names. An announce is received by every
+// agent under all and repo (it is addressed to all, and each must ack it); a
+// fanned-out one only by the agent it names. A broadcast is received under
+// all, and under repo only when both sides know the repo and it is the same.
 func Match(env Envelope, self Self, mode string) bool {
 	if env.Agent.ID == "" || env.Agent.ID == self.ID {
 		return false
@@ -42,6 +44,9 @@ func Match(env Envelope, self Self, mode string) bool {
 	}
 	if env.Directed() {
 		return env.To == self.ID
+	}
+	if env.Kind == KindAnnounce {
+		return env.To == "" || env.To == self.ID
 	}
 	if mode == FilterAll {
 		return true

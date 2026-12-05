@@ -10,31 +10,32 @@ import (
 
 	"github.com/vulnesis/belai/internal/config"
 	"github.com/vulnesis/belai/internal/factorylink/nodev1"
-	"github.com/vulnesis/belai/internal/harness"
 	"github.com/vulnesis/belai/internal/harnessdetect"
 	"github.com/vulnesis/belai/internal/harnessrun"
-	"github.com/vulnesis/belai/internal/sanitize"
 )
 
-// harnessAdvert maps the detected harnesses onto the advert: identifiers,
-// states and the registry's own lists, never a value.
-func harnessAdvert() ([]*nodev1.Harness, bool) {
-	var out []*nodev1.Harness
-	for _, h := range harnessdetect.Default.All() {
-		a := &nodev1.Harness{Id: h.ID, Name: h.Name, Version: h.Version, State: h.State, Detail: h.Detail,
-			Resume: h.Resume, A2A: h.A2A, LoggedIn: h.LoggedIn, Modes: h.Modes, Transcript: h.Transcript,
-			AllowKeys: h.AllowKeys, Path: h.Path, VersionHash: h.VersionHash, ProbedAtMs: h.ProbedAt, Conf: h.Conf,
-			Kill: h.Kill, Asks: h.Asks, Named: h.Named, Continuity: h.Continuity, StartupP50Ms: h.StartupP50MS,
-			StartupP95Ms: h.StartupP95MS, StartupSamples: uint32(max(h.Samples, 0)), StartupMeasuredAtMs: h.MeasuredAt}
-		for _, c := range h.Caveats {
-			a.Caveats = append(a.Caveats, &nodev1.HarnessCaveat{Code: sanitize.Ident(c.Code, 40), Note: sanitize.Line(c.Note, 200)})
-		}
-		if r, ok := harness.ByID(h.ID); ok && r.Launch != nil {
-			a.GrantEnv = r.Launch.GrantEnv
-		}
-		out = append(out, a)
+// harnessAdvert is the advert's harness part: the detected harnesses (the
+// last kept detection until this daemon's first one), when they were
+// detected, and whether this host runs harness sessions.
+func harnessAdvert() ([]*nodev1.Harness, int64, bool) {
+	g, _ := config.GlobalDir()
+	list, at := harnessdetect.DefaultAdvert(g)
+	return list, at, harnessrun.Supported
+}
+
+// a2aAnnounce reports whether the sessions this daemon starts open an A2A
+// link, so they take announces and ack them: a2a.enabled in any offered
+// directory's settings (the global settings when none is offered).
+func a2aAnnounce(dirs []string) bool {
+	if len(dirs) == 0 {
+		dirs = []string{""}
 	}
-	return out, harnessrun.Supported
+	for _, dir := range dirs {
+		if eff, err := config.Resolve(dir, os.Getenv, config.Settings{}); err == nil && eff.Settings.A2AEnabled() {
+			return true
+		}
+	}
+	return false
 }
 
 // watchHarnesses keeps harnessdetect.Default current (every ten minutes and
@@ -68,6 +69,9 @@ func (d *Daemon) watchHarnesses(ctx context.Context, changed func()) {
 	harnessdetect.Watch(ctx, harnessdetect.Options{Home: home, Path: os.Getenv("PATH"), TimingFile: timing}, 10*time.Minute, kick,
 		func(h []harnessdetect.Harness) {
 			harnessdetect.Default.Set(h)
+			if g, err := config.GlobalDir(); err == nil {
+				_ = harnessdetect.Default.Save(harnessdetect.DetectFile(g))
+			}
 			if changed != nil {
 				changed()
 			}

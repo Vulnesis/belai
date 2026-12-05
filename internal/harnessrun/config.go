@@ -15,6 +15,11 @@ import (
 // SockEnv names the per-session socket for the hook and bridge commands.
 const SockEnv = "BELAI_HARNESS_SOCK"
 
+// A2ASockEnv names the session socket for belai a2a, the CLI route to A2A
+// for a harness whose agent has no belai MCP tools. It is set only when the
+// session has A2A.
+const A2ASockEnv = "BELAI_A2A_SOCK"
+
 // Wiring is what a launch adds for the bridge and the hooks: argv values for
 // harness.Values and extra environment.
 type Wiring struct {

@@ -25,6 +25,29 @@
         ],
         "shape": "skill-dir"
       }
+    },
+    "launch": {
+      "tier": "pty",
+      "conf": "L",
+      "bins": [
+        "adal"
+      ],
+      "argv": [
+        "{bin}"
+      ],
+      "never_flags": [
+        "-q",
+        "--query",
+        "-p",
+        "--prompt",
+        "--prompt-file",
+        "--yolo",
+        "acceptEdits",
+        "yolo",
+        "ralph",
+        "-o"
+      ],
+      "source": "docs.sylph.ai/integration/headless (unverified)"
     }
   },
   {
@@ -480,6 +503,33 @@
         ],
         "shape": "skill-dir"
       }
+    },
+    "launch": {
+      "tier": "pty",
+      "conf": "L",
+      "bins": [
+        "autohand",
+        "autohand-code"
+      ],
+      "argv": [
+        "{bin}"
+      ],
+      "mcp": {
+        "how": "flag-file",
+        "flag": "--mcp-config",
+        "dialect": "claude",
+        "conf": "L"
+      },
+      "never_flags": [
+        "-p",
+        "--prompt",
+        "-y",
+        "--yes",
+        "--unrestricted",
+        "--yolo",
+        "--auto-mode"
+      ],
+      "source": "github.com/autohandai/code-cli docs/mcp.md (unverified; --mcp-config is documented under bare mode)"
     }
   },
   {
@@ -511,6 +561,24 @@
         ],
         "shape": "skill-dir"
       }
+    },
+    "launch": {
+      "tier": "pty",
+      "conf": "L",
+      "bins": [
+        "bob"
+      ],
+      "argv": [
+        "{bin}"
+      ],
+      "never_flags": [
+        "run",
+        "--auto-approve",
+        "--trust",
+        "-p",
+        "--yolo"
+      ],
+      "source": "bob.ibm.com/docs/shell (unverified; MCP only through a project .bob/mcp.json)"
     }
   },
   {
@@ -997,6 +1065,17 @@
         ],
         "shape": "skill-dir"
       }
+    },
+    "launch": {
+      "tier": "pty",
+      "conf": "L",
+      "bins": [
+        "codebuff"
+      ],
+      "argv": [
+        "{bin}"
+      ],
+      "source": "registry.npmjs.org/codebuff (the service shut down 2026-12-01; the binary now points to Freebuff)"
     }
   },
   {
@@ -1246,6 +1325,27 @@
         ],
         "shape": "skill-dir"
       }
+    },
+    "launch": {
+      "tier": "pty",
+      "conf": "L",
+      "bins": [
+        "command-code",
+        "cmd"
+      ],
+      "argv": [
+        "{bin}"
+      ],
+      "never_flags": [
+        "-p",
+        "--print",
+        "--yolo",
+        "--dangerously-skip-permissions",
+        "yolo",
+        "-t",
+        "--trust"
+      ],
+      "source": "commandcode.ai/docs/reference/cli (unverified; MCP only through a trusted project .mcp.json)"
     }
   },
   {
@@ -1365,6 +1465,31 @@
         ],
         "shape": "skill-dir"
       }
+    },
+    "launch": {
+      "tier": "pty",
+      "conf": "L",
+      "bins": [
+        "cortex"
+      ],
+      "argv": [
+        "{bin}"
+      ],
+      "mcp": {
+        "how": "flag-file",
+        "flag": "--mcp-config",
+        "dialect": "claude",
+        "conf": "L"
+      },
+      "never_flags": [
+        "-p",
+        "--print",
+        "exec",
+        "--bypass",
+        "--dangerously-allow-all-tool-calls",
+        "--output-format"
+      ],
+      "source": "docs.snowflake.com/en/user-guide/cortex-code/cli-reference (unverified; the --mcp-config file format is not documented)"
     }
   },
   {
@@ -1595,6 +1720,34 @@
         ],
         "shape": "skill-dir"
       }
+    },
+    "launch": {
+      "tier": "pty",
+      "conf": "L",
+      "bins": [
+        "dcode",
+        "deepagents"
+      ],
+      "argv": [
+        "{bin}"
+      ],
+      "mcp": {
+        "how": "flag-file",
+        "flag": "--mcp-config",
+        "dialect": "claude",
+        "conf": "L"
+      },
+      "never_flags": [
+        "-n",
+        "--non-interactive",
+        "-q",
+        "--stdin",
+        "-y",
+        "--auto-approve",
+        "--yolo",
+        "-S"
+      ],
+      "source": "docs.langchain.com/oss/python/deepagents/code/cli-reference (deepagents-cli is deprecated for deepagents-code, binary dcode; unverified)"
     }
   },
   {
@@ -1627,6 +1780,21 @@
         ],
         "shape": "skill-dir"
       }
+    },
+    "launch": {
+      "tier": "pty",
+      "conf": "L",
+      "bins": [
+        "dexto"
+      ],
+      "argv": [
+        "{bin}"
+      ],
+      "never_flags": [
+        "run",
+        "--auto-approve"
+      ],
+      "source": "github.com/truffle-ai/dexto README (unverified)"
     }
   },
   {
@@ -1823,6 +1991,28 @@
         ],
         "shape": "skill-dir"
       }
+    },
+    "launch": {
+      "tier": "pty",
+      "conf": "L",
+      "bins": [
+        "g3"
+      ],
+      "argv": [
+        "{bin}",
+        "--chat"
+      ],
+      "caveats": [
+        {
+          "code": "autonomous_default",
+          "note": "A bare g3 starts autonomous runs on every input; the profile passes --chat"
+        }
+      ],
+      "never_flags": [
+        "--autonomous",
+        "--planning"
+      ],
+      "source": "github.com/dhanji/g3 README (unverified; no MCP)"
     }
   },
   {
@@ -1905,6 +2095,12 @@
         "path": "~/.gemini/tmp/*/chats/session-*.json",
         "locate": "new-file"
       },
+      "mcp": {
+        "how": "env-file",
+        "env": "GEMINI_CLI_SYSTEM_SETTINGS_PATH",
+        "dialect": "claude",
+        "conf": "L"
+      },
       "input": {
         "paste": "bracketed",
         "submit": "enter",
@@ -1942,7 +2138,7 @@
         "-i",
         "--prompt-interactive"
       ],
-      "source": "github.com/google-gemini/gemini-cli docs/cli/cli-reference.md"
+      "source": "github.com/google-gemini/gemini-cli docs/cli/cli-reference.md; MCP: geminicli.com/docs/reference/configuration/ (system settings path)"
     }
   },
   {
@@ -2425,6 +2621,29 @@
         ],
         "shape": "skill-dir"
       }
+    },
+    "launch": {
+      "tier": "pty",
+      "conf": "L",
+      "bins": [
+        "junie"
+      ],
+      "argv": [
+        "{bin}"
+      ],
+      "caveats": [
+        {
+          "code": "argv_unverified",
+          "note": "Whether a bare junie starts the interactive TUI is not confirmed by the vendor docs"
+        }
+      ],
+      "never_flags": [
+        "--task",
+        "--act-as-interactive",
+        "--brave",
+        "--output-format"
+      ],
+      "source": "junie.jetbrains.com/docs/parameters.html (unverified)"
     }
   },
   {
@@ -2478,6 +2697,12 @@
       "argv": [
         "{bin}"
       ],
+      "mcp": {
+        "how": "env-file",
+        "env": "KILO_CONFIG",
+        "dialect": "opencode",
+        "conf": "L"
+      },
       "input": {
         "paste": "bracketed",
         "submit": "enter",
@@ -2504,7 +2729,7 @@
         "--auto",
         "run"
       ],
-      "source": "kilo.ai/docs/code-with-ai/platforms/cli"
+      "source": "kilo.ai/docs/code-with-ai/platforms/cli; MCP: github.com/Kilo-Org/kilocode kilo-config.md (KILO_CONFIG)"
     }
   },
   {
@@ -2722,6 +2947,40 @@
         ],
         "shape": "skill-dir"
       }
+    },
+    "launch": {
+      "tier": "pty",
+      "conf": "L",
+      "bins": [
+        "kode"
+      ],
+      "argv": [
+        "{bin}",
+        "--safe"
+      ],
+      "mcp": {
+        "how": "flag-file",
+        "flag": "--mcp-config",
+        "dialect": "claude",
+        "conf": "L"
+      },
+      "caveats": [
+        {
+          "code": "yolo_by_default",
+          "note": "Kode skips permission prompts unless started with --safe, which the profile always passes"
+        }
+      ],
+      "never_flags": [
+        "-p",
+        "--print",
+        "--dangerously-skip-permissions",
+        "--allow-dangerously-skip-permissions",
+        "--permission-mode",
+        "--acp",
+        "--output-format",
+        "--input-format"
+      ],
+      "source": "github.com/shareAI-lab/Kode docs/mcp.md (unverified)"
     }
   },
   {
@@ -2974,6 +3233,22 @@
           "AGENTS.md"
         ]
       }
+    },
+    "launch": {
+      "tier": "pty",
+      "conf": "L",
+      "bins": [
+        "nanocoder"
+      ],
+      "argv": [
+        "{bin}"
+      ],
+      "never_flags": [
+        "run",
+        "yolo",
+        "auto-accept"
+      ],
+      "source": "github.com/Nano-Collective/nanocoder (unverified)"
     }
   },
   {
@@ -3002,6 +3277,31 @@
         ],
         "shape": "skill-dir"
       }
+    },
+    "launch": {
+      "tier": "pty",
+      "conf": "L",
+      "bins": [
+        "neovate"
+      ],
+      "argv": [
+        "{bin}"
+      ],
+      "mcp": {
+        "how": "flag-file",
+        "flag": "--mcp-config",
+        "dialect": "claude",
+        "conf": "L"
+      },
+      "never_flags": [
+        "-q",
+        "--quiet",
+        "--approval-mode",
+        "autoEdit",
+        "yolo",
+        "--output-format"
+      ],
+      "source": "github.com/neovateai/neovate-code (unverified)"
     }
   },
   {
@@ -3019,6 +3319,21 @@
           "OCTO.md"
         ]
       }
+    },
+    "launch": {
+      "tier": "pty",
+      "conf": "L",
+      "bins": [
+        "octo",
+        "octofriend"
+      ],
+      "argv": [
+        "{bin}"
+      ],
+      "never_flags": [
+        "--unchained"
+      ],
+      "source": "github.com/synthetic-lab/octofriend (unverified)"
     }
   },
   {
@@ -3391,8 +3706,8 @@
           "note": "Stop and kill signal the process group; harness sessions run on Linux and macOS only"
         },
         {
-          "code": "no_a2a",
-          "note": "pi has no MCP; the session has no A2A"
+          "code": "a2a_cli",
+          "note": "pi has no MCP; its agent reaches A2A with the belai a2a command"
         }
       ],
       "grant_env": [
@@ -3864,6 +4179,31 @@
         ],
         "shape": "skill-dir"
       }
+    },
+    "launch": {
+      "tier": "pty",
+      "conf": "L",
+      "bins": [
+        "tabnine"
+      ],
+      "argv": [
+        "{bin}"
+      ],
+      "mcp": {
+        "how": "env-file",
+        "env": "TABNINE_CLI_SYSTEM_SETTINGS_PATH",
+        "dialect": "claude",
+        "conf": "L"
+      },
+      "never_flags": [
+        "-p",
+        "--prompt",
+        "-y",
+        "--yolo",
+        "--approval-mode",
+        "--skip-trust"
+      ],
+      "source": "docs.tabnine.com/main/getting-started/tabnine-cli/features/settings (unverified)"
     }
   },
   {
@@ -4035,6 +4375,26 @@
         ],
         "shape": "skill-dir"
       }
+    },
+    "launch": {
+      "tier": "pty",
+      "conf": "L",
+      "bins": [
+        "vtcode"
+      ],
+      "argv": [
+        "{bin}"
+      ],
+      "never_flags": [
+        "-p",
+        "--print",
+        "--full-auto",
+        "--dangerously-skip-permissions",
+        "--skip-confirmations",
+        "exec",
+        "schedule"
+      ],
+      "source": "github.com/vinhnx/vtcode (unverified)"
     }
   },
   {

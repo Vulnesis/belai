@@ -250,22 +250,40 @@ func (a *App) handleA2AEvent(ev a2a.Event) tea.Cmd {
 			a.a2aRow(components.A2AMessageOut, env.Text(), env, nil)
 		case a2a.KindAck:
 			a.a2aRow(components.A2AAck, a2alink.AckLine(env), env, map[string]any{"direction": "out"})
+		case a2a.KindAnnounce:
+			a.a2aRow(components.A2AAnnounceOut, env.Text(), env, nil)
 		}
 		// A reply is recorded with its side-turn's calls (handleA2ASide); a
 		// broadcast_end is not a row.
 	case env.Kind == a2a.KindBroadcast:
 		a.a2aRow(components.A2ABroadcastIn, a2alink.FilesLine(env.Work.Files), env, map[string]any{"overlap": ev.Overlap})
 		a.a2aTell(agent.PeerNote{Directive: a2alink.BroadcastDirective(env, ev.Overlap)}, env)
-	case env.Kind == a2a.KindAck:
+	case env.Kind == a2a.KindAck && (ev.Question == nil || ev.Question.Kind != a2a.KindAnnounce):
 		a.a2aRow(components.A2AAck, a2alink.AckLine(env), env, map[string]any{"direction": "in"})
-	case env.Kind == a2a.KindMessage || env.Kind == a2a.KindReply:
+	case env.Kind == a2a.KindAck && strings.TrimSpace(env.Text()) == "":
+		// An ack to this session's announce with no text: nothing to classify.
+		a.a2aRow(components.A2AAck, a2alink.AckLine(env), env, map[string]any{"direction": "in"})
+		a.a2aTell(a2alink.AckNote(env, ""), env)
+	case env.Kind == a2a.KindMessage || env.Kind == a2a.KindReply || env.Kind == a2a.KindAnnounce || env.Kind == a2a.KindAck:
 		return a.a2aAdmit(ev)
 	}
 	return nil
 }
 
-// a2aAdmit classifies a received message or reply off the UI loop: it is
-// another model's text (tools.KindPeer), admitted under the posture gate.
+// a2aRemind reminds the model, once each, of the announces it has not acked
+// (a2alink.ReminderAfter). It runs on every tick.
+func (a *App) a2aRemind() {
+	if a.a2a == nil {
+		return
+	}
+	for _, env := range a.a2a.node.DueReminders(a2alink.ReminderAfter) {
+		a.a2aTell(agent.PeerNote{Directive: a2alink.ReminderDirective(env)}, env)
+	}
+}
+
+// a2aAdmit classifies a received message, reply, announce or announce ack
+// off the UI loop: it is another model's text (tools.KindPeer), admitted
+// under the posture gate.
 func (a *App) a2aAdmit(ev a2a.Event) tea.Cmd {
 	raw := ev.Env.Text()
 	guarded := a.effectivePosture().Level(posture.ToolResultUnsafe) != posture.Ignore
@@ -301,6 +319,32 @@ func (a *App) handleA2AAdmitted(m a2aAdmittedMsg) tea.Cmd {
 		text = "(withheld by the security classifier: " + label + ")"
 		extra["withheld"] = true
 		node.Audit().Record(audit.A2AWithheld, a2a.OutcomeWithheld, node.Self().SessionID, env, true)
+	}
+	switch env.Kind {
+	case a2a.KindAnnounce:
+		// An announce is always acked: a withheld one by the harness, noop.
+		a.a2aRow(components.A2AAnnounceIn, text, env, extra)
+		if withheld {
+			if ack, sent, err := node.Ack(env.MessageID, a2a.DecisionNoop, a2alink.WithheldAckReason); err == nil && sent {
+				a.a2aRow(components.A2AAck, a2alink.AckLine(ack), ack, map[string]any{"direction": "out", "harness": true})
+			}
+			return nil
+		}
+		a.a2aTell(a2alink.AnnounceNote(env, m.body), env)
+		if !a.working() && !a.preSend {
+			return a.flushPendingActivitySends()
+		}
+		return nil
+	case a2a.KindAck:
+		// An ack to this session's announce: its reason or plan, classified.
+		extra["direction"] = "in"
+		line := env.Decision + ": " + text
+		a.a2aRow(components.A2AAck, line, env, extra)
+		a.a2aTell(a2alink.AckNote(env, m.body), env)
+		if !a.working() && !a.preSend {
+			return a.flushPendingActivitySends()
+		}
+		return nil
 	}
 	if env.Kind == a2a.KindMessage {
 		a.a2aRow(components.A2AMessageIn, text, env, extra)

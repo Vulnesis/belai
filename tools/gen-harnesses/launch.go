@@ -123,6 +123,65 @@ func checkProfile(id string, l *harness.Launch, env Env) error {
 	return nil
 }
 
+// tier2 are the "T2" harnesses of Keleustes's harness design
+// (docs/gaps/harnesses.md, B2): terminal agents whose launch facts come from
+// vendor docs. Each must have a PTY launch profile here, at least conf "L"
+// (listed, never started); launch_test.go holds the generator to it.
+var tier2 = []string{"gemini-cli", "qwen-code", "iflow-cli", "cursor", "droid", "crush", "kimi-code-cli", "kiro-cli",
+	"amazon-q", "augment", "aider", "amp", "cline", "continue", "openhands", "hermes-agent", "openclaw", "mistral-vibe",
+	"forgecode", "letta-code", "codebuff", "gptme", "vtcode", "nanocoder", "kode", "neovate", "junie", "qoder", "rovodev",
+	"tabnine-cli", "cortex", "codebuddy", "command-code", "adal", "kilo", "deepagents", "autohand-code", "dexto", "g3",
+	"octofriend", "bob"}
+
+// missingTier2 lists the tier2 ids with no PTY launch profile.
+func missingTier2(hs []harness.Harness) []string {
+	byID := map[string]*harness.Launch{}
+	for _, h := range hs {
+		byID[h.ID] = h.Launch
+	}
+	var out []string
+	for _, id := range tier2 {
+		if l := byID[id]; l == nil || l.Tier != harness.TierPTY {
+			out = append(out, id)
+		}
+	}
+	return out
+}
+
+// TierCounts summarises the launch profiles by tier and confidence, for the
+// generator's output and the docs' counts.
+func TierCounts(hs []harness.Harness) string {
+	counts := map[string]int{}
+	none := 0
+	for _, h := range hs {
+		if h.Launch == nil {
+			none++
+			continue
+		}
+		counts[h.Launch.Tier+" "+h.Launch.Conf]++
+	}
+	keys := make([]string, 0, len(counts))
+	for k := range counts {
+		keys = append(keys, k)
+	}
+	order := map[string]int{harness.ConfHost: 0, harness.ConfDocs: 1, harness.ConfUnverified: 2}
+	sort.Slice(keys, func(i, j int) bool {
+		ti, ci, _ := strings.Cut(keys[i], " ")
+		tj, cj, _ := strings.Cut(keys[j], " ")
+		if ti != tj {
+			return ti > tj // pty before gui
+		}
+		return order[ci] < order[cj]
+	})
+	var b strings.Builder
+	fmt.Fprintf(&b, "%d harnesses:", len(hs))
+	for _, k := range keys {
+		fmt.Fprintf(&b, " %s %d,", k, counts[k])
+	}
+	fmt.Fprintf(&b, " no profile %d; T2 %d (%d without a profile)", none, len(tier2), len(missingTier2(hs)))
+	return b.String()
+}
+
 // launchCell is the Launch column of the docs table.
 func launchCell(l *harness.Launch) string {
 	switch {

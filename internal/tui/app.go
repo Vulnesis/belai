@@ -2553,6 +2553,7 @@ func (a *App) update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		// Safety net for a turn that ended on a path that never persisted.
 		a.flushTurnEnd()
 		a.a2aSyncSession()
+		a.a2aRemind()
 		a.showFactoryControl()
 		if a.armed.kind != armNone && time.Now().After(a.armed.until) {
 			a.disarm()

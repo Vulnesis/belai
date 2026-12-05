@@ -40,32 +40,66 @@ const (
 	KindMessage      = "message"
 	KindReply        = "reply"
 	KindAck          = "ack"
+	// KindAnnounce is a session's announcement to every other agent. It
+	// carries text and names no recipient when sent; Keleustes fans it out as
+	// one addressed delivery per recipient (To and BroadcastID set). Every
+	// recipient must answer it with an ack, DecisionNoop or DecisionPlan.
+	KindAnnounce = "announce"
 )
 
 // Kinds lists every envelope kind.
 func Kinds() []string {
-	return []string{KindBroadcast, KindBroadcastEnd, KindMessage, KindReply, KindAck}
+	return []string{KindBroadcast, KindBroadcastEnd, KindMessage, KindReply, KindAck, KindAnnounce}
 }
 
 // CapMessage is the one capability an Agent Card advertises: the agent takes
 // direct messages (the A2AMessage tool) and answers them in a side-turn.
 const CapMessage = "a2a.message"
 
-// Ack decisions (the A2AAck tool).
+// Ack decisions (the A2AAck tool). Adjust, todo, wait and ignore answer a
+// broadcast or a message; noop and plan answer an announce, and only those
+// two do.
 const (
 	DecisionAdjust = "adjust"
 	DecisionTodo   = "todo"
 	DecisionWait   = "wait"
 	DecisionIgnore = "ignore"
+	// DecisionNoop acknowledges an announce with no action; the ack's text is
+	// a reason of at most MaxReasonRunes.
+	DecisionNoop = "noop"
+	// DecisionPlan acknowledges an announce with an action plan: the ack's
+	// text, at most MaxTextBytes.
+	DecisionPlan = "plan"
 )
 
-// Decisions lists the acknowledgement decisions.
+// Decisions lists every acknowledgement decision.
 func Decisions() []string {
+	return []string{DecisionAdjust, DecisionTodo, DecisionWait, DecisionIgnore, DecisionNoop, DecisionPlan}
+}
+
+// AnnounceDecisions lists the decisions that answer an announce.
+func AnnounceDecisions() []string { return []string{DecisionNoop, DecisionPlan} }
+
+// LegacyDecisions lists the decisions that answer a broadcast or a message.
+func LegacyDecisions() []string {
 	return []string{DecisionAdjust, DecisionTodo, DecisionWait, DecisionIgnore}
 }
 
-// ValidDecision reports whether d is an acknowledgement decision.
+// ValidDecision reports whether d is an acknowledgement decision of any kind.
 func ValidDecision(d string) bool {
+	switch d {
+	case DecisionAdjust, DecisionTodo, DecisionWait, DecisionIgnore, DecisionNoop, DecisionPlan:
+		return true
+	}
+	return false
+}
+
+// ValidAckFor reports whether d may answer an envelope of kind refKind: an
+// announce takes noop or plan only; every other kind takes the legacy four.
+func ValidAckFor(refKind, d string) bool {
+	if refKind == KindAnnounce {
+		return d == DecisionNoop || d == DecisionPlan
+	}
 	switch d {
 	case DecisionAdjust, DecisionTodo, DecisionWait, DecisionIgnore:
 		return true
@@ -77,9 +111,10 @@ func ValidDecision(d string) bool {
 const (
 	// MaxFiles bounds a broadcast's files.
 	MaxFiles = 50
-	// MaxTextBytes bounds a message or reply's text parts, together.
+	// MaxTextBytes bounds a message, reply or announce's text parts
+	// together, and a plan ack's plan.
 	MaxTextBytes = 4 << 10
-	// MaxReasonRunes bounds an acknowledgement's reason.
+	// MaxReasonRunes bounds an acknowledgement's reason (a noop ack's text).
 	MaxReasonRunes = 140
 	maxPathBytes   = 200
 	maxBranchBytes = 200
@@ -119,7 +154,9 @@ type Part struct {
 // Envelope is one A2A item. MessageID is "a2a-<ulid>"; ContextID is the
 // thread: the first message's id for a message/reply chain, or the broadcast's
 // own id. To, ReferenceMessageID and Parts are a message's, reply's or ack's.
-// Decision is an ack's.
+// Decision is an ack's. An announce carries Parts and, once Keleustes has
+// fanned it out to one recipient, To and BroadcastID (the announce's own id,
+// which every ack to it references).
 type Envelope struct {
 	MessageID          string    `json:"messageId"`
 	Kind               string    `json:"kind"`
@@ -131,6 +168,16 @@ type Envelope struct {
 	ReferenceMessageID string    `json:"referenceMessageId,omitempty"`
 	Parts              []Part    `json:"parts,omitempty"`
 	Decision           string    `json:"decision,omitempty"`
+	BroadcastID        string    `json:"broadcastId,omitempty"`
+}
+
+// AnnounceID is the id an ack to this announce references: the announce's
+// own id, which a fanned-out delivery keeps in BroadcastID.
+func (e Envelope) AnnounceID() string {
+	if e.BroadcastID != "" {
+		return e.BroadcastID
+	}
+	return e.MessageID
 }
 
 // Text is the envelope's text parts joined.
@@ -217,7 +264,7 @@ func invalid(what string) error { return fmt.Errorf("%w: %s", ErrInvalid, what) 
 func (e Envelope) Clean() (Envelope, error) {
 	out := Envelope{Kind: e.Kind, TS: e.TS}
 	switch e.Kind {
-	case KindBroadcast, KindBroadcastEnd, KindMessage, KindReply, KindAck:
+	case KindBroadcast, KindBroadcastEnd, KindMessage, KindReply, KindAck, KindAnnounce:
 	default:
 		return Envelope{}, invalid("kind")
 	}
@@ -234,12 +281,31 @@ func (e Envelope) Clean() (Envelope, error) {
 	if out.TS < 0 {
 		out.TS = 0
 	}
+	if e.BroadcastID != "" && e.Kind == KindAnnounce {
+		if !ValidMessageID(e.BroadcastID) {
+			return Envelope{}, invalid("broadcastId")
+		}
+		out.BroadcastID = e.BroadcastID
+	}
 	card, err := e.Agent.clean()
 	if err != nil {
 		return Envelope{}, err
 	}
 	out.Agent = card
 	out.Work = e.Work.Clean()
+	if e.Kind == KindAnnounce {
+		// To is set only on a fanned-out delivery; an announce as sent names
+		// no recipient.
+		if e.To != "" {
+			if !ValidAgentID(e.To) {
+				return Envelope{}, invalid("to")
+			}
+			out.To = e.To
+		}
+		if out.Parts = cleanParts(e.Parts); len(out.Parts) == 0 {
+			return Envelope{}, invalid("no text")
+		}
+	}
 	if e.Directed() {
 		if !ValidAgentID(e.To) {
 			return Envelope{}, invalid("to")
@@ -263,6 +329,15 @@ func (e Envelope) Clean() (Envelope, error) {
 				return Envelope{}, invalid("decision")
 			}
 			out.Decision = e.Decision
+			switch e.Decision {
+			case DecisionPlan:
+				// A plan is the ack's point: no text, no plan.
+				if len(out.Parts) == 0 {
+					return Envelope{}, invalid("a plan ack has no plan")
+				}
+			case DecisionNoop:
+				out.Parts = capReason(out.Parts)
+			}
 		}
 	}
 	return out, nil
@@ -351,6 +426,15 @@ func cleanParts(in []Part) []Part {
 		out = append(out, Part{Text: t})
 	}
 	return out
+}
+
+// capReason keeps a noop ack's reason to one line of MaxReasonRunes.
+func capReason(parts []Part) []Part {
+	r := sanitize.Line(Envelope{Parts: parts}.Text(), MaxReasonRunes)
+	if r == "" {
+		return nil
+	}
+	return []Part{{Text: r}}
 }
 
 // capBytes cuts s to at most max bytes on a rune boundary.

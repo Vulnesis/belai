@@ -159,8 +159,10 @@ func runRCHarness(ctx context.Context, a rcHarnessArgs, stderr io.Writer) error 
 	}
 	// A2A rides on the session only when a2a.enabled is on and the host's
 	// classifier can screen what peers send (KindPeer); otherwise the bridge
-	// is not wired and the harness has no A2A.
-	if settings.A2AEnabled() && h.Launch.MCP != nil && cfg.Exe != "" {
+	// is not wired and the harness has no A2A. A harness with MCP gets the
+	// bridge as an MCP server; every other one reaches the same socket with
+	// belai a2a (BELAI_A2A_SOCK).
+	if settings.A2AEnabled() && cfg.Exe != "" {
 		if link := rcHarnessA2A(ctx, cwd, a.sid, h.ID, settings, stderr); link != nil {
 			defer link.Close()
 			la := harnessrun.LinkA2A{L: link}

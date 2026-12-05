@@ -38,8 +38,14 @@ type HostOptions struct {
 	Routes []*nodev1.AgentRoute
 	// Harnesses are the third-party harnesses detected here, and
 	// HarnessSessions whether this host runs them (harnesses.md).
-	Harnesses       []*nodev1.Harness
-	HarnessSessions bool
+	// HarnessesProbedAt is when the list was detected (milliseconds; 0 when
+	// never, so it may be a cached list from before this process started).
+	Harnesses         []*nodev1.Harness
+	HarnessSessions   bool
+	HarnessesProbedAt int64
+	// A2AAnnounce: this process's sessions take A2A announces and ack them
+	// (an A2A link runs here).
+	A2AAnnounce bool
 	// Inventory is the host's library: kinds, names and hashes only.
 	Inventory []*nodev1.LibraryRef
 }
@@ -82,13 +88,15 @@ func HostAdvert(ctx context.Context, home string, o HostOptions) *nodev1.HostAdv
 			CanClone:         o.CanClone,
 			Models:           o.Models,
 			HarnessSessions:  o.HarnessSessions,
+			A2AAnnounce:      o.A2AAnnounce,
 		},
-		AgentRoutes: o.Routes,
-		Harnesses:   o.Harnesses,
-		Inventory:   o.Inventory,
-		TrustedDirs: o.TrustedDirs,
-		Agents:      o.Agents,
-		Crews:       o.Crews,
+		AgentRoutes:         o.Routes,
+		Harnesses:           o.Harnesses,
+		HarnessesProbedAtMs: o.HarnessesProbedAt,
+		Inventory:           o.Inventory,
+		TrustedDirs:         o.TrustedDirs,
+		Agents:              o.Agents,
+		Crews:               o.Crews,
 	}
 }
 

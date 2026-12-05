@@ -175,7 +175,7 @@ started, and "open only" is a desktop app that can be opened on a directory.
 
 | ID | Name | Format | Source | Commands | Agents | Prompts | Skills | Documents | Hooks | Launch |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `adal` | AdaL | `generic-md` | generated |  |  |  | `~/.adal/skills`, `.adal/skills` | AGENTS.md |  |  |
+| `adal` | AdaL | `generic-md` | generated |  |  |  | `~/.adal/skills`, `.adal/skills` | AGENTS.md |  | PTY, unverified |
 | `aider` | Aider | `generic-md` | generated |  |  |  | `.aider/skills` |  |  | PTY (M) |
 | `aider-desk` | AiderDesk | `generic-md` | generated |  |  |  | `~/.aider-desk/skills` |  |  | open only |
 | `amazon-q` | Amazon Q Developer | `generic-md` | hand-written |  |  | `~/.aws/amazonq/prompts`, `.amazonq/prompts` | `.amazonq/skills` | AGENTS.md |  | PTY, unverified |
@@ -184,28 +184,28 @@ started, and "open only" is a desktop app that can be opened on a directory.
 | `antigravity-cli` | Antigravity CLI | `generic-md` | generated |  |  |  | `~/.gemini/antigravity-cli/skills` |  |  | PTY (H) |
 | `astrbot` | AstrBot | `generic-md` | generated |  |  |  | `~/.astrbot/data/skills` |  |  |  |
 | `augment` | Augment | `generic-md` | hand-written | `~/.augment/commands`, `.augment/commands` |  |  | `~/.augment/skills`, `.augment/skills` | .augment-guidelines, AGENTS.md |  | PTY (M) |
-| `autohand-code` | Autohand Code | `generic-md` | generated |  |  |  | `~/.autohand/skills` |  |  |  |
-| `bob` | IBM Bob | `generic-md` | generated |  |  |  | `~/.bob/skills`, `.bob/skills` | AGENTS.md |  |  |
+| `autohand-code` | Autohand Code | `generic-md` | generated |  |  |  | `~/.autohand/skills` |  |  | PTY, unverified |
+| `bob` | IBM Bob | `generic-md` | generated |  |  |  | `~/.bob/skills`, `.bob/skills` | AGENTS.md |  | PTY, unverified |
 | `claude-code` | Claude Code | `claude-code` | hand-written | `~/.claude/commands`, `.claude/commands` | `~/.claude/agents`, `.claude/agents` |  | `~/.claude/skills`, `.claude/skills` | CLAUDE.md, AGENTS.md, CLAUDE.local.md | `~/.claude/settings.json`, `.claude/settings.json`, `.claude/settings.local.json` | PTY (H) |
 | `cline` | Cline | `cline` | hand-written | `~/Documents/Cline/Workflows`, `.clinerules/workflows` |  |  | `~/.agents/skills`, `~/.cline/skills`, `.cline/skills` | .clinerules, AGENTS.md | `.clinerules/hooks` (unsupported format) | PTY (M) |
 | `codearts-agent` | CodeArts Agent | `generic-md` | generated |  |  |  | `~/.codeartsdoer/skills` |  |  |  |
 | `codebuddy` | CodeBuddy | `generic-md` | generated |  |  |  | `~/.codebuddy/skills`, `.codebuddy/skills` | AGENTS.md |  | PTY (M) |
-| `codebuff` | Codebuff | `generic-md` | generated |  |  |  | `.codebuff/skills` | AGENTS.md |  |  |
+| `codebuff` | Codebuff | `generic-md` | generated |  |  |  | `.codebuff/skills` | AGENTS.md |  | PTY, unverified |
 | `codemaker` | CodeMaker | `generic-md` | generated |  |  |  | `~/.codemaker/skills` |  |  |  |
 | `codestudio` | CodeStudio | `generic-md` | generated |  |  |  | `~/.codestudio/skills` |  |  |  |
 | `codex` | OpenAI Codex | `codex` | hand-written |  |  | `~/.codex/prompts` | `~/.agents/skills`, `~/.codex/skills`, `.agents/skills`, `.codex/skills` | AGENTS.md, AGENTS.override.md | `~/.codex/hooks.json`, `.codex/hooks.json` | PTY (H) |
-| `command-code` | Command Code | `generic-md` | generated |  |  |  | `~/.commandcode/skills`, `.commandcode/skills` | AGENTS.md |  |  |
+| `command-code` | Command Code | `generic-md` | generated |  |  |  | `~/.commandcode/skills`, `.commandcode/skills` | AGENTS.md |  | PTY, unverified |
 | `continue` | Continue | `generic-md` | hand-written |  |  | `~/.continue/prompts`, `.continue/prompts` (unsupported format) | `~/.continue/skills`, `.continue/skills` | AGENTS.md |  | PTY (M) |
-| `cortex` | Snowflake Cortex Code | `generic-md` | generated |  |  |  | `~/.snowflake/cortex/skills`, `.cortex/skills` | AGENTS.md |  |  |
+| `cortex` | Snowflake Cortex Code | `generic-md` | generated |  |  |  | `~/.snowflake/cortex/skills`, `.cortex/skills` | AGENTS.md |  | PTY, unverified |
 | `crush` | Crush | `generic-md` | generated |  |  |  | `~/.config/crush/skills`, `.crush/skills` | CRUSH.md, AGENTS.md |  | PTY (M) |
 | `cursor` | Cursor | `cursor` | hand-written | `~/.cursor/commands`, `.cursor/commands` |  |  | `~/.agents/skills`, `~/.cursor/skills`, `.agents/skills`, `.cursor/skills` | .cursorrules, AGENTS.md | `.cursor/hooks.json` (unsupported format) | PTY (M) |
-| `deepagents` | Deep Agents | `generic-md` | generated |  |  |  | `~/.deepagents/agent/skills` |  |  |  |
+| `deepagents` | Deep Agents | `generic-md` | generated |  |  |  | `~/.deepagents/agent/skills` |  |  | PTY, unverified |
 | `devin` | Devin | `generic-md` | generated |  |  |  | `~/.config/devin/skills` |  |  |  |
-| `dexto` | Dexto | `generic-md` | generated |  |  |  | `~/.agents/skills` |  |  |  |
+| `dexto` | Dexto | `generic-md` | generated |  |  |  | `~/.agents/skills` |  |  | PTY, unverified |
 | `droid` | Factory Droid | `generic-md` | hand-written | `~/.factory/commands`, `.factory/commands` | `~/.factory/droids`, `.factory/droids` |  | `~/.factory/skills`, `.factory/skills` | AGENTS.md |  | PTY (M) |
 | `firebender` | Firebender | `generic-md` | generated |  |  |  | `~/.firebender/skills` |  |  |  |
 | `forgecode` | ForgeCode | `generic-md` | hand-written | `~/.forge/commands`, `.forge/commands` | `~/.forge/agents`, `.forge/agents` |  | `~/.forge/skills`, `.forge/skills` | AGENTS.md |  | PTY, unverified |
-| `g3` | g3 | `generic-md` | generated |  |  |  | `.g3/skills` |  |  |  |
+| `g3` | g3 | `generic-md` | generated |  |  |  | `.g3/skills` |  |  | PTY, unverified |
 | `gemini-cli` | Gemini CLI | `gemini-cli` | hand-written | `~/.gemini/commands`, `.gemini/commands` (unsupported format) |  |  | `~/.agents/skills`, `~/.gemini/skills`, `.agents/skills`, `.gemini/skills` | GEMINI.md, AGENTS.md |  | PTY (M) |
 | `github-copilot` | GitHub Copilot | `copilot` | hand-written |  | `~/.copilot/agents`, `.github/agents` | `.github/prompts` | `~/.copilot/skills`, `.github/skills`, `.copilot/skills` | copilot-instructions.md, AGENTS.md |  | PTY (H) |
 | `goose` | Goose | `generic-md` | hand-written |  |  |  | `~/.config/goose/skills`, `.goose/skills` | .goosehints, AGENTS.md |  | PTY (H) |
@@ -215,11 +215,11 @@ started, and "open only" is a desktop app that can be opened on a directory.
 | `inference-sh` | inference.sh | `generic-md` | generated |  |  |  | `~/.inferencesh/skills` |  |  |  |
 | `jazz` | Jazz | `generic-md` | generated |  |  |  | `~/.jazz/skills` |  |  |  |
 | `jetbrains-ai-assistant` | JetBrains AI Assistant | `generic-md` | generated |  |  |  |  | AGENTS.md |  |  |
-| `junie` | Junie | `generic-md` | generated |  |  |  | `~/.junie/skills`, `.junie/skills` | guidelines.md, AGENTS.md |  |  |
+| `junie` | Junie | `generic-md` | generated |  |  |  | `~/.junie/skills`, `.junie/skills` | guidelines.md, AGENTS.md |  | PTY, unverified |
 | `kilo` | Kilo Code | `generic-md` | hand-written | `~/.kilocode/workflows`, `.kilocode/workflows` |  |  | `~/.kilocode/skills`, `.kilocode/skills` | AGENTS.md |  | PTY (M) |
 | `kimi-code-cli` | Kimi Code CLI | `generic-md` | generated |  |  |  | `~/.agents/skills`, `.kimi/skills` | AGENTS.md |  | PTY (M) |
 | `kiro-cli` | Kiro | `generic-md` | generated |  |  |  | `~/.kiro/skills`, `.kiro/skills` | AGENTS.md | `.kiro/hooks` (unsupported format) | PTY (M) |
-| `kode` | Kode | `generic-md` | generated |  |  |  | `~/.kode/skills`, `.kode/skills` | AGENTS.md |  |  |
+| `kode` | Kode | `generic-md` | generated |  |  |  | `~/.kode/skills`, `.kode/skills` | AGENTS.md |  | PTY, unverified |
 | `letta-code` | Letta Code | `generic-md` | generated |  |  |  | `.letta/skills` | AGENTS.md |  | PTY (M) |
 | `lingma` | Tongyi Lingma | `generic-md` | generated |  |  |  | `~/.lingma/skills` | AGENTS.md |  |  |
 | `loaf` | Loaf | `generic-md` | generated |  |  |  | `~/.agents/skills` |  |  |  |
@@ -227,9 +227,9 @@ started, and "open only" is a desktop app that can be opened on a directory.
 | `mistral-vibe` | Mistral Vibe | `generic-md` | generated |  |  |  | `~/.vibe/skills`, `.vibe/skills` | AGENTS.md |  | PTY, unverified |
 | `moxby` | Moxby | `generic-md` | generated |  |  |  | `~/.moxby/skills` |  |  |  |
 | `mux` | Mux | `generic-md` | generated |  |  |  | `~/.mux/skills`, `.mux/skills` | AGENTS.md |  |  |
-| `nanocoder` | Nanocoder | `generic-md` | generated |  |  |  |  | AGENTS.md |  |  |
-| `neovate` | Neovate | `generic-md` | generated |  |  |  | `~/.neovate/skills`, `.neovate/skills` | AGENTS.md |  |  |
-| `octofriend` | Octofriend | `generic-md` | generated |  |  |  |  | OCTO.md |  |  |
+| `nanocoder` | Nanocoder | `generic-md` | generated |  |  |  |  | AGENTS.md |  | PTY, unverified |
+| `neovate` | Neovate | `generic-md` | generated |  |  |  | `~/.neovate/skills`, `.neovate/skills` | AGENTS.md |  | PTY, unverified |
+| `octofriend` | Octofriend | `generic-md` | generated |  |  |  |  | OCTO.md |  | PTY, unverified |
 | `ona` | Ona | `generic-md` | generated |  |  |  | `~/.ona/skills` |  |  |  |
 | `openclaw` | OpenClaw | `generic-md` | generated |  |  |  | `~/.openclaw/skills`, `.openclaw/skills` | AGENTS.md |  | PTY, unverified |
 | `opencode` | opencode | `opencode` | hand-written | `~/.config/opencode/command`, `~/.config/opencode/commands`, `.opencode/command`, `.opencode/commands` | `~/.config/opencode/agent`, `~/.config/opencode/agents`, `.opencode/agent`, `.opencode/agents` |  | `~/.config/opencode/skills`, `.opencode/skills` | AGENTS.md |  | PTY (H) |
@@ -246,14 +246,14 @@ started, and "open only" is a desktop app that can be opened on a directory.
 | `rovodev` | Rovo Dev | `generic-md` | generated |  |  |  | `~/.rovodev/skills` |  |  | PTY (M) |
 | `sourcegraph-cody` | Sourcegraph Cody | `generic-md` | generated |  |  |  | `.cody/skills` | AGENTS.md |  |  |
 | `tabnine` | Tabnine | `generic-md` | generated |  |  |  | `.tabnine/skills` |  |  |  |
-| `tabnine-cli` | Tabnine CLI | `generic-md` | generated |  |  |  | `~/.tabnine/agent/skills` |  |  |  |
+| `tabnine-cli` | Tabnine CLI | `generic-md` | generated |  |  |  | `~/.tabnine/agent/skills` |  |  | PTY, unverified |
 | `terramind` | TerraMind | `generic-md` | generated |  |  |  | `~/.terramind/skills` |  |  |  |
 | `tinycloud` | TinyCloud | `generic-md` | generated |  |  |  | `~/.tinycloud/skills` |  |  |  |
 | `trae` | Trae | `generic-md` | generated |  |  |  | `~/.trae/skills`, `.trae/skills` | AGENTS.md |  | open only |
 | `trae-cn` | Trae CN | `generic-md` | generated |  |  |  | `~/.trae-cn/skills`, `.trae/skills` | AGENTS.md |  | open only |
 | `traycer` | Traycer | `generic-md` | generated |  | `.traycer/cli-agents` |  |  |  |  |  |
 | `universal` | Universal agents directory | `generic-md` | generated |  |  |  | `~/.config/agents/skills` |  |  |  |
-| `vtcode` | VT Code | `generic-md` | generated |  | `.vtcode/agents` |  | `.vtcode/skills` | AGENTS.md |  |  |
+| `vtcode` | VT Code | `generic-md` | generated |  | `.vtcode/agents` |  | `.vtcode/skills` | AGENTS.md |  | PTY, unverified |
 | `warp` | Warp | `generic-md` | generated |  |  |  | `~/.agents/skills` | WARP.md |  | open only |
 | `windsurf` | Windsurf | `windsurf` | hand-written | `~/.codeium/windsurf/global_workflows`, `.windsurf/workflows` |  |  | `~/.codeium/windsurf/skills`, `.windsurf/skills` | .windsurfrules, AGENTS.md, global_rules.md | `.windsurf/hooks.json` (unsupported format) | open only |
 | `zed` | Zed | `generic-md` | generated |  |  |  | `~/.agents/skills`, `.agents/skills`, `.zed/skills` | .rules, AGENT.md, AGENTS.md |  | open only |
