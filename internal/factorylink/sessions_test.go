@@ -3,6 +3,7 @@ package factorylink
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -17,9 +18,39 @@ import (
 
 func waitFor(t *testing.T, what string, ok func() bool) {
 	t.Helper()
-	deadline := time.Now().Add(10 * time.Second)
+	waitForLink(t, what, nil, ok)
+}
+
+// linkWait bounds a wait on the link. It covers one stalled first connection
+// (serve waits 15 s for the Welcome) plus the 1 s backoff and a second
+// attempt, so a slow handshake on a busy CI runner recovers inside the
+// test the way it would in use.
+const linkWait = 30 * time.Second
+
+// rcState keeps the last link state an RC Serve reported, for a timeout's
+// message.
+type rcState struct {
+	mu sync.Mutex
+	st NodeStatus
+}
+
+func (r *rcState) set(st NodeStatus) { r.mu.Lock(); r.st = st; r.mu.Unlock() }
+
+func (r *rcState) String() string {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	return fmt.Sprintf("owner=%v state=%v reconnects=%d last_error=%q", r.st.Owner, r.st.State, r.st.Reconnects, r.st.LastError)
+}
+
+// waitForLink is waitFor that names the link state when it times out.
+func waitForLink(t *testing.T, what string, st *rcState, ok func() bool) {
+	t.Helper()
+	deadline := time.Now().Add(linkWait)
 	for !ok() {
 		if time.Now().After(deadline) {
+			if st != nil {
+				t.Fatalf("timed out waiting for %s (link: %s)", what, st)
+			}
 			t.Fatalf("timed out waiting for %s", what)
 		}
 		time.Sleep(20 * time.Millisecond)
@@ -402,6 +433,7 @@ func TestSyncBackendPublishesAskUsageAndStructuredAnswers(t *testing.T) {
 // HostStatus frame, and again when they change.
 func TestRCSendsHostStatus(t *testing.T) {
 	f := newFakeKeleustes(t)
+	var link rcState
 	r, err := NewRC(f.home, f.p)
 	if err != nil {
 		t.Fatal(err)
@@ -412,6 +444,7 @@ func TestRCSendsHostStatus(t *testing.T) {
 	done := make(chan struct{})
 	go func() {
 		_ = r.Serve(ctx, RCHooks{
+			State: link.set,
 			Status: func() *nodev1.HostStatus {
 				mu.Lock()
 				defer mu.Unlock()
@@ -421,7 +454,7 @@ func TestRCSendsHostStatus(t *testing.T) {
 		close(done)
 	}()
 	defer func() { cancel(); <-done }()
-	waitFor(t, "a status", func() bool {
+	waitForLink(t, "a status", &link, func() bool {
 		f.mu.Lock()
 		defer f.mu.Unlock()
 		return len(f.statuses) > 0
@@ -438,6 +471,7 @@ func TestRCSendsHostStatus(t *testing.T) {
 // when the daemon says it changed, as a delta.
 func TestRCSendsNativeSessions(t *testing.T) {
 	f := newFakeKeleustes(t)
+	var link rcState
 	r, err := NewRC(f.home, f.p)
 	if err != nil {
 		t.Fatal(err)
@@ -449,6 +483,7 @@ func TestRCSendsNativeSessions(t *testing.T) {
 	done := make(chan struct{})
 	go func() {
 		_ = r.Serve(ctx, RCHooks{
+			State: link.set,
 			Native: func(full bool) (*nodev1.NativeSessions, func()) {
 				mu.Lock()
 				defer mu.Unlock()
@@ -463,13 +498,13 @@ func TestRCSendsNativeSessions(t *testing.T) {
 		close(done)
 	}()
 	defer func() { cancel(); <-done }()
-	waitFor(t, "a full list", func() bool {
+	waitForLink(t, "a full list", &link, func() bool {
 		f.mu.Lock()
 		defer f.mu.Unlock()
 		return len(f.natives) > 0
 	})
 	changed <- struct{}{}
-	waitFor(t, "a delta", func() bool {
+	waitForLink(t, "a delta", &link, func() bool {
 		f.mu.Lock()
 		defer f.mu.Unlock()
 		return len(f.natives) > 1
