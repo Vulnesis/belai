@@ -123,6 +123,7 @@ func TestSavePromptKeyIsChatScoped(t *testing.T) {
 // f6 cycles reasoning effort from any screen and writes the choice to session
 // state, not to the settings file.
 func TestCycleEffortKeyIsGlobal(t *testing.T) {
+	t.Setenv("BELAI_HOME", t.TempDir())
 	a := New(Options{Workdir: t.TempDir()})
 	if a.settings.Effort != "" {
 		t.Fatalf("initial effort = %q, want empty/default", a.settings.Effort)
