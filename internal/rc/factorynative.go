@@ -2,6 +2,7 @@ package rc
 
 import (
 	"context"
+	"math"
 	"os"
 	"os/exec"
 	"os/signal"
@@ -229,9 +230,31 @@ func nativeSessionPB(s agentstore.Source, st nativelive.State, dirs []Dir, cat *
 	}
 	return &nodev1.NativeSession{Harness: h, NativeId: sanitize.Ident(s.SessionID, 64), Format: string(s.Format),
 		Cwd: sanitize.Line(s.Project, 1024), Title: sanitize.Line(s.Title, agentstore.MaxTitle), ModifiedMs: s.ModTime.UnixMilli(),
-		SizeBytes: max(s.Size, 0), Turns: uint32(max(s.Turns, 0)), Live: st.Live, LivePid: int32(max(st.PID, 0)),
+		SizeBytes: max(s.Size, 0), Turns: clampUint32(s.Turns), Live: st.Live, LivePid: clampInt32(st.PID),
 		Resumable: resumable, Teleportable: teleportable, CwdOffered: offered, Refusal: sanitize.Line(refusal, 200),
 		Key: nativelive.Key(h, s.SessionID, s.Path)}
+}
+
+// clampInt32 and clampUint32 narrow a count or pid to the proto's width:
+// negative is 0, too large is the type's maximum.
+func clampInt32(v int) int32 {
+	if v <= 0 {
+		return 0
+	}
+	if v > math.MaxInt32 {
+		return math.MaxInt32
+	}
+	return int32(v)
+}
+
+func clampUint32(v int) uint32 {
+	if v <= 0 {
+		return 0
+	}
+	if uint64(v) > math.MaxUint32 {
+		return math.MaxUint32
+	}
+	return uint32(v)
 }
 
 // watchNative keeps the native list current: at start, every two minutes
