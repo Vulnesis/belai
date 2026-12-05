@@ -138,8 +138,31 @@ func CleanNativeMeta(m *nodev1.NativeBundleMeta) *nodev1.NativeBundleMeta {
 	if ValidNativeKey(m.GetKey()) {
 		out.Key = m.GetKey()
 	}
+	// Files: at most MaxNativeFiles, each a plain name with a hex SHA-256 and
+	// a size; one that does not fit is kept as an empty entry, so a bundle
+	// checked against the list fails rather than passing on a shorter list.
+	for i, f := range m.GetFiles() {
+		if i == MaxNativeFiles {
+			out.Files = append(out.Files, &nodev1.NativeBundleFile{})
+			break
+		}
+		c := &nodev1.NativeBundleFile{}
+		if nativeFileName.MatchString(f.GetName()) && nativeSum.MatchString(f.GetSha256()) && f.GetSize() >= 0 {
+			c.Name, c.Sha256, c.Size = f.GetName(), f.GetSha256(), f.GetSize()
+		}
+		out.Files = append(out.Files, c)
+	}
 	return out
 }
+
+// MaxNativeFiles bounds a native header's file list (Keleustes caps it the
+// same).
+const MaxNativeFiles = 64
+
+var (
+	nativeFileName = regexp.MustCompile(`^[A-Za-z0-9_-][A-Za-z0-9._-]{0,119}$`)
+	nativeSum      = regexp.MustCompile(`^[0-9a-f]{64}$`)
+)
 
 // needsPB is the upload header's needs: kinds and names only.
 func needsPB(in []TeleportNeed) []*nodev1.LibraryRef {

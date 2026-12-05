@@ -193,6 +193,27 @@ func (p Payload) Check() error {
 	return nil
 }
 
+// Part is one thing a payload carries as its upload header names it
+// (NativeBundleMeta.files): a store file with its SHA-256 and size, or
+// "rows" with the sum of a SQLite payload's rows.
+type Part struct {
+	Name   string
+	SHA256 string
+	Size   int64
+}
+
+// Parts are the payload's files, then "rows" when it carries tables.
+func (p Payload) Parts() []Part {
+	var out []Part
+	for _, f := range p.Files {
+		out = append(out, Part{Name: f.Name, SHA256: f.SHA256, Size: int64(len(f.Data))})
+	}
+	if r := p.rowsSum(); r != "" {
+		out = append(out, Part{Name: "rows", SHA256: r})
+	}
+	return out
+}
+
 // Sums are the SHA-256 of every file the payload carries ("name:sum"), for
 // the audit; a SQLite payload is summed over its rows.
 func (p Payload) Sums() []string {
@@ -200,6 +221,15 @@ func (p Payload) Sums() []string {
 	for _, f := range p.Files {
 		out = append(out, sanitize.Ident(f.Name, 120)+":"+f.SHA256)
 	}
+	if r := p.rowsSum(); r != "" {
+		out = append(out, "rows:"+r)
+	}
+	return out
+}
+
+// rowsSum is the SHA-256 over a SQLite payload's tables and rows ("" with
+// none).
+func (p Payload) rowsSum() string {
 	if len(p.Tables) > 0 {
 		h := sha256.New()
 		for _, t := range p.Tables {
@@ -211,9 +241,9 @@ func (p Payload) Sums() []string {
 				}
 			}
 		}
-		out = append(out, "rows:"+hex.EncodeToString(h.Sum(nil)))
+		return hex.EncodeToString(h.Sum(nil))
 	}
-	return out
+	return ""
 }
 
 // newFile is a payload file with its sum.

@@ -286,15 +286,34 @@ func TestNativeTeleportOrigin(t *testing.T) {
 	if strings.Contains(string(up.data), path) {
 		t.Error("the store path travelled")
 	}
+	// The header names every file the bundle carries, with its sum and size.
+	if !sameParts(m.GetFiles(), b.Native.Parts()) || len(m.GetFiles()) != 1 || m.GetFiles()[0].GetSize() == 0 {
+		t.Fatalf("header files = %+v, bundle parts = %+v", m.GetFiles(), b.Native.Parts())
+	}
 
 	if _, why, _ := d.teleportUpload(t.Context(), teleportJob{TeleportID: nsTid, ToNode: "node-2", NativeKey: running.pb.GetKey()}); why != NativeRunningRefusal {
 		t.Errorf("running native = %q", why)
 	}
+	// Live is never moved, even with the owner's confirmation; uncertain is
+	// moved only with it.
+	if _, why, _ := d.teleportUpload(t.Context(), teleportJob{TeleportID: nsTid, ToNode: "node-2", NativeKey: running.pb.GetKey(), NativeConfirm: "uncertain"}); why != NativeRunningRefusal {
+		t.Errorf("confirmed live native = %q", why)
+	}
+	unsure := entry("claude-code", nsClaudeID, proj, nativelive.Uncertain, true, agentstore.FormatJSONLClaude, path)
+	d.natives().replace([]nativeEntry{unsure, running}, 2)
+	if _, why, _ := d.teleportUpload(t.Context(), teleportJob{TeleportID: nsTid, ToNode: "node-2", NativeKey: unsure.pb.GetKey()}); why != NativeUncertainRefusal {
+		t.Errorf("unconfirmed uncertain native = %q", why)
+	}
+	if _, why, err := d.teleportUpload(t.Context(), teleportJob{TeleportID: nsTid, ToNode: "node-2", NativeKey: unsure.pb.GetKey(), NativeConfirm: "uncertain"}); why != "" || err != nil {
+		t.Errorf("confirmed uncertain native = %q %v", why, err)
+	}
+	d.natives().replace([]nativeEntry{idle, running}, 3)
 	if _, why, _ := d.teleportUpload(t.Context(), teleportJob{TeleportID: nsTid, ToNode: "node-2", NativeKey: strings.Repeat("ef", 32)}); !strings.Contains(why, "not listed") {
 		t.Errorf("unknown key = %q", why)
 	}
 	for _, p := range []string{
 		`{"task":"teleport_upload","teleportId":"` + nsTid + `","nativeKey":"` + idle.pb.GetKey() + `","toNode":"n2","dstCwd":"/srv/app"}`,
+		`{"task":"teleport_upload","teleportId":"` + nsTid + `","nativeKey":"` + idle.pb.GetKey() + `","toNode":"n2","nativeConfirm":"uncertain"}`,
 	} {
 		if _, why := parseTeleportJob(p); why != "" {
 			t.Errorf("%s: %s", p, why)
@@ -304,6 +323,8 @@ func TestNativeTeleportOrigin(t *testing.T) {
 		`{"task":"teleport_upload","teleportId":"` + nsTid + `","nativeKey":"../x","toNode":"n2"}`,
 		`{"task":"teleport_upload","teleportId":"` + nsTid + `","nativeKey":"` + idle.pb.GetKey() + `","sessionId":"x","toNode":"n2"}`,
 		`{"task":"teleport_upload","teleportId":"` + nsTid + `","nativeKey":"` + idle.pb.GetKey() + `","toNode":"n2","dstCwd":"rel/dir"}`,
+		`{"task":"teleport_upload","teleportId":"` + nsTid + `","nativeKey":"` + idle.pb.GetKey() + `","toNode":"n2","nativeConfirm":"live"}`,
+		`{"task":"teleport_upload","teleportId":"` + nsTid + `","sessionId":"s1","toNode":"n2","nativeConfirm":"uncertain"}`,
 	} {
 		if _, why := parseTeleportJob(p); why == "" {
 			t.Errorf("%s: accepted", p)
@@ -402,6 +423,13 @@ func TestNativeTeleportIn(t *testing.T) {
 		t.Fatalf("header mismatch: %q", why)
 	}
 	meta.Format = "jsonl-claude"
+	// The header's file list is what Keleustes audited: a bundle carrying
+	// anything else is refused.
+	meta.Files = []*nodev1.NativeBundleFile{{Name: nsClaudeID + ".jsonl", Sha256: strings.Repeat("ab", 32), Size: 1}}
+	if _, why := start(key); !strings.Contains(why, "does not carry the files") {
+		t.Fatalf("files mismatch: %q", why)
+	}
+	meta.Files = bundleFiles(p.Parts())
 	if _, err := os.Stat(filepath.Join(nativeport.ClaudeDir(home, proj), nsClaudeID+".jsonl")); err == nil {
 		t.Fatal("a refused teleport wrote the store")
 	}
