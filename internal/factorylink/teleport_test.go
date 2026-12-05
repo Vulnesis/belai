@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"crypto/rand"
+	"strings"
 	"testing"
 
 	"google.golang.org/grpc/codes"
@@ -174,5 +175,28 @@ func TestDownloadTeleportChecksTheBundleAgainstItsHeader(t *testing.T) {
 		if _, err := c.DownloadTeleport(context.Background(), testTeleport); err == nil {
 			t.Errorf("%s was accepted", name)
 		}
+	}
+}
+
+// A native header's file list is kept entry for entry: a plain name, a hex
+// SHA-256 and a size pass; anything else becomes an empty entry, so the
+// target's check against the bundle fails instead of a shorter list passing.
+func TestCleanNativeMetaKeepsTheFileList(t *testing.T) {
+	sum := strings.Repeat("0f", 32)
+	in := &nodev1.NativeBundleMeta{Files: []*nodev1.NativeBundleFile{
+		{Name: "abc.jsonl", Sha256: sum, Size: 9},
+		{Name: "../.bashrc", Sha256: sum, Size: 9},
+		{Name: "rows", Sha256: strings.ToUpper(sum)},
+	}}
+	got := CleanNativeMeta(in).GetFiles()
+	if len(got) != 3 || got[0].GetName() != "abc.jsonl" || got[0].GetSize() != 9 || got[1].GetName() != "" || got[2].GetSha256() != "" {
+		t.Fatalf("files = %+v", got)
+	}
+	many := &nodev1.NativeBundleMeta{}
+	for range MaxNativeFiles + 5 {
+		many.Files = append(many.Files, &nodev1.NativeBundleFile{Name: "f", Sha256: sum})
+	}
+	if n := len(CleanNativeMeta(many).GetFiles()); n != MaxNativeFiles+1 {
+		t.Fatalf("capped to %d", n)
 	}
 }

@@ -371,6 +371,11 @@ func (d *Daemon) teleportIn(ctx context.Context, fd *nodev1.Dispatch, r sessions
 	if p.Format != meta.GetFormat() || p.NativeID != meta.GetNativeId() || p.Harness != meta.GetHarness() || p.SchemaVersion != meta.GetSchemaVersion() {
 		return "", "the teleport's bundle does not match its header", false
 	}
+	// The header's file list is what Keleustes audited: the bundle must carry
+	// exactly those files (an older source sends none, and is taken as before).
+	if len(meta.GetFiles()) > 0 && !sameParts(meta.GetFiles(), p.Parts()) {
+		return "", "the teleport's bundle does not carry the files its header names", false
+	}
 	h, ok := harness.ByID(p.Harness)
 	if !ok || h.Launch == nil || h.Launch.Transcript == nil || h.Launch.Transcript.Dialect != p.Format {
 		return "", "the teleport's session is not one this harness keeps", false

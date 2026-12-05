@@ -7722,7 +7722,12 @@ type NativeBundleMeta struct {
 	// The store's schema version for sqlite dialects; the target refuses a mismatch.
 	SchemaVersion string `protobuf:"bytes,6,opt,name=schema_version,json=schemaVersion,proto3" json:"schema_version,omitempty"`
 	// The source NativeSession.key.
-	Key           string `protobuf:"bytes,7,opt,name=key,proto3" json:"key,omitempty"`
+	Key string `protobuf:"bytes,7,opt,name=key,proto3" json:"key,omitempty"`
+	// What the bundle carries, for the audit and the target's check: one entry
+	// per store file (its SHA-256 and size), and for sqlite dialects one entry
+	// named "rows" summing the exported rows. At most 64. The target refuses a
+	// bundle whose files do not match.
+	Files         []*NativeBundleFile `protobuf:"bytes,8,rep,name=files,proto3" json:"files,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -7806,6 +7811,77 @@ func (x *NativeBundleMeta) GetKey() string {
 	return ""
 }
 
+func (x *NativeBundleMeta) GetFiles() []*NativeBundleFile {
+	if x != nil {
+		return x.Files
+	}
+	return nil
+}
+
+// One part of a native bundle (NativeBundleMeta.files).
+type NativeBundleFile struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The file's name in the bundle (no directories), or "rows".
+	Name string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	// Lowercase hex SHA-256.
+	Sha256 string `protobuf:"bytes,2,opt,name=sha256,proto3" json:"sha256,omitempty"`
+	// Bytes (0 for "rows").
+	Size          int64 `protobuf:"varint,3,opt,name=size,proto3" json:"size,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *NativeBundleFile) Reset() {
+	*x = NativeBundleFile{}
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[86]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *NativeBundleFile) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*NativeBundleFile) ProtoMessage() {}
+
+func (x *NativeBundleFile) ProtoReflect() protoreflect.Message {
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[86]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use NativeBundleFile.ProtoReflect.Descriptor instead.
+func (*NativeBundleFile) Descriptor() ([]byte, []int) {
+	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{86}
+}
+
+func (x *NativeBundleFile) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *NativeBundleFile) GetSha256() string {
+	if x != nil {
+		return x.Sha256
+	}
+	return ""
+}
+
+func (x *NativeBundleFile) GetSize() int64 {
+	if x != nil {
+		return x.Size
+	}
+	return 0
+}
+
 type TeleportReceipt struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	TeleportId    string                 `protobuf:"bytes,1,opt,name=teleport_id,json=teleportId,proto3" json:"teleport_id,omitempty"`
@@ -7816,7 +7892,7 @@ type TeleportReceipt struct {
 
 func (x *TeleportReceipt) Reset() {
 	*x = TeleportReceipt{}
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[86]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7828,7 +7904,7 @@ func (x *TeleportReceipt) String() string {
 func (*TeleportReceipt) ProtoMessage() {}
 
 func (x *TeleportReceipt) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[86]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7841,7 +7917,7 @@ func (x *TeleportReceipt) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TeleportReceipt.ProtoReflect.Descriptor instead.
 func (*TeleportReceipt) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{86}
+	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *TeleportReceipt) GetTeleportId() string {
@@ -7871,7 +7947,7 @@ type TeleportRequest struct {
 
 func (x *TeleportRequest) Reset() {
 	*x = TeleportRequest{}
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[87]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7883,7 +7959,7 @@ func (x *TeleportRequest) String() string {
 func (*TeleportRequest) ProtoMessage() {}
 
 func (x *TeleportRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[87]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7896,7 +7972,7 @@ func (x *TeleportRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TeleportRequest.ProtoReflect.Descriptor instead.
 func (*TeleportRequest) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{87}
+	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *TeleportRequest) GetTeleportId() string {
@@ -7921,7 +7997,7 @@ type NodesRequest struct {
 
 func (x *NodesRequest) Reset() {
 	*x = NodesRequest{}
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[88]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7933,7 +8009,7 @@ func (x *NodesRequest) String() string {
 func (*NodesRequest) ProtoMessage() {}
 
 func (x *NodesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[88]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7946,7 +8022,7 @@ func (x *NodesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodesRequest.ProtoReflect.Descriptor instead.
 func (*NodesRequest) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{88}
+	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{89}
 }
 
 type NodeList struct {
@@ -7958,7 +8034,7 @@ type NodeList struct {
 
 func (x *NodeList) Reset() {
 	*x = NodeList{}
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[89]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7970,7 +8046,7 @@ func (x *NodeList) String() string {
 func (*NodeList) ProtoMessage() {}
 
 func (x *NodeList) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[89]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7983,7 +8059,7 @@ func (x *NodeList) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodeList.ProtoReflect.Descriptor instead.
 func (*NodeList) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{89}
+	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{90}
 }
 
 func (x *NodeList) GetNodes() []*NodeSummary {
@@ -8014,7 +8090,7 @@ type NodeSummary struct {
 
 func (x *NodeSummary) Reset() {
 	*x = NodeSummary{}
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[90]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8026,7 +8102,7 @@ func (x *NodeSummary) String() string {
 func (*NodeSummary) ProtoMessage() {}
 
 func (x *NodeSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[90]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8039,7 +8115,7 @@ func (x *NodeSummary) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodeSummary.ProtoReflect.Descriptor instead.
 func (*NodeSummary) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{90}
+	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *NodeSummary) GetNodeId() string {
@@ -8136,7 +8212,7 @@ type DispatchRequest struct {
 
 func (x *DispatchRequest) Reset() {
 	*x = DispatchRequest{}
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[91]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8148,7 +8224,7 @@ func (x *DispatchRequest) String() string {
 func (*DispatchRequest) ProtoMessage() {}
 
 func (x *DispatchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[91]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8161,7 +8237,7 @@ func (x *DispatchRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DispatchRequest.ProtoReflect.Descriptor instead.
 func (*DispatchRequest) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{91}
+	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{92}
 }
 
 func (x *DispatchRequest) GetTargetNode() string {
@@ -8206,7 +8282,7 @@ type DispatchTicket struct {
 
 func (x *DispatchTicket) Reset() {
 	*x = DispatchTicket{}
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[92]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8218,7 +8294,7 @@ func (x *DispatchTicket) String() string {
 func (*DispatchTicket) ProtoMessage() {}
 
 func (x *DispatchTicket) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[92]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8231,7 +8307,7 @@ func (x *DispatchTicket) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DispatchTicket.ProtoReflect.Descriptor instead.
 func (*DispatchTicket) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{92}
+	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *DispatchTicket) GetRequestId() string {
@@ -8278,7 +8354,7 @@ type WatchRequest struct {
 
 func (x *WatchRequest) Reset() {
 	*x = WatchRequest{}
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[93]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8290,7 +8366,7 @@ func (x *WatchRequest) String() string {
 func (*WatchRequest) ProtoMessage() {}
 
 func (x *WatchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[93]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8303,7 +8379,7 @@ func (x *WatchRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WatchRequest.ProtoReflect.Descriptor instead.
 func (*WatchRequest) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{93}
+	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{94}
 }
 
 func (x *WatchRequest) GetRequestIds() []string {
@@ -8329,7 +8405,7 @@ type DispatchStatus struct {
 
 func (x *DispatchStatus) Reset() {
 	*x = DispatchStatus{}
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[94]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8341,7 +8417,7 @@ func (x *DispatchStatus) String() string {
 func (*DispatchStatus) ProtoMessage() {}
 
 func (x *DispatchStatus) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[94]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8354,7 +8430,7 @@ func (x *DispatchStatus) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DispatchStatus.ProtoReflect.Descriptor instead.
 func (*DispatchStatus) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{94}
+	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{95}
 }
 
 func (x *DispatchStatus) GetRequestId() string {
@@ -8412,7 +8488,7 @@ type PeerPrompt struct {
 
 func (x *PeerPrompt) Reset() {
 	*x = PeerPrompt{}
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[95]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8424,7 +8500,7 @@ func (x *PeerPrompt) String() string {
 func (*PeerPrompt) ProtoMessage() {}
 
 func (x *PeerPrompt) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[95]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8437,7 +8513,7 @@ func (x *PeerPrompt) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PeerPrompt.ProtoReflect.Descriptor instead.
 func (*PeerPrompt) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{95}
+	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{96}
 }
 
 func (x *PeerPrompt) GetTargetSession() string {
@@ -8486,7 +8562,7 @@ type AttentionRequest struct {
 
 func (x *AttentionRequest) Reset() {
 	*x = AttentionRequest{}
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[96]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8498,7 +8574,7 @@ func (x *AttentionRequest) String() string {
 func (*AttentionRequest) ProtoMessage() {}
 
 func (x *AttentionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[96]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8511,7 +8587,7 @@ func (x *AttentionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AttentionRequest.ProtoReflect.Descriptor instead.
 func (*AttentionRequest) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{96}
+	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{97}
 }
 
 func (x *AttentionRequest) GetId() string {
@@ -8554,7 +8630,7 @@ type AttentionReceipt struct {
 
 func (x *AttentionReceipt) Reset() {
 	*x = AttentionReceipt{}
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[97]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8566,7 +8642,7 @@ func (x *AttentionReceipt) String() string {
 func (*AttentionReceipt) ProtoMessage() {}
 
 func (x *AttentionReceipt) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[97]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8579,7 +8655,7 @@ func (x *AttentionReceipt) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AttentionReceipt.ProtoReflect.Descriptor instead.
 func (*AttentionReceipt) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{97}
+	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{98}
 }
 
 func (x *AttentionReceipt) GetId() string {
@@ -8614,7 +8690,7 @@ type AttentionDecided struct {
 
 func (x *AttentionDecided) Reset() {
 	*x = AttentionDecided{}
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[98]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[99]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8626,7 +8702,7 @@ func (x *AttentionDecided) String() string {
 func (*AttentionDecided) ProtoMessage() {}
 
 func (x *AttentionDecided) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[98]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[99]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8639,7 +8715,7 @@ func (x *AttentionDecided) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AttentionDecided.ProtoReflect.Descriptor instead.
 func (*AttentionDecided) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{98}
+	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{99}
 }
 
 func (x *AttentionDecided) GetId() string {
@@ -8709,7 +8785,7 @@ type Harness struct {
 
 func (x *Harness) Reset() {
 	*x = Harness{}
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[99]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[100]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8721,7 +8797,7 @@ func (x *Harness) String() string {
 func (*Harness) ProtoMessage() {}
 
 func (x *Harness) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[99]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[100]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8734,7 +8810,7 @@ func (x *Harness) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Harness.ProtoReflect.Descriptor instead.
 func (*Harness) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{99}
+	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{100}
 }
 
 func (x *Harness) GetId() string {
@@ -8933,7 +9009,7 @@ type NativeSessions struct {
 
 func (x *NativeSessions) Reset() {
 	*x = NativeSessions{}
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[100]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[101]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8945,7 +9021,7 @@ func (x *NativeSessions) String() string {
 func (*NativeSessions) ProtoMessage() {}
 
 func (x *NativeSessions) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[100]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[101]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8958,7 +9034,7 @@ func (x *NativeSessions) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NativeSessions.ProtoReflect.Descriptor instead.
 func (*NativeSessions) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{100}
+	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{101}
 }
 
 func (x *NativeSessions) GetFull() bool {
@@ -9019,7 +9095,7 @@ type NativeSession struct {
 
 func (x *NativeSession) Reset() {
 	*x = NativeSession{}
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[101]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[102]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9031,7 +9107,7 @@ func (x *NativeSession) String() string {
 func (*NativeSession) ProtoMessage() {}
 
 func (x *NativeSession) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[101]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[102]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9044,7 +9120,7 @@ func (x *NativeSession) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NativeSession.ProtoReflect.Descriptor instead.
 func (*NativeSession) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{101}
+	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{102}
 }
 
 func (x *NativeSession) GetHarness() string {
@@ -9162,7 +9238,7 @@ type A2APeersRequest struct {
 
 func (x *A2APeersRequest) Reset() {
 	*x = A2APeersRequest{}
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[102]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[103]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9174,7 +9250,7 @@ func (x *A2APeersRequest) String() string {
 func (*A2APeersRequest) ProtoMessage() {}
 
 func (x *A2APeersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[102]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[103]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9187,7 +9263,7 @@ func (x *A2APeersRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use A2APeersRequest.ProtoReflect.Descriptor instead.
 func (*A2APeersRequest) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{102}
+	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{103}
 }
 
 func (x *A2APeersRequest) GetRepo() string {
@@ -9220,7 +9296,7 @@ type A2APeer struct {
 
 func (x *A2APeer) Reset() {
 	*x = A2APeer{}
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[103]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[104]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9232,7 +9308,7 @@ func (x *A2APeer) String() string {
 func (*A2APeer) ProtoMessage() {}
 
 func (x *A2APeer) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[103]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[104]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9245,7 +9321,7 @@ func (x *A2APeer) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use A2APeer.ProtoReflect.Descriptor instead.
 func (*A2APeer) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{103}
+	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{104}
 }
 
 func (x *A2APeer) GetAgentId() string {
@@ -9313,7 +9389,7 @@ type A2APeerList struct {
 
 func (x *A2APeerList) Reset() {
 	*x = A2APeerList{}
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[104]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[105]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9325,7 +9401,7 @@ func (x *A2APeerList) String() string {
 func (*A2APeerList) ProtoMessage() {}
 
 func (x *A2APeerList) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[104]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[105]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9338,7 +9414,7 @@ func (x *A2APeerList) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use A2APeerList.ProtoReflect.Descriptor instead.
 func (*A2APeerList) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{104}
+	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{105}
 }
 
 func (x *A2APeerList) GetPeers() []*A2APeer {
@@ -9365,7 +9441,7 @@ type ScreenUp struct {
 
 func (x *ScreenUp) Reset() {
 	*x = ScreenUp{}
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[105]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[106]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9377,7 +9453,7 @@ func (x *ScreenUp) String() string {
 func (*ScreenUp) ProtoMessage() {}
 
 func (x *ScreenUp) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[105]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[106]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9390,7 +9466,7 @@ func (x *ScreenUp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ScreenUp.ProtoReflect.Descriptor instead.
 func (*ScreenUp) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{105}
+	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{106}
 }
 
 func (x *ScreenUp) GetSessionId() string {
@@ -9489,7 +9565,7 @@ type ScreenOpen struct {
 
 func (x *ScreenOpen) Reset() {
 	*x = ScreenOpen{}
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[106]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[107]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9501,7 +9577,7 @@ func (x *ScreenOpen) String() string {
 func (*ScreenOpen) ProtoMessage() {}
 
 func (x *ScreenOpen) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[106]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[107]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9514,7 +9590,7 @@ func (x *ScreenOpen) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ScreenOpen.ProtoReflect.Descriptor instead.
 func (*ScreenOpen) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{106}
+	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{107}
 }
 
 func (x *ScreenOpen) GetSize() *ScreenSize {
@@ -9541,7 +9617,7 @@ type ScreenSize struct {
 
 func (x *ScreenSize) Reset() {
 	*x = ScreenSize{}
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[107]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[108]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9553,7 +9629,7 @@ func (x *ScreenSize) String() string {
 func (*ScreenSize) ProtoMessage() {}
 
 func (x *ScreenSize) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[107]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[108]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9566,7 +9642,7 @@ func (x *ScreenSize) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ScreenSize.ProtoReflect.Descriptor instead.
 func (*ScreenSize) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{107}
+	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{108}
 }
 
 func (x *ScreenSize) GetCols() uint32 {
@@ -9593,7 +9669,7 @@ type ScreenExit struct {
 
 func (x *ScreenExit) Reset() {
 	*x = ScreenExit{}
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[108]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[109]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9605,7 +9681,7 @@ func (x *ScreenExit) String() string {
 func (*ScreenExit) ProtoMessage() {}
 
 func (x *ScreenExit) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[108]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[109]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9618,7 +9694,7 @@ func (x *ScreenExit) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ScreenExit.ProtoReflect.Descriptor instead.
 func (*ScreenExit) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{108}
+	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{109}
 }
 
 func (x *ScreenExit) GetCode() int32 {
@@ -9648,7 +9724,7 @@ type ScreenDown struct {
 
 func (x *ScreenDown) Reset() {
 	*x = ScreenDown{}
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[109]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[110]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9660,7 +9736,7 @@ func (x *ScreenDown) String() string {
 func (*ScreenDown) ProtoMessage() {}
 
 func (x *ScreenDown) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[109]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[110]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9673,7 +9749,7 @@ func (x *ScreenDown) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ScreenDown.ProtoReflect.Descriptor instead.
 func (*ScreenDown) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{109}
+	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{110}
 }
 
 func (x *ScreenDown) GetBody() isScreenDown_Body {
@@ -9745,7 +9821,7 @@ type ScheduleItem struct {
 
 func (x *ScheduleItem) Reset() {
 	*x = ScheduleItem{}
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[110]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[111]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9757,7 +9833,7 @@ func (x *ScheduleItem) String() string {
 func (*ScheduleItem) ProtoMessage() {}
 
 func (x *ScheduleItem) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[110]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[111]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9770,7 +9846,7 @@ func (x *ScheduleItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ScheduleItem.ProtoReflect.Descriptor instead.
 func (*ScheduleItem) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{110}
+	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{111}
 }
 
 func (x *ScheduleItem) GetId() string {
@@ -9888,7 +9964,7 @@ type SchedulePullRequest struct {
 
 func (x *SchedulePullRequest) Reset() {
 	*x = SchedulePullRequest{}
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[111]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[112]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9900,7 +9976,7 @@ func (x *SchedulePullRequest) String() string {
 func (*SchedulePullRequest) ProtoMessage() {}
 
 func (x *SchedulePullRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[111]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[112]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9913,7 +9989,7 @@ func (x *SchedulePullRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SchedulePullRequest.ProtoReflect.Descriptor instead.
 func (*SchedulePullRequest) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{111}
+	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{112}
 }
 
 func (x *SchedulePullRequest) GetSinceMs() int64 {
@@ -9941,7 +10017,7 @@ type SchedulePage struct {
 
 func (x *SchedulePage) Reset() {
 	*x = SchedulePage{}
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[112]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[113]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9953,7 +10029,7 @@ func (x *SchedulePage) String() string {
 func (*SchedulePage) ProtoMessage() {}
 
 func (x *SchedulePage) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[112]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[113]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9966,7 +10042,7 @@ func (x *SchedulePage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SchedulePage.ProtoReflect.Descriptor instead.
 func (*SchedulePage) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{112}
+	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{113}
 }
 
 func (x *SchedulePage) GetItems() []*ScheduleItem {
@@ -9999,7 +10075,7 @@ type ScheduleBatch struct {
 
 func (x *ScheduleBatch) Reset() {
 	*x = ScheduleBatch{}
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[113]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[114]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10011,7 +10087,7 @@ func (x *ScheduleBatch) String() string {
 func (*ScheduleBatch) ProtoMessage() {}
 
 func (x *ScheduleBatch) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[113]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[114]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10024,7 +10100,7 @@ func (x *ScheduleBatch) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ScheduleBatch.ProtoReflect.Descriptor instead.
 func (*ScheduleBatch) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{113}
+	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{114}
 }
 
 func (x *ScheduleBatch) GetItems() []*ScheduleItem {
@@ -10045,7 +10121,7 @@ type SchedulePushResult struct {
 
 func (x *SchedulePushResult) Reset() {
 	*x = SchedulePushResult{}
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[114]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[115]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10057,7 +10133,7 @@ func (x *SchedulePushResult) String() string {
 func (*SchedulePushResult) ProtoMessage() {}
 
 func (x *SchedulePushResult) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[114]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[115]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10070,7 +10146,7 @@ func (x *SchedulePushResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SchedulePushResult.ProtoReflect.Descriptor instead.
 func (*SchedulePushResult) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{114}
+	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{115}
 }
 
 func (x *SchedulePushResult) GetAccepted() []*ScheduleItem {
@@ -10106,7 +10182,7 @@ type LibraryRef struct {
 
 func (x *LibraryRef) Reset() {
 	*x = LibraryRef{}
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[115]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[116]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10118,7 +10194,7 @@ func (x *LibraryRef) String() string {
 func (*LibraryRef) ProtoMessage() {}
 
 func (x *LibraryRef) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[115]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[116]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10131,7 +10207,7 @@ func (x *LibraryRef) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LibraryRef.ProtoReflect.Descriptor instead.
 func (*LibraryRef) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{115}
+	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{116}
 }
 
 func (x *LibraryRef) GetKind() string {
@@ -10181,7 +10257,7 @@ type LibraryFetch struct {
 
 func (x *LibraryFetch) Reset() {
 	*x = LibraryFetch{}
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[116]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[117]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10193,7 +10269,7 @@ func (x *LibraryFetch) String() string {
 func (*LibraryFetch) ProtoMessage() {}
 
 func (x *LibraryFetch) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[116]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[117]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10206,7 +10282,7 @@ func (x *LibraryFetch) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LibraryFetch.ProtoReflect.Descriptor instead.
 func (*LibraryFetch) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{116}
+	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{117}
 }
 
 func (x *LibraryFetch) GetDispatchId() string {
@@ -10245,7 +10321,7 @@ type LibraryDoc struct {
 
 func (x *LibraryDoc) Reset() {
 	*x = LibraryDoc{}
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[117]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[118]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10257,7 +10333,7 @@ func (x *LibraryDoc) String() string {
 func (*LibraryDoc) ProtoMessage() {}
 
 func (x *LibraryDoc) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[117]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[118]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10270,7 +10346,7 @@ func (x *LibraryDoc) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LibraryDoc.ProtoReflect.Descriptor instead.
 func (*LibraryDoc) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{117}
+	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{118}
 }
 
 func (x *LibraryDoc) GetDispatchId() string {
@@ -10312,7 +10388,7 @@ type LibraryFile struct {
 
 func (x *LibraryFile) Reset() {
 	*x = LibraryFile{}
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[118]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[119]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10324,7 +10400,7 @@ func (x *LibraryFile) String() string {
 func (*LibraryFile) ProtoMessage() {}
 
 func (x *LibraryFile) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[118]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[119]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10337,7 +10413,7 @@ func (x *LibraryFile) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LibraryFile.ProtoReflect.Descriptor instead.
 func (*LibraryFile) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{118}
+	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{119}
 }
 
 func (x *LibraryFile) GetPath() string {
@@ -10370,7 +10446,7 @@ type LibraryReceipt struct {
 
 func (x *LibraryReceipt) Reset() {
 	*x = LibraryReceipt{}
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[119]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[120]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10382,7 +10458,7 @@ func (x *LibraryReceipt) String() string {
 func (*LibraryReceipt) ProtoMessage() {}
 
 func (x *LibraryReceipt) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[119]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[120]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10395,7 +10471,7 @@ func (x *LibraryReceipt) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LibraryReceipt.ProtoReflect.Descriptor instead.
 func (*LibraryReceipt) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{119}
+	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{120}
 }
 
 func (x *LibraryReceipt) GetStored() *LibraryRef {
@@ -10414,7 +10490,7 @@ type LibraryInventory struct {
 
 func (x *LibraryInventory) Reset() {
 	*x = LibraryInventory{}
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[120]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[121]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10426,7 +10502,7 @@ func (x *LibraryInventory) String() string {
 func (*LibraryInventory) ProtoMessage() {}
 
 func (x *LibraryInventory) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[120]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[121]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10439,7 +10515,7 @@ func (x *LibraryInventory) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LibraryInventory.ProtoReflect.Descriptor instead.
 func (*LibraryInventory) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{120}
+	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{121}
 }
 
 func (x *LibraryInventory) GetItems() []*LibraryRef {
@@ -10458,7 +10534,7 @@ type LibraryVerdicts struct {
 
 func (x *LibraryVerdicts) Reset() {
 	*x = LibraryVerdicts{}
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[121]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[122]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10470,7 +10546,7 @@ func (x *LibraryVerdicts) String() string {
 func (*LibraryVerdicts) ProtoMessage() {}
 
 func (x *LibraryVerdicts) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[121]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[122]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10483,7 +10559,7 @@ func (x *LibraryVerdicts) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LibraryVerdicts.ProtoReflect.Descriptor instead.
 func (*LibraryVerdicts) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{121}
+	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{122}
 }
 
 func (x *LibraryVerdicts) GetVerdicts() []*LibraryVerdict {
@@ -10508,7 +10584,7 @@ type LibraryVerdict struct {
 
 func (x *LibraryVerdict) Reset() {
 	*x = LibraryVerdict{}
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[122]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[123]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10520,7 +10596,7 @@ func (x *LibraryVerdict) String() string {
 func (*LibraryVerdict) ProtoMessage() {}
 
 func (x *LibraryVerdict) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[122]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[123]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10533,7 +10609,7 @@ func (x *LibraryVerdict) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LibraryVerdict.ProtoReflect.Descriptor instead.
 func (*LibraryVerdict) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{122}
+	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{123}
 }
 
 func (x *LibraryVerdict) GetRef() *LibraryRef {
@@ -10568,7 +10644,7 @@ type ForgePart struct {
 
 func (x *ForgePart) Reset() {
 	*x = ForgePart{}
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[123]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[124]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10580,7 +10656,7 @@ func (x *ForgePart) String() string {
 func (*ForgePart) ProtoMessage() {}
 
 func (x *ForgePart) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[123]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[124]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10593,7 +10669,7 @@ func (x *ForgePart) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ForgePart.ProtoReflect.Descriptor instead.
 func (*ForgePart) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{123}
+	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{124}
 }
 
 func (x *ForgePart) GetRequest() *ForgeRequest {
@@ -10643,7 +10719,7 @@ type ForgeRequest struct {
 
 func (x *ForgeRequest) Reset() {
 	*x = ForgeRequest{}
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[124]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[125]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10655,7 +10731,7 @@ func (x *ForgeRequest) String() string {
 func (*ForgeRequest) ProtoMessage() {}
 
 func (x *ForgeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[124]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[125]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10668,7 +10744,7 @@ func (x *ForgeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ForgeRequest.ProtoReflect.Descriptor instead.
 func (*ForgeRequest) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{124}
+	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{125}
 }
 
 func (x *ForgeRequest) GetRequestId() string {
@@ -10772,7 +10848,7 @@ type ForgeFiled struct {
 
 func (x *ForgeFiled) Reset() {
 	*x = ForgeFiled{}
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[125]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[126]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10784,7 +10860,7 @@ func (x *ForgeFiled) String() string {
 func (*ForgeFiled) ProtoMessage() {}
 
 func (x *ForgeFiled) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[125]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[126]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10797,7 +10873,7 @@ func (x *ForgeFiled) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ForgeFiled.ProtoReflect.Descriptor instead.
 func (*ForgeFiled) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{125}
+	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{126}
 }
 
 func (x *ForgeFiled) GetRequestId() string {
@@ -10832,7 +10908,7 @@ type LibraryScanReport struct {
 
 func (x *LibraryScanReport) Reset() {
 	*x = LibraryScanReport{}
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[126]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[127]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10844,7 +10920,7 @@ func (x *LibraryScanReport) String() string {
 func (*LibraryScanReport) ProtoMessage() {}
 
 func (x *LibraryScanReport) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[126]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[127]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10857,7 +10933,7 @@ func (x *LibraryScanReport) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LibraryScanReport.ProtoReflect.Descriptor instead.
 func (*LibraryScanReport) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{126}
+	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{127}
 }
 
 func (x *LibraryScanReport) GetDispatchId() string {
@@ -10913,7 +10989,7 @@ type HarnessCaveat struct {
 
 func (x *HarnessCaveat) Reset() {
 	*x = HarnessCaveat{}
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[127]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[128]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10925,7 +11001,7 @@ func (x *HarnessCaveat) String() string {
 func (*HarnessCaveat) ProtoMessage() {}
 
 func (x *HarnessCaveat) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[127]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[128]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10938,7 +11014,7 @@ func (x *HarnessCaveat) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HarnessCaveat.ProtoReflect.Descriptor instead.
 func (*HarnessCaveat) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{127}
+	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{128}
 }
 
 func (x *HarnessCaveat) GetCode() string {
@@ -10967,7 +11043,7 @@ type HarnessTiming struct {
 
 func (x *HarnessTiming) Reset() {
 	*x = HarnessTiming{}
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[128]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[129]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10979,7 +11055,7 @@ func (x *HarnessTiming) String() string {
 func (*HarnessTiming) ProtoMessage() {}
 
 func (x *HarnessTiming) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[128]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[129]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10992,7 +11068,7 @@ func (x *HarnessTiming) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HarnessTiming.ProtoReflect.Descriptor instead.
 func (*HarnessTiming) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{128}
+	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{129}
 }
 
 func (x *HarnessTiming) GetStartupMs() int64 {
@@ -11043,7 +11119,7 @@ type PlanLimit struct {
 
 func (x *PlanLimit) Reset() {
 	*x = PlanLimit{}
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[129]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[130]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11055,7 +11131,7 @@ func (x *PlanLimit) String() string {
 func (*PlanLimit) ProtoMessage() {}
 
 func (x *PlanLimit) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[129]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[130]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11068,7 +11144,7 @@ func (x *PlanLimit) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PlanLimit.ProtoReflect.Descriptor instead.
 func (*PlanLimit) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{129}
+	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{130}
 }
 
 func (x *PlanLimit) GetProvider() string {
@@ -11139,7 +11215,7 @@ type BudgetPush struct {
 
 func (x *BudgetPush) Reset() {
 	*x = BudgetPush{}
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[130]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[131]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11151,7 +11227,7 @@ func (x *BudgetPush) String() string {
 func (*BudgetPush) ProtoMessage() {}
 
 func (x *BudgetPush) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[130]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[131]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11164,7 +11240,7 @@ func (x *BudgetPush) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BudgetPush.ProtoReflect.Descriptor instead.
 func (*BudgetPush) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{130}
+	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{131}
 }
 
 func (x *BudgetPush) GetAction() string {
@@ -11226,7 +11302,7 @@ type KnowledgeSearchRequest struct {
 
 func (x *KnowledgeSearchRequest) Reset() {
 	*x = KnowledgeSearchRequest{}
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[131]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[132]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11238,7 +11314,7 @@ func (x *KnowledgeSearchRequest) String() string {
 func (*KnowledgeSearchRequest) ProtoMessage() {}
 
 func (x *KnowledgeSearchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[131]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[132]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11251,7 +11327,7 @@ func (x *KnowledgeSearchRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use KnowledgeSearchRequest.ProtoReflect.Descriptor instead.
 func (*KnowledgeSearchRequest) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{131}
+	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{132}
 }
 
 func (x *KnowledgeSearchRequest) GetQuery() string {
@@ -11297,7 +11373,7 @@ type KnowledgeHit struct {
 
 func (x *KnowledgeHit) Reset() {
 	*x = KnowledgeHit{}
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[132]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[133]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11309,7 +11385,7 @@ func (x *KnowledgeHit) String() string {
 func (*KnowledgeHit) ProtoMessage() {}
 
 func (x *KnowledgeHit) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[132]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[133]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11322,7 +11398,7 @@ func (x *KnowledgeHit) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use KnowledgeHit.ProtoReflect.Descriptor instead.
 func (*KnowledgeHit) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{132}
+	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{133}
 }
 
 func (x *KnowledgeHit) GetAddress() string {
@@ -11370,7 +11446,7 @@ type KnowledgeSearchResult struct {
 
 func (x *KnowledgeSearchResult) Reset() {
 	*x = KnowledgeSearchResult{}
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[133]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[134]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11382,7 +11458,7 @@ func (x *KnowledgeSearchResult) String() string {
 func (*KnowledgeSearchResult) ProtoMessage() {}
 
 func (x *KnowledgeSearchResult) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[133]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[134]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11395,7 +11471,7 @@ func (x *KnowledgeSearchResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use KnowledgeSearchResult.ProtoReflect.Descriptor instead.
 func (*KnowledgeSearchResult) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{133}
+	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{134}
 }
 
 func (x *KnowledgeSearchResult) GetHits() []*KnowledgeHit {
@@ -11429,7 +11505,7 @@ type InitDraftRequest struct {
 
 func (x *InitDraftRequest) Reset() {
 	*x = InitDraftRequest{}
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[134]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[135]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11441,7 +11517,7 @@ func (x *InitDraftRequest) String() string {
 func (*InitDraftRequest) ProtoMessage() {}
 
 func (x *InitDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[134]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[135]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11454,7 +11530,7 @@ func (x *InitDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InitDraftRequest.ProtoReflect.Descriptor instead.
 func (*InitDraftRequest) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{134}
+	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{135}
 }
 
 func (x *InitDraftRequest) GetCwd() string {
@@ -11499,7 +11575,7 @@ type InitDraftResult struct {
 
 func (x *InitDraftResult) Reset() {
 	*x = InitDraftResult{}
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[135]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[136]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11511,7 +11587,7 @@ func (x *InitDraftResult) String() string {
 func (*InitDraftResult) ProtoMessage() {}
 
 func (x *InitDraftResult) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[135]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[136]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11524,7 +11600,7 @@ func (x *InitDraftResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InitDraftResult.ProtoReflect.Descriptor instead.
 func (*InitDraftResult) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{135}
+	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{136}
 }
 
 func (x *InitDraftResult) GetPath() string {
@@ -11581,7 +11657,7 @@ type ReviewJobRequest struct {
 
 func (x *ReviewJobRequest) Reset() {
 	*x = ReviewJobRequest{}
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[136]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[137]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11593,7 +11669,7 @@ func (x *ReviewJobRequest) String() string {
 func (*ReviewJobRequest) ProtoMessage() {}
 
 func (x *ReviewJobRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[136]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[137]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11606,7 +11682,7 @@ func (x *ReviewJobRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReviewJobRequest.ProtoReflect.Descriptor instead.
 func (*ReviewJobRequest) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{136}
+	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{137}
 }
 
 func (x *ReviewJobRequest) GetCwd() string {
@@ -11689,7 +11765,7 @@ type ReviewResult struct {
 
 func (x *ReviewResult) Reset() {
 	*x = ReviewResult{}
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[137]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[138]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11701,7 +11777,7 @@ func (x *ReviewResult) String() string {
 func (*ReviewResult) ProtoMessage() {}
 
 func (x *ReviewResult) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[137]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[138]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11714,7 +11790,7 @@ func (x *ReviewResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReviewResult.ProtoReflect.Descriptor instead.
 func (*ReviewResult) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{137}
+	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{138}
 }
 
 func (x *ReviewResult) GetVerdict() string {
@@ -11812,7 +11888,7 @@ type ReviewFinding struct {
 
 func (x *ReviewFinding) Reset() {
 	*x = ReviewFinding{}
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[138]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[139]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11824,7 +11900,7 @@ func (x *ReviewFinding) String() string {
 func (*ReviewFinding) ProtoMessage() {}
 
 func (x *ReviewFinding) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_node_proto_msgTypes[138]
+	mi := &file_keleustes_node_v1_node_proto_msgTypes[139]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11837,7 +11913,7 @@ func (x *ReviewFinding) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReviewFinding.ProtoReflect.Descriptor instead.
 func (*ReviewFinding) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{138}
+	return file_keleustes_node_v1_node_proto_rawDescGZIP(), []int{139}
 }
 
 func (x *ReviewFinding) GetPath() string {
@@ -12606,7 +12682,7 @@ const file_keleustes_node_v1_node_proto_rawDesc = "" +
 	"\x04size\x18\x05 \x01(\x03R\x04size\x12\x16\n" +
 	"\x06sha256\x18\x06 \x01(\tR\x06sha256\x123\n" +
 	"\x05needs\x18\a \x03(\v2\x1d.keleustes.node.v1.LibraryRefR\x05needs\x12;\n" +
-	"\x06native\x18\b \x01(\v2#.keleustes.node.v1.NativeBundleMetaR\x06native\"\xcc\x01\n" +
+	"\x06native\x18\b \x01(\v2#.keleustes.node.v1.NativeBundleMetaR\x06native\"\x87\x02\n" +
 	"\x10NativeBundleMeta\x12\x18\n" +
 	"\aharness\x18\x01 \x01(\tR\aharness\x12\x16\n" +
 	"\x06format\x18\x02 \x01(\tR\x06format\x12\x1b\n" +
@@ -12614,7 +12690,12 @@ const file_keleustes_node_v1_node_proto_rawDesc = "" +
 	"\asrc_cwd\x18\x04 \x01(\tR\x06srcCwd\x12\x17\n" +
 	"\adst_cwd\x18\x05 \x01(\tR\x06dstCwd\x12%\n" +
 	"\x0eschema_version\x18\x06 \x01(\tR\rschemaVersion\x12\x10\n" +
-	"\x03key\x18\a \x01(\tR\x03key\"F\n" +
+	"\x03key\x18\a \x01(\tR\x03key\x129\n" +
+	"\x05files\x18\b \x03(\v2#.keleustes.node.v1.NativeBundleFileR\x05files\"R\n" +
+	"\x10NativeBundleFile\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12\x16\n" +
+	"\x06sha256\x18\x02 \x01(\tR\x06sha256\x12\x12\n" +
+	"\x04size\x18\x03 \x01(\x03R\x04size\"F\n" +
 	"\x0fTeleportReceipt\x12\x1f\n" +
 	"\vteleport_id\x18\x01 \x01(\tR\n" +
 	"teleportId\x12\x12\n" +
@@ -13038,7 +13119,7 @@ func file_keleustes_node_v1_node_proto_rawDescGZIP() []byte {
 	return file_keleustes_node_v1_node_proto_rawDescData
 }
 
-var file_keleustes_node_v1_node_proto_msgTypes = make([]protoimpl.MessageInfo, 147)
+var file_keleustes_node_v1_node_proto_msgTypes = make([]protoimpl.MessageInfo, 148)
 var file_keleustes_node_v1_node_proto_goTypes = []any{
 	(*Ok)(nil),                     // 0: keleustes.node.v1.Ok
 	(*BrokerCaps)(nil),             // 1: keleustes.node.v1.BrokerCaps
@@ -13126,67 +13207,68 @@ var file_keleustes_node_v1_node_proto_goTypes = []any{
 	(*TeleportPart)(nil),           // 83: keleustes.node.v1.TeleportPart
 	(*TeleportHeader)(nil),         // 84: keleustes.node.v1.TeleportHeader
 	(*NativeBundleMeta)(nil),       // 85: keleustes.node.v1.NativeBundleMeta
-	(*TeleportReceipt)(nil),        // 86: keleustes.node.v1.TeleportReceipt
-	(*TeleportRequest)(nil),        // 87: keleustes.node.v1.TeleportRequest
-	(*NodesRequest)(nil),           // 88: keleustes.node.v1.NodesRequest
-	(*NodeList)(nil),               // 89: keleustes.node.v1.NodeList
-	(*NodeSummary)(nil),            // 90: keleustes.node.v1.NodeSummary
-	(*DispatchRequest)(nil),        // 91: keleustes.node.v1.DispatchRequest
-	(*DispatchTicket)(nil),         // 92: keleustes.node.v1.DispatchTicket
-	(*WatchRequest)(nil),           // 93: keleustes.node.v1.WatchRequest
-	(*DispatchStatus)(nil),         // 94: keleustes.node.v1.DispatchStatus
-	(*PeerPrompt)(nil),             // 95: keleustes.node.v1.PeerPrompt
-	(*AttentionRequest)(nil),       // 96: keleustes.node.v1.AttentionRequest
-	(*AttentionReceipt)(nil),       // 97: keleustes.node.v1.AttentionReceipt
-	(*AttentionDecided)(nil),       // 98: keleustes.node.v1.AttentionDecided
-	(*Harness)(nil),                // 99: keleustes.node.v1.Harness
-	(*NativeSessions)(nil),         // 100: keleustes.node.v1.NativeSessions
-	(*NativeSession)(nil),          // 101: keleustes.node.v1.NativeSession
-	(*A2APeersRequest)(nil),        // 102: keleustes.node.v1.A2APeersRequest
-	(*A2APeer)(nil),                // 103: keleustes.node.v1.A2APeer
-	(*A2APeerList)(nil),            // 104: keleustes.node.v1.A2APeerList
-	(*ScreenUp)(nil),               // 105: keleustes.node.v1.ScreenUp
-	(*ScreenOpen)(nil),             // 106: keleustes.node.v1.ScreenOpen
-	(*ScreenSize)(nil),             // 107: keleustes.node.v1.ScreenSize
-	(*ScreenExit)(nil),             // 108: keleustes.node.v1.ScreenExit
-	(*ScreenDown)(nil),             // 109: keleustes.node.v1.ScreenDown
-	(*ScheduleItem)(nil),           // 110: keleustes.node.v1.ScheduleItem
-	(*SchedulePullRequest)(nil),    // 111: keleustes.node.v1.SchedulePullRequest
-	(*SchedulePage)(nil),           // 112: keleustes.node.v1.SchedulePage
-	(*ScheduleBatch)(nil),          // 113: keleustes.node.v1.ScheduleBatch
-	(*SchedulePushResult)(nil),     // 114: keleustes.node.v1.SchedulePushResult
-	(*LibraryRef)(nil),             // 115: keleustes.node.v1.LibraryRef
-	(*LibraryFetch)(nil),           // 116: keleustes.node.v1.LibraryFetch
-	(*LibraryDoc)(nil),             // 117: keleustes.node.v1.LibraryDoc
-	(*LibraryFile)(nil),            // 118: keleustes.node.v1.LibraryFile
-	(*LibraryReceipt)(nil),         // 119: keleustes.node.v1.LibraryReceipt
-	(*LibraryInventory)(nil),       // 120: keleustes.node.v1.LibraryInventory
-	(*LibraryVerdicts)(nil),        // 121: keleustes.node.v1.LibraryVerdicts
-	(*LibraryVerdict)(nil),         // 122: keleustes.node.v1.LibraryVerdict
-	(*ForgePart)(nil),              // 123: keleustes.node.v1.ForgePart
-	(*ForgeRequest)(nil),           // 124: keleustes.node.v1.ForgeRequest
-	(*ForgeFiled)(nil),             // 125: keleustes.node.v1.ForgeFiled
-	(*LibraryScanReport)(nil),      // 126: keleustes.node.v1.LibraryScanReport
-	(*HarnessCaveat)(nil),          // 127: keleustes.node.v1.HarnessCaveat
-	(*HarnessTiming)(nil),          // 128: keleustes.node.v1.HarnessTiming
-	(*PlanLimit)(nil),              // 129: keleustes.node.v1.PlanLimit
-	(*BudgetPush)(nil),             // 130: keleustes.node.v1.BudgetPush
-	(*KnowledgeSearchRequest)(nil), // 131: keleustes.node.v1.KnowledgeSearchRequest
-	(*KnowledgeHit)(nil),           // 132: keleustes.node.v1.KnowledgeHit
-	(*KnowledgeSearchResult)(nil),  // 133: keleustes.node.v1.KnowledgeSearchResult
-	(*InitDraftRequest)(nil),       // 134: keleustes.node.v1.InitDraftRequest
-	(*InitDraftResult)(nil),        // 135: keleustes.node.v1.InitDraftResult
-	(*ReviewJobRequest)(nil),       // 136: keleustes.node.v1.ReviewJobRequest
-	(*ReviewResult)(nil),           // 137: keleustes.node.v1.ReviewResult
-	(*ReviewFinding)(nil),          // 138: keleustes.node.v1.ReviewFinding
-	nil,                            // 139: keleustes.node.v1.LogAck.StoredEntry
-	nil,                            // 140: keleustes.node.v1.RelayDown.HeadersEntry
-	nil,                            // 141: keleustes.node.v1.RelayUp.HeadersEntry
-	nil,                            // 142: keleustes.node.v1.LlmRequest.HeadersEntry
-	nil,                            // 143: keleustes.node.v1.LlmChunk.HeadersEntry
-	nil,                            // 144: keleustes.node.v1.Dispatch.MemberModelsEntry
-	nil,                            // 145: keleustes.node.v1.Dispatch.PrefsSetEntry
-	nil,                            // 146: keleustes.node.v1.Dispatch.OptionsEntry
+	(*NativeBundleFile)(nil),       // 86: keleustes.node.v1.NativeBundleFile
+	(*TeleportReceipt)(nil),        // 87: keleustes.node.v1.TeleportReceipt
+	(*TeleportRequest)(nil),        // 88: keleustes.node.v1.TeleportRequest
+	(*NodesRequest)(nil),           // 89: keleustes.node.v1.NodesRequest
+	(*NodeList)(nil),               // 90: keleustes.node.v1.NodeList
+	(*NodeSummary)(nil),            // 91: keleustes.node.v1.NodeSummary
+	(*DispatchRequest)(nil),        // 92: keleustes.node.v1.DispatchRequest
+	(*DispatchTicket)(nil),         // 93: keleustes.node.v1.DispatchTicket
+	(*WatchRequest)(nil),           // 94: keleustes.node.v1.WatchRequest
+	(*DispatchStatus)(nil),         // 95: keleustes.node.v1.DispatchStatus
+	(*PeerPrompt)(nil),             // 96: keleustes.node.v1.PeerPrompt
+	(*AttentionRequest)(nil),       // 97: keleustes.node.v1.AttentionRequest
+	(*AttentionReceipt)(nil),       // 98: keleustes.node.v1.AttentionReceipt
+	(*AttentionDecided)(nil),       // 99: keleustes.node.v1.AttentionDecided
+	(*Harness)(nil),                // 100: keleustes.node.v1.Harness
+	(*NativeSessions)(nil),         // 101: keleustes.node.v1.NativeSessions
+	(*NativeSession)(nil),          // 102: keleustes.node.v1.NativeSession
+	(*A2APeersRequest)(nil),        // 103: keleustes.node.v1.A2APeersRequest
+	(*A2APeer)(nil),                // 104: keleustes.node.v1.A2APeer
+	(*A2APeerList)(nil),            // 105: keleustes.node.v1.A2APeerList
+	(*ScreenUp)(nil),               // 106: keleustes.node.v1.ScreenUp
+	(*ScreenOpen)(nil),             // 107: keleustes.node.v1.ScreenOpen
+	(*ScreenSize)(nil),             // 108: keleustes.node.v1.ScreenSize
+	(*ScreenExit)(nil),             // 109: keleustes.node.v1.ScreenExit
+	(*ScreenDown)(nil),             // 110: keleustes.node.v1.ScreenDown
+	(*ScheduleItem)(nil),           // 111: keleustes.node.v1.ScheduleItem
+	(*SchedulePullRequest)(nil),    // 112: keleustes.node.v1.SchedulePullRequest
+	(*SchedulePage)(nil),           // 113: keleustes.node.v1.SchedulePage
+	(*ScheduleBatch)(nil),          // 114: keleustes.node.v1.ScheduleBatch
+	(*SchedulePushResult)(nil),     // 115: keleustes.node.v1.SchedulePushResult
+	(*LibraryRef)(nil),             // 116: keleustes.node.v1.LibraryRef
+	(*LibraryFetch)(nil),           // 117: keleustes.node.v1.LibraryFetch
+	(*LibraryDoc)(nil),             // 118: keleustes.node.v1.LibraryDoc
+	(*LibraryFile)(nil),            // 119: keleustes.node.v1.LibraryFile
+	(*LibraryReceipt)(nil),         // 120: keleustes.node.v1.LibraryReceipt
+	(*LibraryInventory)(nil),       // 121: keleustes.node.v1.LibraryInventory
+	(*LibraryVerdicts)(nil),        // 122: keleustes.node.v1.LibraryVerdicts
+	(*LibraryVerdict)(nil),         // 123: keleustes.node.v1.LibraryVerdict
+	(*ForgePart)(nil),              // 124: keleustes.node.v1.ForgePart
+	(*ForgeRequest)(nil),           // 125: keleustes.node.v1.ForgeRequest
+	(*ForgeFiled)(nil),             // 126: keleustes.node.v1.ForgeFiled
+	(*LibraryScanReport)(nil),      // 127: keleustes.node.v1.LibraryScanReport
+	(*HarnessCaveat)(nil),          // 128: keleustes.node.v1.HarnessCaveat
+	(*HarnessTiming)(nil),          // 129: keleustes.node.v1.HarnessTiming
+	(*PlanLimit)(nil),              // 130: keleustes.node.v1.PlanLimit
+	(*BudgetPush)(nil),             // 131: keleustes.node.v1.BudgetPush
+	(*KnowledgeSearchRequest)(nil), // 132: keleustes.node.v1.KnowledgeSearchRequest
+	(*KnowledgeHit)(nil),           // 133: keleustes.node.v1.KnowledgeHit
+	(*KnowledgeSearchResult)(nil),  // 134: keleustes.node.v1.KnowledgeSearchResult
+	(*InitDraftRequest)(nil),       // 135: keleustes.node.v1.InitDraftRequest
+	(*InitDraftResult)(nil),        // 136: keleustes.node.v1.InitDraftResult
+	(*ReviewJobRequest)(nil),       // 137: keleustes.node.v1.ReviewJobRequest
+	(*ReviewResult)(nil),           // 138: keleustes.node.v1.ReviewResult
+	(*ReviewFinding)(nil),          // 139: keleustes.node.v1.ReviewFinding
+	nil,                            // 140: keleustes.node.v1.LogAck.StoredEntry
+	nil,                            // 141: keleustes.node.v1.RelayDown.HeadersEntry
+	nil,                            // 142: keleustes.node.v1.RelayUp.HeadersEntry
+	nil,                            // 143: keleustes.node.v1.LlmRequest.HeadersEntry
+	nil,                            // 144: keleustes.node.v1.LlmChunk.HeadersEntry
+	nil,                            // 145: keleustes.node.v1.Dispatch.MemberModelsEntry
+	nil,                            // 146: keleustes.node.v1.Dispatch.PrefsSetEntry
+	nil,                            // 147: keleustes.node.v1.Dispatch.OptionsEntry
 }
 var file_keleustes_node_v1_node_proto_depIdxs = []int32{
 	2,   // 0: keleustes.node.v1.BrokerCaps.runtimes:type_name -> keleustes.node.v1.BrokerRuntime
@@ -13196,18 +13278,18 @@ var file_keleustes_node_v1_node_proto_depIdxs = []int32{
 	6,   // 4: keleustes.node.v1.BrokerStatus.downloads:type_name -> keleustes.node.v1.ModelDownload
 	7,   // 5: keleustes.node.v1.BrokerStatus.models:type_name -> keleustes.node.v1.LocalModel
 	9,   // 6: keleustes.node.v1.LogBatch.lines:type_name -> keleustes.node.v1.LogLine
-	139, // 7: keleustes.node.v1.LogAck.stored:type_name -> keleustes.node.v1.LogAck.StoredEntry
-	140, // 8: keleustes.node.v1.RelayDown.headers:type_name -> keleustes.node.v1.RelayDown.HeadersEntry
-	141, // 9: keleustes.node.v1.RelayUp.headers:type_name -> keleustes.node.v1.RelayUp.HeadersEntry
-	142, // 10: keleustes.node.v1.LlmRequest.headers:type_name -> keleustes.node.v1.LlmRequest.HeadersEntry
-	143, // 11: keleustes.node.v1.LlmChunk.headers:type_name -> keleustes.node.v1.LlmChunk.HeadersEntry
+	140, // 7: keleustes.node.v1.LogAck.stored:type_name -> keleustes.node.v1.LogAck.StoredEntry
+	141, // 8: keleustes.node.v1.RelayDown.headers:type_name -> keleustes.node.v1.RelayDown.HeadersEntry
+	142, // 9: keleustes.node.v1.RelayUp.headers:type_name -> keleustes.node.v1.RelayUp.HeadersEntry
+	143, // 10: keleustes.node.v1.LlmRequest.headers:type_name -> keleustes.node.v1.LlmRequest.HeadersEntry
+	144, // 11: keleustes.node.v1.LlmChunk.headers:type_name -> keleustes.node.v1.LlmChunk.HeadersEntry
 	27,  // 12: keleustes.node.v1.JoinRequest.host:type_name -> keleustes.node.v1.HostAdvert
 	19,  // 13: keleustes.node.v1.NodeFrame.hello:type_name -> keleustes.node.v1.Hello
 	24,  // 14: keleustes.node.v1.NodeFrame.heartbeat:type_name -> keleustes.node.v1.Heartbeat
 	27,  // 15: keleustes.node.v1.NodeFrame.host:type_name -> keleustes.node.v1.HostAdvert
 	21,  // 16: keleustes.node.v1.NodeFrame.status:type_name -> keleustes.node.v1.HostStatus
-	96,  // 17: keleustes.node.v1.NodeFrame.attention:type_name -> keleustes.node.v1.AttentionRequest
-	100, // 18: keleustes.node.v1.NodeFrame.native:type_name -> keleustes.node.v1.NativeSessions
+	97,  // 17: keleustes.node.v1.NodeFrame.attention:type_name -> keleustes.node.v1.AttentionRequest
+	101, // 18: keleustes.node.v1.NodeFrame.native:type_name -> keleustes.node.v1.NativeSessions
 	4,   // 19: keleustes.node.v1.NodeFrame.broker_status:type_name -> keleustes.node.v1.BrokerStatus
 	20,  // 20: keleustes.node.v1.ServerFrame.welcome:type_name -> keleustes.node.v1.Welcome
 	25,  // 21: keleustes.node.v1.ServerFrame.ping:type_name -> keleustes.node.v1.Ping
@@ -13215,28 +13297,28 @@ var file_keleustes_node_v1_node_proto_depIdxs = []int32{
 	33,  // 23: keleustes.node.v1.ServerFrame.dispatch:type_name -> keleustes.node.v1.Dispatch
 	39,  // 24: keleustes.node.v1.ServerFrame.job:type_name -> keleustes.node.v1.Job
 	32,  // 25: keleustes.node.v1.ServerFrame.control:type_name -> keleustes.node.v1.FactoryControl
-	98,  // 26: keleustes.node.v1.ServerFrame.attention_decided:type_name -> keleustes.node.v1.AttentionDecided
+	99,  // 26: keleustes.node.v1.ServerFrame.attention_decided:type_name -> keleustes.node.v1.AttentionDecided
 	32,  // 27: keleustes.node.v1.Welcome.control:type_name -> keleustes.node.v1.FactoryControl
 	22,  // 28: keleustes.node.v1.HostStatus.workers:type_name -> keleustes.node.v1.WorkerStatus
 	23,  // 29: keleustes.node.v1.HostStatus.crew_runs:type_name -> keleustes.node.v1.CrewRunStatus
-	129, // 30: keleustes.node.v1.HostStatus.plan_limits:type_name -> keleustes.node.v1.PlanLimit
+	130, // 30: keleustes.node.v1.HostStatus.plan_limits:type_name -> keleustes.node.v1.PlanLimit
 	28,  // 31: keleustes.node.v1.HostAdvert.capabilities:type_name -> keleustes.node.v1.Capabilities
-	115, // 32: keleustes.node.v1.HostAdvert.inventory:type_name -> keleustes.node.v1.LibraryRef
+	116, // 32: keleustes.node.v1.HostAdvert.inventory:type_name -> keleustes.node.v1.LibraryRef
 	31,  // 33: keleustes.node.v1.HostAdvert.agent_routes:type_name -> keleustes.node.v1.AgentRoute
-	99,  // 34: keleustes.node.v1.HostAdvert.harnesses:type_name -> keleustes.node.v1.Harness
+	100, // 34: keleustes.node.v1.HostAdvert.harnesses:type_name -> keleustes.node.v1.Harness
 	30,  // 35: keleustes.node.v1.Capabilities.models:type_name -> keleustes.node.v1.ProviderModels
 	29,  // 36: keleustes.node.v1.Capabilities.forges:type_name -> keleustes.node.v1.ForgeLogin
 	1,   // 37: keleustes.node.v1.Capabilities.broker:type_name -> keleustes.node.v1.BrokerCaps
 	41,  // 38: keleustes.node.v1.Dispatch.vault:type_name -> keleustes.node.v1.VaultGrant
 	35,  // 39: keleustes.node.v1.Dispatch.trigger:type_name -> keleustes.node.v1.Trigger
 	36,  // 40: keleustes.node.v1.Dispatch.budget:type_name -> keleustes.node.v1.WorkerBudget
-	144, // 41: keleustes.node.v1.Dispatch.member_models:type_name -> keleustes.node.v1.Dispatch.MemberModelsEntry
+	145, // 41: keleustes.node.v1.Dispatch.member_models:type_name -> keleustes.node.v1.Dispatch.MemberModelsEntry
 	37,  // 42: keleustes.node.v1.Dispatch.clone:type_name -> keleustes.node.v1.CloneSpec
 	38,  // 43: keleustes.node.v1.Dispatch.control:type_name -> keleustes.node.v1.CrewControl
-	115, // 44: keleustes.node.v1.Dispatch.library:type_name -> keleustes.node.v1.LibraryRef
-	145, // 45: keleustes.node.v1.Dispatch.prefs_set:type_name -> keleustes.node.v1.Dispatch.PrefsSetEntry
-	146, // 46: keleustes.node.v1.Dispatch.options:type_name -> keleustes.node.v1.Dispatch.OptionsEntry
-	130, // 47: keleustes.node.v1.Dispatch.budget_push:type_name -> keleustes.node.v1.BudgetPush
+	116, // 44: keleustes.node.v1.Dispatch.library:type_name -> keleustes.node.v1.LibraryRef
+	146, // 45: keleustes.node.v1.Dispatch.prefs_set:type_name -> keleustes.node.v1.Dispatch.PrefsSetEntry
+	147, // 46: keleustes.node.v1.Dispatch.options:type_name -> keleustes.node.v1.Dispatch.OptionsEntry
+	131, // 47: keleustes.node.v1.Dispatch.budget_push:type_name -> keleustes.node.v1.BudgetPush
 	34,  // 48: keleustes.node.v1.Dispatch.adhoc:type_name -> keleustes.node.v1.AdhocWorker
 	58,  // 49: keleustes.node.v1.Dispatch.attachments:type_name -> keleustes.node.v1.Attachment
 	41,  // 50: keleustes.node.v1.Job.vault:type_name -> keleustes.node.v1.VaultGrant
@@ -13246,12 +13328,12 @@ var file_keleustes_node_v1_node_proto_depIdxs = []int32{
 	48,  // 54: keleustes.node.v1.SessionUpsert.accepts:type_name -> keleustes.node.v1.SessionAccepts
 	49,  // 55: keleustes.node.v1.SessionUpsert.git:type_name -> keleustes.node.v1.GitFacts
 	50,  // 56: keleustes.node.v1.SessionUpsert.usage:type_name -> keleustes.node.v1.ModelUsage
-	129, // 57: keleustes.node.v1.SessionUpsert.plan_limits:type_name -> keleustes.node.v1.PlanLimit
+	130, // 57: keleustes.node.v1.SessionUpsert.plan_limits:type_name -> keleustes.node.v1.PlanLimit
 	45,  // 58: keleustes.node.v1.SessionUpsert.checkpoints:type_name -> keleustes.node.v1.Checkpoint
 	47,  // 59: keleustes.node.v1.PendingAsk.options:type_name -> keleustes.node.v1.AskOption
 	52,  // 60: keleustes.node.v1.SessionEntries.entries:type_name -> keleustes.node.v1.Entry
 	50,  // 61: keleustes.node.v1.SessionEnd.usage:type_name -> keleustes.node.v1.ModelUsage
-	128, // 62: keleustes.node.v1.SessionEnd.timing:type_name -> keleustes.node.v1.HarnessTiming
+	129, // 62: keleustes.node.v1.SessionEnd.timing:type_name -> keleustes.node.v1.HarnessTiming
 	57,  // 63: keleustes.node.v1.InboxItem.prompt:type_name -> keleustes.node.v1.Prompt
 	61,  // 64: keleustes.node.v1.InboxItem.answer:type_name -> keleustes.node.v1.Answer
 	62,  // 65: keleustes.node.v1.InboxItem.command:type_name -> keleustes.node.v1.Command
@@ -13265,114 +13347,115 @@ var file_keleustes_node_v1_node_proto_depIdxs = []int32{
 	78,  // 73: keleustes.node.v1.A2ASendResult.recipients:type_name -> keleustes.node.v1.A2ARecipient
 	78,  // 74: keleustes.node.v1.A2AAckStatusList.recipients:type_name -> keleustes.node.v1.A2ARecipient
 	84,  // 75: keleustes.node.v1.TeleportPart.header:type_name -> keleustes.node.v1.TeleportHeader
-	115, // 76: keleustes.node.v1.TeleportHeader.needs:type_name -> keleustes.node.v1.LibraryRef
+	116, // 76: keleustes.node.v1.TeleportHeader.needs:type_name -> keleustes.node.v1.LibraryRef
 	85,  // 77: keleustes.node.v1.TeleportHeader.native:type_name -> keleustes.node.v1.NativeBundleMeta
-	90,  // 78: keleustes.node.v1.NodeList.nodes:type_name -> keleustes.node.v1.NodeSummary
-	33,  // 79: keleustes.node.v1.DispatchRequest.spec:type_name -> keleustes.node.v1.Dispatch
-	127, // 80: keleustes.node.v1.Harness.caveats:type_name -> keleustes.node.v1.HarnessCaveat
-	101, // 81: keleustes.node.v1.NativeSessions.upsert:type_name -> keleustes.node.v1.NativeSession
-	103, // 82: keleustes.node.v1.A2APeerList.peers:type_name -> keleustes.node.v1.A2APeer
-	106, // 83: keleustes.node.v1.ScreenUp.open:type_name -> keleustes.node.v1.ScreenOpen
-	107, // 84: keleustes.node.v1.ScreenUp.size:type_name -> keleustes.node.v1.ScreenSize
-	108, // 85: keleustes.node.v1.ScreenUp.exit:type_name -> keleustes.node.v1.ScreenExit
-	107, // 86: keleustes.node.v1.ScreenOpen.size:type_name -> keleustes.node.v1.ScreenSize
-	107, // 87: keleustes.node.v1.ScreenDown.resize:type_name -> keleustes.node.v1.ScreenSize
-	110, // 88: keleustes.node.v1.SchedulePage.items:type_name -> keleustes.node.v1.ScheduleItem
-	110, // 89: keleustes.node.v1.ScheduleBatch.items:type_name -> keleustes.node.v1.ScheduleItem
-	110, // 90: keleustes.node.v1.SchedulePushResult.accepted:type_name -> keleustes.node.v1.ScheduleItem
-	110, // 91: keleustes.node.v1.SchedulePushResult.conflicts:type_name -> keleustes.node.v1.ScheduleItem
-	115, // 92: keleustes.node.v1.LibraryFetch.ref:type_name -> keleustes.node.v1.LibraryRef
-	115, // 93: keleustes.node.v1.LibraryDoc.ref:type_name -> keleustes.node.v1.LibraryRef
-	118, // 94: keleustes.node.v1.LibraryDoc.files:type_name -> keleustes.node.v1.LibraryFile
-	115, // 95: keleustes.node.v1.LibraryReceipt.stored:type_name -> keleustes.node.v1.LibraryRef
-	115, // 96: keleustes.node.v1.LibraryInventory.items:type_name -> keleustes.node.v1.LibraryRef
-	122, // 97: keleustes.node.v1.LibraryVerdicts.verdicts:type_name -> keleustes.node.v1.LibraryVerdict
-	115, // 98: keleustes.node.v1.LibraryVerdict.ref:type_name -> keleustes.node.v1.LibraryRef
-	124, // 99: keleustes.node.v1.ForgePart.request:type_name -> keleustes.node.v1.ForgeRequest
-	115, // 100: keleustes.node.v1.LibraryScanReport.found:type_name -> keleustes.node.v1.LibraryRef
-	132, // 101: keleustes.node.v1.KnowledgeSearchResult.hits:type_name -> keleustes.node.v1.KnowledgeHit
-	138, // 102: keleustes.node.v1.ReviewResult.findings:type_name -> keleustes.node.v1.ReviewFinding
-	15,  // 103: keleustes.node.v1.Node.Join:input_type -> keleustes.node.v1.JoinRequest
-	17,  // 104: keleustes.node.v1.Node.Link:input_type -> keleustes.node.v1.NodeFrame
-	44,  // 105: keleustes.node.v1.Sessions.Upsert:input_type -> keleustes.node.v1.SessionUpsert
-	51,  // 106: keleustes.node.v1.Sessions.Append:input_type -> keleustes.node.v1.SessionEntries
-	54,  // 107: keleustes.node.v1.Sessions.End:input_type -> keleustes.node.v1.SessionEnd
-	55,  // 108: keleustes.node.v1.Sessions.Inbox:input_type -> keleustes.node.v1.InboxRequest
-	63,  // 109: keleustes.node.v1.Sessions.Ack:input_type -> keleustes.node.v1.InboxAck
-	64,  // 110: keleustes.node.v1.Sessions.Audit:input_type -> keleustes.node.v1.AuditBatch
-	65,  // 111: keleustes.node.v1.Sessions.AuditHead:input_type -> keleustes.node.v1.AuditStreamRequest
-	59,  // 112: keleustes.node.v1.Sessions.FetchAttachment:input_type -> keleustes.node.v1.AttachmentRequest
-	69,  // 113: keleustes.node.v1.Board.KanbanPull:input_type -> keleustes.node.v1.KanbanPullRequest
-	71,  // 114: keleustes.node.v1.Board.KanbanPush:input_type -> keleustes.node.v1.KanbanBatch
-	74,  // 115: keleustes.node.v1.Board.MemoryPull:input_type -> keleustes.node.v1.MemoryPullRequest
-	73,  // 116: keleustes.node.v1.Board.MemoryPush:input_type -> keleustes.node.v1.MemoryNote
-	76,  // 117: keleustes.node.v1.Board.A2ASend:input_type -> keleustes.node.v1.A2AEnvelope
-	81,  // 118: keleustes.node.v1.Board.A2AReceive:input_type -> keleustes.node.v1.A2AReceiveRequest
-	82,  // 119: keleustes.node.v1.Board.State:input_type -> keleustes.node.v1.StateRequest
-	96,  // 120: keleustes.node.v1.Board.Attention:input_type -> keleustes.node.v1.AttentionRequest
-	102, // 121: keleustes.node.v1.Board.A2APeers:input_type -> keleustes.node.v1.A2APeersRequest
-	79,  // 122: keleustes.node.v1.Board.A2AAckStatus:input_type -> keleustes.node.v1.A2AAckStatusRequest
-	111, // 123: keleustes.node.v1.Board.SchedulePull:input_type -> keleustes.node.v1.SchedulePullRequest
-	113, // 124: keleustes.node.v1.Board.SchedulePush:input_type -> keleustes.node.v1.ScheduleBatch
-	40,  // 125: keleustes.node.v1.Jobs.Complete:input_type -> keleustes.node.v1.JobResult
-	83,  // 126: keleustes.node.v1.Teleport.Upload:input_type -> keleustes.node.v1.TeleportPart
-	87,  // 127: keleustes.node.v1.Teleport.Download:input_type -> keleustes.node.v1.TeleportRequest
-	123, // 128: keleustes.node.v1.Forge.File:input_type -> keleustes.node.v1.ForgePart
-	116, // 129: keleustes.node.v1.Library.Fetch:input_type -> keleustes.node.v1.LibraryFetch
-	117, // 130: keleustes.node.v1.Library.Backup:input_type -> keleustes.node.v1.LibraryDoc
-	120, // 131: keleustes.node.v1.Library.Reconcile:input_type -> keleustes.node.v1.LibraryInventory
-	126, // 132: keleustes.node.v1.Library.ScanReport:input_type -> keleustes.node.v1.LibraryScanReport
-	105, // 133: keleustes.node.v1.Screen.Stream:input_type -> keleustes.node.v1.ScreenUp
-	88,  // 134: keleustes.node.v1.Fleet.Nodes:input_type -> keleustes.node.v1.NodesRequest
-	91,  // 135: keleustes.node.v1.Fleet.Request:input_type -> keleustes.node.v1.DispatchRequest
-	93,  // 136: keleustes.node.v1.Fleet.Watch:input_type -> keleustes.node.v1.WatchRequest
-	95,  // 137: keleustes.node.v1.Fleet.Prompt:input_type -> keleustes.node.v1.PeerPrompt
-	8,   // 138: keleustes.node.v1.Broker.Logs:input_type -> keleustes.node.v1.LogBatch
-	12,  // 139: keleustes.node.v1.Broker.Relay:input_type -> keleustes.node.v1.RelayUp
-	13,  // 140: keleustes.node.v1.Llm.Complete:input_type -> keleustes.node.v1.LlmRequest
-	16,  // 141: keleustes.node.v1.Node.Join:output_type -> keleustes.node.v1.JoinResponse
-	18,  // 142: keleustes.node.v1.Node.Link:output_type -> keleustes.node.v1.ServerFrame
-	0,   // 143: keleustes.node.v1.Sessions.Upsert:output_type -> keleustes.node.v1.Ok
-	53,  // 144: keleustes.node.v1.Sessions.Append:output_type -> keleustes.node.v1.AppendResult
-	0,   // 145: keleustes.node.v1.Sessions.End:output_type -> keleustes.node.v1.Ok
-	56,  // 146: keleustes.node.v1.Sessions.Inbox:output_type -> keleustes.node.v1.InboxItem
-	0,   // 147: keleustes.node.v1.Sessions.Ack:output_type -> keleustes.node.v1.Ok
-	0,   // 148: keleustes.node.v1.Sessions.Audit:output_type -> keleustes.node.v1.Ok
-	66,  // 149: keleustes.node.v1.Sessions.AuditHead:output_type -> keleustes.node.v1.AuditStreamHead
-	60,  // 150: keleustes.node.v1.Sessions.FetchAttachment:output_type -> keleustes.node.v1.AttachmentPart
-	70,  // 151: keleustes.node.v1.Board.KanbanPull:output_type -> keleustes.node.v1.KanbanPage
-	72,  // 152: keleustes.node.v1.Board.KanbanPush:output_type -> keleustes.node.v1.KanbanPushResult
-	75,  // 153: keleustes.node.v1.Board.MemoryPull:output_type -> keleustes.node.v1.MemoryPage
-	73,  // 154: keleustes.node.v1.Board.MemoryPush:output_type -> keleustes.node.v1.MemoryNote
-	77,  // 155: keleustes.node.v1.Board.A2ASend:output_type -> keleustes.node.v1.A2ASendResult
-	76,  // 156: keleustes.node.v1.Board.A2AReceive:output_type -> keleustes.node.v1.A2AEnvelope
-	32,  // 157: keleustes.node.v1.Board.State:output_type -> keleustes.node.v1.FactoryControl
-	97,  // 158: keleustes.node.v1.Board.Attention:output_type -> keleustes.node.v1.AttentionReceipt
-	104, // 159: keleustes.node.v1.Board.A2APeers:output_type -> keleustes.node.v1.A2APeerList
-	80,  // 160: keleustes.node.v1.Board.A2AAckStatus:output_type -> keleustes.node.v1.A2AAckStatusList
-	112, // 161: keleustes.node.v1.Board.SchedulePull:output_type -> keleustes.node.v1.SchedulePage
-	114, // 162: keleustes.node.v1.Board.SchedulePush:output_type -> keleustes.node.v1.SchedulePushResult
-	0,   // 163: keleustes.node.v1.Jobs.Complete:output_type -> keleustes.node.v1.Ok
-	86,  // 164: keleustes.node.v1.Teleport.Upload:output_type -> keleustes.node.v1.TeleportReceipt
-	83,  // 165: keleustes.node.v1.Teleport.Download:output_type -> keleustes.node.v1.TeleportPart
-	125, // 166: keleustes.node.v1.Forge.File:output_type -> keleustes.node.v1.ForgeFiled
-	117, // 167: keleustes.node.v1.Library.Fetch:output_type -> keleustes.node.v1.LibraryDoc
-	119, // 168: keleustes.node.v1.Library.Backup:output_type -> keleustes.node.v1.LibraryReceipt
-	121, // 169: keleustes.node.v1.Library.Reconcile:output_type -> keleustes.node.v1.LibraryVerdicts
-	0,   // 170: keleustes.node.v1.Library.ScanReport:output_type -> keleustes.node.v1.Ok
-	109, // 171: keleustes.node.v1.Screen.Stream:output_type -> keleustes.node.v1.ScreenDown
-	89,  // 172: keleustes.node.v1.Fleet.Nodes:output_type -> keleustes.node.v1.NodeList
-	92,  // 173: keleustes.node.v1.Fleet.Request:output_type -> keleustes.node.v1.DispatchTicket
-	94,  // 174: keleustes.node.v1.Fleet.Watch:output_type -> keleustes.node.v1.DispatchStatus
-	92,  // 175: keleustes.node.v1.Fleet.Prompt:output_type -> keleustes.node.v1.DispatchTicket
-	10,  // 176: keleustes.node.v1.Broker.Logs:output_type -> keleustes.node.v1.LogAck
-	11,  // 177: keleustes.node.v1.Broker.Relay:output_type -> keleustes.node.v1.RelayDown
-	14,  // 178: keleustes.node.v1.Llm.Complete:output_type -> keleustes.node.v1.LlmChunk
-	141, // [141:179] is the sub-list for method output_type
-	103, // [103:141] is the sub-list for method input_type
-	103, // [103:103] is the sub-list for extension type_name
-	103, // [103:103] is the sub-list for extension extendee
-	0,   // [0:103] is the sub-list for field type_name
+	86,  // 78: keleustes.node.v1.NativeBundleMeta.files:type_name -> keleustes.node.v1.NativeBundleFile
+	91,  // 79: keleustes.node.v1.NodeList.nodes:type_name -> keleustes.node.v1.NodeSummary
+	33,  // 80: keleustes.node.v1.DispatchRequest.spec:type_name -> keleustes.node.v1.Dispatch
+	128, // 81: keleustes.node.v1.Harness.caveats:type_name -> keleustes.node.v1.HarnessCaveat
+	102, // 82: keleustes.node.v1.NativeSessions.upsert:type_name -> keleustes.node.v1.NativeSession
+	104, // 83: keleustes.node.v1.A2APeerList.peers:type_name -> keleustes.node.v1.A2APeer
+	107, // 84: keleustes.node.v1.ScreenUp.open:type_name -> keleustes.node.v1.ScreenOpen
+	108, // 85: keleustes.node.v1.ScreenUp.size:type_name -> keleustes.node.v1.ScreenSize
+	109, // 86: keleustes.node.v1.ScreenUp.exit:type_name -> keleustes.node.v1.ScreenExit
+	108, // 87: keleustes.node.v1.ScreenOpen.size:type_name -> keleustes.node.v1.ScreenSize
+	108, // 88: keleustes.node.v1.ScreenDown.resize:type_name -> keleustes.node.v1.ScreenSize
+	111, // 89: keleustes.node.v1.SchedulePage.items:type_name -> keleustes.node.v1.ScheduleItem
+	111, // 90: keleustes.node.v1.ScheduleBatch.items:type_name -> keleustes.node.v1.ScheduleItem
+	111, // 91: keleustes.node.v1.SchedulePushResult.accepted:type_name -> keleustes.node.v1.ScheduleItem
+	111, // 92: keleustes.node.v1.SchedulePushResult.conflicts:type_name -> keleustes.node.v1.ScheduleItem
+	116, // 93: keleustes.node.v1.LibraryFetch.ref:type_name -> keleustes.node.v1.LibraryRef
+	116, // 94: keleustes.node.v1.LibraryDoc.ref:type_name -> keleustes.node.v1.LibraryRef
+	119, // 95: keleustes.node.v1.LibraryDoc.files:type_name -> keleustes.node.v1.LibraryFile
+	116, // 96: keleustes.node.v1.LibraryReceipt.stored:type_name -> keleustes.node.v1.LibraryRef
+	116, // 97: keleustes.node.v1.LibraryInventory.items:type_name -> keleustes.node.v1.LibraryRef
+	123, // 98: keleustes.node.v1.LibraryVerdicts.verdicts:type_name -> keleustes.node.v1.LibraryVerdict
+	116, // 99: keleustes.node.v1.LibraryVerdict.ref:type_name -> keleustes.node.v1.LibraryRef
+	125, // 100: keleustes.node.v1.ForgePart.request:type_name -> keleustes.node.v1.ForgeRequest
+	116, // 101: keleustes.node.v1.LibraryScanReport.found:type_name -> keleustes.node.v1.LibraryRef
+	133, // 102: keleustes.node.v1.KnowledgeSearchResult.hits:type_name -> keleustes.node.v1.KnowledgeHit
+	139, // 103: keleustes.node.v1.ReviewResult.findings:type_name -> keleustes.node.v1.ReviewFinding
+	15,  // 104: keleustes.node.v1.Node.Join:input_type -> keleustes.node.v1.JoinRequest
+	17,  // 105: keleustes.node.v1.Node.Link:input_type -> keleustes.node.v1.NodeFrame
+	44,  // 106: keleustes.node.v1.Sessions.Upsert:input_type -> keleustes.node.v1.SessionUpsert
+	51,  // 107: keleustes.node.v1.Sessions.Append:input_type -> keleustes.node.v1.SessionEntries
+	54,  // 108: keleustes.node.v1.Sessions.End:input_type -> keleustes.node.v1.SessionEnd
+	55,  // 109: keleustes.node.v1.Sessions.Inbox:input_type -> keleustes.node.v1.InboxRequest
+	63,  // 110: keleustes.node.v1.Sessions.Ack:input_type -> keleustes.node.v1.InboxAck
+	64,  // 111: keleustes.node.v1.Sessions.Audit:input_type -> keleustes.node.v1.AuditBatch
+	65,  // 112: keleustes.node.v1.Sessions.AuditHead:input_type -> keleustes.node.v1.AuditStreamRequest
+	59,  // 113: keleustes.node.v1.Sessions.FetchAttachment:input_type -> keleustes.node.v1.AttachmentRequest
+	69,  // 114: keleustes.node.v1.Board.KanbanPull:input_type -> keleustes.node.v1.KanbanPullRequest
+	71,  // 115: keleustes.node.v1.Board.KanbanPush:input_type -> keleustes.node.v1.KanbanBatch
+	74,  // 116: keleustes.node.v1.Board.MemoryPull:input_type -> keleustes.node.v1.MemoryPullRequest
+	73,  // 117: keleustes.node.v1.Board.MemoryPush:input_type -> keleustes.node.v1.MemoryNote
+	76,  // 118: keleustes.node.v1.Board.A2ASend:input_type -> keleustes.node.v1.A2AEnvelope
+	81,  // 119: keleustes.node.v1.Board.A2AReceive:input_type -> keleustes.node.v1.A2AReceiveRequest
+	82,  // 120: keleustes.node.v1.Board.State:input_type -> keleustes.node.v1.StateRequest
+	97,  // 121: keleustes.node.v1.Board.Attention:input_type -> keleustes.node.v1.AttentionRequest
+	103, // 122: keleustes.node.v1.Board.A2APeers:input_type -> keleustes.node.v1.A2APeersRequest
+	79,  // 123: keleustes.node.v1.Board.A2AAckStatus:input_type -> keleustes.node.v1.A2AAckStatusRequest
+	112, // 124: keleustes.node.v1.Board.SchedulePull:input_type -> keleustes.node.v1.SchedulePullRequest
+	114, // 125: keleustes.node.v1.Board.SchedulePush:input_type -> keleustes.node.v1.ScheduleBatch
+	40,  // 126: keleustes.node.v1.Jobs.Complete:input_type -> keleustes.node.v1.JobResult
+	83,  // 127: keleustes.node.v1.Teleport.Upload:input_type -> keleustes.node.v1.TeleportPart
+	88,  // 128: keleustes.node.v1.Teleport.Download:input_type -> keleustes.node.v1.TeleportRequest
+	124, // 129: keleustes.node.v1.Forge.File:input_type -> keleustes.node.v1.ForgePart
+	117, // 130: keleustes.node.v1.Library.Fetch:input_type -> keleustes.node.v1.LibraryFetch
+	118, // 131: keleustes.node.v1.Library.Backup:input_type -> keleustes.node.v1.LibraryDoc
+	121, // 132: keleustes.node.v1.Library.Reconcile:input_type -> keleustes.node.v1.LibraryInventory
+	127, // 133: keleustes.node.v1.Library.ScanReport:input_type -> keleustes.node.v1.LibraryScanReport
+	106, // 134: keleustes.node.v1.Screen.Stream:input_type -> keleustes.node.v1.ScreenUp
+	89,  // 135: keleustes.node.v1.Fleet.Nodes:input_type -> keleustes.node.v1.NodesRequest
+	92,  // 136: keleustes.node.v1.Fleet.Request:input_type -> keleustes.node.v1.DispatchRequest
+	94,  // 137: keleustes.node.v1.Fleet.Watch:input_type -> keleustes.node.v1.WatchRequest
+	96,  // 138: keleustes.node.v1.Fleet.Prompt:input_type -> keleustes.node.v1.PeerPrompt
+	8,   // 139: keleustes.node.v1.Broker.Logs:input_type -> keleustes.node.v1.LogBatch
+	12,  // 140: keleustes.node.v1.Broker.Relay:input_type -> keleustes.node.v1.RelayUp
+	13,  // 141: keleustes.node.v1.Llm.Complete:input_type -> keleustes.node.v1.LlmRequest
+	16,  // 142: keleustes.node.v1.Node.Join:output_type -> keleustes.node.v1.JoinResponse
+	18,  // 143: keleustes.node.v1.Node.Link:output_type -> keleustes.node.v1.ServerFrame
+	0,   // 144: keleustes.node.v1.Sessions.Upsert:output_type -> keleustes.node.v1.Ok
+	53,  // 145: keleustes.node.v1.Sessions.Append:output_type -> keleustes.node.v1.AppendResult
+	0,   // 146: keleustes.node.v1.Sessions.End:output_type -> keleustes.node.v1.Ok
+	56,  // 147: keleustes.node.v1.Sessions.Inbox:output_type -> keleustes.node.v1.InboxItem
+	0,   // 148: keleustes.node.v1.Sessions.Ack:output_type -> keleustes.node.v1.Ok
+	0,   // 149: keleustes.node.v1.Sessions.Audit:output_type -> keleustes.node.v1.Ok
+	66,  // 150: keleustes.node.v1.Sessions.AuditHead:output_type -> keleustes.node.v1.AuditStreamHead
+	60,  // 151: keleustes.node.v1.Sessions.FetchAttachment:output_type -> keleustes.node.v1.AttachmentPart
+	70,  // 152: keleustes.node.v1.Board.KanbanPull:output_type -> keleustes.node.v1.KanbanPage
+	72,  // 153: keleustes.node.v1.Board.KanbanPush:output_type -> keleustes.node.v1.KanbanPushResult
+	75,  // 154: keleustes.node.v1.Board.MemoryPull:output_type -> keleustes.node.v1.MemoryPage
+	73,  // 155: keleustes.node.v1.Board.MemoryPush:output_type -> keleustes.node.v1.MemoryNote
+	77,  // 156: keleustes.node.v1.Board.A2ASend:output_type -> keleustes.node.v1.A2ASendResult
+	76,  // 157: keleustes.node.v1.Board.A2AReceive:output_type -> keleustes.node.v1.A2AEnvelope
+	32,  // 158: keleustes.node.v1.Board.State:output_type -> keleustes.node.v1.FactoryControl
+	98,  // 159: keleustes.node.v1.Board.Attention:output_type -> keleustes.node.v1.AttentionReceipt
+	105, // 160: keleustes.node.v1.Board.A2APeers:output_type -> keleustes.node.v1.A2APeerList
+	80,  // 161: keleustes.node.v1.Board.A2AAckStatus:output_type -> keleustes.node.v1.A2AAckStatusList
+	113, // 162: keleustes.node.v1.Board.SchedulePull:output_type -> keleustes.node.v1.SchedulePage
+	115, // 163: keleustes.node.v1.Board.SchedulePush:output_type -> keleustes.node.v1.SchedulePushResult
+	0,   // 164: keleustes.node.v1.Jobs.Complete:output_type -> keleustes.node.v1.Ok
+	87,  // 165: keleustes.node.v1.Teleport.Upload:output_type -> keleustes.node.v1.TeleportReceipt
+	83,  // 166: keleustes.node.v1.Teleport.Download:output_type -> keleustes.node.v1.TeleportPart
+	126, // 167: keleustes.node.v1.Forge.File:output_type -> keleustes.node.v1.ForgeFiled
+	118, // 168: keleustes.node.v1.Library.Fetch:output_type -> keleustes.node.v1.LibraryDoc
+	120, // 169: keleustes.node.v1.Library.Backup:output_type -> keleustes.node.v1.LibraryReceipt
+	122, // 170: keleustes.node.v1.Library.Reconcile:output_type -> keleustes.node.v1.LibraryVerdicts
+	0,   // 171: keleustes.node.v1.Library.ScanReport:output_type -> keleustes.node.v1.Ok
+	110, // 172: keleustes.node.v1.Screen.Stream:output_type -> keleustes.node.v1.ScreenDown
+	90,  // 173: keleustes.node.v1.Fleet.Nodes:output_type -> keleustes.node.v1.NodeList
+	93,  // 174: keleustes.node.v1.Fleet.Request:output_type -> keleustes.node.v1.DispatchTicket
+	95,  // 175: keleustes.node.v1.Fleet.Watch:output_type -> keleustes.node.v1.DispatchStatus
+	93,  // 176: keleustes.node.v1.Fleet.Prompt:output_type -> keleustes.node.v1.DispatchTicket
+	10,  // 177: keleustes.node.v1.Broker.Logs:output_type -> keleustes.node.v1.LogAck
+	11,  // 178: keleustes.node.v1.Broker.Relay:output_type -> keleustes.node.v1.RelayDown
+	14,  // 179: keleustes.node.v1.Llm.Complete:output_type -> keleustes.node.v1.LlmChunk
+	142, // [142:180] is the sub-list for method output_type
+	104, // [104:142] is the sub-list for method input_type
+	104, // [104:104] is the sub-list for extension type_name
+	104, // [104:104] is the sub-list for extension extendee
+	0,   // [0:104] is the sub-list for field type_name
 }
 
 func init() { file_keleustes_node_v1_node_proto_init() }
@@ -13404,13 +13487,13 @@ func file_keleustes_node_v1_node_proto_init() {
 		(*InboxItem_Answer)(nil),
 		(*InboxItem_Command)(nil),
 	}
-	file_keleustes_node_v1_node_proto_msgTypes[105].OneofWrappers = []any{
+	file_keleustes_node_v1_node_proto_msgTypes[106].OneofWrappers = []any{
 		(*ScreenUp_Open)(nil),
 		(*ScreenUp_Output)(nil),
 		(*ScreenUp_Size)(nil),
 		(*ScreenUp_Exit)(nil),
 	}
-	file_keleustes_node_v1_node_proto_msgTypes[109].OneofWrappers = []any{
+	file_keleustes_node_v1_node_proto_msgTypes[110].OneofWrappers = []any{
 		(*ScreenDown_Resize)(nil),
 		(*ScreenDown_Pause)(nil),
 	}
@@ -13420,7 +13503,7 @@ func file_keleustes_node_v1_node_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_keleustes_node_v1_node_proto_rawDesc), len(file_keleustes_node_v1_node_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   147,
+			NumMessages:   148,
 			NumExtensions: 0,
 			NumServices:   11,
 		},

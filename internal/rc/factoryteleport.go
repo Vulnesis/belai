@@ -44,6 +44,10 @@ type teleportJob struct {
 	ToNode     string `json:"toNode"`
 	NativeKey  string `json:"nativeKey,omitempty"`
 	DstCwd     string `json:"dstCwd,omitempty"`
+	// NativeConfirm "uncertain" is the owner's confirmation that a native
+	// session reported as possibly running has ended (Keleustes sends it
+	// only after the owner confirmed in the adopt dialog).
+	NativeConfirm string `json:"nativeConfirm,omitempty"`
 }
 
 // parseTeleportJob reads a teleport job's payload and checks every field's
@@ -66,6 +70,8 @@ func parseTeleportJob(payload string) (teleportJob, string) {
 		return teleportJob{}, "the teleport job names no native session"
 	case p.NativeKey != "" && p.SessionID != "":
 		return teleportJob{}, "the teleport job names a session and a native session"
+	case p.NativeConfirm != "" && (p.NativeConfirm != "uncertain" || p.NativeKey == ""):
+		return teleportJob{}, "the teleport job's nativeConfirm takes only \"uncertain\", for a native session"
 	case p.DstCwd != "" && (!filepath.IsAbs(p.DstCwd) || sanitize.Line(p.DstCwd, 1024) != p.DstCwd):
 		return teleportJob{}, "the teleport job's target directory is not a directory"
 	case p.NativeKey == "" && (sanitize.Ident(p.SessionID, 64) != p.SessionID || p.SessionID == ""):
@@ -164,6 +170,10 @@ const NativeUnlistedRefusal = "a third-party harness session cannot be teleporte
 // NativeRunningRefusal is a native session its harness still writes.
 const NativeRunningRefusal = "a third-party harness session cannot be teleported while its harness is running it"
 
+// NativeUncertainRefusal is a native session written in the last minute,
+// without the owner's confirmation that its harness has stopped.
+const NativeUncertainRefusal = "that session may still be running; moving it needs the owner's confirmation (nativeConfirm=uncertain)"
+
 // teleportRefused audits and returns a refusal of a teleport job.
 func (d *Daemon) teleportRefused(req teleportJob, why string) (json.RawMessage, string, error) {
 	audit.Emit(audit.Fact{Kind: audit.HostTeleport, ActorKind: audit.ActorWeb, SessionID: req.SessionID, ItemID: sanitize.Ident(req.TeleportID, 64),
@@ -207,7 +217,17 @@ func harnessNativeOf(b teleport.Bundle) (string, string) {
 // header names the harness, format, id, directories, schema version and key;
 // the target imports it on a teleport_in dispatch.
 func (d *Daemon) teleportNative(ctx context.Context, req teleportJob, e nativeEntry) (json.RawMessage, string, error) {
-	if e.pb.GetLive() != nativelive.Idle {
+	switch e.pb.GetLive() {
+	case nativelive.Idle:
+	case nativelive.Uncertain:
+		// Written in the last minute: moved only on the owner's confirmation
+		// that its harness has stopped, which is audited.
+		if req.NativeConfirm != "uncertain" {
+			return d.teleportRefused(req, NativeUncertainRefusal)
+		}
+		audit.Emit(audit.Fact{Kind: audit.HostTeleport, ActorKind: audit.ActorWeb, SessionID: req.SessionID, ItemID: sanitize.Ident(req.TeleportID, 64),
+			Outcome: "confirmed", Data: map[string]string{"to": req.ToNode, "decision": "uncertain_confirmed", "digest": req.NativeKey}})
+	default:
 		return d.teleportRefused(req, NativeRunningRefusal)
 	}
 	if _, ok := Allowed(d.dirs(), e.pb.GetCwd()); !ok {
@@ -230,7 +250,7 @@ func (d *Daemon) teleportNative(ctx context.Context, req teleportJob, e nativeEn
 		return d.teleportRefused(req, "the session's bundle is larger than Keleustes takes")
 	}
 	meta := &nodev1.NativeBundleMeta{Harness: p.Harness, Format: p.Format, NativeId: p.NativeID, SrcCwd: p.SrcCwd,
-		DstCwd: req.DstCwd, SchemaVersion: p.SchemaVersion, Key: e.pb.GetKey()}
+		DstCwd: req.DstCwd, SchemaVersion: p.SchemaVersion, Key: e.pb.GetKey(), Files: bundleFiles(p.Parts())}
 	id, err := d.o.Factory.UploadTeleport(ctx, factorylink.TeleportUpload{TeleportID: req.TeleportID, ToNode: req.ToNode,
 		Title: sanitize.Line(p.Title, 300), Native: meta}, data)
 	if err != nil {
@@ -362,4 +382,36 @@ func installTeleportNeed(ctx context.Context, fetch TeleportFetcher, teleportID 
 		return "refused", why
 	}
 	return "installed", what
+}
+
+// bundleFiles is a payload's parts as an upload header names them.
+func bundleFiles(parts []nativeport.Part) []*nodev1.NativeBundleFile {
+	out := make([]*nodev1.NativeBundleFile, 0, len(parts))
+	for _, p := range parts {
+		out = append(out, &nodev1.NativeBundleFile{Name: p.Name, Sha256: p.SHA256, Size: p.Size})
+	}
+	return out
+}
+
+// sameParts reports whether a bundle's parts are exactly the ones its header
+// names (same names, sums and sizes, in any order).
+func sameParts(header []*nodev1.NativeBundleFile, parts []nativeport.Part) bool {
+	if len(header) != len(parts) {
+		return false
+	}
+	want := make(map[string]nativeport.Part, len(parts))
+	for _, p := range parts {
+		want[p.Name] = p
+	}
+	if len(want) != len(parts) {
+		return false
+	}
+	for _, f := range header {
+		p, ok := want[f.GetName()]
+		if !ok || p.SHA256 != f.GetSha256() || p.Size != f.GetSize() {
+			return false
+		}
+		delete(want, f.GetName())
+	}
+	return true
 }

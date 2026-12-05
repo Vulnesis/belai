@@ -121,10 +121,9 @@
     "input": {"paste": "bracketed", "submit": "enter", "submit_delay_ms": 80, "multiline": "refuse"},
     "keys": {"interrupt": "esc", "exit": ["/quit", "enter"], "allow": ["enter", "esc", "up", "down", "tab", "1", "2", "3"]},
     "quiet_ms": 1500,
-    "mcp": {"how": "env-file", "env": "GEMINI_CLI_SYSTEM_SETTINGS_PATH", "dialect": "claude", "conf": "L"},
     "never_flags": ["-y", "--yolo", "yolo", "-p", "--prompt", "-i", "--prompt-interactive"],
     "grant_env": ["GEMINI_API_KEY", "GOOGLE_API_KEY"],
-    "source": "github.com/google-gemini/gemini-cli docs/cli/cli-reference.md; MCP: geminicli.com/docs/reference/configuration/ (system settings path)"
+    "source": "github.com/google-gemini/gemini-cli docs/cli/cli-reference.md; no MCP wiring, A2A by the belai a2a command: gemini-cli 0.x skips GEMINI_CLI_SYSTEM_SETTINGS_PATH and GEMINI_CLI_SYSTEM_DEFAULTS_PATH unless their directory is owned by root (tried 2026-12-05), and belai never writes a harness's own settings"
   },
   "qwen-code": {
     "tier": "pty", "conf": "M", "bins": ["qwen"], "version_args": ["--version"],
@@ -330,9 +329,9 @@
     "input": {"paste": "bracketed", "submit": "enter", "submit_delay_ms": 80, "multiline": "refuse"},
     "keys": {"interrupt": "esc", "exit": ["ctrl-c"], "allow": ["enter", "esc", "up", "down", "tab", "left", "right"]},
     "quiet_ms": 1500,
-    "mcp": {"how": "env-file", "env": "KILO_CONFIG", "dialect": "opencode", "conf": "L"},
+    "mcp": {"how": "env-file", "env": "KILO_CONFIG", "dialect": "opencode"},
     "never_flags": ["--auto", "run"],
-    "source": "kilo.ai/docs/code-with-ai/platforms/cli; MCP: github.com/Kilo-Org/kilocode kilo-config.md (KILO_CONFIG)"
+    "source": "kilo.ai/docs/code-with-ai/platforms/cli; MCP: github.com/Kilo-Org/kilocode kilo-config.md (KILO_CONFIG; @kilocode/cli 7.8.40 'kilo mcp list' connected belai a2a-mcp from it, 2026-12-05)"
   },
   "codebuff": {"tier": "pty", "conf": "L", "bins": ["codebuff"], "argv": ["{bin}"],
     "source": "registry.npmjs.org/codebuff (the service shut down 2026-12-01; the binary now points to Freebuff)"},
@@ -356,9 +355,8 @@
     "caveats": [{"code": "argv_unverified", "note": "Whether a bare junie starts the interactive TUI is not confirmed by the vendor docs"}],
     "source": "junie.jetbrains.com/docs/parameters.html (unverified)"},
   "tabnine-cli": {"tier": "pty", "conf": "L", "bins": ["tabnine"], "argv": ["{bin}"],
-    "mcp": {"how": "env-file", "env": "TABNINE_CLI_SYSTEM_SETTINGS_PATH", "dialect": "claude", "conf": "L"},
     "never_flags": ["-p", "--prompt", "-y", "--yolo", "--approval-mode", "--skip-trust"],
-    "source": "docs.tabnine.com/main/getting-started/tabnine-cli/features/settings (unverified)"},
+    "source": "docs.tabnine.com/main/getting-started/tabnine-cli/features/settings (unverified); no MCP wiring, A2A by the belai a2a command: a gemini-cli fork, whose system settings path is skipped unless root owns its directory"},
   "cortex": {"tier": "pty", "conf": "L", "bins": ["cortex"], "argv": ["{bin}"],
     "mcp": {"how": "flag-file", "flag": "--mcp-config", "dialect": "claude", "conf": "L"},
     "never_flags": ["-p", "--print", "exec", "--bypass", "--dangerously-allow-all-tool-calls", "--output-format"],
