@@ -38,6 +38,14 @@ type RCHooks struct {
 	// Readvert, when it receives, sends the advert again (the detected
 	// harnesses changed).
 	Readvert <-chan struct{}
+	// Native is the host's native session list (native adoption): with full
+	// the whole list, otherwise the changes since the last frame committed (nil
+	// when there are none). The link calls commit once the frame is queued, so
+	// a frame that could not be sent is offered again. Every (re)connection
+	// starts with a full list. nil sends none.
+	Native func(full bool) (frame *nodev1.NativeSessions, commit func())
+	// NativeChanged, when it receives, offers Native's changes at once.
+	NativeChanged <-chan struct{}
 }
 
 // RC is a Keleustes server as a `belai rc` daemon serves it: it owns the
@@ -60,6 +68,12 @@ func NewRC(home string, p *Profile) (*RC, error) {
 
 // Name is the server's name.
 func (r *RC) Name() string { return r.p.ServerName }
+
+// DownloadTeleport fetches a teleport bundle addressed to this node (a
+// native adoption's teleport_in).
+func (r *RC) DownloadTeleport(ctx context.Context, id string) (TeleportBundle, error) {
+	return r.c.DownloadTeleport(ctx, id)
+}
 
 // Complete reports a dispatch's or a job's outcome.
 func (r *RC) Complete(ctx context.Context, res *nodev1.JobResult) error {
@@ -105,10 +119,38 @@ func (r *RC) Serve(ctx context.Context, h RCHooks) error {
 	// readvert: the advert changed and is sent again once the link is up (a
 	// frame queued before that would be lost).
 	readvert := false
+	// nativeFull: the next native frame is the whole list (set on every
+	// connection, so the server never keeps rows of a list it missed).
+	nativeFull, wasOnline := true, false
 	for {
+		// retry: a frame this pass could not send (the link said online but
+		// its stream was not up yet) is tried again shortly, not at the next
+		// 15 s wake.
+		retry := false
 		st := n.Status()
-		if readvert && st.Owner && st.State == StateOnline && n.Send(&nodev1.NodeFrame{Body: &nodev1.NodeFrame_Host{Host: advert(ctx)}}) {
-			readvert = false
+		online := st.Owner && st.State == StateOnline
+		if online && !wasOnline {
+			nativeFull = true
+		}
+		wasOnline = online
+		if readvert && online {
+			if n.Send(&nodev1.NodeFrame{Body: &nodev1.NodeFrame_Host{Host: advert(ctx)}}) {
+				readvert = false
+			} else {
+				retry = true
+			}
+		}
+		if online && h.Native != nil {
+			if frame, commit := h.Native(nativeFull); frame != nil {
+				if n.Send(&nodev1.NodeFrame{Body: &nodev1.NodeFrame_Native{Native: frame}}) {
+					nativeFull = false
+					if commit != nil {
+						commit()
+					}
+				} else {
+					retry = true
+				}
+			}
 		}
 		if h.State != nil {
 			h.State(st)
@@ -130,9 +172,19 @@ func (r *RC) Serve(ctx context.Context, h RCHooks) error {
 		case <-n.Changed():
 		case <-h.Readvert:
 			readvert = true
-		case <-time.After(15 * time.Second):
+		case <-h.NativeChanged:
+		case <-time.After(wake(retry)):
 		}
 	}
+}
+
+// wake is how long the serve loop sleeps without an event: shortly while a
+// frame waits to be sent, else 15 s.
+func wake(retry bool) time.Duration {
+	if retry {
+		return 250 * time.Millisecond
+	}
+	return 15 * time.Second
 }
 
 // sameStatus compares two statuses apart from their time.

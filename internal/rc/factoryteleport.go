@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"path/filepath"
 	"sort"
 	"strings"
 
@@ -13,6 +14,8 @@ import (
 	"github.com/vulnesis/belai/internal/factorylink"
 	"github.com/vulnesis/belai/internal/factorylink/nodev1"
 	"github.com/vulnesis/belai/internal/libinstall"
+	"github.com/vulnesis/belai/internal/nativelive"
+	"github.com/vulnesis/belai/internal/nativeport"
 	"github.com/vulnesis/belai/internal/sanitize"
 	"github.com/vulnesis/belai/internal/session"
 	"github.com/vulnesis/belai/internal/sessionsync"
@@ -31,11 +34,16 @@ import (
 // tree and decides for itself what may leave (internal/teleport/changes).
 // Nothing is pushed to the forge: the bundle carries the patch.
 
-// teleportJob is a checked teleport job payload.
+// teleportJob is a checked teleport job payload. A native harness session
+// is named by NativeKey (its NativeSession.key) in place of SessionID, with
+// DstCwd the offered directory on the target it goes to ("" lets the
+// target's dispatch say).
 type teleportJob struct {
 	TeleportID string `json:"teleportId"`
 	SessionID  string `json:"sessionId"`
 	ToNode     string `json:"toNode"`
+	NativeKey  string `json:"nativeKey,omitempty"`
+	DstCwd     string `json:"dstCwd,omitempty"`
 }
 
 // parseTeleportJob reads a teleport job's payload and checks every field's
@@ -54,7 +62,13 @@ func parseTeleportJob(payload string) (teleportJob, string) {
 	switch {
 	case !factorylink.ValidTeleportID(p.TeleportID):
 		return teleportJob{}, "the teleport job names no teleport"
-	case sanitize.Ident(p.SessionID, 64) != p.SessionID || p.SessionID == "":
+	case p.NativeKey != "" && !factorylink.ValidNativeKey(p.NativeKey):
+		return teleportJob{}, "the teleport job names no native session"
+	case p.NativeKey != "" && p.SessionID != "":
+		return teleportJob{}, "the teleport job names a session and a native session"
+	case p.DstCwd != "" && (!filepath.IsAbs(p.DstCwd) || sanitize.Line(p.DstCwd, 1024) != p.DstCwd):
+		return teleportJob{}, "the teleport job's target directory is not a directory"
+	case p.NativeKey == "" && (sanitize.Ident(p.SessionID, 64) != p.SessionID || p.SessionID == ""):
 		return teleportJob{}, "the teleport job names no session"
 	case !factorylink.ValidNodeID(p.ToNode):
 		return teleportJob{}, "the teleport job names no target node"
@@ -66,6 +80,13 @@ func parseTeleportJob(payload string) (teleportJob, string) {
 // it. A session this host does not hold, or one in a directory it does not
 // offer, is refused; a bundle Keleustes would not take fails the job.
 func (d *Daemon) teleportUpload(ctx context.Context, req teleportJob) (json.RawMessage, string, error) {
+	if req.NativeKey != "" {
+		e, ok := d.natives().lookup(req.NativeKey)
+		if !ok || !d.nativeOn() {
+			return d.teleportRefused(req, "that native session is not listed on this host")
+		}
+		return d.teleportNative(ctx, req, e)
+	}
 	store := d.o.Sessions
 	if store == nil {
 		s, err := session.NewStore()
@@ -90,9 +111,17 @@ func (d *Daemon) teleportUpload(ctx context.Context, req teleportJob) (json.RawM
 		return nil, sanitize.Line(err.Error(), 200), nil
 	}
 	if HarnessSession(b) {
-		audit.Emit(audit.Fact{Kind: audit.HostTeleport, ActorKind: audit.ActorWeb, SessionID: req.SessionID, Outcome: "refused",
-			Data: map[string]string{"teleport": req.TeleportID, "to": req.ToNode, "via": "keleustes", "reason": HarnessTeleportRefusal}})
-		return nil, HarnessTeleportRefusal, nil
+		// A harness session moves as its native session, and only once its
+		// harness has stopped writing it.
+		if d.isRunning(req.SessionID) {
+			return d.teleportRefused(req, HarnessTeleportRefusal)
+		}
+		h, id := harnessNativeOf(b)
+		e, ok := d.natives().find(h, id)
+		if id == "" || !ok || !d.nativeOn() {
+			return d.teleportRefused(req, NativeUnlistedRefusal)
+		}
+		return d.teleportNative(ctx, req, e)
 	}
 	data, err := teleport.EncodeBundle(b)
 	if err != nil {
@@ -120,11 +149,99 @@ func (d *Daemon) teleportUpload(ctx context.Context, req teleportJob) (json.RawM
 	return out, "", err
 }
 
-// HarnessTeleportRefusal is why a third-party harness session never
-// teleports (keleustes docs/gaps/harnesses.md C4.7): its transcript and state
-// live in the harness's own files, which a bundle does not carry. Keleustes
+// HarnessTeleportRefusal is why a running third-party harness session does
+// not teleport (keleustes docs/gaps/harnesses.md C4.7): its transcript and
+// state live in the harness's own files, which its harness is still writing.
+// A stopped one moves as its native session (teleportNative). Keleustes
 // refuses with the same words.
 const HarnessTeleportRefusal = "a third-party harness session cannot be teleported: its transcript and state live in the harness's own files on its host"
+
+// NativeUnlistedRefusal is a stopped harness session whose native session
+// this host does not list (its store is gone, or the harness keeps none
+// belai moves).
+const NativeUnlistedRefusal = "a third-party harness session cannot be teleported: its native session is not listed on this host"
+
+// NativeRunningRefusal is a native session its harness still writes.
+const NativeRunningRefusal = "a third-party harness session cannot be teleported while its harness is running it"
+
+// teleportRefused audits and returns a refusal of a teleport job.
+func (d *Daemon) teleportRefused(req teleportJob, why string) (json.RawMessage, string, error) {
+	audit.Emit(audit.Fact{Kind: audit.HostTeleport, ActorKind: audit.ActorWeb, SessionID: req.SessionID, ItemID: sanitize.Ident(req.TeleportID, 64),
+		Outcome: "refused", Data: map[string]string{"to": req.ToNode, "reason": why, "digest": req.NativeKey}})
+	return nil, why, nil
+}
+
+// isRunning reports whether a session runs under this daemon now.
+func (d *Daemon) isRunning(sid string) bool {
+	d.mu.Lock()
+	defer d.mu.Unlock()
+	_, ok := d.sessions[strings.ToLower(sid)]
+	return ok
+}
+
+// harnessNativeOf is the harness and native session id a harness session's
+// lines record (its start and native lines' meta), or "".
+func harnessNativeOf(b teleport.Bundle) (string, string) {
+	h, id := "", ""
+	for _, e := range b.Entries {
+		if len(e.Meta) == 0 {
+			continue
+		}
+		var m struct {
+			Harness  string `json:"harness"`
+			NativeID string `json:"nativeId"`
+		}
+		if json.Unmarshal(e.Meta, &m) == nil && m.Harness != "" {
+			h = m.Harness
+			if m.NativeID != "" {
+				id = m.NativeID
+			}
+		}
+	}
+	return sanitize.Ident(h, 64), sanitize.Ident(id, 64)
+}
+
+// teleportNative answers a teleport job for a native session: one its
+// harness has stopped writing, in a directory this host offers, in a store
+// format nativeport moves. The export is uploaded as a native bundle whose
+// header names the harness, format, id, directories, schema version and key;
+// the target imports it on a teleport_in dispatch.
+func (d *Daemon) teleportNative(ctx context.Context, req teleportJob, e nativeEntry) (json.RawMessage, string, error) {
+	if e.pb.GetLive() != nativelive.Idle {
+		return d.teleportRefused(req, NativeRunningRefusal)
+	}
+	if _, ok := Allowed(d.dirs(), e.pb.GetCwd()); !ok {
+		return d.teleportRefused(req, "this host does not offer the directory that session ran in")
+	}
+	dialect, err := nativeport.For(string(e.format))
+	if err != nil {
+		return d.teleportRefused(req, "a third-party harness session cannot be teleported: "+sanitize.Line(err.Error(), 160))
+	}
+	p, err := dialect.Export(ctx, nativeport.Source{Harness: e.pb.GetHarness(), NativeID: e.pb.GetNativeId(), Path: e.path,
+		Cwd: e.pb.GetCwd(), Title: e.pb.GetTitle()}, nativeport.Options{SQLite: sqlite3Bin()})
+	if err != nil {
+		return d.teleportRefused(req, sanitize.Line(err.Error(), 200))
+	}
+	data, err := teleport.EncodeBundle(teleport.NewNativeBundle(p))
+	if err != nil {
+		return nil, "", err
+	}
+	if len(data) > factorylink.TeleportMaxBytes {
+		return d.teleportRefused(req, "the session's bundle is larger than Keleustes takes")
+	}
+	meta := &nodev1.NativeBundleMeta{Harness: p.Harness, Format: p.Format, NativeId: p.NativeID, SrcCwd: p.SrcCwd,
+		DstCwd: req.DstCwd, SchemaVersion: p.SchemaVersion, Key: e.pb.GetKey()}
+	id, err := d.o.Factory.UploadTeleport(ctx, factorylink.TeleportUpload{TeleportID: req.TeleportID, ToNode: req.ToNode,
+		Title: sanitize.Line(p.Title, 300), Native: meta}, data)
+	if err != nil {
+		return nil, "", fmt.Errorf("keleustes did not take the bundle: %s", sanitize.Line(err.Error(), 200))
+	}
+	d.logf("teleport: sent a %s session to node %s as teleport %s (%d bytes)", p.Harness, sanitize.Ident(req.ToNode, 64), short(id), len(data))
+	audit.Emit(audit.Fact{Kind: audit.HostTeleport, ActorKind: audit.ActorWeb, SessionID: req.SessionID, ItemID: sanitize.Ident(id, 64), Outcome: "uploaded",
+		Data: map[string]string{"to": req.ToNode, "kind": p.Harness, "digest": strings.Join(p.Sums(), " "), "files": fmt.Sprint(len(p.Files))}})
+	out, err := json.Marshal(map[string]any{"teleportId": id, "size": len(data), "native": p.Format, "nativeId": p.NativeID})
+	return out, "", err
+}
 
 // HarnessSession reports whether a bundle's session ran a third-party
 // harness: a line the harness runner wrote carries the "harness" meta key.

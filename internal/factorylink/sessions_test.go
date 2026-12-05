@@ -434,6 +434,53 @@ func TestRCSendsHostStatus(t *testing.T) {
 	}
 }
 
+// The link sends the native session list in full on connecting, then only
+// when the daemon says it changed, as a delta.
+func TestRCSendsNativeSessions(t *testing.T) {
+	f := newFakeKeleustes(t)
+	r, err := NewRC(f.home, f.p)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var mu sync.Mutex
+	var fulls []bool
+	changed := make(chan struct{}, 1)
+	ctx, cancel := context.WithCancel(context.Background())
+	done := make(chan struct{})
+	go func() {
+		_ = r.Serve(ctx, RCHooks{
+			Native: func(full bool) (*nodev1.NativeSessions, func()) {
+				mu.Lock()
+				defer mu.Unlock()
+				if !full && len(fulls) > 1 {
+					return nil, nil
+				}
+				fulls = append(fulls, full)
+				return &nodev1.NativeSessions{Full: full, Upsert: []*nodev1.NativeSession{{Harness: "pi", NativeId: "a", Key: "k"}}}, func() {}
+			},
+			NativeChanged: changed,
+		})
+		close(done)
+	}()
+	defer func() { cancel(); <-done }()
+	waitFor(t, "a full list", func() bool {
+		f.mu.Lock()
+		defer f.mu.Unlock()
+		return len(f.natives) > 0
+	})
+	changed <- struct{}{}
+	waitFor(t, "a delta", func() bool {
+		f.mu.Lock()
+		defer f.mu.Unlock()
+		return len(f.natives) > 1
+	})
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	if !f.natives[0].GetFull() || f.natives[1].GetFull() || f.natives[0].GetUpsert()[0].GetNativeId() != "a" {
+		t.Errorf("frames = %v", f.natives)
+	}
+}
+
 // A harness session's end facts reach Keleustes on SessionEnd (OP-2).
 func TestEndWithCarriesHarnessFacts(t *testing.T) {
 	f := newFakeKeleustes(t)

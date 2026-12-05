@@ -38,6 +38,13 @@ const (
 	// not guaranteed (currently empty on the survey machine). It degrades to
 	// "no sessions" rather than erroring.
 	FormatJSONGeneric Format = "json-generic"
+	// FormatJSONGemini is a Gemini CLI chat file: one JSON document
+	// (sessionId, messages[]) the CLI rewrites each turn, under a directory
+	// named after the sha256 of the project directory.
+	FormatJSONGemini Format = "json-gemini"
+	// FormatMarkdownAider is an aider chat history: append-only Markdown in
+	// the project directory, "#### " lines being the person's prompts.
+	FormatMarkdownAider Format = "md-aider"
 	// FormatMarkdown is a memory/rules file; it is handled by the memory
 	// search, not the transcript adapters.
 	FormatMarkdown Format = "markdown"
@@ -110,6 +117,16 @@ var knownAgents = []Agent{
 		Format:   FormatJSONGeneric,
 	},
 	{
+		Name:     "gemini",
+		Sessions: []string{"~/.gemini/tmp/*/chats/session-*.json"},
+		Format:   FormatJSONGemini,
+	},
+	{
+		Name:     "aider",
+		Sessions: []string{".aider.chat.history.md"},
+		Format:   FormatMarkdownAider,
+	},
+	{
 		Name:     "antigravity",
 		Sessions: []string{"~/.gemini/antigravity-cli/conversations/*"},
 		Prompts:  []string{"~/.gemini/antigravity-cli/history.jsonl"},
@@ -134,6 +151,10 @@ type Registry struct {
 	probed bool
 	status []AgentStatus
 	sqlite string
+
+	// listMu guards listed, ListSessions's per-store summaries (list.go).
+	listMu sync.Mutex
+	listed map[string]*listCache
 }
 
 // New returns a Registry rooted at home. workdir is the session working

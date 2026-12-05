@@ -16,6 +16,7 @@ import (
 	"github.com/vulnesis/belai/internal/agentprofile"
 	"github.com/vulnesis/belai/internal/forge"
 	"github.com/vulnesis/belai/internal/gitinfo"
+	"github.com/vulnesis/belai/internal/nativeport"
 	"github.com/vulnesis/belai/internal/sanitize"
 	"github.com/vulnesis/belai/internal/session"
 	"github.com/vulnesis/belai/internal/sessionsync"
@@ -54,6 +55,15 @@ type Bundle struct {
 	// Code is the session's uncommitted and unpushed changes as a replay, or
 	// none with the reason.
 	Code *sessionsync.TeleportCode `json:"code,omitempty"`
+	// Native, in place of Entries, is a third-party harness's own session
+	// (native adoption): the target imports it into the harness's store with
+	// internal/nativeport and resumes it there. Code does not travel with it.
+	Native *nativeport.Payload `json:"native,omitempty"`
+}
+
+// NewNativeBundle is the bundle of an exported native session.
+func NewNativeBundle(p nativeport.Payload) Bundle {
+	return Bundle{Format: BundleFormat, Title: sanitize.Line(p.Title, 300), CreatedAt: time.Now().UnixMilli(), Native: &p}
 }
 
 // sessionIDShape is a session id the origin looks up: Belai writes UUIDs.
@@ -251,6 +261,9 @@ func RunBundle(ctx context.Context, o Options, fetch func(ctx context.Context) (
 	b, err := DecodeBundle(f.Data)
 	if err != nil {
 		return res, err
+	}
+	if b.Native != nil {
+		return res, errors.New("this teleport carries a third-party harness's own session; the Keleustes console continues it on this host through belai rc")
 	}
 	if !sessionIDShape.MatchString(b.SessionID) || (f.SessionID != "" && f.SessionID != b.SessionID) {
 		return res, errors.New("the teleport bundle names another session than Keleustes said it carries")

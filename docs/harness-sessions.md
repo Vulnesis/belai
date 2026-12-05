@@ -208,3 +208,46 @@ with `--mcp-config`.
 - **Answers.** An ask's answer may be `{"decision": "<option>"}`, a plain
   option, or `{"answers": {"<ask id>": "<option>"}}`; anything else is
   refused with the list of valid options.
+
+## Native sessions
+
+With Keleustes, `belai rc` also lists the sessions third-party harnesses keep
+on this host, including ones started outside belai (`internal/agentstore`
+`ListSessions`, `internal/rc/factorynative.go`). The list is rebuilt at
+start, every two minutes and on SIGHUP, and sent as `NativeSessions`: in full
+on each connection, then as changes. A row carries the harness, the native
+id, the store format, the directory, a sanitized title (at most 120
+characters), turn and byte counts, liveness and what may be done with it,
+with a reason when an action is not offered. The store's path never leaves
+the host; the row's key, hex sha256 of `harness NUL native_id NUL path`,
+stands in for it. Copilot CLI and Antigravity stores are listed, never
+resumed: belai cannot read their format.
+
+Liveness (`internal/nativelive`) is `live` when Claude Code's
+`~/.claude/sessions/<pid>.json` names the session and that pid (with its
+start time) still runs, or a harness process holds the store open; it is
+`uncertain` when a harness process runs in the session's directory, Codex's
+session index updated it in the last minute, or the store changed in the
+last minute; otherwise `idle`.
+
+A dispatch adopts a row by key with `native_adopt`:
+
+- `resume` continues it as a harness session in its own directory, which
+  must be offered. A live session is refused (follow it instead); an
+  uncertain one needs the owner's confirmation, `native_confirm=uncertain`
+  in the dispatch options, which is audited.
+- `follow` mirrors a live or uncertain session read-only: the daemon starts
+  `belai rc-harness -follow -native-id ID -native-path PATH [-live-pid PID]`,
+  which tails the store from the start and stops when that pid exits. No PTY
+  is opened and nothing is typed; the session is advertised with mode
+  `follow` and every input refused.
+- `teleport_in` downloads the teleport named by `teleport_id`, checks its
+  key, header and payload, imports it into this host's store under the
+  dispatch's offered directory (`internal/nativeport`) and resumes it.
+
+A teleport job naming a `nativeKey` (or a stopped harness session) exports
+the store natively: JSONL for Claude Code, Codex and pi, and the session's
+rows for goose and opencode (same schema version on both hosts, ids that
+clash remapped, one transaction with foreign keys on; opencode share
+secrets are never carried). A session its harness is still running is
+refused.

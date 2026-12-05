@@ -15,6 +15,7 @@ import (
 	"github.com/vulnesis/belai/internal/factorylink"
 	"github.com/vulnesis/belai/internal/factorylink/nodev1"
 	"github.com/vulnesis/belai/internal/fleet"
+	"github.com/vulnesis/belai/internal/harnessrun"
 	"github.com/vulnesis/belai/internal/proc"
 	"github.com/vulnesis/belai/internal/repomemory"
 	"github.com/vulnesis/belai/internal/sanitize"
@@ -114,6 +115,15 @@ func (d *Daemon) runFactory(ctx context.Context) error {
 			}
 		})
 	}
+	// Native harness sessions: listed now, every two minutes and on SIGHUP;
+	// the link sends the changes (factorynative.go).
+	var nativeFrame func(bool) (*nodev1.NativeSessions, func())
+	var nativeChanged chan struct{}
+	if d.nativeOn() {
+		idx := d.natives()
+		nativeFrame, nativeChanged = idx.frame, idx.changed
+		go d.watchNative(ctx, nil)
+	}
 	if d.o.HostManage != nil {
 		go d.o.HostManage(ctx, d.hostHooks())
 	}
@@ -133,12 +143,14 @@ func (d *Daemon) runFactory(ctx context.Context) error {
 	}()
 	var last factorylink.State
 	err := f.Serve(ctx, factorylink.RCHooks{
-		Advert:    d.factoryAdvert,
-		Dispatch:  d.handleFactory,
-		Job:       d.handleFactoryJob,
-		Control:   d.setFactoryControl,
-		Attention: d.factoryDecided,
-		Readvert:  readvert,
+		Advert:        d.factoryAdvert,
+		Dispatch:      d.handleFactory,
+		Job:           d.handleFactoryJob,
+		Control:       d.setFactoryControl,
+		Attention:     d.factoryDecided,
+		Readvert:      readvert,
+		Native:        nativeFrame,
+		NativeChanged: nativeChanged,
 		Status: func() *nodev1.HostStatus {
 			inv := d.o.Inventory()
 			return d.withPlanLimits(factorylink.HostStatusOf(d.running(), inv.Workers, inv.Runs))
@@ -199,15 +211,24 @@ func (d *Daemon) factoryAdvert() factorylink.HostOptions {
 	}
 	o.Harnesses, o.HarnessesProbedAt, o.HarnessSessions = harnessAdvert()
 	o.A2AAnnounce = a2aAnnounce(o.TrustedDirs)
+	if o.NativeSessions = d.nativeOn(); o.NativeSessions {
+		o.DispatchFeatures = append(slices.Clone(o.DispatchFeatures), "native_adopt")
+	}
 	o.Inventory = libraryInventory(inv)
 	return o
+}
+
+// nativeOn says this daemon lists native sessions and takes native adoption.
+func (d *Daemon) nativeOn() bool {
+	return d.o.NativeSessions && harnessrun.Supported && runtime.GOOS != "windows"
 }
 
 // handleFactory applies one Keleustes dispatch and reports its outcome in
 // the background. Every field is untrusted: a session dispatch becomes the
 // same start request a website dispatch is, checked by the same start.
 func (d *Daemon) handleFactory(ctx context.Context, fd *nodev1.Dispatch) {
-	if fd.GetClone() != nil || fd.GetKind() == "library_scan" || fd.GetKind() == "library_import" || fd.GetKind() == "knowledge_reindex" {
+	if fd.GetClone() != nil || fd.GetKind() == "library_scan" || fd.GetKind() == "library_import" || fd.GetKind() == "knowledge_reindex" ||
+		fd.GetNativeAdopt() == "teleport_in" {
 		// A clone or a library scan can take minutes: it runs beside the link, and the
 		// outcome is reported when it is done.
 		d.wg.Add(1)
@@ -520,6 +541,10 @@ func (d *Daemon) factoryStart(ctx context.Context, fd *nodev1.Dispatch, grant *f
 		return "", "", "this host cannot pass a vault grant to a session on Windows", false
 	}
 	r.Kind = "start"
+	if fd.GetNativeAdopt() != "" {
+		sid, why, failed = d.adoptNative(ctx, fd, r, grant)
+		return sid, "", why, failed
+	}
 	if h := fd.GetHarness(); h != "" {
 		sid, why = d.startHarness(r, HarnessStart{ID: h, Mode: fd.GetHarnessMode(),
 			Resume: fd.GetHarnessResume(), Keys: fd.GetHarnessKeys()}, grant)

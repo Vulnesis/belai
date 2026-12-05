@@ -49,6 +49,7 @@ type fakeKeleustes struct {
 	links    int
 	adverts  []*nodev1.HostAdvert
 	statuses []*nodev1.HostStatus
+	natives  []*nodev1.NativeSessions
 	audit    map[string]map[uint64]*nodev1.AuditLine
 
 	board boardState
@@ -166,6 +167,9 @@ func (f *fakeKeleustes) Link(st nodev1.Node_LinkServer) error {
 			}
 			if s := fr.GetStatus(); s != nil {
 				f.statuses = append(f.statuses, s)
+			}
+			if n := fr.GetNative(); n != nil {
+				f.natives = append(f.natives, n)
 			}
 			f.mu.Unlock()
 		}

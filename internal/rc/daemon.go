@@ -26,6 +26,7 @@ import (
 	"github.com/vulnesis/belai/internal/fleet"
 	"github.com/vulnesis/belai/internal/libitem"
 	"github.com/vulnesis/belai/internal/modes"
+	"github.com/vulnesis/belai/internal/nativelive"
 	"github.com/vulnesis/belai/internal/proc"
 	"github.com/vulnesis/belai/internal/repomemory"
 	"github.com/vulnesis/belai/internal/rolemanager"
@@ -257,8 +258,14 @@ type Options struct {
 	// HarnessDetect runs third-party harness detection in factory mode
 	// (harnesses.md); off in tests, which must not probe real binaries.
 	HarnessDetect bool
-	Manage        string
-	ManageShell   bool
+	// NativeSessions lists the host's native harness sessions for Keleustes
+	// and takes native adoption dispatches (factorynative.go); off in tests,
+	// which must not read the real home. NativeRoots overrides the home and
+	// /proc it reads.
+	NativeSessions bool
+	NativeRoots    nativelive.Roots
+	Manage         string
+	ManageShell    bool
 }
 
 // WorkerStart is one validated worker or crew start.
@@ -403,6 +410,9 @@ type Daemon struct {
 	// policyAsked holds the subjects of the policy requests already made
 	// (policy.go), under mu.
 	policyAsked map[string]bool
+	// native is the native session list (factorynative.go), made on first
+	// use under mu.
+	native *nativeIndex
 }
 
 type child struct {

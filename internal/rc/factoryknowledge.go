@@ -51,15 +51,23 @@ var knowledgeReindexKeys = []string{"scope", "key", "root"}
 
 // dispatchOptions are the options checkFactoryOptions holds a dispatch to:
 // a knowledge_reindex's own keys are its parameters, not session settings,
-// and are checked by factoryReindex instead.
+// and are checked by factoryReindex instead; so are a native adoption's,
+// checked by adoptNative.
 func dispatchOptions(fd *nodev1.Dispatch) map[string]string {
 	opts := fd.GetOptions()
-	if fd.GetKind() != "knowledge_reindex" {
+	var own []string
+	switch {
+	case fd.GetKind() == "knowledge_reindex":
+		own = knowledgeReindexKeys
+	case fd.GetNativeAdopt() != "":
+		// A native adoption's own keys (factoryharness.go).
+		own = nativeAdoptKeys
+	default:
 		return opts
 	}
 	out := map[string]string{}
 	for k, v := range opts {
-		if !slices.Contains(knowledgeReindexKeys, k) {
+		if !slices.Contains(own, k) {
 			out[k] = v
 		}
 	}

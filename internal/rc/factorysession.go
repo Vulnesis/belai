@@ -33,6 +33,8 @@ import (
 
 // factoryDispatchFeatures are the optional Dispatch fields this daemon applies,
 // advertised in Capabilities.dispatch_features so Keleustes sends no other.
+// "native_adopt" (Dispatch.native_adopt) is added when the daemon lists
+// native sessions (factoryAdvert).
 var factoryDispatchFeatures = []string{"resume", "fork", "answers", "gates", "adhoc", "plan_upload", "session_actions", "attachments"}
 
 // Bounds on the Keleustes-only fields.
@@ -77,6 +79,8 @@ func checkFactoryExtras(fd *nodev1.Dispatch, kind string) string {
 		return "a fork names the session it forks"
 	case fd.GetResumeSession() != "" && fd.GetHarness() != "":
 		return "a harness session resumes with harness_resume"
+	case (fd.GetNativeAdopt() != "" || fd.GetNativeKey() != "") && checkNativeAdopt(fd, kind) != "":
+		return checkNativeAdopt(fd, kind)
 	case fd.GetAdhoc() != nil && kind != "worker":
 		return "a one-off worker is a worker dispatch"
 	case fd.GetAdhoc() != nil && fd.GetAgent() != "":
