@@ -72,7 +72,7 @@ func List(ctx context.Context, t Target, client *http.Client) ([]models.Model, e
 
 	p, err := provider.New(t.Name, t.BaseURL, t.APIKey)
 	if err != nil && t.API != "" {
-		p, err = provider.NewFromProfile(t.Name, provider.Profile{BaseURL: t.BaseURL, API: t.API, Auth: t.Auth}, t.APIKey)
+		p, err = provider.NewFromProfile(t.Name, provider.Profile{BaseURL: t.BaseURL, API: t.API, Auth: t.Auth, Kind: t.Kind}, t.APIKey)
 	}
 
 	if err != nil {
@@ -494,7 +494,7 @@ func enrichOllama(ctx context.Context, t Target, client *http.Client, base strin
 	}
 	p, err := provider.New(t.Name, t.BaseURL, t.APIKey)
 	if err != nil && t.API != "" {
-		p, err = provider.NewFromProfile(t.Name, provider.Profile{BaseURL: t.BaseURL, API: t.API, Auth: t.Auth}, t.APIKey)
+		p, err = provider.NewFromProfile(t.Name, provider.Profile{BaseURL: t.BaseURL, API: t.API, Auth: t.Auth, Kind: t.Kind}, t.APIKey)
 	}
 	if err != nil {
 		return err
@@ -581,7 +581,7 @@ func enrichOllama(ctx context.Context, t Target, client *http.Client, base strin
 func llamaPropsNCtx(ctx context.Context, t Target, client *http.Client, propsURL string) (int, error) {
 	p, err := provider.New(t.Name, t.BaseURL, t.APIKey)
 	if err != nil && t.API != "" {
-		p, err = provider.NewFromProfile(t.Name, provider.Profile{BaseURL: t.BaseURL, API: t.API, Auth: t.Auth}, t.APIKey)
+		p, err = provider.NewFromProfile(t.Name, provider.Profile{BaseURL: t.BaseURL, API: t.API, Auth: t.Auth, Kind: t.Kind}, t.APIKey)
 	}
 	if err != nil {
 		return 0, err
