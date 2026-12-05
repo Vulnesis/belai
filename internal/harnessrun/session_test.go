@@ -47,6 +47,8 @@ type fakeMirror struct {
 	ended    *sessionsync.EndInfo
 	inbox    chan sessionsync.Inbox
 	controls int
+	calls    []int // entries per PostEntries call
+	refuse   int   // PostEntries refuses more entries than this (0: no limit)
 }
 
 func newMirror() *fakeMirror {
@@ -65,6 +67,10 @@ func (m *fakeMirror) HeartbeatControls(context.Context, string) (sessionsync.Con
 func (m *fakeMirror) PostEntries(_ context.Context, _ string, e []sessionsync.Entry) (int64, error) {
 	m.mu.Lock()
 	defer m.mu.Unlock()
+	if m.refuse > 0 && len(e) > m.refuse {
+		return 0, errors.New("too many entries in one call")
+	}
+	m.calls = append(m.calls, len(e))
 	m.entries = append(m.entries, e...)
 	return int64(len(m.entries) - 1), nil
 }

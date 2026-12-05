@@ -512,25 +512,58 @@ func (s *Session) native_(e harnesstail.Event) int64 {
 	return i
 }
 
+// flushBatch and flushBytes bound one PostEntries call. Keleustes refuses an
+// append of more than 1000 entries or a message over 48 MiB, and a follow or
+// a resume first replays the whole native history (thousands of records), so
+// the backlog goes up in chunks rather than in one call that always fails.
+const (
+	flushBatch = 500
+	flushBytes = 8 << 20
+)
+
+// flushChunk is how many of batch's leading entries one call carries: at most
+// flushBatch, and no more than flushBytes of text unless one entry alone is.
+func flushChunk(batch []sessionsync.Entry) int {
+	n, size := 0, 0
+	for n < len(batch) && n < flushBatch {
+		size += len(batch[n].Content) + len(batch[n].Meta) + 256
+		if n > 0 && size > flushBytes {
+			break
+		}
+		n++
+	}
+	return n
+}
+
 func (s *Session) flush(ctx context.Context) {
 	s.mu.Lock()
 	batch := s.pending
 	s.pending = nil
 	s.mu.Unlock()
-	if len(batch) == 0 {
-		return
-	}
-	for attempt := 0; attempt < 3; attempt++ {
-		if _, err := s.c.Mirror.PostEntries(ctx, s.c.SessionID, batch); err == nil {
+	for len(batch) > 0 {
+		n := flushChunk(batch)
+		if !s.post(ctx, batch[:n]) {
+			// What did not go up is retried first on the next flush.
+			s.mu.Lock()
+			s.pending = append(batch, s.pending...)
+			s.mu.Unlock()
 			return
+		}
+		batch = batch[n:]
+	}
+}
+
+// post sends one chunk, re-registering the session when the server lost it.
+func (s *Session) post(ctx context.Context, chunk []sessionsync.Entry) bool {
+	for attempt := 0; attempt < 3; attempt++ {
+		if _, err := s.c.Mirror.PostEntries(ctx, s.c.SessionID, chunk); err == nil {
+			return true
 		} else if errors.Is(err, sessionsync.ErrNotFound) {
 			_, _, _ = s.c.Mirror.PutSessionControls(ctx, s.c.SessionID, s.meta())
 		}
 		time.Sleep(200 * time.Millisecond)
 	}
-	s.mu.Lock()
-	s.pending = append(batch, s.pending...)
-	s.mu.Unlock()
+	return false
 }
 
 func (s *Session) flushLoop(ctx context.Context) {
