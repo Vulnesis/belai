@@ -21,6 +21,7 @@ func enforceNoMatchPostureForTest() posture.Policy {
 // ---------------------------------------------------------------------------
 
 func TestSettingsReadOnlyRowRendersOffByDefault(t *testing.T) {
+	t.Setenv("BELAI_HOME", t.TempDir())
 	workdir := t.TempDir()
 	a := New(Options{Workdir: workdir})
 	a.push(viewSettings)
@@ -95,6 +96,7 @@ func TestSettingsReadOnlySpaceTogglesAndPersists(t *testing.T) {
 }
 
 func TestSettingsReadOnlyGlobalScope(t *testing.T) {
+	t.Setenv("BELAI_HOME", t.TempDir())
 	workdir := t.TempDir()
 	a := New(Options{Workdir: workdir})
 	a.push(viewSettings)
