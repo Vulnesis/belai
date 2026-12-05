@@ -111,6 +111,9 @@ func Follow(ctx context.Context, fc FollowConfig) error {
 			}
 		}
 	}()
+	// The inbox is read for one thing: the owner's stop. Nothing else is
+	// taken, since a follow types nothing into the session it mirrors.
+	go s.followInbox(runCtx, reason)
 	done := make(chan error, 1)
 	go func() {
 		done <- harnesstail.Follow(runCtx, src, 0, c.SQLite, min(c.Poll, 300*time.Millisecond), func(e harnesstail.Event) {
@@ -128,6 +131,43 @@ func Follow(ctx context.Context, fc FollowConfig) error {
 	}
 	cancel()
 	return s.endFollow(why)
+}
+
+// followInbox refuses every prompt, answer and command but a stop, which
+// ends the follow (not the followed session) with "stopped by the owner".
+func (s *Session) followInbox(ctx context.Context, reason chan<- string) {
+	const readOnly = "a followed session is read-only: it takes stop only"
+	for ctx.Err() == nil {
+		in, err := s.c.Mirror.InboxBatchA2A(ctx, s.c.HostID, s.c.SessionID, 20*time.Second, -1)
+		if err != nil {
+			select {
+			case <-ctx.Done():
+				return
+			case <-time.After(2 * time.Second):
+			}
+			continue
+		}
+		for _, p := range in.Prompts {
+			s.ack(p.ID, sessionsync.AckRefused, readOnly, "")
+		}
+		for _, a := range in.Answers {
+			_ = s.c.Mirror.AckAnswer(ctx, a.ID, sessionsync.AckRefused, readOnly, "")
+		}
+		for _, c := range in.Commands {
+			if c.Signal != sessionsync.SignalStop {
+				_ = s.c.Mirror.AckCommand(ctx, c.ID, sessionsync.AckRefused, readOnly, nil)
+				s.audit("command_refused", readOnly, map[string]string{"id": c.ID})
+				continue
+			}
+			_ = s.c.Mirror.AckCommand(ctx, c.ID, sessionsync.AckAccepted, "", nil)
+			s.own("system", "harness_control", "stop", map[string]any{"commandId": c.ID})
+			select {
+			case reason <- "stopped by the owner":
+			default:
+			}
+			return
+		}
+	}
 }
 
 // endFollow closes a follow's mirror.
