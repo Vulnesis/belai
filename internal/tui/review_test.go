@@ -18,17 +18,29 @@ import (
 	"github.com/vulnesis/belai/internal/tui/components"
 )
 
+// reviewTestApp builds the App the review tests drive. It gets its own
+// BELAI_HOME so the mode, agent and provider New restores are not whatever an
+// earlier test saved in the package-wide home. The provider is named with no
+// credential, so no background manager exists and a finished scanner leaves
+// its report to the triage turn instead of starting a live scanner agent.
+func reviewTestApp(t *testing.T) *App {
+	t.Helper()
+	agentTestHome(t)
+	return New(Options{Provider: "openai"})
+}
+
 // testReview installs a running review the way startReview does, without
 // launching the CLI.
 func testReview(a *App, names ...string) *reviewRun {
 	a.reviewSeq++
 	a.review = &reviewRun{
-		seq:     a.reviewSeq,
-		started: time.Now(),
-		names:   names,
-		done:    map[string]bool{},
-		agents:  map[string]string{},
-		events:  make(chan tea.Msg, 4),
+		seq:          a.reviewSeq,
+		started:      time.Now(),
+		names:        names,
+		done:         map[string]bool{},
+		agents:       map[string]string{},
+		agentStarted: map[string]time.Time{},
+		events:       make(chan tea.Msg, 4),
 	}
 	return a.review
 }
@@ -45,7 +57,7 @@ func lastReportCard(a *App) (components.Message, bool) {
 // A finished scanner shows up in the main thread at once, as a card of
 // harness facts, and its admitted report is kept for the triage turn.
 func TestReviewScanShowsCardImmediately(t *testing.T) {
-	a := New(Options{})
+	a := reviewTestApp(t)
 	testReview(a, "sast", "secrets", "fix")
 	o := commands.ScanOutcome{
 		Name: "sast", Duration: 42 * time.Second, Artifact: "sast.sarif", Findings: 3,
@@ -93,7 +105,7 @@ func TestReviewScanStatus(t *testing.T) {
 // The triage turn waits for every scanner agent, and carries their reports so
 // the session does not run those scanners' subagents again.
 func TestReviewTriageWaitsForScannerAgents(t *testing.T) {
-	a := New(Options{})
+	a := reviewTestApp(t)
 	a.preSend = true // queue rather than send, so the review can be inspected
 	r := testReview(a, "sast", "fix")
 	r.done["sast"], r.done["fix"] = true, true
@@ -130,7 +142,7 @@ func TestReviewTriageWaitsForScannerAgents(t *testing.T) {
 // A report the classifier withheld is recorded as reviewed, so the triage
 // turn does not run the same review again to get round the verdict.
 func TestReviewWithheldReportIsNotRerun(t *testing.T) {
-	a := New(Options{})
+	a := reviewTestApp(t)
 	r := testReview(a, "sast", "fix")
 	r.agents["k"] = "sast"
 	a.handleReviewReport(reviewReportMsg{key: "k", scanner: "sast", withheld: rolemanager.Sentinel("UNSAFE")})
@@ -144,7 +156,7 @@ func TestReviewWithheldReportIsNotRerun(t *testing.T) {
 
 // Only one review runs at a time.
 func TestReviewRefusesASecondRun(t *testing.T) {
-	a := New(Options{})
+	a := reviewTestApp(t)
 	testReview(a, "sast", "fix")
 	if cmd := a.startReview(); cmd != nil {
 		t.Fatal("a second review must not start")
@@ -156,7 +168,7 @@ func TestReviewRefusesASecondRun(t *testing.T) {
 
 // Report cards are render-only: no model sees them through the transcript.
 func TestReportCardsNeverReachTheModel(t *testing.T) {
-	a := New(Options{})
+	a := reviewTestApp(t)
 	a.messages = append(a.messages,
 		components.Message{Role: "user", Content: "hello"},
 		components.Message{Role: components.ReportRole, ToolName: "vulnesis sast", Content: "- 3 findings"},
@@ -171,7 +183,7 @@ func TestReportCardsNeverReachTheModel(t *testing.T) {
 // While a review runs and no turn is in flight, the composer is a working,
 // steering composer: it shows the review's progress and enter steers.
 func TestReviewComposerIsWorkingAndSteers(t *testing.T) {
-	a := New(Options{})
+	a := reviewTestApp(t)
 	a.width, a.height = 160, 40
 	a.relayout()
 	a.mode = "agent" // no agent engaged: steering must not open the picker
@@ -224,7 +236,7 @@ func TestReviewComposerIsWorkingAndSteers(t *testing.T) {
 
 // A turn in flight keeps enter for itself: the review is not steered.
 func TestReviewSteerYieldsToARunningTurn(t *testing.T) {
-	a := New(Options{})
+	a := reviewTestApp(t)
 	testReview(a, "sast", "fix")
 	a.cancel = func() {}
 	if a.reviewSteerable() {
@@ -235,7 +247,7 @@ func TestReviewSteerYieldsToARunningTurn(t *testing.T) {
 // esc cancels a review nobody is steering past: the composer and footer drop
 // it at once, killed scanners add no cards, and no triage turn runs.
 func TestReviewEscCancels(t *testing.T) {
-	a := New(Options{})
+	a := reviewTestApp(t)
 	r := testReview(a, "sast", "fix")
 	cancelled := false
 	r.cancel = func() { cancelled = true }
@@ -343,7 +355,7 @@ func TestReviewCardsPerScanner(t *testing.T) {
 // review proceeds to triage without it, treating the scanner as if it had
 // produced no report.
 func TestReviewTriageProceedsWhenScannerAgentTimesOut(t *testing.T) {
-	a := New(Options{})
+	a := reviewTestApp(t)
 	a.preSend = true
 	r := testReview(a, "sast", "fix")
 	r.done["sast"], r.done["fix"] = true, true
@@ -383,7 +395,7 @@ func TestReviewTriageProceedsWhenScannerAgentTimesOut(t *testing.T) {
 // A scanner agent that is still inside the timeout window keeps the review
 // waiting normally.
 func TestReviewTriageWaitsWhileScannerAgentWithinTimeout(t *testing.T) {
-	a := New(Options{})
+	a := reviewTestApp(t)
 	r := testReview(a, "sast", "fix")
 	r.done["sast"], r.done["fix"] = true, true
 	r.scansDone = true

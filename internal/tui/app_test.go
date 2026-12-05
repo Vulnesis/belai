@@ -683,6 +683,7 @@ func TestPermissionsEscReturnsToSettings(t *testing.T) {
 const validSummary = "## Goal\nfinish the job\n## Constraints & Preferences\nnone\n## Progress\n### Done\nx\n### In Progress\ny\n### Blocked\nz\n## Key Decisions\na\n## Next Steps\nb\n## Critical Context\nc"
 
 func TestClearStartsNewSession(t *testing.T) {
+	agentTestHome(t) // writes the global state file; keep it out of the shared home
 	workdir := t.TempDir()
 	a := New(Options{Workdir: workdir})
 	old := a.sessionID
@@ -707,6 +708,7 @@ func TestClearStartsNewSession(t *testing.T) {
 }
 
 func TestNewAliasMatchesClear(t *testing.T) {
+	agentTestHome(t) // writes the global state file; keep it out of the shared home
 	a := New(Options{})
 	a.sessionName = "x"
 	a.summary = "y"
@@ -740,6 +742,7 @@ func TestRenameWritesSessionNameEntry(t *testing.T) {
 }
 
 func TestCompactHappyPath(t *testing.T) {
+	agentTestHome(t) // writes the global state file; keep it out of the shared home
 	workdir := t.TempDir()
 	a := New(Options{Workdir: workdir})
 	fc := &fakeClassifier{raw: validSummary}
@@ -899,6 +902,7 @@ func TestStreamDoneUsageClearsStale(t *testing.T) {
 }
 
 func TestModeCyclingSuppressesClassification(t *testing.T) {
+	agentTestHome(t) // writes the global state file; keep it out of the shared home
 	a := NewApp(t.TempDir(), "")
 	fc := &fakeClassifier{raw: "PLAN"}
 	a.SetClassifier(fc)

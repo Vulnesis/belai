@@ -128,6 +128,7 @@ func TestSettingsReadOnlyGlobalScope(t *testing.T) {
 // ---------------------------------------------------------------------------
 
 func TestNewInitialisesPlanModeFromRestoredMode(t *testing.T) {
+	agentTestHome(t) // writes the global state file; keep it out of the shared home
 	workdir := t.TempDir()
 	st, _ := config.LoadState()
 	st.LastMode = "plan"
@@ -150,6 +151,7 @@ func TestNewInitialisesPlanModeFromRestoredMode(t *testing.T) {
 }
 
 func TestModeChipDrivesAgentPlanMode(t *testing.T) {
+	agentTestHome(t) // writes the global state file; keep it out of the shared home
 	workdir := t.TempDir()
 	a := New(Options{Workdir: workdir})
 
@@ -190,6 +192,7 @@ func TestModeChipDrivesAgentPlanMode(t *testing.T) {
 }
 
 func TestSlashModeSetsPlanMode(t *testing.T) {
+	agentTestHome(t) // writes the global state file; keep it out of the shared home
 	workdir := t.TempDir()
 	a := New(Options{Workdir: workdir})
 	if _, err := a.agentSession(); err != nil {
@@ -278,6 +281,7 @@ func TestPermissionsPreviewDefaultAllowRespectsPosture(t *testing.T) {
 // explicitly picks plan mode the classifier cannot silently switch to goal mode
 // on a later turn.
 func TestPlanModeStickySurvivesClassifierRegression(t *testing.T) {
+	agentTestHome(t) // writes the global state file; keep it out of the shared home
 	workdir := t.TempDir()
 	a := New(Options{Workdir: workdir})
 	a.handleCommand("/mode plan")

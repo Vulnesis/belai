@@ -124,6 +124,7 @@ func TestComposerBadgeMarksGlobalAndAbsentForHistory(t *testing.T) {
 }
 
 func TestLoadedPromptClearedOnSubmitAndViews(t *testing.T) {
+	agentTestHome(t) // writes the global state file; keep it out of the shared home
 	entry := &promptlib.Entry{Name: "deploy", Prompt: "x", Path: "p"}
 
 	// Submit: a slash command routes the composer away from the entry.

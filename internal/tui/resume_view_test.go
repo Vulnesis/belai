@@ -101,6 +101,7 @@ func TestResumeViewEmptyState(t *testing.T) {
 }
 
 func TestResumeEnterLoadsAndPops(t *testing.T) {
+	agentTestHome(t) // writes the global state file; keep it out of the shared home
 	a := New(Options{Provider: "openai", Model: "gpt-5", Workdir: t.TempDir()})
 	key, _ := session.KeyFor(a.workdir)
 	seedEntries(t, a, key, "sess-1", basicSessionEntries())

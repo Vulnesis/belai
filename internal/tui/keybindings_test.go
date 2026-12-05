@@ -92,6 +92,7 @@ func TestGlobalToggleKeysFireFromAnyView(t *testing.T) {
 
 // f5 cycles the mode from any screen, and keeps plan mode in sync.
 func TestModeCycleKeyFromAnyView(t *testing.T) {
+	agentTestHome(t) // writes the global state file; keep it out of the shared home
 	a := New(Options{Workdir: t.TempDir()})
 	a.view = viewSettings
 	before := a.mode

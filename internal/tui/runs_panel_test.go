@@ -92,6 +92,10 @@ func TestSendVulnetixTriageQueuesAttachments(t *testing.T) {
 // carries the review agent. Activity outputs
 // wait for the next idle.
 func TestFlushPendingReviewFirst(t *testing.T) {
+	// The review engages an agent, saved as a project preference for the
+	// package directory that every New(Options{}) test opens: keep it out of
+	// the shared home.
+	agentTestHome(t)
 	a := New(Options{})
 	a.mode = string(modes.ModeAgent)
 	a.pendingReview = &reviewSend{
@@ -268,8 +272,7 @@ func TestRunsPanelTabCyclesThroughProcesses(t *testing.T) {
 }
 
 func TestProcessesTabListsOnlyRunning(t *testing.T) {
-	dir := t.TempDir()
-	a := New(Options{Workdir: dir})
+	a, _ := processTestApp(t)
 	_ = a.handleProcess("!!sleep 30")
 	time.Sleep(50 * time.Millisecond)
 
@@ -295,8 +298,7 @@ func TestProcessesTabListsOnlyRunning(t *testing.T) {
 }
 
 func TestProcessesTabStopKey(t *testing.T) {
-	dir := t.TempDir()
-	a := New(Options{Workdir: dir})
+	a, _ := processTestApp(t)
 	_ = a.handleProcess("!!sleep 30")
 	time.Sleep(50 * time.Millisecond)
 
@@ -313,8 +315,7 @@ func TestProcessesTabStopKey(t *testing.T) {
 }
 
 func TestProcessesTabRestartKey(t *testing.T) {
-	dir := t.TempDir()
-	a := New(Options{Workdir: dir})
+	a, _ := processTestApp(t)
 	_ = a.handleProcess("!!sleep 30")
 	time.Sleep(50 * time.Millisecond)
 
@@ -346,8 +347,7 @@ func TestProcessesTabRestartKey(t *testing.T) {
 }
 
 func TestProcessesTabOnlyListsLibraryProcesses(t *testing.T) {
-	dir := t.TempDir()
-	a := New(Options{Workdir: dir})
+	a, _ := processTestApp(t)
 	// Start a process directly through the manager without a library entry.
 	if _, err := a.procManager.Start("orphan", "sleep 30"); err != nil {
 		t.Fatalf("start orphan process: %v", err)

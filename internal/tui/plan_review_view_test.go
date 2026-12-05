@@ -90,6 +90,7 @@ func TestPlanReviewCancelKeepsMode(t *testing.T) {
 }
 
 func TestPlanReviewApproveSetsActivePlan(t *testing.T) {
+	agentTestHome(t) // writes the global state file; keep it out of the shared home
 	workdir := t.TempDir()
 	a := New(Options{Workdir: workdir})
 	a.status.Configured = true
@@ -113,6 +114,7 @@ func TestPlanReviewApproveSetsActivePlan(t *testing.T) {
 }
 
 func TestPlanReviewApproveSeedsExecutionTodos(t *testing.T) {
+	agentTestHome(t) // writes the global state file; keep it out of the shared home
 	workdir := t.TempDir()
 	a := New(Options{Workdir: workdir})
 	a.status.Configured = true
