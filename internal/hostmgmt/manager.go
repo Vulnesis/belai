@@ -194,7 +194,9 @@ type Options struct {
 	HTTP          *http.Client
 	CLIReleases   string
 	BelaiReleases string
-	GOOS, GOARCH  string
+	// KeleustesReleases is where the model broker's assets download from.
+	KeleustesReleases string
+	GOOS, GOARCH      string
 	// Stopped and Blackout read the factory kill switch and the A2A blackout
 	// (the host's control.json and blackout file unless a test replaces them).
 	Stopped  func() (bool, string)
@@ -257,6 +259,9 @@ func New(o Options) (*Manager, error) {
 	}
 	if o.BelaiReleases == "" {
 		o.BelaiReleases = loopbackOverride(os.Getenv("BELAI_E2E_RELEASES"), "https://github.com/Vulnesis/belai/releases/download")
+	}
+	if o.KeleustesReleases == "" {
+		o.KeleustesReleases = loopbackOverride(os.Getenv("KELEUSTES_E2E_RELEASES"), "https://github.com/Vulnesis/keleustes/releases/download")
 	}
 	if o.GOOS == "" {
 		o.GOOS, o.GOARCH = runtime.GOOS, runtime.GOARCH

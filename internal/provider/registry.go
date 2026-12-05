@@ -588,6 +588,11 @@ func ollamaHostEnv() string {
 // and "openai-compatible" return a generic OpenAI-chat descriptor. Consumers
 // (run.Prepare, modelfetch, the TUI availability probe) dispatch through this
 // rather than re-reading the kind string themselves.
+// KindKeleustesBroker is the provider-profile kind Keleustes installs for a
+// local model it runs (`local-<id>`). It is the only kind whose base URL may
+// use the keleustes-relay scheme.
+const KindKeleustesBroker = "keleustes-broker"
+
 func Template(kind string) (Descriptor, bool) {
 	switch strings.ToLower(strings.TrimSpace(kind)) {
 	case "ollama":
@@ -599,6 +604,18 @@ func Template(kind string) (Descriptor, bool) {
 	case "", "openai-compatible":
 		return Descriptor{
 			Name:           "openai-compatible",
+			Auth:           AuthBearer,
+			Surface:        wire.SurfaceOpenAIChat,
+			ToolMethod:     wire.ToolMethodString,
+			ListPath:       "/models",
+			BaseURLBuilder: buildGenericOpenAI,
+		}, true
+	case KindKeleustesBroker:
+		// A Keleustes-managed local model (docs/keleustes.md#local-models):
+		// OpenAI chat behind the broker's proxy, reached directly or, with a
+		// keleustes-relay:// base URL, over this host's Keleustes link.
+		return Descriptor{
+			Name:           KindKeleustesBroker,
 			Auth:           AuthBearer,
 			Surface:        wire.SurfaceOpenAIChat,
 			ToolMethod:     wire.ToolMethodString,

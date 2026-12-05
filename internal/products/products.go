@@ -37,15 +37,16 @@ const (
 	PackageFirewall = "package_firewall"
 	AIFirewall      = "ai_firewall"
 	Sensor          = "sensor"
+	Broker          = "broker"
 )
 
 // Names lists the products in report order.
-func Names() []string { return []string{CLI, PackageFirewall, AIFirewall, Sensor} }
+func Names() []string { return []string{CLI, PackageFirewall, AIFirewall, Sensor, Broker} }
 
 // Valid reports whether name is a product.
 func Valid(name string) bool {
 	switch name {
-	case CLI, PackageFirewall, AIFirewall, Sensor:
+	case CLI, PackageFirewall, AIFirewall, Sensor, Broker:
 		return true
 	}
 	return false
@@ -173,6 +174,8 @@ func (p *Prober) Probe(ctx context.Context, product string, fresh bool) *nodev1.
 		st = p.probeAIFW(ctx)
 	case Sensor:
 		st = p.probeSensor(ctx)
+	case Broker:
+		st = p.probeBroker(ctx)
 	}
 	st.Product = product
 	st.ProbedAtMs = p.now().UnixMilli()

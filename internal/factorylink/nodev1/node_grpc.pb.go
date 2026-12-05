@@ -2059,3 +2059,259 @@ var Fleet_ServiceDesc = grpc.ServiceDesc{
 	},
 	Metadata: "keleustes/node/v1/node.proto",
 }
+
+const (
+	Broker_Logs_FullMethodName  = "/keleustes.node.v1.Broker/Logs"
+	Broker_Relay_FullMethodName = "/keleustes.node.v1.Broker/Relay"
+)
+
+// BrokerClient is the client API for Broker service.
+//
+// For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
+//
+// A local model server broker (kls-broker, docs/local-llm.md). Broker
+// certificates only.
+type BrokerClient interface {
+	// The broker's own log lines and its model servers' stdout and stderr.
+	// Keleustes scrubs, stores and filters them into metrics and audit facts.
+	Logs(ctx context.Context, opts ...grpc.CallOption) (grpc.ClientStreamingClient[LogBatch, LogAck], error)
+	// Reverse relay: the broker holds this open while a model server is
+	// ready; Keleustes sends requests down it when the broker cannot be
+	// reached directly.
+	Relay(ctx context.Context, opts ...grpc.CallOption) (grpc.BidiStreamingClient[RelayUp, RelayDown], error)
+}
+
+type brokerClient struct {
+	cc grpc.ClientConnInterface
+}
+
+func NewBrokerClient(cc grpc.ClientConnInterface) BrokerClient {
+	return &brokerClient{cc}
+}
+
+func (c *brokerClient) Logs(ctx context.Context, opts ...grpc.CallOption) (grpc.ClientStreamingClient[LogBatch, LogAck], error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	stream, err := c.cc.NewStream(ctx, &Broker_ServiceDesc.Streams[0], Broker_Logs_FullMethodName, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	x := &grpc.GenericClientStream[LogBatch, LogAck]{ClientStream: stream}
+	return x, nil
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type Broker_LogsClient = grpc.ClientStreamingClient[LogBatch, LogAck]
+
+func (c *brokerClient) Relay(ctx context.Context, opts ...grpc.CallOption) (grpc.BidiStreamingClient[RelayUp, RelayDown], error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	stream, err := c.cc.NewStream(ctx, &Broker_ServiceDesc.Streams[1], Broker_Relay_FullMethodName, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	x := &grpc.GenericClientStream[RelayUp, RelayDown]{ClientStream: stream}
+	return x, nil
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type Broker_RelayClient = grpc.BidiStreamingClient[RelayUp, RelayDown]
+
+// BrokerServer is the server API for Broker service.
+// All implementations must embed UnimplementedBrokerServer
+// for forward compatibility.
+//
+// A local model server broker (kls-broker, docs/local-llm.md). Broker
+// certificates only.
+type BrokerServer interface {
+	// The broker's own log lines and its model servers' stdout and stderr.
+	// Keleustes scrubs, stores and filters them into metrics and audit facts.
+	Logs(grpc.ClientStreamingServer[LogBatch, LogAck]) error
+	// Reverse relay: the broker holds this open while a model server is
+	// ready; Keleustes sends requests down it when the broker cannot be
+	// reached directly.
+	Relay(grpc.BidiStreamingServer[RelayUp, RelayDown]) error
+	mustEmbedUnimplementedBrokerServer()
+}
+
+// UnimplementedBrokerServer must be embedded to have
+// forward compatible implementations.
+//
+// NOTE: this should be embedded by value instead of pointer to avoid a nil
+// pointer dereference when methods are called.
+type UnimplementedBrokerServer struct{}
+
+func (UnimplementedBrokerServer) Logs(grpc.ClientStreamingServer[LogBatch, LogAck]) error {
+	return status.Error(codes.Unimplemented, "method Logs not implemented")
+}
+func (UnimplementedBrokerServer) Relay(grpc.BidiStreamingServer[RelayUp, RelayDown]) error {
+	return status.Error(codes.Unimplemented, "method Relay not implemented")
+}
+func (UnimplementedBrokerServer) mustEmbedUnimplementedBrokerServer() {}
+func (UnimplementedBrokerServer) testEmbeddedByValue()                {}
+
+// UnsafeBrokerServer may be embedded to opt out of forward compatibility for this service.
+// Use of this interface is not recommended, as added methods to BrokerServer will
+// result in compilation errors.
+type UnsafeBrokerServer interface {
+	mustEmbedUnimplementedBrokerServer()
+}
+
+func RegisterBrokerServer(s grpc.ServiceRegistrar, srv BrokerServer) {
+	// If the following call panics, it indicates UnimplementedBrokerServer was
+	// embedded by pointer and is nil.  This will cause panics if an
+	// unimplemented method is ever invoked, so we test this at initialization
+	// time to prevent it from happening at runtime later due to I/O.
+	if t, ok := srv.(interface{ testEmbeddedByValue() }); ok {
+		t.testEmbeddedByValue()
+	}
+	s.RegisterService(&Broker_ServiceDesc, srv)
+}
+
+func _Broker_Logs_Handler(srv interface{}, stream grpc.ServerStream) error {
+	return srv.(BrokerServer).Logs(&grpc.GenericServerStream[LogBatch, LogAck]{ServerStream: stream})
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type Broker_LogsServer = grpc.ClientStreamingServer[LogBatch, LogAck]
+
+func _Broker_Relay_Handler(srv interface{}, stream grpc.ServerStream) error {
+	return srv.(BrokerServer).Relay(&grpc.GenericServerStream[RelayUp, RelayDown]{ServerStream: stream})
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type Broker_RelayServer = grpc.BidiStreamingServer[RelayUp, RelayDown]
+
+// Broker_ServiceDesc is the grpc.ServiceDesc for Broker service.
+// It's only intended for direct use with grpc.RegisterService,
+// and not to be introspected or modified (even as a copy)
+var Broker_ServiceDesc = grpc.ServiceDesc{
+	ServiceName: "keleustes.node.v1.Broker",
+	HandlerType: (*BrokerServer)(nil),
+	Methods:     []grpc.MethodDesc{},
+	Streams: []grpc.StreamDesc{
+		{
+			StreamName:    "Logs",
+			Handler:       _Broker_Logs_Handler,
+			ClientStreams: true,
+		},
+		{
+			StreamName:    "Relay",
+			Handler:       _Broker_Relay_Handler,
+			ServerStreams: true,
+			ClientStreams: true,
+		},
+	},
+	Metadata: "keleustes/node/v1/node.proto",
+}
+
+const (
+	Llm_Complete_FullMethodName = "/keleustes.node.v1.Llm/Complete"
+)
+
+// LlmClient is the client API for Llm service.
+//
+// For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
+//
+// OpenAI-compatible calls to a Keleustes-managed local model, relayed
+// through Keleustes (belai provider kind "keleustes-broker" with a
+// keleustes-relay:// base URL). Node certificates only.
+type LlmClient interface {
+	Complete(ctx context.Context, in *LlmRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[LlmChunk], error)
+}
+
+type llmClient struct {
+	cc grpc.ClientConnInterface
+}
+
+func NewLlmClient(cc grpc.ClientConnInterface) LlmClient {
+	return &llmClient{cc}
+}
+
+func (c *llmClient) Complete(ctx context.Context, in *LlmRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[LlmChunk], error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	stream, err := c.cc.NewStream(ctx, &Llm_ServiceDesc.Streams[0], Llm_Complete_FullMethodName, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	x := &grpc.GenericClientStream[LlmRequest, LlmChunk]{ClientStream: stream}
+	if err := x.ClientStream.SendMsg(in); err != nil {
+		return nil, err
+	}
+	if err := x.ClientStream.CloseSend(); err != nil {
+		return nil, err
+	}
+	return x, nil
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type Llm_CompleteClient = grpc.ServerStreamingClient[LlmChunk]
+
+// LlmServer is the server API for Llm service.
+// All implementations must embed UnimplementedLlmServer
+// for forward compatibility.
+//
+// OpenAI-compatible calls to a Keleustes-managed local model, relayed
+// through Keleustes (belai provider kind "keleustes-broker" with a
+// keleustes-relay:// base URL). Node certificates only.
+type LlmServer interface {
+	Complete(*LlmRequest, grpc.ServerStreamingServer[LlmChunk]) error
+	mustEmbedUnimplementedLlmServer()
+}
+
+// UnimplementedLlmServer must be embedded to have
+// forward compatible implementations.
+//
+// NOTE: this should be embedded by value instead of pointer to avoid a nil
+// pointer dereference when methods are called.
+type UnimplementedLlmServer struct{}
+
+func (UnimplementedLlmServer) Complete(*LlmRequest, grpc.ServerStreamingServer[LlmChunk]) error {
+	return status.Error(codes.Unimplemented, "method Complete not implemented")
+}
+func (UnimplementedLlmServer) mustEmbedUnimplementedLlmServer() {}
+func (UnimplementedLlmServer) testEmbeddedByValue()             {}
+
+// UnsafeLlmServer may be embedded to opt out of forward compatibility for this service.
+// Use of this interface is not recommended, as added methods to LlmServer will
+// result in compilation errors.
+type UnsafeLlmServer interface {
+	mustEmbedUnimplementedLlmServer()
+}
+
+func RegisterLlmServer(s grpc.ServiceRegistrar, srv LlmServer) {
+	// If the following call panics, it indicates UnimplementedLlmServer was
+	// embedded by pointer and is nil.  This will cause panics if an
+	// unimplemented method is ever invoked, so we test this at initialization
+	// time to prevent it from happening at runtime later due to I/O.
+	if t, ok := srv.(interface{ testEmbeddedByValue() }); ok {
+		t.testEmbeddedByValue()
+	}
+	s.RegisterService(&Llm_ServiceDesc, srv)
+}
+
+func _Llm_Complete_Handler(srv interface{}, stream grpc.ServerStream) error {
+	m := new(LlmRequest)
+	if err := stream.RecvMsg(m); err != nil {
+		return err
+	}
+	return srv.(LlmServer).Complete(m, &grpc.GenericServerStream[LlmRequest, LlmChunk]{ServerStream: stream})
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type Llm_CompleteServer = grpc.ServerStreamingServer[LlmChunk]
+
+// Llm_ServiceDesc is the grpc.ServiceDesc for Llm service.
+// It's only intended for direct use with grpc.RegisterService,
+// and not to be introspected or modified (even as a copy)
+var Llm_ServiceDesc = grpc.ServiceDesc{
+	ServiceName: "keleustes.node.v1.Llm",
+	HandlerType: (*LlmServer)(nil),
+	Methods:     []grpc.MethodDesc{},
+	Streams: []grpc.StreamDesc{
+		{
+			StreamName:    "Complete",
+			Handler:       _Llm_Complete_Handler,
+			ServerStreams: true,
+		},
+	},
+	Metadata: "keleustes/node/v1/node.proto",
+}

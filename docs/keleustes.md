@@ -702,6 +702,49 @@ backs. The model's reply and the diff never leave. Nothing is posted from the
 host, whatever `review.post` says: Keleustes posts the findings with its
 `pr_review` output, as data.
 
+## Local models
+
+Keleustes runs OpenAI-compatible model servers on machines it manages with
+`kls-broker` (Keleustes docs/local-llm.md) and offers them to hosts. When a
+provider is offered, Keleustes installs a provider document on each host
+through the library (`library_install`), named `local-<id>`:
+
+```json
+{"name":"local-gemma","providers":{"local-gemma":{"kind":"keleustes-broker","api":"openai-chat",
+  "base_url":"keleustes-relay://gemma/v1","api_key_env":"KLS_LOCAL_GEMMA_KEY",
+  "models":[{"id":"gemma-4-e2b","name":"Gemma","context_window":131072}]}}}
+```
+
+- The base URL is the broker's own address when hosts can reach it, or
+  `keleustes-relay://<id>/v1`. Only kind `keleustes-broker` may use that
+  scheme (`provider.ValidRelayBaseURL`: a Keleustes provider id for host, no
+  credentials, port, query or fragment, path `/v1`).
+- A relay URL goes through the shared HTTP client to `factorylink.Relay`,
+  which calls `Llm.Complete` on this host's node certificate. Only the paths
+  `/v1/chat/completions`, `/v1/completions`, `/v1/embeddings`,
+  `/v1/responses`, `/v1/models` and `/v1/nonces` and the headers
+  `content-type`, `accept`, `traceparent`, `x-belai-session-id` and
+  `x-vulnetix-nonce-mode` cross. The `authorization` header never does:
+  Keleustes adds the provider's key from its vault. A host that has not
+  joined Keleustes refuses the URL. WebFetch and other tool fetches build
+  their own transport and never reach the relay.
+- The key for a direct URL reaches a dispatched session only in its vault
+  grant (`KLS_LOCAL_<ID>_KEY`), as for any provider.
+- The broker serves the nonce protocol, so Belai sends
+  `X-Vulnetix-Nonce-Mode` to it when its pool came from that broker
+  ([nonce-endpoint-spec.md](nonce-endpoint-spec.md#keleustes-local-models)).
+  A `keleustes-broker` provider is never routed through a firewall.
+
+### Session titles
+
+A session dispatch may carry `Dispatch.title`, drawn by Keleustes from the
+first prompt. The daemon advertises `title` in `dispatch_features` and keeps
+a title only when it fits `harness.ThreadNameShape`. The title reaches the
+`rc-session` or `rc-harness` child in `BELAI_RC_TITLE`, never in argv, and the
+child unsets it before its first turn. `rc-session` uses it as the session
+name; `rc-harness` passes it to a harness's name flag (`{thread_name}`) in
+place of `kls-<sid8>`.
+
 ## Vault grants
 
 A `Dispatch` or a `Job` may carry a `VaultGrant`: provider keys from the
@@ -770,8 +813,15 @@ audit event with the action's origin. Actions run one at a time, and the
 queue in `rc/hostactions/` means a replayed action is answered again and
 never run twice. `product_auth` passes `VULNETIX_API_KEY` and
 `VULNETIX_ORG_ID` from the action's vault grant to the CLI's environment
-only. Steps that need root are handed to a person with the exact command;
-belai never runs `sudo`.
+only. A `product_install` of `broker` (Keleustes's local model broker,
+[Local models](#local-models)) downloads the pinned `kls-broker` asset from
+the Keleustes release and checks it against `checksums.txt`, then runs
+`kls-broker join` with the single-use broker token Keleustes mints for that
+send (`KLS_BROKER_TOKEN` in the action's grant, written to the child's stdin,
+never argv, a file or the queue) and `kls-broker service install`, which runs
+the broker as this user's systemd unit or launchd agent. A preview carries no
+token, and no other action's grant is read. Steps that need root are handed to
+a person with the exact command; belai never runs `sudo`.
 
 ## Commands
 

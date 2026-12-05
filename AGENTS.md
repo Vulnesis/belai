@@ -359,6 +359,10 @@ See [docs/development.md](docs/development.md) for the full local and QA workflo
   blocks must also carry an integrity attribute. That includes the `<tools>`
   briefing, so a model cannot widen its own advertised tool surface by writing
   one.
+  The nonce-mode header that asks a gateway to strip goes only to an endpoint
+  that issued every nonce in the pool: the Vulnetix AI Firewall, or a
+  Keleustes local model (`keleustes-broker`), whose broker serves the same
+  protocol and is never firewall-routed.
 - **Classifier turns are tool-less.** The classifier payload carries no tools,
   no skills, and no agent block.
 - **Decision backends are the user's, and a failing one is never an

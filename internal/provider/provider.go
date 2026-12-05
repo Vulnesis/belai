@@ -10,9 +10,11 @@ import (
 	"fmt"
 	"net/http"
 	"net/url"
+	"regexp"
 	"sort"
 	"strings"
 
+	"github.com/vulnesis/belai/internal/httpclient"
 	"github.com/vulnesis/belai/internal/version"
 	"github.com/vulnesis/belai/internal/wire"
 )
@@ -143,7 +145,46 @@ func NewFromProfile(name string, prof Profile, apiKey string) (*Provider, error)
 	if prof.Auth == AuthKiro {
 		return nil, fmt.Errorf("auth style %q is reserved for the built-in kiro provider", prof.Auth)
 	}
+	if relayURL(prof.BaseURL) {
+		if prof.Kind != KindKeleustesBroker {
+			return nil, fmt.Errorf("base_url scheme %s:// is only for kind %s", httpclient.RelayScheme, KindKeleustesBroker)
+		}
+		return newRelayProvider(name, prof.BaseURL, apiKey, prof.Auth)
+	}
 	return newProvider(name, prof.BaseURL, apiKey, prof.Auth)
+}
+
+// relayURL reports whether a base URL names the keleustes-relay scheme.
+func relayURL(baseURL string) bool {
+	u, err := url.Parse(strings.TrimSpace(baseURL))
+	return err == nil && u.Scheme == httpclient.RelayScheme
+}
+
+// ValidRelayBaseURL reports whether baseURL is keleustes-relay://<id>/v1: a
+// Keleustes provider id for host, no credentials, port, query or fragment.
+func ValidRelayBaseURL(baseURL string) bool {
+	u, err := url.Parse(baseURL)
+	return err == nil && u.Scheme == httpclient.RelayScheme && relayIDRE.MatchString(u.Host) &&
+		u.User == nil && u.RawQuery == "" && u.Fragment == "" && strings.TrimRight(u.Path, "/") == "/v1"
+}
+
+// relayIDRE is Keleustes' local provider id.
+var relayIDRE = regexp.MustCompile(`^[a-z][a-z0-9-]{0,39}$`)
+
+// ValidRelayID reports whether id is a Keleustes local provider id
+// (`llm::providers::valid_id`), the host of a relay URL.
+func ValidRelayID(id string) bool { return relayIDRE.MatchString(id) }
+
+// newRelayProvider is newProvider for a keleustes-relay://<id>/v1 base URL.
+func newRelayProvider(name, baseURL, apiKey string, auth Auth) (*Provider, error) {
+	baseURL = strings.TrimSpace(baseURL)
+	if !ValidRelayBaseURL(baseURL) {
+		return nil, fmt.Errorf("invalid base_url %q (want %s://<provider-id>/v1)", baseURL, httpclient.RelayScheme)
+	}
+	if strings.TrimSpace(apiKey) == "" {
+		return nil, fmt.Errorf("api_key is required")
+	}
+	return &Provider{name: name, baseURL: baseURL, apiKey: apiKey, auth: auth}, nil
 }
 
 func validSurface(s wire.Surface) bool {

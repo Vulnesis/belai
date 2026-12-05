@@ -67,7 +67,7 @@ func (m *Manager) assetName(base string) string {
 	return n
 }
 
-func planProductInstall(_ context.Context, c *call) (*Plan, string) {
+func planProductInstall(ctx context.Context, c *call) (*Plan, string) {
 	m := c.m
 	pl := &Plan{Params: map[string]string{"product": c.p["product"], "method": c.p["method"], "version": c.p["version"]}}
 	switch c.p["product"] {
@@ -104,6 +104,8 @@ func planProductInstall(_ context.Context, c *call) (*Plan, string) {
 			pl.Notes = []string{"install.sh is never run; the asset is checked against checksums.txt"}
 		}
 		return pl, ""
+	case products.Broker:
+		return planBrokerInstall(ctx, c, pl)
 	case products.Sensor:
 		if m.o.GOOS != "linux" {
 			return nil, "the runtime sensor runs on Linux only"
@@ -133,6 +135,8 @@ func planProductUpgrade(_ context.Context, c *call) (*Plan, string) {
 	m := c.m
 	pl := &Plan{Params: map[string]string{"product": c.p["product"]}}
 	switch c.p["product"] {
+	case products.Broker:
+		return planBrokerUpgrade(c, pl)
 	case products.CLI:
 		path, ok := m.look(vulnetixcli.Binary)
 		if !ok {
@@ -165,6 +169,8 @@ func planProductUninstall(_ context.Context, c *call) (*Plan, string) {
 	m := c.m
 	pl := &Plan{Params: map[string]string{"product": c.p["product"]}}
 	switch c.p["product"] {
+	case products.Broker:
+		return planBrokerUninstall(c, pl)
 	case products.CLI:
 		path, ok := m.look(vulnetixcli.Binary)
 		if !ok {
@@ -414,6 +420,14 @@ func (c *call) exec(ctx context.Context, s Step) error {
 	cmd := exec.CommandContext(ctx, s.Argv[0], s.Argv[1:]...)
 	cmd.Dir = s.Dir
 	cmd.Env = append(proc.ScrubbedEnv(), grantValues(c, s.Env)...)
+	if s.Stdin != "" {
+		v := grantValue(c, s.Stdin)
+		if v == "" {
+			cmd.Env = nil
+			return errors.New("the action carries no " + s.Stdin)
+		}
+		cmd.Stdin = strings.NewReader(v)
+	}
 	proc.SetProcessGroup(cmd)
 	pr, pw := io.Pipe()
 	cmd.Stdout, cmd.Stderr = pw, pw
@@ -515,4 +529,14 @@ func (c *call) fetch(ctx context.Context, url string, limit int64) ([]byte, erro
 		return nil, errors.New("too large")
 	}
 	return b, nil
+}
+
+// grantValue is one variable's value from the action's grant, or "".
+func grantValue(c *call, name string) string {
+	for _, s := range c.grant.Secrets(c.m.o.Now()) {
+		if s.Env == name {
+			return s.Value
+		}
+	}
+	return ""
 }

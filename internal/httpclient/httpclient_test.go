@@ -1,9 +1,6 @@
 package httpclient
 
-import (
-	"net/http"
-	"testing"
-)
+import "testing"
 
 func TestDefaultClientIsSharedAndTuned(t *testing.T) {
 	c := Default()
@@ -13,7 +10,7 @@ func TestDefaultClientIsSharedAndTuned(t *testing.T) {
 	if c.Timeout != 0 {
 		t.Fatalf("Default client has a blanket Timeout %v, which would kill SSE streams", c.Timeout)
 	}
-	tr, ok := c.Transport.(*http.Transport)
+	tr, ok := unwrapTransport(c.Transport)
 	if !ok || tr == nil {
 		t.Fatal("Default client transport is not an *http.Transport")
 	}

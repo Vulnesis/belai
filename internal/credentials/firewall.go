@@ -59,6 +59,12 @@ func (r *Resolver) FirewallStateFor(instance, providerName string) FirewallState
 		st.Reason = "decision backends are never routed through a firewall"
 		return st
 	}
+	// A Keleustes-managed local model is reached on the host's own network or
+	// over its Keleustes link, and its broker serves the nonce protocol itself.
+	if r.settings.Providers[providerName].Kind == provider.KindKeleustesBroker {
+		st.Reason = "Keleustes local models are never routed through a firewall"
+		return st
+	}
 	target := r.firewallTarget(providerName)
 	if len(inst.Providers) > 0 && !contains(inst.Providers, providerName) {
 		st.Reason = st.Label + " is limited to " + strings.Join(inst.Providers, ", ")

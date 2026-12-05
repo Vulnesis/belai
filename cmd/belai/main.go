@@ -26,6 +26,7 @@ import (
 	"github.com/vulnesis/belai/internal/deciderserver"
 	"github.com/vulnesis/belai/internal/decisionserver"
 	"github.com/vulnesis/belai/internal/egress"
+	"github.com/vulnesis/belai/internal/factorylink"
 	"github.com/vulnesis/belai/internal/gitsync"
 	"github.com/vulnesis/belai/internal/headless"
 	"github.com/vulnesis/belai/internal/httpclient"
@@ -61,6 +62,10 @@ func main() {
 	// does not spend a round trip before its first model call relearning it.
 	if dir, err := config.GlobalDir(); err == nil {
 		nonce.SetNegativeCacheFile(filepath.Join(dir, "cache", "nonce-unsupported.json"))
+		// A keleustes-relay:// provider (a Keleustes-managed local model) is
+		// carried over this host's node certificate; nothing dials until one
+		// is used.
+		factorylink.Install(dir)
 	}
 
 	// One root context for every non-TUI entry point. Goal mode's pass loop is

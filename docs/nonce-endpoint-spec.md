@@ -168,6 +168,17 @@ X-Vulnetix-Firewall-Nonce: mode=enforce;verified=12;unknown=0;tampered=1;strippe
 In canonical mode the value ends with `;canonical=N`, the number of verified
 blocks forwarded without their nonce.
 
+## Keleustes local models
+
+A Keleustes-managed local model (provider kind `keleustes-broker`,
+[keleustes.md](keleustes.md#local-models)) is served by `kls-broker`, whose
+proxy implements the gateway rules above: `GET /v1/nonces` with `modes`
+`observe`, `enforce` and `canonical`, the same three block classes, and the
+same `X-Vulnetix-Firewall-Nonce` report. With no firewall route, Belai sends
+`X-Vulnetix-Nonce-Mode` to such a provider under the same condition as to the
+gateway: only while the pool was seeded from that provider's own
+`/v1/nonces`. A `keleustes-broker` provider is never routed through a firewall.
+
 ### Canonical forwarding and prompt caching
 
 A nonce protects one hop: from the harness to the gateway, where it proves a

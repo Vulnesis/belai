@@ -118,7 +118,7 @@ func (d *Daemon) spawnHarness(r sessionsync.Dispatch, cwd, what string, args fun
 	}
 	cmd := exec.Command(d.o.Exe, args(sid)...)
 	cmd.Dir = cwd
-	cmd.Env = withoutGrantFD(os.Environ())
+	cmd.Env = withTitle(withoutGrantFD(os.Environ()), r.Title)
 	cmd.Stdin = strings.NewReader(prompt)
 	var grantR, grantW *os.File
 	if grant != nil {

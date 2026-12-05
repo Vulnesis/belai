@@ -71,7 +71,11 @@ type Config struct {
 	// Bin is the resolved absolute binary; Version its probed version line.
 	Bin, Version string
 	Cwd, Home    string
-	Mode, Model  string
+	// ThreadName is the native session name passed to a harness that takes
+	// one (a Keleustes dispatch's title); "" or a value outside
+	// harness.ThreadNameShape falls back to kls-<sid8>.
+	ThreadName  string
+	Mode, Model string
 	// Resume is a native session id to resume.
 	Resume string
 	// Prompt is the first prompt (from the dispatch), "" for none.
@@ -281,7 +285,7 @@ func Run(ctx context.Context, c Config) error {
 	if why := s.preContinuity(); why != "" {
 		return s.refuse(ctx, why)
 	}
-	thread := "kls-" + c.SessionID[:min(8, len(c.SessionID))]
+	thread := threadName(c)
 	argv, err := s.l.Build(harness.Values{Bin: c.Bin, NativeID: s.native, Model: c.Model, Cwd: c.Cwd, Sid: c.SessionID, ThreadName: thread,
 		Mode: c.Mode, Resume: c.Resume != "", MCPFile: w.MCPFile, MCPJSON: w.MCPJSON, MCPCmd: w.MCPCmd, SettingsFile: w.SettingsFile})
 	if err != nil {
@@ -1020,3 +1024,12 @@ func (s *Session) reregister(ctx context.Context) {
 }
 
 var cursorRight = regexp.MustCompile(`\x1b\[[0-9]*C`)
+
+// threadName is the native session name a harness's name flag receives: the
+// Keleustes title when it fits harness.ThreadNameShape, else kls-<sid8>.
+func threadName(c Config) string {
+	if harness.ThreadNameShape.MatchString(c.ThreadName) {
+		return c.ThreadName
+	}
+	return "kls-" + c.SessionID[:min(8, len(c.SessionID))]
+}

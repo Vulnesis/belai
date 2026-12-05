@@ -24,6 +24,7 @@ import (
 	"github.com/vulnesis/belai/internal/httpclient"
 	"github.com/vulnesis/belai/internal/posture"
 	"github.com/vulnesis/belai/internal/proc"
+	"github.com/vulnesis/belai/internal/rc"
 	"github.com/vulnesis/belai/internal/rolemanager"
 	"github.com/vulnesis/belai/internal/run"
 	"github.com/vulnesis/belai/internal/sanitize"
@@ -165,6 +166,7 @@ func runRCHarness(ctx context.Context, a rcHarnessArgs, stderr io.Writer) error 
 		HostID: headless.HostID(), Mirror: be, Controls: a.controls, RemotePrompts: settings.SyncRemotePromptsEnabled(),
 		Stopped: func() (bool, string) { return factorylink.FactoryStopped(home) },
 		KeyMode: a.keys, Grant: a.grant, SQLite: sqlite, Log: stderr,
+		ThreadName: rc.TakeTitle(),
 		Admit:      rcHarnessAdmit(cwd, settings, stderr),
 		Dir:        filepath.Join(home, "harness", a.sid),
 		Ledger:     filepath.Join(home, "harness", "ledgers", a.sid+".jsonl"),

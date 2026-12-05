@@ -43,7 +43,7 @@ func validateProvider(name string, p ProviderProfile) error {
 	if !provider.ValidCustomName(name) {
 		return fmt.Errorf("invalid provider name %q", name)
 	}
-	if !validBaseURL(p.BaseURL) {
+	if !validBaseURL(p.BaseURL) && !(p.Kind == provider.KindKeleustesBroker && provider.ValidRelayBaseURL(p.BaseURL)) {
 		return fmt.Errorf("provider %q: invalid base_url %q", name, p.BaseURL)
 	}
 	if p.Kind == SystemOneKind {
@@ -59,7 +59,7 @@ func validateProvider(name string, p ProviderProfile) error {
 		return fmt.Errorf("provider %q: invalid api_key_env %q", name, p.APIKeyEnv)
 	}
 	if !validKind(p.Kind) {
-		return fmt.Errorf("provider %q: unknown kind %q (want \"ollama\", \"llama-server\", \"openai-compatible\", \"systemone\", or empty)", name, p.Kind)
+		return fmt.Errorf("provider %q: unknown kind %q (want \"ollama\", \"llama-server\", \"openai-compatible\", \"keleustes-broker\", \"systemone\", or empty)", name, p.Kind)
 	}
 	if p.Protocol != "" && !ValidOllamaProtocol(p.Protocol) {
 		return fmt.Errorf("provider %q: invalid protocol %q (want http or https)", name, p.Protocol)
@@ -72,7 +72,7 @@ func validateProvider(name string, p ProviderProfile) error {
 
 func validKind(kind string) bool {
 	switch kind {
-	case "", "ollama", "llama-server", "openai-compatible", SystemOneKind:
+	case "", "ollama", "llama-server", "openai-compatible", SystemOneKind, provider.KindKeleustesBroker:
 		return true
 	}
 	return false

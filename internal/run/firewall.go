@@ -156,3 +156,16 @@ func (u unrouted) CanonicalProvider(label string) (string, bool) {
 	}
 	return "", false
 }
+
+// applyBrokerNonceMode sets X-Vulnetix-Nonce-Mode on a request to a
+// Keleustes-managed local model, under the same rule as a firewall: only
+// while the call's pool was seeded from this provider's own /v1/nonces, so
+// the broker strips only blocks whose nonces it did not issue
+// (docs/nonce-endpoint-spec.md).
+func applyBrokerNonceMode(ctx context.Context, cfg Config, h http.Header) {
+	if pool, ok := ctx.Value(noncePoolKey{}).(*nonce.Pool); ok {
+		if mode := pool.ModeFor(cfg.BaseURL); mode != "" {
+			h.Set(firewall.HeaderNonceMode, mode)
+		}
+	}
+}

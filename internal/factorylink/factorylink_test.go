@@ -288,7 +288,7 @@ func TestKeleustesEndToEnd(t *testing.T) {
 
 func waitNode(t *testing.T, n *Node, ok func(NodeStatus) bool) {
 	t.Helper()
-	deadline := time.After(10 * time.Second)
+	deadline := time.After(linkWait)
 	for !ok(n.Status()) {
 		select {
 		case <-n.Changed():
@@ -301,7 +301,7 @@ func waitNode(t *testing.T, n *Node, ok func(NodeStatus) bool) {
 
 func waitState(t *testing.T, l *Link, want State) {
 	t.Helper()
-	deadline := time.After(10 * time.Second)
+	deadline := time.After(linkWait)
 	for {
 		if s := l.Status(); s.State == want {
 			return

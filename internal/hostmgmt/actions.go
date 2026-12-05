@@ -89,7 +89,7 @@ func init() {
 
 		"product_install": {class: ClassProvision, params: ps("product!", pProduct, "method", pEnum("brew", "scoop", "direct"),
 			"version", pVersion, "profile", pUUID), plan: planProductInstall, run: runSteps},
-		"product_upgrade":   {class: ClassProvision, params: ps("product!", pProduct), plan: planProductUpgrade, run: runSteps},
+		"product_upgrade":   {class: ClassProvision, params: ps("product!", pProduct, "version", pVersion), plan: planProductUpgrade, run: runSteps},
 		"product_uninstall": {class: ClassProvision, params: ps("product!", pProduct, "code", pUninstallCode), plan: planProductUninstall, run: runSteps},
 		"product_configure": {class: ClassProvision, params: ps("product!", pProduct, "on", pIdentList, "purge", pBool,
 			"remove_credentials", pBool, "scope", pEnum("user", "project"), "path", pOfferedDir), plan: planProductConfigure, run: runSteps},
@@ -179,6 +179,9 @@ type Step struct {
 	Backup string `json:"backup,omitempty"`
 	// Timeout is the step's cap in seconds.
 	Timeout int `json:"timeout_s,omitempty"`
+	// Stdin names the grant variable written to the child's stdin (a join
+	// token); never a value.
+	Stdin string `json:"stdin,omitempty"`
 }
 
 // Download fetches a release asset and its checksums.txt, verifies the
@@ -317,7 +320,7 @@ func (m *Manager) gate(c *call) (kind, string, string) {
 // process runs one action from the queue to its final update.
 func (m *Manager) process(ctx context.Context, a *nodev1.HostAction) {
 	c := &call{m: m, a: a}
-	if a.GetKind() == "product_auth" {
+	if takesGrant(a) {
 		c.grant = factorylink.GrantFrom(a.GetVault(), m.o.Now())
 		if c.grant != nil {
 			vaultenv.Protect()
@@ -487,3 +490,16 @@ func elapsed(d time.Duration) string { return d.Round(100 * time.Millisecond).St
 
 // has reports whether s is in list.
 func has(list []string, s string) bool { return slices.Contains(list, s) }
+
+// takesGrant reports whether an action may carry a vault grant: the CLI's
+// sign-in, and a broker install (its join token). Any other action's grant is
+// ignored.
+func takesGrant(a *nodev1.HostAction) bool {
+	switch a.GetKind() {
+	case "product_auth":
+		return true
+	case "product_install":
+		return a.GetParams()["product"] == products.Broker && !a.GetDryRun()
+	}
+	return false
+}
