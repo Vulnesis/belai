@@ -145,7 +145,7 @@ func sentinelProbe(ctx context.Context, st *State, cfg run.Config) Outcome {
 	gc := cfg
 	gc.Classifier = run.ClassifierConfig{
 		Provider: cfg.Provider, BaseURL: cfg.BaseURL, APIKey: cfg.APIKey, Model: cfg.Model,
-		Effort: "none", API: cfg.API, Auth: cfg.Auth, MaxTokens: run.ClassifierMaxTokens, Firewall: cfg.Firewall,
+		Effort: "none", API: cfg.API, Auth: cfg.Auth, Kind: cfg.Kind, MaxTokens: run.ClassifierMaxTokens, Firewall: cfg.Firewall,
 	}
 	c := run.NewClassifierWithRetry(gc, st.Env.Client, nil)
 	ctx, cancel := context.WithTimeout(ctx, 60*time.Second)
