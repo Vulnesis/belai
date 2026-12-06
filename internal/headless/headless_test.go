@@ -19,11 +19,11 @@ func syncSettings(kanbanOn, syncOn bool) config.Settings {
 }
 
 // tokenCredential writes the Vulnetix CLI's token credential into workdir's
-// .vulnetix/credentials.json: a bearer token shaped like a JWT (two dots)
+// .vulnesis/credentials.json: a bearer token shaped like a JWT (two dots)
 // is a usable credential for sessionsync.UsableCredential.
 func tokenCredential(t *testing.T, workdir string) {
 	t.Helper()
-	dir := filepath.Join(workdir, ".vulnetix")
+	dir := filepath.Join(workdir, ".vulnesis")
 	if err := os.MkdirAll(dir, 0o700); err != nil {
 		t.Fatal(err)
 	}
@@ -37,7 +37,7 @@ func tokenCredential(t *testing.T, workdir string) {
 // JWT, so sessionsync.UsableCredential rejects it and the sync client stays nil.
 func opaqueCredential(t *testing.T, workdir string) {
 	t.Helper()
-	dir := filepath.Join(workdir, ".vulnetix")
+	dir := filepath.Join(workdir, ".vulnesis")
 	if err := os.MkdirAll(dir, 0o700); err != nil {
 		t.Fatal(err)
 	}

@@ -73,7 +73,7 @@ func (s *Set) Search(query string, maxTokens int, allow func(Hit) bool) []Hit {
 	var out []Hit
 	used := 0
 	// The same passage can sit in two indexes: a profile may list a directory
-	// (.vulnetix) the project index covers too. One copy is enough.
+	// (.vulnesis) the project index covers too. One copy is enough.
 	seen := map[string]bool{}
 	for _, h := range all {
 		if allow != nil && !allow(h) {

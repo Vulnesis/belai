@@ -178,7 +178,7 @@ code is `internal/rc/adopt.go`):
 2. **Adopts a checkout.** The candidates are the offered directories whose
    origin remote is the repository. A primary checkout (its `.git` is a
    directory) wins over a linked worktree such as a teleport's
-   `~/.vulnetix/worktrees/<key>/tp-...`, and among primaries the request's
+   `~/.vulnesis/worktrees/<key>/tp-...`, and among primaries the request's
    `cwd` wins when it is one. Next is Belai's own clone at `<worktrees
    directory>/repos/<owner>/<name>` (`repos/<host>/<owner>/<name>` off
    github.com, a port's `:` written `_`), offered or not, then the main repository
@@ -232,7 +232,7 @@ code is `internal/rc/adopt.go`):
    is), adds it to the offered directories with its remote and advertises it on
    the next heartbeat. The log says what it chose and why, for example
    `adopted /home/me/src/website (an offered checkout); main is dirty, so a
-   detached worktree at /home/me/.vulnetix/worktrees/website-d84ce203/rc-main`,
+   detached worktree at /home/me/.vulnesis/worktrees/website-d84ce203/rc-main`,
    and the request's report starts with the same line.
 6. **Starts the workers there** with the request's own checks.
 
@@ -254,7 +254,7 @@ machine's checkout of the same repository; see [kanban.md](kanban.md).
 
 The advertisement says `features: ["worktree", "checkout"]`, and each directory
 lists the linked `worktrees` of its repository that live under the worktrees
-directory (`config.WorktreesDir`, `~/.vulnetix/worktrees` unless
+directory (`config.WorktreesDir`, `~/.vulnesis/worktrees` unless
 `BELAI_WORKTREES_DIR` says otherwise): `{path, branch, workspace}`, at most 32,
 `workspace` being the path relative to that directory. The list is read with
 `git worktree list` when the daemon advertises, and again after a start made
@@ -375,7 +375,7 @@ directory with the prompt on stdin. It is an ordinary Belai session:
 
 `belai rc --detach` starts the daemon in the background with
 `BELAI_RC_DETACHED=1` in its environment. That variable is how the daemon knows
-to keep a log file, `~/.vulnetix/belai/rc/rc.log`; set by hand it makes a
+to keep a log file, `~/.vulnesis/belai/rc/rc.log`; set by hand it makes a
 foreground daemon log there too.
 
 At most `--max` sessions (default 3) run at once; the website refuses more.
@@ -644,7 +644,7 @@ lists every key with its resolved value and the settings layer it came from,
 so you can see when a repository's settings or your global settings win.
 
 - **Host-private.** Edits go to the host's preference file for the directory
-  (`~/.vulnetix/belai/projectprefs/`), the same file the TUI's `f2`, `f3`
+  (`~/.vulnesis/belai/projectprefs/`), the same file the TUI's `f2`, `f3`
   and `f4` write. The repository is never touched.
 - **Fixed keys.** The page can set guardrails, ask, the firewall switch,
   caveman, the starting mode, the displays, auto-commit, the post-end test
@@ -935,7 +935,7 @@ around. They now travel with the profile, under the same floor as the index
   never empties what another host saved.
 - **An install writes them, and indexes them.** The daemon reads the version's
   files, checks that each one is bounded text that hashes to its listed hash, and
-  writes them into `~/.vulnetix/belai/profiles/files/<profile id>/`, never into a
+  writes them into `~/.vulnesis/belai/profiles/files/<profile id>/`, never into a
   repository, then saves the profile and indexes its documents through the same
   classifier as `belai agent knowledge -index`, from a trusted directory this
   daemon offers. A path that climbs out of that directory, a file that is not
@@ -1042,7 +1042,7 @@ Belai renders a profile back in its own key order and JSON escaping (Go writes `
 does not, and the editor puts `knowledge` before `kanban` where Belai puts it last).
 The two differ for such a version,
 so when the daemon installs a library profile it keeps, in
-`~/.vulnetix/belai/rc/library-hashes.json`, the hash of the exact bytes the library
+`~/.vulnesis/belai/rc/library-hashes.json`, the hash of the exact bytes the library
 held next to the hash of what it rendered. While the profile still renders the same,
 the advertisement and the sync report the library's hash, so an unedited install
 reads as that library version and the server answers `current`, not `push`. Once the
@@ -1165,18 +1165,18 @@ avatar id, so the website can draw the agent. They are presentation only.
 
 ## Files
 
-- `~/.vulnetix/belai/schedules.json`: the host's schedules and the sync cursor.
-- `~/.vulnetix/belai/rc/rc.json`: the running daemon's record (pid, sessions,
+- `~/.vulnesis/belai/schedules.json`: the host's schedules and the sync cursor.
+- `~/.vulnesis/belai/rc/rc.json`: the running daemon's record (pid, sessions,
   directories). `belai rc --status`, `--stop` and the TUI footer read it. The
   footer shows `● rc N` while the daemon runs.
-- `~/.vulnetix/belai/rc/rc.log`: the daemon's log when detached.
-- `~/.vulnetix/belai/rc/sessions/<id>.log`: each session's stderr.
-- `~/.vulnetix/belai/profiles/files/<profile id>/`: the files a library install
+- `~/.vulnesis/belai/rc/rc.log`: the daemon's log when detached.
+- `~/.vulnesis/belai/rc/sessions/<id>.log`: each session's stderr.
+- `~/.vulnesis/belai/profiles/files/<profile id>/`: the files a library install
   wrote for an agent (`rel/`, `home/` and `abs/` hold the three forms of listed
   path).
-- `~/.vulnetix/belai/profiles/crews/<name>.json`: a user crew.
-- `~/.vulnetix/belai/skills/<name>/SKILL.md`, `~/.vulnetix/belai/prompts/`,
-  `~/.vulnetix/belai/processes/` and `~/.vulnetix/belai/library/prompts.json`: what an item install writes (see
+- `~/.vulnesis/belai/profiles/crews/<name>.json`: a user crew.
+- `~/.vulnesis/belai/skills/<name>/SKILL.md`, `~/.vulnesis/belai/prompts/`,
+  `~/.vulnesis/belai/processes/` and `~/.vulnesis/belai/library/prompts.json`: what an item install writes (see
   [library-items.md](library-items.md)).
 
 ## Server side

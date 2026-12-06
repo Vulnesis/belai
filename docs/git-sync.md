@@ -54,7 +54,7 @@ Untracked files do not block it: git itself refuses to overwrite one. A skip doe
 | All future sessions | `/gitsync global off`, or `"git": { "sync": false }` in your settings |
 | One headless run | `belai -no-git-sync -prompt ...` |
 | A web-started session | untick **Sync with main** in the New session dialog (`belai rc-session -git-sync off` underneath) |
-| One repository | `"git": { "sync": false }` in the repository's `.vulnetix/settings.json` |
+| One repository | `"git": { "sync": false }` in the repository's `.vulnesis/settings.json` |
 
 A repository may opt itself out, and cannot switch the sync on over your own `git.sync: false`. `/gitsync` alone shows the state and the last result; `/gitsync on` and `/gitsync global on` turn it back on.
 

@@ -15,21 +15,21 @@ func syncProfile(isolation string, entries ...SyncSpec) AgentProfile {
 }
 
 // The profile defines what is synced: any repository path, not only
-// .vulnetix/crews.
+// .vulnesis/crews.
 func TestSyncAcceptsAnyPathTheProfileDefines(t *testing.T) {
 	p := syncProfile(IsolationWorktree,
-		SyncSpec{Path: ".vulnetix/crews/delivery.md", Access: SyncWrite},
-		SyncSpec{Path: ".vulnetix/crews/shared/"},
+		SyncSpec{Path: ".vulnesis/crews/delivery.md", Access: SyncWrite},
+		SyncSpec{Path: ".vulnesis/crews/shared/"},
 		SyncSpec{Path: "docs/NOTES.md", Access: SyncWrite},
 		SyncSpec{Path: "reference/standards/"},
-		SyncSpec{Path: ".vulnetix/memory.yaml"},
-		SyncSpec{Path: ".vulnetix/vex/", Access: SyncRead},
+		SyncSpec{Path: ".vulnesis/memory.yaml"},
+		SyncSpec{Path: ".vulnesis/vex/", Access: SyncRead},
 	)
 	if err := p.Validate(); err != nil {
 		t.Fatal(err)
 	}
 	got := p.SyncPaths()
-	if len(got) != 6 || !got[0].Writes() || got[1].Writes() || !got[1].IsDir() || got[1].Clean() != ".vulnetix/crews/shared" {
+	if len(got) != 6 || !got[0].Writes() || got[1].Writes() || !got[1].IsDir() || got[1].Clean() != ".vulnesis/crews/shared" {
 		t.Fatalf("sync paths = %+v", got)
 	}
 	if (AgentProfile{}).SyncPaths() != nil {
@@ -40,32 +40,32 @@ func TestSyncAcceptsAnyPathTheProfileDefines(t *testing.T) {
 func TestSyncRefusesWhatItCannotCopySafely(t *testing.T) {
 	many := make([]SyncSpec, MaxSyncPaths+1)
 	for i := range many {
-		many[i] = SyncSpec{Path: ".vulnetix/crews/" + strings.Repeat("a", i+1) + ".md"}
+		many[i] = SyncSpec{Path: ".vulnesis/crews/" + strings.Repeat("a", i+1) + ".md"}
 	}
 	for name, p := range map[string]AgentProfile{
-		"no worktree":       syncProfile(IsolationShared, SyncSpec{Path: ".vulnetix/crews/a.md"}),
+		"no worktree":       syncProfile(IsolationShared, SyncSpec{Path: ".vulnesis/crews/a.md"}),
 		"git hooks":         syncProfile(IsolationWorktree, SyncSpec{Path: ".git/hooks/pre-commit"}),
 		"nested git":        syncProfile(IsolationWorktree, SyncSpec{Path: "vendor/x/.git/config"}),
-		"belai state":       syncProfile(IsolationWorktree, SyncSpec{Path: ".vulnetix/belai/state.json"}),
-		"credentials":       syncProfile(IsolationWorktree, SyncSpec{Path: ".vulnetix/credentials.json"}),
-		"settings":          syncProfile(IsolationWorktree, SyncSpec{Path: ".vulnetix/settings.json"}),
-		"write memory":      syncProfile(IsolationWorktree, SyncSpec{Path: ".vulnetix/memory.yaml", Access: SyncWrite}),
-		"write vex":         syncProfile(IsolationWorktree, SyncSpec{Path: ".vulnetix/vex/a.openvex.json", Access: SyncWrite}),
-		"write a sarif":     syncProfile(IsolationWorktree, SyncSpec{Path: ".vulnetix/sast.sarif", Access: SyncWrite}),
-		"write the state":   syncProfile(IsolationWorktree, SyncSpec{Path: ".vulnetix/knowledge/x.md", Access: SyncWrite}),
+		"belai state":       syncProfile(IsolationWorktree, SyncSpec{Path: ".vulnesis/belai/state.json"}),
+		"credentials":       syncProfile(IsolationWorktree, SyncSpec{Path: ".vulnesis/credentials.json"}),
+		"settings":          syncProfile(IsolationWorktree, SyncSpec{Path: ".vulnesis/settings.json"}),
+		"write memory":      syncProfile(IsolationWorktree, SyncSpec{Path: ".vulnesis/memory.yaml", Access: SyncWrite}),
+		"write vex":         syncProfile(IsolationWorktree, SyncSpec{Path: ".vulnesis/vex/a.openvex.json", Access: SyncWrite}),
+		"write a sarif":     syncProfile(IsolationWorktree, SyncSpec{Path: ".vulnesis/sast.sarif", Access: SyncWrite}),
+		"write the state":   syncProfile(IsolationWorktree, SyncSpec{Path: ".vulnesis/knowledge/x.md", Access: SyncWrite}),
 		"the repository":    syncProfile(IsolationWorktree, SyncSpec{Path: "."}),
-		"dot dot":           syncProfile(IsolationWorktree, SyncSpec{Path: ".vulnetix/crews/../settings.json"}),
-		"absolute":          syncProfile(IsolationWorktree, SyncSpec{Path: "/home/me/.vulnetix/crews/a.md"}),
-		"home":              syncProfile(IsolationWorktree, SyncSpec{Path: "~/.vulnetix/crews/a.md"}),
-		"backslash":         syncProfile(IsolationWorktree, SyncSpec{Path: `.vulnetix\crews\a.md`}),
-		"glob character":    syncProfile(IsolationWorktree, SyncSpec{Path: ".vulnetix/crews/*.md", Access: SyncWrite}),
-		"space":             syncProfile(IsolationWorktree, SyncSpec{Path: ".vulnetix/crews/a b.md"}),
-		"control character": syncProfile(IsolationWorktree, SyncSpec{Path: ".vulnetix/crews/a\n.md"}),
-		"unknown access":    syncProfile(IsolationWorktree, SyncSpec{Path: ".vulnetix/crews/a.md", Access: "admin"}),
-		"duplicate":         syncProfile(IsolationWorktree, SyncSpec{Path: ".vulnetix/crews/a.md"}, SyncSpec{Path: ".vulnetix/crews/a.md", Access: SyncWrite}),
-		"nested overlap":    syncProfile(IsolationWorktree, SyncSpec{Path: ".vulnetix/crews/d/"}, SyncSpec{Path: ".vulnetix/crews/d/a.md"}),
+		"dot dot":           syncProfile(IsolationWorktree, SyncSpec{Path: ".vulnesis/crews/../settings.json"}),
+		"absolute":          syncProfile(IsolationWorktree, SyncSpec{Path: "/home/me/.vulnesis/crews/a.md"}),
+		"home":              syncProfile(IsolationWorktree, SyncSpec{Path: "~/.vulnesis/crews/a.md"}),
+		"backslash":         syncProfile(IsolationWorktree, SyncSpec{Path: `.vulnesis\crews\a.md`}),
+		"glob character":    syncProfile(IsolationWorktree, SyncSpec{Path: ".vulnesis/crews/*.md", Access: SyncWrite}),
+		"space":             syncProfile(IsolationWorktree, SyncSpec{Path: ".vulnesis/crews/a b.md"}),
+		"control character": syncProfile(IsolationWorktree, SyncSpec{Path: ".vulnesis/crews/a\n.md"}),
+		"unknown access":    syncProfile(IsolationWorktree, SyncSpec{Path: ".vulnesis/crews/a.md", Access: "admin"}),
+		"duplicate":         syncProfile(IsolationWorktree, SyncSpec{Path: ".vulnesis/crews/a.md"}, SyncSpec{Path: ".vulnesis/crews/a.md", Access: SyncWrite}),
+		"nested overlap":    syncProfile(IsolationWorktree, SyncSpec{Path: ".vulnesis/crews/d/"}, SyncSpec{Path: ".vulnesis/crews/d/a.md"}),
 		"too many":          syncProfile(IsolationWorktree, many...),
-		"too long":          syncProfile(IsolationWorktree, SyncSpec{Path: ".vulnetix/crews/" + strings.Repeat("a", 300)}),
+		"too long":          syncProfile(IsolationWorktree, SyncSpec{Path: ".vulnesis/crews/" + strings.Repeat("a", 300)}),
 	} {
 		err := p.Validate()
 		if err == nil || !strings.Contains(err.Error(), "workspace.sync") {
@@ -75,7 +75,7 @@ func TestSyncRefusesWhatItCannotCopySafely(t *testing.T) {
 }
 
 func TestSyncSurvivesMarkdownRejectsUnknownKeysAndIsBehavioural(t *testing.T) {
-	p := syncProfile(IsolationWorktree, SyncSpec{Path: ".vulnetix/crews/delivery.md", Access: SyncWrite})
+	p := syncProfile(IsolationWorktree, SyncSpec{Path: ".vulnesis/crews/delivery.md", Access: SyncWrite})
 	md, err := MarshalMarkdown(p)
 	if err != nil {
 		t.Fatal(err)
@@ -111,10 +111,10 @@ func TestDeliveryCrewMembersShareTheCrewNotesFile(t *testing.T) {
 			t.Fatal(err)
 		}
 		sp := p.SyncPaths()
-		if len(sp) != 1 || sp[0].Path != ".vulnetix/crews/delivery.md" || !sp[0].Writes() {
-			t.Errorf("%s syncs %+v, want write access to .vulnetix/crews/delivery.md", m.Profile, sp)
+		if len(sp) != 1 || sp[0].Path != ".vulnesis/crews/delivery.md" || !sp[0].Writes() {
+			t.Errorf("%s syncs %+v, want write access to .vulnesis/crews/delivery.md", m.Profile, sp)
 		}
-		if got := p.KnowledgePaths(); len(got) != 1 || got[0] != ".vulnetix/crews/delivery.md" {
+		if got := p.KnowledgePaths(); len(got) != 1 || got[0] != ".vulnesis/crews/delivery.md" {
 			t.Errorf("%s lists knowledge %v", m.Profile, got)
 		}
 		for _, tool := range []string{"Read", "Edit", "Write"} {

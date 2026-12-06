@@ -32,17 +32,17 @@ classification, card rendering, severity parsing) are in
 ## What it runs
 
 The review starts these scanners in the working directory. Each one writes its
-results under `.vulnetix/`:
+results under `.vulnesis/`:
 
 | Scanner | CLI command | Writes |
 | --- | --- | --- |
 | `sca` | `vulnesis sca` | `sbom.cdx.json` |
-| `containers` | `vulnesis containers --disable-memory -o .vulnetix/containers.cdx.json` | `containers.sarif`, `containers.cdx.json` |
+| `containers` | `vulnesis containers --disable-memory -o .vulnesis/containers.cdx.json` | `containers.sarif`, `containers.cdx.json` |
 | `sast` | `vulnesis sast --disable-memory` | `sast.sarif` |
 | `secrets` | `vulnesis secrets --disable-memory --ignore-git` | `secrets.sarif` |
 | `iac` | `vulnesis iac --disable-memory` | `iac.sarif` |
 | `malscan` | `vulnesis malscan --disable-memory` | `malscan.sarif` |
-| `sbom` | `vulnesis sbom --output-file .vulnetix/inventory.cdx.json` | `inventory.cdx.json` |
+| `sbom` | `vulnesis sbom --output-file .vulnesis/inventory.cdx.json` | `inventory.cdx.json` |
 | `aibom` | `vulnesis aibom --disable-memory` | `ai-bom.cdx.json` |
 | `cbom` | `vulnesis cbom --disable-memory` | `cbom.cdx.json` |
 
@@ -50,7 +50,7 @@ After the scanners it runs `vulnesis fix --dry-run --path <workdir>`, or
 `vulnesis fix --yes --path <workdir>` when `vulnetix.autofix` is on.
 
 Eight scanners start at once. `containers` waits for `sca`, because both write
-`sbom.cdx.json`. Only `sca` writes `.vulnetix/memory.yaml`, so it keeps its
+`sbom.cdx.json`. Only `sca` writes `.vulnesis/memory.yaml`, so it keeps its
 finding history. These flags are fixed: nothing you type and nothing in the
 repository reaches the command line.
 
@@ -103,7 +103,7 @@ Two scope limits are worth knowing:
    manifest edits itself. It then runs the project's checks. A finding with
    several fixes that your answers do not cover is left for you to decide, and
    a finding nobody could settle is not guessed at.
-7. **Report.** The session writes `.vulnetix/belai/code-review-report.md`. See
+7. **Report.** The session writes `.vulnesis/belai/code-review-report.md`. See
    [The report](#the-report).
 
 The review profile stays engaged after the review, so follow-up turns keep it
@@ -151,7 +151,7 @@ reference for the limits and headers.
 
 ## The report
 
-The session writes `.vulnetix/belai/code-review-report.md` at the end of the
+The session writes `.vulnesis/belai/code-review-report.md` at the end of the
 triage turn. The review profile requires three sections, each naming every
 finding by location and rule id:
 
@@ -180,14 +180,14 @@ sections do not. A shortened example:
 ```
 
 Belai also writes `code-review-summary.md` and `code-review-manifest.json` to
-`.vulnetix/belai/`. Belai's own files are left out of later reviews and out of
+`.vulnesis/belai/`. Belai's own files are left out of later reviews and out of
 `@file` admission.
 
 ## Settings
 
 The review reads the `vulnetix` block of `settings.json`
-(`~/.vulnetix/belai/settings.json`, or the project's
-`.vulnetix/settings.json`):
+(`~/.vulnesis/belai/settings.json`, or the project's
+`.vulnesis/settings.json`):
 
 | Key | Default | Effect |
 | --- | --- | --- |
@@ -209,7 +209,7 @@ Run a full review:
 ```
 
 Run only the dependency and code scanners, with a 15-minute limit per scan, in
-`~/.vulnetix/belai/settings.json`:
+`~/.vulnesis/belai/settings.json`:
 
 ```json
 {
@@ -241,4 +241,4 @@ The review can also be started by voice: ask for a security review.
 | No snapshot links on the cards | The CLI is on the shared Community credentials. Run `vulnesis auth login`. |
 | `sca` or `fix` fails with `Daily rate limit exceeded` | The key has used its daily VDB query limit. Wait for the reset, or log in with a key of your own if you are on the shared Community key. |
 | The fix plan names no Safe Harbour versions | The account is on Community. Safe Harbour target versions need Pro. |
-| A card says a report block was withheld | The classifier did not admit that block, so neither the scanner agent nor the triage turn sees it. The artifact is still under `.vulnetix/` for you to read. |
+| A card says a report block was withheld | The classifier did not admit that block, so neither the scanner agent nor the triage turn sees it. The artifact is still under `.vulnesis/` for you to read. |

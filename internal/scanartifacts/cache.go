@@ -61,11 +61,11 @@ func LoadCached(workdir string) (Summary, bool, error) {
 	return s, true, nil
 }
 
-// Refresh scans workdir/.vulnetix/ and returns an up-to-date summary, writing
+// Refresh scans workdir/.vulnesis/ and returns an up-to-date summary, writing
 // it to the global cache.
 func Refresh(ctx context.Context, workdir string) (Summary, error) {
 	zero := Summary{}
-	dir := filepath.Join(workdir, ".vulnetix")
+	dir := filepath.Join(workdir, ".vulnesis")
 	arts, err := Enumerate(dir)
 	if err != nil {
 		return zero, err
@@ -87,7 +87,7 @@ func Refresh(ctx context.Context, workdir string) (Summary, error) {
 
 // fingerprint builds a stat-only cache key.
 func fingerprint(workdir string) (string, error) {
-	arts, err := Enumerate(filepath.Join(workdir, ".vulnetix"))
+	arts, err := Enumerate(filepath.Join(workdir, ".vulnesis"))
 	if err != nil {
 		return "", err
 	}

@@ -601,7 +601,7 @@ func reviewScanCard(o commands.ScanOutcome, card reviewCard, withheld []string, 
 	lines = append(lines, card.headline)
 	lines = append(lines, card.lines...)
 	if o.Artifact != "" {
-		lines = append(lines, "`.vulnetix/"+o.Artifact+"`")
+		lines = append(lines, "`.vulnesis/"+o.Artifact+"`")
 	}
 	// Snapshot links are the CLI's own, checked to be https on vulnetix.com;
 	// hovering one and pressing ctrl+y opens it.

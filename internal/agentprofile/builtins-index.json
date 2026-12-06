@@ -14,7 +14,7 @@
     {
       "name": "belai:builder",
       "path": "internal/agentprofile/builtin/builder.json",
-      "sha256": "6bf8fb18b57285fc4c0ce58880124de6cd600ab0a7863e42a45da91b82c0ede6"
+      "sha256": "13e3181b72558ac312c42e8053b8c051d2c50a14e622e7f9862be1e499537ed8"
     },
     {
       "name": "belai:ci-explainer",
@@ -39,7 +39,7 @@
     {
       "name": "belai:container-fixer",
       "path": "internal/agentprofile/builtin/container-fixer.json",
-      "sha256": "5c914c904f4187b853d073b34fe33b6581baa5c9a80dc2beaddd5c7dc6354784"
+      "sha256": "f8b79df609b53be59a5be48058e5ff40a672c77cad86a65402f7beb49413561a"
     },
     {
       "name": "belai:debug",
@@ -124,7 +124,7 @@
     {
       "name": "belai:designer",
       "path": "internal/agentprofile/builtin/designer.json",
-      "sha256": "ffa16862621c692f84de5f2ae15dda4bec124c73bd52db890582083d3ea52b61"
+      "sha256": "29748e877e242ead90b3b025434c3a5b56667bfeb22bc72a21a0b48d474b2e17"
     },
     {
       "name": "belai:egress-reviewer",
@@ -164,12 +164,12 @@
     {
       "name": "belai:iac-fixer",
       "path": "internal/agentprofile/builtin/iac-fixer.json",
-      "sha256": "1484511fb5f5493cad26d69300415e88d366c10731b7692fc3075684104b7af5"
+      "sha256": "b2abc33950394c624a4ad55d4b2d129b1823bef330bffc3b0a14aa8983f93d19"
     },
     {
       "name": "belai:license-fixer",
       "path": "internal/agentprofile/builtin/license-fixer.json",
-      "sha256": "0a338012cc6e7a566405047751c7595e05902e0495a0b4e9be782f16a6c79e6c"
+      "sha256": "99c952296947564c718ac874f560824afe3f726f5d6df282d98ca27af47291ff"
     },
     {
       "name": "belai:lint-fixer",
@@ -184,7 +184,7 @@
     {
       "name": "belai:patcher",
       "path": "internal/agentprofile/builtin/patcher.json",
-      "sha256": "f52abc3fb83d4cb6ae9d301a12a59316ba3fec390bf2a7e2b9f80dd93292775f"
+      "sha256": "b9373a75adb81dd26c69e1534549c794524cc8ff4ed454c010a1838e74f14571"
     },
     {
       "name": "belai:plan-handoff",
@@ -194,12 +194,12 @@
     {
       "name": "belai:planner",
       "path": "internal/agentprofile/builtin/planner.json",
-      "sha256": "c254cf36416ebfa6f6d5df2d9c0c34fd80fa7c0082356aef631240efd76faf01"
+      "sha256": "a90ca27efbdb96a4edc6210039771134e22d91d9b5f00ca5d4e807dff1c1dda0"
     },
     {
       "name": "belai:pqc-fixer",
       "path": "internal/agentprofile/builtin/pqc-fixer.json",
-      "sha256": "8d4023e7713a627c19460f02a3b19b82bc22e6cdad4c4264e486d62fbde2260d"
+      "sha256": "6d03b61772033d31a99afcaf480eb61205b2dde8156ccabec738173e0a5ce852"
     },
     {
       "name": "belai:pr-reviewer",
@@ -224,17 +224,17 @@
     {
       "name": "belai:repro",
       "path": "internal/agentprofile/builtin/repro.json",
-      "sha256": "53ef56006f3df35ca1c496dcb6028e7b4c70514936bbdd0d3f5a166d98846738"
+      "sha256": "53ff3eb924cbb08cbf387a131ebbf53481b268a73e1717e7dcc9254a5839a9bd"
     },
     {
       "name": "belai:reviewer",
       "path": "internal/agentprofile/builtin/reviewer.json",
-      "sha256": "7bbf881d351805ed66df6c11dd7521633972e6dc7d613c750729a9d72dbce3dd"
+      "sha256": "d8f4338e25883ad7ba47e4a981f14ca8eaa557182e456d6120f86672a058cb90"
     },
     {
       "name": "belai:scout",
       "path": "internal/agentprofile/builtin/scout.json",
-      "sha256": "17ec6ff462bfb969a17a1ea1e3abda43b6c151341fd0d763a533ecd0cfa066de"
+      "sha256": "27f67a4bb4b741f9c7683cbe4287a446976a1816b9533b225aeedb3e7cfbce4d"
     },
     {
       "name": "belai:secret-triager",
@@ -264,17 +264,17 @@
     {
       "name": "belai:triage-vulns",
       "path": "internal/agentprofile/builtin/belai-triage-vulns.json",
-      "sha256": "03fbfe2e04f03494af31234d6f967ad2b81d09f3766db0ef4f10a9ee9a3c9a72"
+      "sha256": "3d0aed2af90ea2235b5942a07df336943439888ba87b08e9e69f9dd6e751ad3d"
     },
     {
       "name": "belai:verifier",
       "path": "internal/agentprofile/builtin/verifier.json",
-      "sha256": "d34d36813ed88c6444cafd9e4dc73b80df39eda68c397014bce1a47ebfeb89e9"
+      "sha256": "ff4da8d40f68f5d242d0d7db12a26dfcd7dfad310955d5445d86416ca27a06a2"
     },
     {
       "name": "belai:vuln-scout",
       "path": "internal/agentprofile/builtin/vuln-scout.json",
-      "sha256": "c93c965d42b641f66995d8d62427860837de074c325db9429b6f06411e06ef00"
+      "sha256": "da3ff5ff89da021fb003495a3f9151e00048e2b237cab8ba64a90767bce7bd82"
     },
     {
       "name": "belai:vulnetix-scanner",
@@ -333,7 +333,7 @@
     {
       "name": "belai-patcher",
       "path": "internal/skills/builtin/belai-patcher/SKILL.md",
-      "sha256": "104c4e4d524752a848a694e11bf0252745ed82be35f559fcc14461eb918ace3d"
+      "sha256": "805fde2c39f29c878ca44456d371605f49cc470d38dc78f85e3915e81b3e65a7"
     },
     {
       "name": "belai-reviewer",
@@ -348,12 +348,12 @@
     {
       "name": "belai-verifier",
       "path": "internal/skills/builtin/belai-verifier/SKILL.md",
-      "sha256": "b8f85fe0e481ab884c7f27ca8955fdc1ea31da304a3f54afcb0867d23b867c7a"
+      "sha256": "219b86e9afd6d18667640e8abb9bbdfcc855e44d1f067541567257caf7149b6e"
     },
     {
       "name": "belai-vuln-scout",
       "path": "internal/skills/builtin/belai-vuln-scout/SKILL.md",
-      "sha256": "55758df021534f523af4f4ba09a6f559c1341047f589e337520595f06fb0975f"
+      "sha256": "a277048cc8c3199b3c7fabe50803ec4ff48b35f16205f9a53f47a37371c78b30"
     }
   ],
   "avatars": [

@@ -61,7 +61,7 @@ func TestParsePatchRefusesEverythingOutsideItsGrammar(t *testing.T) {
 		"dot dot path":            strings.ReplaceAll(ok, "a.txt", "../a.txt"),
 		"absolute path":           strings.ReplaceAll(ok, "a.txt", "/etc/passwd"),
 		"inside .git":             strings.ReplaceAll(ok, "a.txt", ".git/hooks/pre-commit"),
-		"inside .vulnetix":        strings.ReplaceAll(ok, "a.txt", ".vulnetix/belai/x"),
+		"inside .vulnesis":        strings.ReplaceAll(ok, "a.txt", ".vulnesis/belai/x"),
 		"quoted path":             "diff --git \"a/x y\" \"b/x y\"\n",
 		"same file twice":         ok + ok,
 		"stray line":              ok + "hello\n",

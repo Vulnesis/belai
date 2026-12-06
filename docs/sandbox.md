@@ -38,7 +38,7 @@ Inside the sandbox:
   `XDG_CACHE_HOME`, `CARGO_HOME` and `npm_config_cache` (a variable that is unset
   or holds a relative path adds nothing).
 - Everything else is read-only.
-- `~/.vulnetix/belai` (or `$BELAI_HOME`), which holds credentials and
+- `~/.vulnesis/belai` (or `$BELAI_HOME`), which holds credentials and
   sessions, is hidden: the command sees an empty directory.
 - The network is available unless `network` is `deny`, or `proxy`, which leaves
   only the [egress proxy](#egress-proxy).
@@ -138,7 +138,7 @@ default, so `proxy` alone reaches nothing.
 ### How it works
 
 - Belai starts one filtering forward proxy per process and allowlist. It listens
-  on a unix socket in `~/.vulnetix/belai/egress` (mode 0700, socket 0600),
+  on a unix socket in `~/.vulnesis/belai/egress` (mode 0700, socket 0600),
   removed when Belai exits; a socket left by a crashed run is swept at the next
   start.
 - The command keeps no network of its own. Under bubblewrap it stays in a new

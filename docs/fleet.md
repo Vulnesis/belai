@@ -52,7 +52,7 @@ One pass of the worker loop:
    profile or crew. The item moves to `in_progress` with a lease.
 2. **Workspace.** (The `worktrees` settings add setup and teardown commands and an update from the base; see [Worktree sessions](worktrees.md).) A `worktree` worker gets a fresh git worktree on the branch
    `belai/K-xxxxxx/a<attempt>`, outside the repository
-   (`~/.vulnetix/worktrees/<project>/…`, or `$BELAI_WORKTREES_DIR`). A worker
+   (`~/.vulnesis/worktrees/<project>/…`, or `$BELAI_WORKTREES_DIR`). A worker
    that reviews an existing branch checks that branch out instead. When that
    branch is one of the item's own `a<n>` branches and it was deleted, the item
    starts fresh on the next free attempt branch; any other missing branch is
@@ -372,7 +372,7 @@ by the budget is a failed candidate; the others are still chosen among.
 
 #### What is recorded
 
-- The candidates file, `~/.vulnetix/belai/agents/candidates/<worker id>.json`
+- The candidates file, `~/.vulnesis/belai/agents/candidates/<worker id>.json`
   (mode 0600, in the state directory the sandbox hides), holds the item id, the
   base commit, the attempt count and for each finished candidate its branch name,
   commit id and the integers above. It is read back only by the same worker, only
@@ -670,7 +670,7 @@ belai agent start -crew belai:delivery -dir ~/src/api:3 -dir ~/src/web -dir ~/sr
 ```
 
 - **The run file is the crew's settings.** A launch writes
-  `~/.vulnetix/belai/agents/run/crews/<run>.json`: the scope and each
+  `~/.vulnesis/belai/agents/run/crews/<run>.json`: the scope and each
   directory's weight, the members and their replicas, the provider pool, the
   effort, `max_workers`, the reserved worker count and whether a factory
   dispatch launched or joined it, and whether the run stays. The
@@ -811,7 +811,7 @@ stop double work:
 1. **One crew per repository.** A second start is refused while a worker of
    the crew is live in the same repository.
 2. **One run per commit, and the board.** A record of the run for HEAD is
-   written to `.vulnetix/belai/quality/<commit>.json`. When one exists for
+   written to `.vulnesis/belai/quality/<commit>.json`. When one exists for
    HEAD, the suites do not run again. Every seed card is filed once per
    subject, so relaunching the crew on the same commit, or on a later one,
    never adds a card the board already has, whether the crew or a person filed
@@ -881,7 +881,7 @@ to define, whoever wrote it.
 indexed for search by meaning (see [Knowledge](knowledge.md)), and the harness
 also copies them into the worktree, read only, before each turn: a relative path
 at the same relative path, one under `~/` or absolute under
-`.vulnetix/knowledge/<label>/`. The agent can find a passage with `Grep` as a
+`.vulnesis/knowledge/<label>/`. The agent can find a passage with `Grep` as a
 `kb+` row and open the file with `Read`. The copies are never written back or
 committed, and a file the branch already has is never replaced.
 
@@ -891,7 +891,7 @@ long-term memory lists a file or directory there:
 ```json
 "workspace": {
   "isolation": "worktree",
-  "sync": [{"path": ".vulnetix/crews/delivery.md", "access": "write"}]
+  "sync": [{"path": ".vulnesis/crews/delivery.md", "access": "write"}]
 }
 ```
 
@@ -918,22 +918,22 @@ relative path and never gets the repository's path:
   out, and a branch that commits one anyway (a model's own `git add -f`) fails
   the attempt with a note naming it.
 - **The profile's permission is the permission.** Workers are denied writing
-  anything under `.vulnetix`, and a `write` entry lifts that for exactly its
+  anything under `.vulnesis`, and a `write` entry lifts that for exactly its
   path, with `Write` and `Edit`. A `Write` or `Edit` deny rule of your own in
   settings still wins. The workspace note tells the worker which files it may
   edit, even in a read-only workspace.
 - **A fixed floor, whoever wrote the profile.** `.git`, Belai's state and the
-  credentials and settings in `.vulnetix` are never synced, the scanner evidence
-  in `.vulnetix` (`memory.yaml`, scan artefacts, `vex/`, `quality/`) is read
+  credentials and settings in `.vulnesis` are never synced, the scanner evidence
+  in `.vulnesis` (`memory.yaml`, scan artefacts, `vex/`, `quality/`) is read
   only, credential files by name are never copied, and a file Git tracks outside
-  `.vulnetix` is never written back into your checkout: a change to tracked
+  `.vulnesis` is never written back into your checkout: a change to tracked
   source goes on a branch.
 - **It travels with the profile.** A profile from the Vulnetix library installs
   with its `knowledge` and `workspace.sync` blocks, a backup carries them, and a
   replace takes the library copy (keeping this host's entries when the copy lists
   none).
 
-The built-in delivery crew uses `.vulnetix/crews/delivery.md`, which every member
+The built-in delivery crew uses `.vulnesis/crews/delivery.md`, which every member
 lists under both blocks. Every member has write access and is told, in its own
 instructions, to read it before it starts, to keep a `## Scratchpad` of what the
 crew is doing now and a `## Long-term facts` of what stays true of the
@@ -954,8 +954,8 @@ named here, and when a limit in this section differs from the code.
 
 | ID | Rule | Tests |
 | --- | --- | --- |
-| S1 | A profile lists up to 8 repository-relative paths in `workspace.sync`, written with forward slashes and plain characters (letters, digits and `. _ - /`), with no `..`, never the repository itself and never two that overlap; `access` is `read` (default) or `write`; it needs `workspace.isolation: worktree`. Any such path may be listed, not only `.vulnetix/crews` | `TestSyncAcceptsAnyPathTheProfileDefines`, `TestSyncRefusesWhatItCannotCopySafely` |
-| S2 | Whoever wrote the profile, `.git`, `.vulnetix/belai`, `.vulnetix/settings.json` and `.vulnetix/credentials.json` are never synced, and the scanner evidence in `.vulnetix` (`memory.yaml`, scan artefacts, `vex/`, `quality/`) is read only | `TestSyncRefusesProtectedPathsAndSymlinks`, `TestSyncAcceptsAnyProfileDefinedPathAndRefusesTheProtectedFloor` |
+| S1 | A profile lists up to 8 repository-relative paths in `workspace.sync`, written with forward slashes and plain characters (letters, digits and `. _ - /`), with no `..`, never the repository itself and never two that overlap; `access` is `read` (default) or `write`; it needs `workspace.isolation: worktree`. Any such path may be listed, not only `.vulnesis/crews` | `TestSyncAcceptsAnyPathTheProfileDefines`, `TestSyncRefusesWhatItCannotCopySafely` |
+| S2 | Whoever wrote the profile, `.git`, `.vulnesis/belai`, `.vulnesis/settings.json` and `.vulnesis/credentials.json` are never synced, and the scanner evidence in `.vulnesis` (`memory.yaml`, scan artefacts, `vex/`, `quality/`) is read only | `TestSyncRefusesProtectedPathsAndSymlinks`, `TestSyncAcceptsAnyProfileDefinedPathAndRefusesTheProtectedFloor` |
 | S3 | Each listed file is copied from the repository into the worktree before each turn; a file that does not exist yet is not an error, and a worker with write access creates it | `TestSyncCopiesInAndMergesBackAWriteEntry`, `TestSyncCreatesAFileTheWorkerWritesFirst` |
 | S4 | After the turn a write-access file the worker changed is merged back under a lock: its version when nobody else changed the file, otherwise the lines it added appended, a line a teammate already wrote not added twice, and its deletions and edits of existing lines dropped | `TestSyncMergesConcurrentEditsWithoutLosingATeammatesLines`, `TestSyncDeletionsApplyOnlyWhenNobodyElseChangedTheFile`, `TestMergeLinesCases` |
 | S5 | A `read` entry is copied in and never written back | `TestSyncAReadEntryIsNeverWrittenBack` |
@@ -963,13 +963,13 @@ named here, and when a limit in this section differs from the code.
 | S7 | Text is sanitised (delimiter markup, control characters) before it reaches the repository | `TestSyncSanitisesWhatItWritesToTheRepository` |
 | S8 | A file is at most 256 KiB, an entry at most 64 files and 1 MiB, and a merge that would pass the file limit is not applied | `TestSyncBoundsFileSizeAndMergedSize` |
 | S9 | The harness's commit leaves placed files out, and a branch that commits one anyway is reported | `TestSyncedFilesAreNeverCommittedByTheHarness` |
-| S10 | A `write` entry lifts the worker's deny on `Write` and `Edit` for exactly its path, matching the subjects the real file tools give, and nothing else under `.vulnetix` | `TestSyncPermitsLiftOnlyTheWriteEntries`, `TestSyncPermitsMatchTheFileToolsSubjects`, `TestHarnessDenyBlocksUnlessPermitted` |
+| S10 | A `write` entry lifts the worker's deny on `Write` and `Edit` for exactly its path, matching the subjects the real file tools give, and nothing else under `.vulnesis` | `TestSyncPermitsLiftOnlyTheWriteEntries`, `TestSyncPermitsMatchTheFileToolsSubjects`, `TestHarnessDenyBlocksUnlessPermitted` |
 | S11 | A `Deny` or `Block` rule of the user's still wins, a permit never exempts a shell line, and neither the harness rules nor the permits are read from a settings file | `TestPermitNeverOverridesAUsersDeny`, `TestPermitDoesNotExemptAShellLine`, `TestHarnessAndPermitAreNotReadFromSettingsFiles` |
-| S12 | A file Git tracks outside `.vulnetix` is never written back into the checkout | `TestSyncWriteBackNeverOverwritesATrackedFile` |
-| S13 | The documents in `knowledge.paths` are copied read only (a relative path in place, an outside path under `.vulnetix/knowledge/<label>/`), refreshed when the source changes, and never over a file the harness did not place | `TestReferenceDocumentsAreCopiedIntoTheWorktreeReadOnly`, `TestReferenceDocumentsRefreshAndNeverClobberTheBranch` |
+| S12 | A file Git tracks outside `.vulnesis` is never written back into the checkout | `TestSyncWriteBackNeverOverwritesATrackedFile` |
+| S13 | The documents in `knowledge.paths` are copied read only (a relative path in place, an outside path under `.vulnesis/knowledge/<label>/`), refreshed when the source changes, and never over a file the harness did not place | `TestReferenceDocumentsAreCopiedIntoTheWorktreeReadOnly`, `TestReferenceDocumentsRefreshAndNeverClobberTheBranch` |
 | S14 | The workspace note names the files the worker may edit, even in a read-only workspace, and says never to commit them | `TestWorkspaceNoteNamesTheCrewFilesAndTheCommitRule` |
 | S15 | The block survives the markdown form, rejects unknown keys, restarts a running worker when it changes, installs from the library with a profile, is carried by a backup, and a replace keeps this host's entries when the copy has none | `TestSyncSurvivesMarkdownRejectsUnknownKeysAndIsBehavioural`, `TestInstallKeepsTheFilesAProfileSyncs`, `TestBackupCarriesSyncAndAReplaceKeepsLocalSyncWhenTheCopyHasNone` |
-| S16 | Every member of the delivery crew shares `.vulnetix/crews/delivery.md` with write access and is told how to use it; the scout and reviewer can research and patch | `TestDeliveryCrewMembersShareTheCrewNotesFile`, `TestScoutAndReviewerCanResearchAndPatch` |
+| S16 | Every member of the delivery crew shares `.vulnesis/crews/delivery.md` with write access and is told how to use it; the scout and reviewer can research and patch | `TestDeliveryCrewMembersShareTheCrewNotesFile`, `TestScoutAndReviewerCanResearchAndPatch` |
 | X1 | A symlink the worker plants in place of a synced file, or a symlinked directory in the repository, is refused and reported, and the repository file is left as it was | `TestSyncOutRefusesASymlinkTheWorkerPlanted` |
 | X2 | A reference document under a credential store, under `.git`, through a symlink out of the repository, or the home directory itself is never listed or copied | `TestReferenceDocumentsNeverReachAProtectedPlaceOrCrossASymlink` |
 
@@ -1077,7 +1077,7 @@ Edge cases:
 - **The item's budget ending during verification** fails the attempt with a note
   saying so; a stop request or a lost lease leaves the board as those always do.
 - **The record.** Each verification that ran a suite is written to
-  `.vulnetix/belai/quality/verify/<card>-<commit>.json` by the harness alone: gate
+  `.vulnesis/belai/quality/verify/<card>-<commit>.json` by the harness alone: gate
   states, exit codes and suite statuses, never output. The last 50 are kept, a
   symlinked directory is refused, and a name that is not a card id plus a commit
   id is refused.
@@ -1272,18 +1272,18 @@ work, and there is no other gate: no cache and no daily limit.
 1. **One crew per repository.** A second start is refused while a worker of
    the crew is live in the same repository. The check and the spawns run
    under one lock, so two starts fired together cannot both get in.
-2. **One review per commit.** The scout reads `.vulnetix/` (`memory.yaml`, the
+2. **One review per commit.** The scout reads `.vulnesis/` (`memory.yaml`, the
    CycloneDX files and the SARIF files) for the full commit id of HEAD. When
    an artefact records it, no scan runs. When none does, the harness runs the
    [review scanners](vulnetix.md#review-evidence-and-vex-files) itself; no
    model is asked whether a scan ran. A review that leaves no artefact for
    HEAD files nothing, so stale artefacts never become cards.
 
-The scout, the patchers and the verifier each list `.vulnetix` in their profile's
+The scout, the patchers and the verifier each list `.vulnesis` in their profile's
 `knowledge` block, so the review's artifacts (SARIF, CycloneDX, OpenVEX, `memory.yaml`
 and the `vex/` documents earlier verdicts left) are searchable by meaning with
 `Grep` and `Glob` as `kb+` rows, whatever worktree a member works in. The index is
-built from the repository's own `.vulnetix`, never the worktree's. See
+built from the repository's own `.vulnesis`, never the worktree's. See
 [Knowledge](knowledge.md).
 
 Every finding then has one card for the repository, titled
@@ -1314,7 +1314,7 @@ runs another turn with the result attached: the package, version, file, severity
 and how many findings remain, never scanner text. If the scanner still reports
 it after the last round, the attempt fails whatever the model said, and the
 usual attempt limit applies. A scan that gives no answer (no Vulnetix CLI, a
-failed scan) leaves a single turn. The scan's `.vulnetix` directory is removed
+failed scan) leaves a single turn. The scan's `.vulnesis` directory is removed
 from the worktree, so scan output is never committed, and the rounds share the
 item's token and wall budgets. A verdict a worker recorded with `KanbanVerdict` stands when the turn then runs out of wall time: the verifier that recorded `fixed` with its evidence and kept re-checking has decided, and the card closes with the VEX instead of going round again. An error or a cancellation does not settle a verdict. Published work stands the same way: when the wall budget ends while the branch is exactly what `PublishBranch` last pushed, or exactly what origin already holds for it (the same commit, nothing uncommitted beside it; a retry that resumed a branch whose pull request is open has nothing new to push), the turn counts as complete and the card moves on with no attempt counted. Its gates are still verified, under a 10-minute grace period that holds the lease. Work left beside what was published is not finished, and the overrun fails it as before. A review stands the same way: a reviewer with `gates.review` that recorded every manual gate as met with `KanbanGate` has approved, so an overrun after that closes the card instead of failing it, once the harness has verified the runnable gates under the same grace period. A gate left undecided at the deadline is not an approval. A turn that ends because the model provider refused a call (a 429 rate limit or quota, or a 5xx), at the start or part way through, is not an attempt: the card goes back to the list it was claimed from with its labels untouched and a note, the attempt count stays, and anything committed stays on the branch. An outage or an exhausted allowance cannot block cards. The patcher can also
 record a verdict with `KanbanVerdict` instead of a fix, which ends the rounds. The verifier checks
@@ -1341,7 +1341,7 @@ verifier that records no verdict closes nothing. You can still file an item
 labelled `vuln-scan` to ask the scout for a targeted look. See
 [Review evidence and VEX files](vulnetix.md#review-evidence-and-vex-files).
 
-Your own crews live in `~/.vulnetix/belai/profiles/crews/<name>.json`:
+Your own crews live in `~/.vulnesis/belai/profiles/crews/<name>.json`:
 
 ```json
 {"name": "docs", "description": "Docs writers", "members": [{"profile": "writer", "replicas": 2}]}
@@ -1375,7 +1375,7 @@ running crew (or launches it) without the refusal a second launch gets.
 | `belai agent files rm NAME PATH` | detach a file and stop listing it |
 | `belai agent files adopt DIR [-dry-run]` | attach each `DIR/<agent>.md` to the stored agent of that name, listed as `<DIR name>/<agent>.md`, for the markdown sources an agent was written from |
 | `belai agent memory NAME [-clear]` | a worker's lessons |
-| `belai agent knowledge [-index] [-json] [-trust-dir] [-provider P] [-model M] [NAME]` | the retrieval indexes: this project's `.vulnetix` output and, with NAME, that profile's listed documents, as counts and addresses. `-index` brings them up to date first, sending new text through the security classifier (see [Knowledge](knowledge.md)) |
+| `belai agent knowledge [-index] [-json] [-trust-dir] [-provider P] [-model M] [NAME]` | the retrieval indexes: this project's `.vulnesis` output and, with NAME, that profile's listed documents, as counts and addresses. `-index` brings them up to date first, sending new text through the security classifier (see [Knowledge](knowledge.md)) |
 | `belai agent status` | running workers and this project's board |
 | `belai agent run NAME \| -prompt TEXT [-tools T,T] [-claim LIST[:LABEL,…]] [-to LIST] [-publish MODE] [-read-only] [-once] [-item K-…] [-stay [-stay-idle-max DURATION] \| -drain] [-trust-dir] [-provider P] [-model M]` | run a worker in the foreground, from a stored profile or from a prompt alone ([A worker made from a prompt](#a-worker-made-from-a-prompt)). `-stay` and `-drain` contradict each other and together are refused; `-stay-idle-max` needs `-stay`. `agent start` also passes `-id`, `-crew`, `-detached`, `-max-workers`, `-web-controls` and `-web-allow-guardrails-off` to the workers it launches; they are not for typing |
 | `belai agent start NAME [-replicas N] \| -crew CREW [-fill] \| -prompt TEXT [-replicas N] [-tools T,T] [-claim LIST[:LABEL,…]] [-to LIST] [-publish MODE] [-read-only] [-max-workers N] [-stay [-stay-idle-max DURATION] \| -drain] [-trust-dir] [-provider P] [-model M]` | start detached workers. `-web-controls` and `-web-allow-guardrails-off` (set by `belai rc`) let the website change the workers' controls ([Session controls](#session-controls)). `-replicas` starts that many workers of one profile (1 to 8, default 1; any other number is refused) and is ignored with `-crew`, whose members set their own replicas; `-max-workers` replaces `agents.max_workers` for this start; `-drain` exits once nothing is left to claim even with a cron `schedule`; `-crew` launches a [crew run](#crew-runs-one-crew-over-a-scope-of-directories) (see the row below); `-fill` (with `-crew`) confirms a running crew without refusing, since its supervisor keeps it full; exactly one of NAME, `-crew` and `-prompt` is required |
@@ -1413,7 +1413,7 @@ override the profile's model for that run.
 ### Crew log
 
 The audit stream is deleted once it has uploaded, so each crew run also keeps
-a local record under `~/.vulnetix/belai/crews/<run>/` (`internal/crewlog`; the
+a local record under `~/.vulnesis/belai/crews/<run>/` (`internal/crewlog`; the
 run id is reduced to an identifier). The directory is `0700` and holds two
 append-only `0600` JSONL files:
 
@@ -1680,7 +1680,7 @@ branch is published and the pull request step goes on. Any other answer keeps
 the push error.
 
 To hand a failure over, the worker writes the git bundle of
-`<base>..refs/heads/<branch>` to `~/.vulnetix/belai/forge/<requestId>.bundle`
+`<base>..refs/heads/<branch>` to `~/.vulnesis/belai/forge/<requestId>.bundle`
 (the state directory, which the model's sandbox cannot read or write; at most
 16 MiB, and a bigger branch gets a note on the item instead) and spools the
 request, ids, shas, the cleaned item title and the failure word only, as
@@ -1715,13 +1715,13 @@ coordinator recorded survives a host that never pushed.
 ## Memory
 
 A profile with `memory.enabled` keeps a short lessons file
-(`~/.vulnetix/belai/agents/memory/<profile>.md`). After each item a
+(`~/.vulnesis/belai/agents/memory/<profile>.md`). After each item a
 tool-less turn distils at most three lessons from the report. The file is
 capped, oldest lines first. It is classified when written and again when the
 next item reads it, and `SearchMemory` can find it.
 
 Each lesson is also a `profile`-scoped note in the shared memory store
-(`~/.vulnetix/belai/memory/profiles/<profile>.jsonl`, [repo memory](a2a.md#repo-memory)),
+(`~/.vulnesis/belai/memory/profiles/<profile>.jsonl`, [repo memory](a2a.md#repo-memory)),
 which is the record once it holds the profile: the worker reads its lessons
 from it, newest kept within `memory.max_bytes`. While sync is on the store
 replicates to Vulnetix, so a worker on a fresh machine (a Pix Sandbox) reads
@@ -1733,12 +1733,12 @@ for every lesson. Every agent also has the core `RepoMemoryRead` and
 
 ## Registry
 
-Each worker writes `~/.vulnetix/belai/agents/run/<id>.json`: its profile,
+Each worker writes `~/.vulnesis/belai/agents/run/<id>.json`: its profile,
 pid, directory, state (`starting`, `idle`, `working`, `paused`, `stopping`, `stopped`,
 `failed`), the item it holds, heartbeat time and counts. `belai agent ps`, the
 TUI's `/agents` screen and the other workers read it. A record whose process
 has died is marked `failed` and its claim is released. Logs are
-`~/.vulnetix/belai/agents/logs/<id>.log`.
+`~/.vulnesis/belai/agents/logs/<id>.log`.
 
 A detached start (`belai agent start`, the TUI's `/fleet`, remote control)
 writes the `starting` record itself, with the child's pid, before the worker
@@ -1819,7 +1819,7 @@ and Belai → Hosts show it ([remote control](remote-control.md#fleet-workers)).
   in `blocked`.
 - **Files placed in a worktree are copied, not mounted.** A worker never sees the
   repository's path. The harness copies the files a profile lists under
-  `.vulnetix/crews` in and, for write access, merges them back under a lock,
+  `.vulnesis/crews` in and, for write access, merges them back under a lock,
   sanitised and size-bounded, with no symlink on either side; see
   [Files placed in a worktree](#files-placed-in-a-worktree).
 - **Settings come from the trusted repository.** A worker resolves settings,

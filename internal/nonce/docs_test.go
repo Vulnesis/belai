@@ -18,7 +18,7 @@ func TestNonceSpecStatesTheCacheAndPoolNumbers(t *testing.T) {
 		fmt.Sprintf("caches that verdict for **%d days**", int(UnsupportedTTL.Hours()/24)),
 		fmt.Sprintf("is cached for **%d minutes**", int(TransientTTL.Minutes())),
 		"the 3-second timeout",
-		"`~/.vulnetix/belai/cache/nonce-unsupported.json`",
+		"`~/.vulnesis/belai/cache/nonce-unsupported.json`",
 		"returns `401` (or `400`/`403`/`404`/`405`)",
 	} {
 		if !strings.Contains(doc, want) {

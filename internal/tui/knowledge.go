@@ -13,7 +13,7 @@ import (
 )
 
 // The TUI keeps one knowledge store for its life (docs/knowledge.md): the
-// project's .vulnetix index and the session's @ files outlive every session
+// project's .vulnesis index and the session's @ files outlive every session
 // rebuild, and the engaged agent's documents are swapped in and out of it as
 // the user engages another agent. Plan and goal mode keep it too: the engaged
 // agent is dormant there for tools and carrier, but its documents stay
@@ -30,7 +30,7 @@ func (a *App) knowledgeStore() *knowledge.Store {
 	index, project, _ := a.settings.KnowledgeLimits()
 	srcOn, srcTokens, srcBytes := a.settings.KnowledgeSource()
 	// CopyOutside: the foreground agent works in the project itself, so a
-	// document it lists from elsewhere is copied under .vulnetix/knowledge for
+	// document it lists from elsewhere is copied under .vulnesis/knowledge for
 	// its file tools.
 	a.knowStore = knowledge.Open(knowledge.Options{
 		Root: a.workdir, IndexTokens: index, ProjectTokens: project, CopyOutside: true,

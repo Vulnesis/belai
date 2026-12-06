@@ -118,7 +118,7 @@ func gatedEnv(t *testing.T) *fleetEnv {
 		"go.mod":      "module example.com/fix\n\ngo 1.21\n",
 		"p/p.go":      "package p\n\nfunc Add(a, b int) int { return a + b }\n",
 		"p/p_test.go": "package p\n\nimport \"testing\"\n\nfunc TestAdd(t *testing.T) {\n\tif Add(1, 2) != 3 {\n\t\tt.Fatal(\"bad\")\n\t}\n}\n",
-		".gitignore":  ".vulnetix/\n",
+		".gitignore":  ".vulnesis/\n",
 	}
 	for name, body := range files {
 		p := filepath.Join(e.repo, filepath.FromSlash(name))
@@ -200,7 +200,7 @@ func TestGatedDeliveryEndToEnd(t *testing.T) {
 	if got := e.git("show", it.Branch+":work.txt"); got != "work" {
 		t.Fatalf("branch content %q", got)
 	}
-	recs, _ := filepath.Glob(filepath.Join(e.repo, ".vulnetix", "belai", "quality", "verify", good+"-*.json"))
+	recs, _ := filepath.Glob(filepath.Join(e.repo, ".vulnesis", "belai", "quality", "verify", good+"-*.json"))
 	if len(recs) != 1 {
 		t.Fatalf("one verification record for %s: %v", good, recs)
 	}

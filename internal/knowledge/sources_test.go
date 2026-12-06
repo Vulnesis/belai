@@ -130,7 +130,7 @@ func TestSyncProfileCap(t *testing.T) {
 
 func TestSyncProjectStructuredAndSkipsSecrets(t *testing.T) {
 	root := t.TempDir()
-	vx := filepath.Join(root, ".vulnetix")
+	vx := filepath.Join(root, ".vulnesis")
 	write(t, filepath.Join(vx, "sast.20260101000000.sarif"), `{"runs":[{"tool":{"driver":{"rules":[]}},"results":[
 	 {"ruleId":"VNX-GO-SQLI","level":"error","message":{"text":"matched AKIAIOSFODNN7EXAMPLE"},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"db/query.go"},"region":{"startLine":40}}}]},
 	 {"ruleId":"VNX-GO-XSS","level":"warning","locations":[{"physicalLocation":{"artifactLocation":{"uri":"web/render.go"},"region":{"startLine":9}}}]}]}]}`)
@@ -187,17 +187,17 @@ func TestSyncProjectNoDirAndSymlinkDir(t *testing.T) {
 	}
 	other := t.TempDir()
 	write(t, filepath.Join(other, "memory.yaml"), "notes: outside")
-	if err := os.Symlink(other, filepath.Join(root, ".vulnetix")); err != nil {
+	if err := os.Symlink(other, filepath.Join(root, ".vulnesis")); err != nil {
 		t.Skip("no symlinks")
 	}
 	if _, err := SyncProject(context.Background(), ix, root, nil, 0); err == nil {
-		t.Fatal("a symlinked .vulnetix must be refused")
+		t.Fatal("a symlinked .vulnesis must be refused")
 	}
 }
 
 func TestSyncProjectDroppedDirectoryDropsChunks(t *testing.T) {
 	root := t.TempDir()
-	vx := filepath.Join(root, ".vulnetix")
+	vx := filepath.Join(root, ".vulnesis")
 	write(t, filepath.Join(vx, "memory.yaml"), "notes: uses postgres\n")
 	ix := NewIndex("project")
 	if _, err := SyncProject(context.Background(), ix, root, nil, 0); err != nil || len(ix.Docs()) != 1 {
@@ -207,7 +207,7 @@ func TestSyncProjectDroppedDirectoryDropsChunks(t *testing.T) {
 		t.Fatal(err)
 	}
 	if _, err := SyncProject(context.Background(), ix, root, nil, 0); err != nil || len(ix.Docs()) != 0 {
-		t.Fatalf("a deleted .vulnetix must drop its chunks: %+v err=%v", ix.Docs(), err)
+		t.Fatalf("a deleted .vulnesis must drop its chunks: %+v err=%v", ix.Docs(), err)
 	}
 }
 
@@ -291,7 +291,7 @@ func TestSyncProfileRelativePathsResolveUnderTheRootAndCannotLeaveIt(t *testing.
 
 func TestSyncProfileVulnetixIsReadAsScannerOutput(t *testing.T) {
 	root := t.TempDir()
-	vx := filepath.Join(root, ".vulnetix")
+	vx := filepath.Join(root, ".vulnesis")
 	write(t, filepath.Join(vx, "sast.20260101000000.sarif"), `{"runs":[{"tool":{"driver":{"rules":[]}},"results":[
 	 {"ruleId":"VNX-GO-SQLI","level":"error","message":{"text":"matched AKIAIOSFODNN7EXAMPLE"},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"db/query.go"},"region":{"startLine":40}}}]}]}]}`)
 	write(t, filepath.Join(vx, "gitleaks-report.json"), `[{"Secret":"AKIAIOSFODNN7EXAMPLE"}]`)
@@ -301,7 +301,7 @@ func TestSyncProfileVulnetixIsReadAsScannerOutput(t *testing.T) {
 	profileGate := func(context.Context, string) (bool, error) { profileCalls++; return true, nil }
 	scannerGate := func(context.Context, string) (bool, error) { scannerCalls++; return true, nil }
 	ix := NewIndex("scout")
-	st, err := SyncProfile(context.Background(), ix, "scout", root, []string{".vulnetix"}, profileGate, scannerGate, 0)
+	st, err := SyncProfile(context.Background(), ix, "scout", root, []string{".vulnesis"}, profileGate, scannerGate, 0)
 	if err != nil || st.Docs != 2 {
 		t.Fatalf("want the sarif and memory file: %+v err=%v docs=%+v", st, err, ix.Docs())
 	}
@@ -312,7 +312,7 @@ func TestSyncProfileVulnetixIsReadAsScannerOutput(t *testing.T) {
 		if strings.Contains(d.Address, "gitleaks") {
 			t.Fatalf("a native third-party report was indexed: %s", d.Address)
 		}
-		if !strings.HasPrefix(d.Address, "kb+scout/.vulnetix/") {
+		if !strings.HasPrefix(d.Address, "kb+scout/.vulnesis/") {
 			t.Fatalf("address = %s", d.Address)
 		}
 	}
@@ -322,13 +322,13 @@ func TestSyncProfileVulnetixIsReadAsScannerOutput(t *testing.T) {
 	}
 }
 
-// A profile that lists .vulnetix and the project index both hold the artifacts:
+// A profile that lists .vulnesis and the project index both hold the artifacts:
 // a search or a glob shows each passage once.
 func TestAPassageInTheProfileAndTheProjectIsShownOnce(t *testing.T) {
 	root := t.TempDir()
-	write(t, filepath.Join(root, ".vulnetix", "memory.yaml"), "notes: the service stores sessions in postgres\n")
+	write(t, filepath.Join(root, ".vulnesis", "memory.yaml"), "notes: the service stores sessions in postgres\n")
 	prof, proj := NewIndex("scout"), NewIndex(ProjectScope)
-	if _, err := SyncProfile(context.Background(), prof, "scout", root, []string{".vulnetix"}, nil, nil, 0); err != nil {
+	if _, err := SyncProfile(context.Background(), prof, "scout", root, []string{".vulnesis"}, nil, nil, 0); err != nil {
 		t.Fatal(err)
 	}
 	if _, err := SyncProject(context.Background(), proj, root, nil, 0); err != nil {
@@ -348,9 +348,9 @@ func TestEnumerateProfileGivesEachFileAnAddressAndADestination(t *testing.T) {
 	write(t, filepath.Join(outside, "handbook", "keys.md"), "Rotate keys.")
 	write(t, filepath.Join(outside, "single.md"), "A single file.")
 	write(t, filepath.Join(root, "docs", "guide.md"), "A guide.")
-	write(t, filepath.Join(root, ".vulnetix", "memory.yaml"), "notes: uses postgres\n")
-	write(t, filepath.Join(root, ".vulnetix", "gitleaks-report.json"), `[{"Secret":"AKIA"}]`)
-	files, skipped, err := EnumerateProfile(context.Background(), root, []string{filepath.Join(outside, "handbook"), filepath.Join(outside, "single.md"), "docs", ".vulnetix", "missing"})
+	write(t, filepath.Join(root, ".vulnesis", "memory.yaml"), "notes: uses postgres\n")
+	write(t, filepath.Join(root, ".vulnesis", "gitleaks-report.json"), `[{"Secret":"AKIA"}]`)
+	files, skipped, err := EnumerateProfile(context.Background(), root, []string{filepath.Join(outside, "handbook"), filepath.Join(outside, "single.md"), "docs", ".vulnesis", "missing"})
 	if err != nil || skipped != 1 {
 		t.Fatalf("skipped=%d err=%v files=%+v", skipped, err, files)
 	}
@@ -359,20 +359,20 @@ func TestEnumerateProfileGivesEachFileAnAddressAndADestination(t *testing.T) {
 		got[f.Rel] = f
 	}
 	for rel, want := range map[string]string{
-		"handbook/keys.md":      ".vulnetix/knowledge/handbook/keys.md",
-		"single.md":             ".vulnetix/knowledge/single.md",
+		"handbook/keys.md":      ".vulnesis/knowledge/handbook/keys.md",
+		"single.md":             ".vulnesis/knowledge/single.md",
 		"docs/guide.md":         "docs/guide.md",
-		".vulnetix/memory.yaml": ".vulnetix/memory.yaml",
+		".vulnesis/memory.yaml": ".vulnesis/memory.yaml",
 	} {
 		f, ok := got[rel]
 		if !ok || f.Dest != want {
 			t.Fatalf("%s: %+v (want dest %s) in %+v", rel, f, want, files)
 		}
 	}
-	if got[".vulnetix/memory.yaml"].Artifact == nil || got["docs/guide.md"].Artifact != nil {
+	if got[".vulnesis/memory.yaml"].Artifact == nil || got["docs/guide.md"].Artifact != nil {
 		t.Fatal("only scanner output is an artefact")
 	}
-	if _, ok := got[".vulnetix/gitleaks-report.json"]; ok {
+	if _, ok := got[".vulnesis/gitleaks-report.json"]; ok {
 		t.Fatal("a native third-party report must not be listed")
 	}
 	if !got["docs/guide.md"].Relative || got["single.md"].Relative {

@@ -8,8 +8,8 @@ mkdir -p "$ROOT"
 
 # ---------------------------------------------------------------- go-crud
 P="$ROOT/go-crud"
-mkdir -p "$P/store" "$P/.vulnetix"
-cp "$SETTINGS" "$P/.vulnetix/settings.json"
+mkdir -p "$P/store" "$P/.vulnesis"
+cp "$SETTINGS" "$P/.vulnesis/settings.json"
 cat > "$P/go.mod" <<'EOF'
 module example.com/notes
 
@@ -225,8 +225,8 @@ EOF
 
 # ---------------------------------------------------------------- py-crud
 P="$ROOT/py-crud"
-mkdir -p "$P/tests" "$P/.vulnetix"
-cp "$SETTINGS" "$P/.vulnetix/settings.json"
+mkdir -p "$P/tests" "$P/.vulnesis"
+cp "$SETTINGS" "$P/.vulnesis/settings.json"
 cat > "$P/README.md" <<'EOF'
 # items
 
@@ -376,8 +376,8 @@ EOF
 
 # ---------------------------------------------------------------- ts-crud
 P="$ROOT/ts-crud"
-mkdir -p "$P/src/routes" "$P/test" "$P/.vulnetix"
-cp "$SETTINGS" "$P/.vulnetix/settings.json"
+mkdir -p "$P/src/routes" "$P/test" "$P/.vulnesis"
+cp "$SETTINGS" "$P/.vulnesis/settings.json"
 cat > "$P/README.md" <<'EOF'
 # tasks-api
 

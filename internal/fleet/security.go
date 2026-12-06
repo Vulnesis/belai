@@ -27,7 +27,7 @@ import (
 // holds identifiers, versions, paths and a severity word.
 
 // artefactDir is where the Vulnetix CLI leaves a repository's scan artefacts.
-func (w *Worker) artefactDir() string { return filepath.Join(w.Repo, ".vulnetix") }
+func (w *Worker) artefactDir() string { return filepath.Join(w.Repo, ".vulnesis") }
 
 // headRef is the full commit id of the repository's HEAD.
 func (w *Worker) headRef(ctx context.Context) (string, error) {

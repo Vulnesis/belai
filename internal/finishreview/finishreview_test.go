@@ -107,7 +107,7 @@ func TestUnusualNameIsCountedNotNamed(t *testing.T) {
 }
 
 func TestHarnessStateIsNotReviewed(t *testing.T) {
-	snap := workdiff.Snapshot{Files: []workdiff.File{untracked(".vulnetix/belai/x.tmp"), untracked(".git/hooks/a.orig"), {Path: ".vulnetix/notes", Hidden: true}}}
+	snap := workdiff.Snapshot{Files: []workdiff.File{untracked(".vulnesis/belai/x.tmp"), untracked(".git/hooks/a.orig"), {Path: ".vulnesis/notes", Hidden: true}}}
 	if r := analyse(snap, Options{Verified: true}); !r.Empty() {
 		t.Fatalf("harness paths were reviewed: %+v", r)
 	}

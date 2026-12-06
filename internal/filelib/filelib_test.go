@@ -31,9 +31,9 @@ func libDir(t *testing.T, s Spec, workdir string) string {
 	t.Helper()
 	switch s.Ext {
 	case ".md":
-		return filepath.Join(workdir, ".vulnetix", "prompts")
+		return filepath.Join(workdir, ".vulnesis", "prompts")
 	case ".sh":
-		return filepath.Join(workdir, ".vulnetix", "processes")
+		return filepath.Join(workdir, ".vulnesis", "processes")
 	default:
 		t.Fatalf("unknown spec extension %q", s.Ext)
 		return ""
@@ -587,7 +587,7 @@ func TestPutRefusesWhatItCannotPlace(t *testing.T) {
 			t.Errorf("order %d was put", order)
 		}
 	}
-	d := filepath.Join(dir, ".vulnetix", "prompts")
+	d := filepath.Join(dir, ".vulnesis", "prompts")
 	if err := os.MkdirAll(d, 0o755); err != nil {
 		t.Fatal(err)
 	}
@@ -616,7 +616,7 @@ func mixedSpec() Spec {
 
 func writeAt(t *testing.T, dir, name, body string) {
 	t.Helper()
-	d := filepath.Join(dir, ".vulnetix", "processes")
+	d := filepath.Join(dir, ".vulnesis", "processes")
 	if err := os.MkdirAll(d, 0o755); err != nil {
 		t.Fatal(err)
 	}
@@ -668,7 +668,7 @@ func TestSameSlugUnderTwoExtensionsTheAlternateWins(t *testing.T) {
 		t.Fatalf("entries %+v strays %v", l.Entries, l.Strays)
 	}
 	// The stray is never touched.
-	if _, err := os.Stat(filepath.Join(dir, ".vulnetix", "processes", "010-web.sh")); err != nil {
+	if _, err := os.Stat(filepath.Join(dir, ".vulnesis", "processes", "010-web.sh")); err != nil {
 		t.Errorf("the stray was removed: %v", err)
 	}
 	// Create refuses the name, as it does for any slug in use.
@@ -700,7 +700,7 @@ func TestAltExtsSurviveToggleAndReorder(t *testing.T) {
 	if fmt.Sprint(names) != "[010-c.sh 020-a.sh _030-b.json]" {
 		t.Fatalf("after reorder: %v", names)
 	}
-	des, _ := os.ReadDir(filepath.Join(dir, ".vulnetix", "processes"))
+	des, _ := os.ReadDir(filepath.Join(dir, ".vulnesis", "processes"))
 	if len(des) != 3 {
 		t.Errorf("files after reorder: %d", len(des))
 	}
@@ -715,7 +715,7 @@ func TestPutExt(t *testing.T) {
 	if err != nil || e.Order != 10 || e.Ext != ".json" || filepath.Base(e.Path) != "010-web.json" {
 		t.Fatalf("replace: %+v %v", e, err)
 	}
-	if _, err := os.Stat(filepath.Join(dir, ".vulnetix", "processes", "010-web.sh")); !os.IsNotExist(err) {
+	if _, err := os.Stat(filepath.Join(dir, ".vulnesis", "processes", "010-web.sh")); !os.IsNotExist(err) {
 		t.Errorf("the legacy file is still there: %v", err)
 	}
 	// A new alternate entry with no order goes last.

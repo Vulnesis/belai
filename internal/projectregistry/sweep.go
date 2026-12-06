@@ -12,7 +12,7 @@ import (
 	"github.com/vulnesis/belai/internal/config"
 )
 
-// Found reports one discovered .vulnetix directory.
+// Found reports one discovered .vulnesis directory.
 type Found struct {
 	Path string
 }
@@ -31,7 +31,7 @@ var DefaultSkipDirs = []string{
 	"node_modules", "vendor", "target", "dist", "build", ".venv",
 }
 
-// Sweep walks Roots looking for directories named `.vulnetix`. It never
+// Sweep walks Roots looking for directories named `.vulnesis`. It never
 // errors; progress is reported on out.
 func Sweep(ctx context.Context, opts SweepOptions, out chan<- Found) {
 	defer close(out)
@@ -103,7 +103,7 @@ func Sweep(ctx context.Context, opts SweepOptions, out chan<- Found) {
 				}
 				// Skip dot-directories and known dependency/output dirs.
 				name := d.Name()
-				if name != ".vulnetix" && strings.HasPrefix(name, ".") {
+				if name != ".vulnesis" && strings.HasPrefix(name, ".") {
 					return fs.SkipDir
 				}
 				if skip[name] {
@@ -113,7 +113,7 @@ func Sweep(ctx context.Context, opts SweepOptions, out chan<- Found) {
 				if d.Type()&fs.ModeSymlink != 0 {
 					return fs.SkipDir
 				}
-				if name == ".vulnetix" {
+				if name == ".vulnesis" {
 					parent := filepath.Dir(path)
 					// vulnetix.sweep=false in the host's preferences keeps
 					// the repository out of the sweep.

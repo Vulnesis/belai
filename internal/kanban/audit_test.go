@@ -154,7 +154,7 @@ func TestVulnIDOnlyForSecurityCards(t *testing.T) {
 		{"vuln label", Item{Finding: "CVE-1", Labels: []string{LabelVuln}}, "CVE-1"},
 		{"gone after reconcile", Item{Finding: "CVE-1", Labels: []string{LabelGone, LabelNeedsVerify}}, "CVE-1"},
 		{"verdict recorded", Item{Finding: "CVE-1", Verdict: VerdictFixed}, "CVE-1"},
-		{"vex written", Item{Finding: "CVE-1", VEX: ".vulnetix/vex/CVE-1.openvex.json"}, "CVE-1"},
+		{"vex written", Item{Finding: "CVE-1", VEX: ".vulnesis/vex/CVE-1.openvex.json"}, "CVE-1"},
 		{"quality card", Item{Finding: "test:go:x", Labels: []string{"quality"}}, ""},
 	}
 	for _, c := range cases {

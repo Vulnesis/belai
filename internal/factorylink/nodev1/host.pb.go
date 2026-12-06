@@ -350,7 +350,7 @@ type BelaiFacts struct {
 	// From the self-update cache; may be empty.
 	Latest          string `protobuf:"bytes,3,opt,name=latest,proto3" json:"latest,omitempty"`
 	UpdateAvailable bool   `protobuf:"varint,4,opt,name=update_available,json=updateAvailable,proto3" json:"update_available,omitempty"`
-	// $BELAI_HOME, home-relative ("~/.vulnetix/belai").
+	// $BELAI_HOME, home-relative ("~/.vulnesis/belai").
 	Root          string `protobuf:"bytes,5,opt,name=root,proto3" json:"root,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache

@@ -15,7 +15,7 @@ import (
 // started in the home directory), no tool may read or write it.
 func TestNoToolCanUseTheCheckpointStore(t *testing.T) {
 	home := t.TempDir()
-	t.Setenv("BELAI_HOME", filepath.Join(home, ".vulnetix", "belai"))
+	t.Setenv("BELAI_HOME", filepath.Join(home, ".vulnesis", "belai"))
 	dir, err := config.CheckpointsDir(home, "s1")
 	if err != nil {
 		t.Fatal(err)
@@ -46,7 +46,7 @@ func TestNoToolCanUseTheCheckpointStore(t *testing.T) {
 	if res, err := run("Read", map[string]any{"file_path": ok}); err != nil || !strings.Contains(res.Content, "fine") {
 		t.Fatalf("Read of an ordinary file: %q, %v", res.Content, err)
 	}
-	for _, p := range []string{blob, filepath.Join(".vulnetix", "belai", "checkpoints", filepath.Base(filepath.Dir(filepath.Dir(dir))), "s1", "blobs", "abc")} {
+	for _, p := range []string{blob, filepath.Join(".vulnesis", "belai", "checkpoints", filepath.Base(filepath.Dir(filepath.Dir(dir))), "s1", "blobs", "abc")} {
 		res, err := run("Read", map[string]any{"file_path": p})
 		if err == nil || strings.Contains(res.Content, "COPY-OF-A-FILE") {
 			t.Fatalf("Read(%s) = %q, %v: the store was readable", p, res.Content, err)

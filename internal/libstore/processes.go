@@ -19,7 +19,7 @@ func init() { register(libitem.Process, processStore{}) }
 // the global processes directory. A structured file is the document itself, so an
 // installed process hashes to what the library holds; a legacy file is offered to
 // the library as the equivalent `sh -c` document. Only the global library is
-// synced: a project process (.vulnetix/processes) is never listed, sent or
+// synced: a project process (.vulnesis/processes) is never listed, sent or
 // written.
 type processStore struct{}
 

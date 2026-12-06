@@ -29,7 +29,7 @@ func TestEveryTestTheDocsCiteExists(t *testing.T) {
 		}
 		if d.IsDir() {
 			switch d.Name() {
-			case ".git", "node_modules", "site", ".vulnetix", "vendor":
+			case ".git", "node_modules", "site", ".vulnesis", "vendor":
 				return filepath.SkipDir
 			}
 

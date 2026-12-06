@@ -31,7 +31,7 @@ type Outputs [][]byte
 // stands.
 func Build(ctx context.Context, j Job, repo, head string, exit int, outs Outputs) Result {
 	r := Result{Job: j.ID, ExitCode: exit, Findings: []Finding{}, Signals: []string{}, Artifacts: []string{}}
-	dir := filepath.Join(repo, ".vulnetix")
+	dir := filepath.Join(repo, ".vulnesis")
 	for _, a := range j.Artifacts {
 		if fi, err := os.Lstat(filepath.Join(dir, a)); err == nil && fi.Mode().IsRegular() {
 			r.Artifacts = append(r.Artifacts, a)

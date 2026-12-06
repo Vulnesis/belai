@@ -54,7 +54,7 @@ const kanbanUsage = `usage: belai kanban <command> [flags] [args]
   import FILE.jsonl        file one item per line: {"title", "body", "list",
                            "labels", "priority", "assignee", "depends_on"}
 
-The board is global (~/.vulnetix/belai/kanban). Writes are stamped with this
+The board is global (~/.vulnesis/belai/kanban). Writes are stamped with this
 directory's project and a CLI session id. Nothing here runs a model.
 `
 

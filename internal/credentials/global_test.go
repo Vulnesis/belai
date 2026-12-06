@@ -14,10 +14,10 @@ func TestNewGlobalResolverUsesOnlyTheUsersLayers(t *testing.T) {
 	// A project in the working directory with its own credentials file.
 	proj := t.TempDir()
 	t.Chdir(proj)
-	if err := os.MkdirAll(filepath.Join(proj, ".vulnetix", "belai"), 0o755); err != nil {
+	if err := os.MkdirAll(filepath.Join(proj, ".vulnesis", "belai"), 0o755); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.WriteFile(filepath.Join(proj, ".vulnetix", "belai", "credentials.json"),
+	if err := os.WriteFile(filepath.Join(proj, ".vulnesis", "belai", "credentials.json"),
 		[]byte(`{"version":1,"providers":{"openai":{"api_key":{"source":"inline","value":"from-the-project"}}}}`), 0o600); err != nil {
 		t.Fatal(err)
 	}
@@ -45,7 +45,7 @@ func TestNewGlobalResolverUsesOnlyTheUsersLayers(t *testing.T) {
 		t.Errorf("credentials.json mode = %v", fi.Mode().Perm())
 	}
 	// Nothing was written to the project.
-	b, _ := os.ReadFile(filepath.Join(proj, ".vulnetix", "belai", "credentials.json"))
+	b, _ := os.ReadFile(filepath.Join(proj, ".vulnesis", "belai", "credentials.json"))
 	if strings.Contains(string(b), "sk-user-key") {
 		t.Error("the key was written to the project's file")
 	}

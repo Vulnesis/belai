@@ -14,7 +14,7 @@ import (
 	"github.com/vulnesis/belai/internal/proc"
 )
 
-// Record is the running daemon's state file (~/.vulnetix/belai/rc/rc.json).
+// Record is the running daemon's state file (~/.vulnesis/belai/rc/rc.json).
 // The daemon rewrites it on every heartbeat; `belai rc --status`, `--stop`
 // and the TUI's footer read it.
 type Record struct {
@@ -70,7 +70,7 @@ func recordPath() (string, error) {
 }
 
 // guardTestRecord stops a test binary that resolved the developer's real
-// daemon record (~/.vulnetix/belai/rc/rc.json, found through the account's
+// daemon record (~/.vulnesis/belai/rc/rc.json, found through the account's
 // home, not $HOME): a test that writes it has replaced a live daemon's
 // state. Every package whose tests reach the daemon points BELAI_HOME and
 // HOME at a scratch directory in its TestMain (internal/rc,
@@ -80,7 +80,7 @@ func guardTestRecord(p string) {
 	if err != nil || u.HomeDir == "" {
 		return
 	}
-	realDir := filepath.Join(u.HomeDir, ".vulnetix")
+	realDir := filepath.Join(u.HomeDir, ".vulnesis")
 	if rel, err := filepath.Rel(realDir, p); err == nil && rel != ".." && !strings.HasPrefix(rel, ".."+string(filepath.Separator)) {
 		panic("rc: a test resolved the real daemon record " + p + "; set BELAI_HOME and HOME in the package's TestMain")
 	}

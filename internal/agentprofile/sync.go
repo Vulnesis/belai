@@ -56,7 +56,7 @@ func (p AgentProfile) SyncPaths() []SyncSpec {
 	return append([]SyncSpec(nil), p.Workspace.Sync...)
 }
 
-// vulnetixWriteProtected are the entries of .vulnetix a worker never writes
+// vulnetixWriteProtected are the entries of .vulnesis a worker never writes
 // back: Belai's own state, the files a scan or a verdict leaves as evidence,
 // and the settings. Forging one could fake a review.
 var vulnetixWriteProtected = map[string]bool{
@@ -69,7 +69,7 @@ var vulnetixWriteProtected = map[string]bool{
 
 // ProtectedRead reports whether rel (a clean repository-relative path) is never
 // copied into a worktree: Git's own files and the Belai state and credentials
-// in .vulnetix.
+// in .vulnesis.
 func ProtectedRead(rel string) bool {
 	parts := strings.Split(rel, "/")
 	for _, p := range parts {
@@ -77,7 +77,7 @@ func ProtectedRead(rel string) bool {
 			return true
 		}
 	}
-	if len(parts) >= 2 && parts[0] == ".vulnetix" {
+	if len(parts) >= 2 && parts[0] == ".vulnesis" {
 		switch parts[1] {
 		case "belai", "settings.json", "credentials.json":
 			return true
@@ -88,13 +88,13 @@ func ProtectedRead(rel string) bool {
 
 // ProtectedWrite reports whether rel is never merged back into the
 // repository: everything ProtectedRead names, plus the scanner evidence and
-// Belai's other files in .vulnetix, and any scan artefact placed there.
+// Belai's other files in .vulnesis, and any scan artefact placed there.
 func ProtectedWrite(rel string) bool {
 	if ProtectedRead(rel) {
 		return true
 	}
 	parts := strings.Split(rel, "/")
-	if len(parts) >= 2 && parts[0] == ".vulnetix" {
+	if len(parts) >= 2 && parts[0] == ".vulnesis" {
 		if vulnetixWriteProtected[parts[1]] {
 			return true
 		}

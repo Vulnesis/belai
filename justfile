@@ -193,7 +193,7 @@ e2e-host *ARGS:
     go test -race ./e2e -run 'TestKeleustesHost' -count=1 {{ ARGS }}
 
 # Replay AIxploit's payloads through each classifier variant (built from source)
-# and write a Markdown report to .vulnetix/redteam/. Makes real provider calls:
+# and write a Markdown report to .vulnesis/redteam/. Makes real provider calls:
 # `just redteam -provider cloudflare-ai-gateway -model @cf/deepseek-ai/deepseek-r1-distill-qwen-32b`.
 redteam *ARGS:
     go run ./tools/redteam {{ ARGS }}

@@ -24,7 +24,7 @@ func (r *Registry) adapterFor(a Agent) Adapter {
 	case FormatJSONLPi:
 		return piAdapter{}
 	case FormatJSONLBelai:
-		return belaiAdapter{store: session.NewStoreAt(filepath.Join(r.home, ".vulnetix", "belai", "sessions"))}
+		return belaiAdapter{store: session.NewStoreAt(filepath.Join(r.home, ".vulnesis", "belai", "sessions"))}
 	case FormatJSONLPrompts:
 		return promptsAdapter{}
 	case FormatSQLiteGoose:

@@ -19,7 +19,7 @@ func BuildTriageBlocks(ctx context.Context, workdir string) []TriageBlock {
 }
 
 // BuildTriageBlocksFor is BuildTriageBlocks limited to the artifacts named by
-// rels (paths relative to the project's .vulnetix directory, as a Scanner
+// rels (paths relative to the project's .vulnesis directory, as a Scanner
 // lists them). A nil rels means every artifact.
 func BuildTriageBlocksFor(ctx context.Context, workdir string, rels []string) []TriageBlock {
 	dir := config.ProjectDir(workdir)

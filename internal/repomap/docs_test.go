@@ -19,7 +19,7 @@ func TestAnalyticsPageStatesTheRepomapBounds(t *testing.T) {
 		"| repository map scan | `repomap.Scan` | 5 s overall / 2000 files per top-level dir and for the language walk |",
 		"| layout listing | `repomap.layout` | 24 top-level dirs |",
 		"| language counts | `repomap.languages` | 12 extensions |",
-		"`skipDirs` — `.git`, `node_modules`, `vendor`, `target`, `dist`, `.vulnetix`, `.idea`, `.vscode` — are never descended",
+		"`skipDirs` — `.git`, `node_modules`, `vendor`, `target`, `dist`, `.vulnesis`, `.idea`, `.vscode` — are never descended",
 	} {
 		if !strings.Contains(doc, want) {
 			t.Errorf("the page does not say %q", want)
@@ -33,7 +33,7 @@ func TestAnalyticsPageStatesTheRepomapBounds(t *testing.T) {
 		got = append(got, d)
 	}
 	sort.Strings(got)
-	if strings.Join(got, " ") != ".git .idea .vscode .vulnetix dist node_modules target vendor" {
+	if strings.Join(got, " ") != ".git .idea .vscode .vulnesis dist node_modules target vendor" {
 		t.Errorf("skipDirs = %v, the page lists eight directories", got)
 	}
 }
@@ -44,7 +44,7 @@ func TestInstructionFilesPageNamesTheNestedWalk(t *testing.T) {
 	doc := strings.Join(strings.Fields(docparity.Read(t, "docs/instruction-files.md")), " ")
 	for _, want := range []string{
 		"`repomap.NestedAgentsFiles`",
-		"`.git`, `node_modules`, `vendor`, `target`, `dist`, `.vulnetix`, `.idea` or `.vscode`",
+		"`.git`, `node_modules`, `vendor`, `target`, `dist`, `.vulnesis`, `.idea` or `.vscode`",
 		"`AGENTS.md` before `CLAUDE.md`",
 	} {
 		if !strings.Contains(doc, want) {

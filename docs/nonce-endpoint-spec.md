@@ -109,7 +109,7 @@ the 3-second timeout, or a `200` whose body is not valid JSON. This keeps
 repeated sessions from re-probing an endpoint that is down.
 
 Both verdicts are held in process and, keyed by a hash of the base URL, in
-`~/.vulnetix/belai/cache/nonce-unsupported.json`. A `200` is never cached. A
+`~/.vulnesis/belai/cache/nonce-unsupported.json`. A `200` is never cached. A
 change to a firewall's configuration clears the verdicts for the affected
 URL.
 

@@ -353,10 +353,10 @@ func TestPreExistingAndUnrelatedPathsAreLeftAlone(t *testing.T) {
 
 func TestCredentialAndStatePathsAreWithheld(t *testing.T) {
 	f := quietRepo(t)
-	f.on(cmdStatus, "", "?? a.go\x00?? .env\x00?? config/id_rsa\x00?? .vulnetix/belai/credentials.json\x00?? notes.log\x00")
+	f.on(cmdStatus, "", "?? a.go\x00?? .env\x00?? config/id_rsa\x00?? .vulnesis/belai/credentials.json\x00?? notes.log\x00")
 	a := commitTestApp(t, "auto", f)
 	a.settings.CommitExclude = []string{"*.log"}
-	startTurn(t, a, "a.go", ".env", "config/id_rsa", ".vulnetix/belai/credentials.json", "notes.log")
+	startTurn(t, a, "a.go", ".env", "config/id_rsa", ".vulnesis/belai/credentials.json", "notes.log")
 	msg := a.flushAutoCommit(complete())().(autoCommitMsg)
 	if msg.sha == "" {
 		t.Fatalf("refused=%q err=%v", msg.refused, msg.err)
@@ -729,9 +729,9 @@ func TestRealRepoFailingHookLeavesTheTreeUntouched(t *testing.T) {
 	if got := gitIn(t, dir, "rev-parse", "HEAD"); got != head {
 		t.Fatal("HEAD moved on a refused commit")
 	}
-	// The record the workflow writes lives in .vulnetix and is not a change to
+	// The record the workflow writes lives in .vulnesis and is not a change to
 	// the user's files.
-	if got := strings.ReplaceAll(gitIn(t, dir, "status", "--porcelain"), "\n?? .vulnetix/", ""); got != statusBefore {
+	if got := strings.ReplaceAll(gitIn(t, dir, "status", "--porcelain"), "\n?? .vulnesis/", ""); got != statusBefore {
 		t.Fatalf("status changed: %q -> %q", statusBefore, got)
 	}
 	if staged := gitIn(t, dir, "diff", "--cached", "--name-only"); staged != "" {

@@ -36,7 +36,7 @@ inherited descriptor, as for `belai rc-session`.
   `TERM=xterm-256color`, belai's scrubbed tool environment and none of
   belai's own variables.
 - Per-session files (the A2A bridge config and, for Claude Code, hook
-  settings passed with `--settings`) live in `~/.vulnetix/belai/harness/<sid>/`
+  settings passed with `--settings`) live in `~/.vulnesis/belai/harness/<sid>/`
   (0700) and are removed at the end. The harness's own config is never written.
   The per-session socket the hook and bridge commands dial is in that
   directory, or, when that path is too long for a unix socket, in a fresh
@@ -60,7 +60,7 @@ Codex, pi), a rewritten JSON document by message index (Gemini), SQLite
 through the read-only `sqlite3` binary (opencode, goose), and aider's
 Markdown history. Parsing is `internal/agentstore`'s, shared with
 `SearchSessions`. A harness without a readable transcript gets a plain-text
-screen snapshot at each turn end. `~/.vulnetix/belai/harness/ledgers/<sid>.jsonl`
+screen snapshot at each turn end. `~/.vulnesis/belai/harness/ledgers/<sid>.jsonl`
 maps each mirrored entry to its native offset.
 
 ### First-run dialogs

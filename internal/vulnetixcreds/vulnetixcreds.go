@@ -38,7 +38,7 @@ type Credential struct {
 var ErrNoGatewayCredential = errors.New("logged in with an API token; the Firewall needs an API key")
 
 // diskCredential matches the shape the Vulnetix CLI writes to
-// .vulnetix/credentials.json (cli/pkg/auth/auth.go).
+// .vulnesis/credentials.json (cli/pkg/auth/auth.go).
 type diskCredential struct {
 	OrgID           string `json:"org_id"`
 	APIKey          string `json:"api_key"`
@@ -54,8 +54,8 @@ type diskCredential struct {
 //
 //  1. VULNETIX_API_KEY + VULNETIX_ORG_ID env.
 //  2. VVD_ORG + VVD_SECRET env (APIKey = HMAC-SHA256(secret, org)).
-//  3. .vulnetix/credentials.json in the workdir.
-//  4. $VULNETIX_CREDENTIALS_DIR, else ~/.vulnetix/credentials.json.
+//  3. .vulnesis/credentials.json in the workdir.
+//  4. $VULNETIX_CREDENTIALS_DIR, else ~/.vulnesis/credentials.json.
 //
 // The keychain seam lets tests inject a fake; production callers pass the
 // vulnetix-scoped keyring from credentials.NewKeyringBackend.
@@ -71,11 +71,11 @@ func Load(getenv func(string) string, home string, workdir string, kc Keychain) 
 		}
 	}
 	if workdir != "" {
-		if c, ok, err := loadFile(filepath.Join(workdir, ".vulnetix", "credentials.json"), kc); err != nil || ok {
+		if c, ok, err := loadFile(filepath.Join(workdir, ".vulnesis", "credentials.json"), kc); err != nil || ok {
 			return c, err
 		}
 	}
-	path := filepath.Join(home, ".vulnetix", "credentials.json")
+	path := filepath.Join(home, ".vulnesis", "credentials.json")
 	if dir := getenv("VULNETIX_CREDENTIALS_DIR"); dir != "" {
 		path = filepath.Join(dir, "credentials.json")
 	}
@@ -116,9 +116,9 @@ func AuthHeader(getenv func(string) string, home, workdir string, kc Keychain) (
 func credentialPaths(getenv func(string) string, home, workdir string) []string {
 	var out []string
 	if workdir != "" {
-		out = append(out, filepath.Join(workdir, ".vulnetix", "credentials.json"))
+		out = append(out, filepath.Join(workdir, ".vulnesis", "credentials.json"))
 	}
-	path := filepath.Join(home, ".vulnetix", "credentials.json")
+	path := filepath.Join(home, ".vulnesis", "credentials.json")
 	if dir := getenv("VULNETIX_CREDENTIALS_DIR"); dir != "" {
 		path = filepath.Join(dir, "credentials.json")
 	}

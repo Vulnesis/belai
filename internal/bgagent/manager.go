@@ -668,7 +668,7 @@ func (m *Manager) buildSession(inst *AgentInstance) (*agent.Session, error) {
 		return nil, err
 	}
 
-	// Reference material: the project's .vulnetix output and this definition's
+	// Reference material: the project's .vulnesis output and this definition's
 	// own documents. An unattended run waits for the index, bounded, so its
 	// first search sees what its last one will (docs/knowledge.md).
 	kbCtx, kbCancel := context.WithTimeout(context.Background(), knowledgeWait)

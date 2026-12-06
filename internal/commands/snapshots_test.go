@@ -7,7 +7,7 @@ import (
 
 func TestParseSnapshotsEveryCLIForm(t *testing.T) {
 	out := `Snapshot: https://www.vulnetix.com/snapshots/a
-  ✓ Memory:   .vulnetix/memory.yaml
+  ✓ Memory:   .vulnesis/memory.yaml
   ✓ Snapshot: https://www.vulnetix.com/snapshots/b
   ✓ SAST Snapshot: https://www.vulnetix.com/snapshots/c
 Secrets snapshot: https://www.vulnetix.com/snapshots/d

@@ -46,7 +46,7 @@ func Record(root string, rep Report) error {
 	}
 	path := config.ProjectLintLoopPath(root)
 	dir := filepath.Dir(path)
-	for _, d := range []string{filepath.Join(root, ".vulnetix"), dir} {
+	for _, d := range []string{filepath.Join(root, ".vulnesis"), dir} {
 		if fi, err := os.Lstat(d); err == nil && fi.Mode()&os.ModeSymlink != 0 {
 			return fmt.Errorf("lintloop: %s is a symlink", d)
 		}

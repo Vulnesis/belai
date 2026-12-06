@@ -271,7 +271,7 @@ before git sees it: each file is one `diff --git a/P b/P` header with the same
 safe path on both sides, then only index lines, mode lines (100644 or 100755),
 the `---` and `+++` names and hunks whose line counts add up exactly. A rename,
 copy, binary patch, symlink or submodule mode, a path outside the repository,
-inside `.git` or inside Belai's own `.vulnetix` directory, or any extra line is
+inside `.git` or inside Belai's own `.vulnesis` directory, or any extra line is
 refused. Git applies it in the replay's worktree and itself refuses a path
 through a symbolic link. The origin's summary and instructions are text from
 another host's model: they are sanitised, ride only as a classified attachment

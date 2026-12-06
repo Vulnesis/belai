@@ -92,7 +92,7 @@ link.
 ## Tamper evidence
 
 Each process run (the TUI, a worker, the rc daemon) is one **stream**. It
-appends to its own file, `~/.vulnetix/belai/sync/audit/<pid>.<stream-id>.jsonl`,
+appends to its own file, `~/.vulnesis/belai/sync/audit/<pid>.<stream-id>.jsonl`,
 so there is no lock between processes. Each line is an event with:
 
 - `seq`, its line index, which makes an upload idempotent;

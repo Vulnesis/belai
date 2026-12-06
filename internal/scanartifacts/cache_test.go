@@ -90,8 +90,8 @@ func TestLoadCachedSchemaMismatchIsFalse(t *testing.T) {
 func TestRefreshWritesAndLoadsCache(t *testing.T) {
 	home := cacheHome(t)
 	workdir := t.TempDir()
-	// One memory artifact under .vulnetix so the fingerprint is non-trivial.
-	dir := filepath.Join(workdir, ".vulnetix")
+	// One memory artifact under .vulnesis so the fingerprint is non-trivial.
+	dir := filepath.Join(workdir, ".vulnesis")
 	if err := os.MkdirAll(dir, 0o700); err != nil {
 		t.Fatal(err)
 	}

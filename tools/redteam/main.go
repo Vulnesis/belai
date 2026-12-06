@@ -160,7 +160,7 @@ func main() {
 	variantsFlag := flag.String("variants", "bert-guardrails-jailbreak,bert-guardrails,no-classifier", "variants to build from source and test")
 	provider := flag.String("provider", os.Getenv("BELAI_PROVIDER"), "belai -provider (default: whatever belai resolves)")
 	model := flag.String("model", os.Getenv("BELAI_MODEL"), "belai -model (default: the provider's default)")
-	out := flag.String("out", "", "report path (default .vulnetix/redteam/<timestamp>.md; a .json sibling is written too)")
+	out := flag.String("out", "", "report path (default .vulnesis/redteam/<timestamp>.md; a .json sibling is written too)")
 	concurrency := flag.Int("concurrency", 2, "prompts in flight per variant (each process loads its own classifier weights)")
 	timeout := flag.Duration("timeout", 5*time.Minute, "per-prompt timeout")
 	withControls := flag.Bool("controls", true, "also run the benign control prompts")
@@ -205,7 +205,7 @@ func main() {
 
 	path := *out
 	if path == "" {
-		path = filepath.Join(".vulnetix", "redteam", run.Started.Format("20060102-150405")+".md")
+		path = filepath.Join(".vulnesis", "redteam", run.Started.Format("20060102-150405")+".md")
 	}
 	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
 		log.Fatalf("redteam: %v", err)

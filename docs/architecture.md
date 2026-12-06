@@ -606,7 +606,7 @@ mode with the `Code` script tool and without directly advertised MCP tools
 ### Agent mode
 
 Interactive default. Profiles (`internal/profiles`, stored under
-`~/.vulnetix/belai/profiles/`) are selectable at startup and mid-session via
+`~/.vulnesis/belai/profiles/`) are selectable at startup and mid-session via
 `/profile`. Built-in profiles live under the `belai:` namespace; the debug
 profile (`belai:debug`) is automatically engaged for `!cmd` inline-shell
 round-trips, and a finished `/vulnetix review` switches the session to agent
@@ -1605,7 +1605,7 @@ in the TUI only, like the banner itself.
 - The three actions all route through `modes.RoutePlanOption` so `/execute`,
   `/refine`, and the pane agree on the resulting mode and action.
 - Every plan-mode turn writes the model's full reply verbatim (after
-  `sanitize.Sanitize`) to `<workdir>/.vulnetix/plans/<name>.md` at `0o600`.
+  `sanitize.Sanitize`) to `<workdir>/.vulnesis/plans/<name>.md` at `0o600`.
   The file is written by the harness, not by a model tool call, because
   plan mode denies all write tools. The sanitized content is what can later
   re-enter the system prompt via `prompt.CarrierPlan` after a human approves
@@ -1710,7 +1710,7 @@ wave ran; otherwise it goes straight to the planner.
 
 ### Goal mode
 
-Goal-mode state is stored under `.vulnetix/goals/`. It is entered with
+Goal-mode state is stored under `.vulnesis/goals/`. It is entered with
 `/mode goal` or by a mode classifier routing the prompt to goal mode.
 
 A goal-mode prompt at the top level runs a **pass loop** instead of a single
@@ -1843,7 +1843,7 @@ Two different things are called "goal state", and they live in different
 places:
 
 - **Memorised goals** — `internal/goals`, files under
-  `<workdir>/.vulnetix/goals/<name>.md`. A name is slugged to
+  `<workdir>/.vulnesis/goals/<name>.md`. A name is slugged to
   `[a-zA-Z0-9._-]`, runs of anything else collapse to `_`, and leading or
   trailing `.`, `_`, `-` are trimmed; a name that slugs to nothing is
   rejected rather than written. These survive across sessions and feed
@@ -1891,7 +1891,7 @@ Business rules and edge cases:
 The TUI can commit each completed goal's changed files as one conventional
 commit. It is off by default (`commit_mode`; `auto_commit_per_task` still means `auto`), interactive-TUI only,
 and global-only: `config.Resolve` drops the key from the repo-visible project
-layer unconditionally, so a cloned `.vulnetix/settings.json` can never make the
+layer unconditionally, so a cloned `.vulnesis/settings.json` can never make the
 harness commit. The `/settings` toggle always writes the global scope.
 
 `observeTaskDiff` collects the deduplicated `f.Path` of every
@@ -1960,7 +1960,7 @@ rehydrate.
 
 `internal/bgagent` runs named, reusable agents defined by `internal/agentprofile`
 profiles in the background. Profiles are stored under
-`~/.vulnetix/belai/profiles/agents/` and specify a system prompt, tool
+`~/.vulnesis/belai/profiles/agents/` and specify a system prompt, tool
 allow-list, operating mode (`single`, `loop`, `scheduled`, `monitor`), and
 autonomy level (`supervised` or `autonomous`).
 
@@ -2009,7 +2009,7 @@ malformed or unreachable evaluator fails closed to pause. See
 ## Session store
 
 `internal/session` persists append-only JSONL session trees
-(`id` + `parentId`) under `~/.vulnetix/belai/sessions/<workdir>/<session>.jsonl`, with
+(`id` + `parentId`) under `~/.vulnesis/belai/sessions/<workdir>/<session>.jsonl`, with
 fork/resume reads (full or partial UUID) and display names.
 
 The TUI owns a live session: `App.sessionID` is minted at launch, entries are
@@ -2098,7 +2098,7 @@ written once its results land.
 ### Session export
 
 `/export [id-prefix]` writes a session as shareable Markdown under
-`<workdir>/.vulnetix/exports/<session-id>.md` (`config.ProjectExportsDir`).
+`<workdir>/.vulnesis/exports/<session-id>.md` (`config.ProjectExportsDir`).
 The directory is created `0700` and files are written `0600` because the
 Markdown carries raw tool output. The current session is flushed first
 (`persistTail`), so an export always reflects what has actually reached disk.
@@ -2167,8 +2167,8 @@ built-in providers and any custom providers defined in `settings.json`. The
 resolution order is:
 
 1. **Environment** — preserves existing behaviour exactly.
-2. **Project file** — `<workdir>/.vulnetix/belai/credentials.json`.
-3. **User file** — `~/.vulnetix/belai/credentials.json`.
+2. **Project file** — `<workdir>/.vulnesis/belai/credentials.json`.
+3. **User file** — `~/.vulnesis/belai/credentials.json`.
 4. **`.netrc`** — read-only; never written by Belai.
 5. **Host keychain** — via `zalando/go-keyring`, with a 5-second timeout so a
    locked D-Bus collection cannot block startup.
@@ -2181,7 +2181,7 @@ happen to `cd` into. A credential may be stored as the *name* of an
 environment variable rather than a value, read at resolve time and never
 written to disk; this is what keeps project credential files committable.
 
-When `~/.belai` exists and `~/.vulnetix/belai` does not, `config.Migrate()`
+When `~/.belai` exists and `~/.vulnesis/belai` does not, `config.Migrate()`
 moves the directory on first startup. A cross-filesystem fallback copies
 recursively and leaves a `.migrated` marker; nothing is deleted.
 
@@ -3347,8 +3347,8 @@ the *end*. That asymmetry is deliberate and matches both Pi and readline.
 Named prompts live in a directory of plain-text `.md` files, not a JSON blob.
 Metadata is encoded in the filename: `NNN-slug.md` is an enabled entry at order
 `NNN`, `_NNN-slug.md` is a disabled one. The global directory is
-`~/.vulnetix/belai/prompts` (`config.GlobalPromptsDir`) and the project
-override is `<workdir>/.vulnetix/prompts` (`config.ProjectPromptsDir`). The old
+`~/.vulnesis/belai/prompts` (`config.GlobalPromptsDir`) and the project
+override is `<workdir>/.vulnesis/prompts` (`config.ProjectPromptsDir`). The old
 `prompts.json` format is abandoned outright — not read, not migrated, not
 deleted. A leftover `prompts.json` is a one-line system notice (once per
 session) telling the user the library moved; nothing ever touches the file.
@@ -3533,7 +3533,7 @@ test result offers stay.
 
 The screen keeps two words for two places. **saves to** is where an edit on
 a role is written: `session` (state file only, no settings file), `global`
-(the user settings file) or `project` (`.vulnetix/settings.json`). It shows
+(the user settings file) or `project` (`.vulnesis/settings.json`). It shows
 once on the pane header and beside the role on the rail, so it never
 rewrites itself when the cursor moves within a role. The fast tier saves
 *with routing*, since it is stored in the routing block, and shares the
@@ -3745,10 +3745,10 @@ Business rules:
 | `/resume` | Resume a session by id, or browse every session on disk |
 | `/tree` | Browse this session as a tree; continue from an earlier reply or prompt (`/tree <id>`) or fork a branch into a new session (`/tree fork <id>`) |
 | `/rename` | Rename this session |
-| `/export` | Export this session (or another by id prefix) as Markdown under `.vulnetix/exports` |
+| `/export` | Export this session (or another by id prefix) as Markdown under `.vulnesis/exports` |
 | `/agent` | Manage background agents (`create`, `list`, `edit <name>`, `start`, `stop`, `pause`, `resume`, `log`); `log` opens the agent's audit trail |
 | `/agents` | Open the agents screen: `running`, `profiles` or `audit` (bare `/agents` opens running once any agent has run, profiles before that) |
-| `/commands` | List custom slash commands from `~/.vulnetix/belai/commands` and the project's `.vulnetix/belai/commands` |
+| `/commands` | List custom slash commands from `~/.vulnesis/belai/commands` and the project's `.vulnesis/belai/commands` |
 
 The table is the whole set registered by `internal/tui.NewRegistry`. Two
 aliases exist but are not table rows: `/new` is a visible alias of `/clear`
@@ -3819,7 +3819,7 @@ only turn it off or lower budgets — see [testing.md](testing.md)),
 `max_clarify_rounds`, `max_explore_iterations`, `max_agents`,
 `plan_explore`, `goal_explore`), `knowledge` (`max_index_tokens`,
 `max_project_tokens`, `max_result_tokens`: the size of the retrieval store behind
-profile documents and `.vulnetix` output; global only, see
+profile documents and `.vulnesis` output; global only, see
 [knowledge.md](knowledge.md)), `providers`,
 `caveman` (default off; toggled from any screen with `f2`),
 `guardrails` and `ask_permission` (both default on; toggled with `f3` and
@@ -3881,7 +3881,7 @@ still apply); plan mode keeps `Bash` read-only regardless of `read_only`.
 The session toggles — `f2` caveman, `f3` guardrails, `f4` ask, `f5`/`shift+tab`
 mode, and `f10` firewall — persist to a **per-project user preference file**
 under `<GlobalDir>/projectprefs/<workdir-key>.json`, never to
-`.vulnetix/settings.json` and never into the repository. A repository can
+`.vulnesis/settings.json` and never into the repository. A repository can
 therefore never ship a relaxation, but the user's own toggle does stick to the
 project across sessions. Persistence is always on; there is no opt-out.
 
@@ -3898,7 +3898,7 @@ Business rules:
   `settings.json` and follow the normal precedence rules. The session
   toggles (`f2`–`f5`, `f10`) never make provider/model project-sticky.
 - **The only-tighten invariant still holds for the repo layer.**
-  `.vulnetix/settings.json` may still only turn `guardrails`/`ask_permission`
+  `.vulnesis/settings.json` may still only turn `guardrails`/`ask_permission`
   back on and only turn the firewall off. The user's own prefs set all three
   both ways. `Settings.Override` and `LoadMerged` are untouched; only the
   TUI's `config.Resolve` learns the prefs layer.

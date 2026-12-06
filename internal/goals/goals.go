@@ -1,4 +1,4 @@
-// Package goals stores goal files under <workdir>/.vulnetix/goals/. A goal can
+// Package goals stores goal files under <workdir>/.vulnesis/goals/. A goal can
 // be "memorised" and later replayed through slash-command autocomplete.
 package goals
 

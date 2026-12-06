@@ -15,7 +15,7 @@ func TestCatalogLoadsProjectAndProfileIndexesReadOnly(t *testing.T) {
 	root := t.TempDir()
 	pdir := mustDir(t)(config.ProjectKnowledgeDir(root))
 	ix := NewIndex(ProjectScope)
-	if _, err := ix.Ingest(context.Background(), doc("kb+project/.vulnetix/memory.yaml", "scan memory for the repository"), nil, 0); err != nil {
+	if _, err := ix.Ingest(context.Background(), doc("kb+project/.vulnesis/memory.yaml", "scan memory for the repository"), nil, 0); err != nil {
 		t.Fatal(err)
 	}
 	if err := ix.Save(pdir); err != nil {

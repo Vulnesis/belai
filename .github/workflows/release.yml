@@ -240,8 +240,13 @@ jobs:
           if gh release view "$VERSION" > /dev/null 2>&1; then
             gh release upload "$VERSION" bin/* --clobber
           else
+            # A -rc or -beta tag is a pre-release: never Latest, so Homebrew and
+            # Scoop (which follow releases/latest) stay on the stable version.
+            PRE=()
+            case "$VERSION" in *-*) PRE=(--prerelease --latest=false) ;; esac
             gh release create "$VERSION" bin/* \
               --title "Release $VERSION" \
+              "${PRE[@]}" \
               --generate-notes
           fi
         env:

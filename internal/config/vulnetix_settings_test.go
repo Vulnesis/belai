@@ -251,6 +251,7 @@ func TestEveryTopLevelSettingReachesTheEffectiveSettings(t *testing.T) {
 	exempt := map[string]string{
 		"BashReadOnly":              "a deprecated alias folded into ReadOnly",
 		"AllowProjectWorkspaceDirs": "read from the global layer by Resolve itself, before the project layer is merged",
+		"Migrations":                "a host record internal/dirmigrate reads and writes in the global file; it is not a setting to merge",
 	}
 	rt := reflect.TypeOf(Settings{})
 	for i := 0; i < rt.NumField(); i++ {

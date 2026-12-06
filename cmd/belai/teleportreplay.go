@@ -85,7 +85,7 @@ func replaySession(ctx context.Context, dir, providerFlag, modelFlag string) (re
 		Cfg: cfg, Client: client, Posture: pol, Workdir: dir, Settings: settings,
 		SessionID: id, AllowAsk: false, MCP: mcp.Active(),
 		Narrow: func(r *tools.Registry) *tools.Registry { return fleet.NarrowTools(r, replayTools) },
-		Deny:   []string{"Write(*.vulnetix/*)", "Edit(*.vulnetix/*)"},
+		Deny:   []string{"Write(*.vulnesis/*)", "Edit(*.vulnesis/*)"},
 	})
 	if err != nil {
 		return nil, nil, nil, err

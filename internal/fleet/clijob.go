@@ -129,7 +129,7 @@ func (w *Worker) runCLIJob(ctx context.Context, it kanban.Item) (outcome, *Works
 	case !slices.Contains(spec.Jobs, id):
 		return cliBlocked("CLI job %s is not in this profile's kanban.cli.jobs", id), nil
 	case job.Mutates && !spec.Write:
-		return cliBlocked("CLI job %s changes things outside .vulnetix and this profile does not set kanban.cli.write", id), nil
+		return cliBlocked("CLI job %s changes things outside .vulnesis and this profile does not set kanban.cli.write", id), nil
 	case job.Mutates && !gatesAllMet(it):
 		return cliBlocked("CLI job %s is mutating and needs the card to carry acceptance gates that are all met; they are not", id), nil
 	}
@@ -199,23 +199,23 @@ func (w *Worker) runCLIJob(ctx context.Context, it kanban.Item) (outcome, *Works
 }
 
 // removeUntrackedScanOutput deletes the untracked, unignored files the job left
-// under .vulnetix, except the ones it lists in Commits. Tracked files are never
-// touched, so a repository's own .vulnetix configuration is not shown as deleted.
+// under .vulnesis, except the ones it lists in Commits. Tracked files are never
+// touched, so a repository's own .vulnesis configuration is not shown as deleted.
 func (w *Worker) removeUntrackedScanOutput(ctx context.Context, ws *Workspace, job clijobs.Job) {
-	root := filepath.Join(ws.Dir, ".vulnetix")
+	root := filepath.Join(ws.Dir, ".vulnesis")
 	if fi, err := os.Lstat(root); err != nil || !fi.IsDir() {
 		return
 	}
-	out, err := ws.run(ctx, ws.Dir, "git", "ls-files", "--others", "--exclude-standard", "-z", "--", ".vulnetix")
+	out, err := ws.run(ctx, ws.Dir, "git", "ls-files", "--others", "--exclude-standard", "-z", "--", ".vulnesis")
 	if err != nil {
 		return
 	}
 	keep := map[string]bool{}
 	for _, k := range job.Commits {
-		keep[".vulnetix/"+k] = true
+		keep[".vulnesis/"+k] = true
 	}
 	for _, p := range strings.Split(string(out), "\x00") {
-		if p == "" || keep[p] || !strings.HasPrefix(p, ".vulnetix/") {
+		if p == "" || keep[p] || !strings.HasPrefix(p, ".vulnesis/") {
 			continue
 		}
 		_ = os.Remove(filepath.Join(ws.Dir, filepath.FromSlash(p)))

@@ -123,7 +123,7 @@ func TestKeleustesKnowledgeAcrossHosts(t *testing.T) {
 	d := driver(t, k)
 	model := featuresModel(t)
 	h := startFeatureRC(t, k, "f-knowledge", model.URL)
-	vx := filepath.Join(h.project, ".vulnetix")
+	vx := filepath.Join(h.project, ".vulnesis")
 	if err := os.MkdirAll(vx, 0o755); err != nil {
 		t.Fatal(err)
 	}

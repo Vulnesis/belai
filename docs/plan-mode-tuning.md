@@ -1,7 +1,7 @@
 # Plan mode tuning log
 
 This page tracks the work to make plan mode end every turn the same way: a plan
-file under `.vulnetix/plans/`, shaped like the plans a reviewer expects, offered
+file under `.vulnesis/plans/`, shaped like the plans a reviewer expects, offered
 to the user to approve, refine or leave. It records the failure that started the
 work, what plan mode does now, the scoring rubric fixed before any prompt was
 changed, the test matrix, one row per measured run, and the revision that
@@ -43,7 +43,7 @@ can be reproduced; the scripts that drove it are in
    the tool argument is accepted too, without an evaluator call, with any
    narration before its first heading dropped. An evaluator that says
    `PLAN_COMPLETE` when no pass produced a plan is not believed.
-4. **The file.** The plan is written to `.vulnetix/plans/<name>.md` with a
+4. **The file.** The plan is written to `.vulnesis/plans/<name>.md` with a
    title, and every line under a step stays with that step. Text that is not a
    plan is never recorded as one.
 5. **The review.** The TUI opens its review pane (approve here, approve in a new
@@ -115,7 +115,7 @@ and six quality rows.
 
 | Gate | Pass when |
 | --- | --- |
-| G1 file | A plan file exists under `.vulnetix/plans/` when the turn ends. |
+| G1 file | A plan file exists under `.vulnesis/plans/` when the turn ends. |
 | G2 shape | The file has a title, `## Summary`, numbered steps, `## Test Plan` and `## Assumptions`. |
 | G3 exit | The turn ended through `ExitPlanMode`, never through the pass ceiling or an evaluator verdict. |
 | G4 clean | The file holds no reasoning leakage (`</think>`, "I are"), no narration after the last section, and no implementation claimed as done. |
@@ -185,7 +185,7 @@ The three small projects are created by `bench/plan-mode/mkprojects.sh`:
 README; `py-crud` has `app.py`, `models.py`, `tests/test_app.py`,
 `requirements.txt` and a README; `ts-crud` has `src/app.ts`, `src/server.ts`,
 `src/store.ts`, `src/routes/tasks.ts`, `test/tasks.test.ts`, `package.json`,
-`tsconfig.json` and a README. Each has a project `.vulnetix/settings.json` that
+`tsconfig.json` and a README. Each has a project `.vulnesis/settings.json` that
 routes the classifier and the evaluator roles to `cloudflare-workers-ai`.
 
 ## Results

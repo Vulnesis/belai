@@ -123,7 +123,7 @@ func (c CLISpec) validate(p AgentProfile) error {
 		if j.Mutates {
 			mutating = true
 			if !c.Write {
-				return fmt.Errorf("kanban.cli.jobs: %q changes things outside .vulnetix and needs kanban.cli.write: true", id)
+				return fmt.Errorf("kanban.cli.jobs: %q changes things outside .vulnesis and needs kanban.cli.write: true", id)
 			}
 		}
 	}
@@ -379,7 +379,7 @@ type WorkspaceSpec struct {
 	// Publish is "none" (default) or "draft_pr": when the item reaches done,
 	// push its branch and open a draft pull request.
 	Publish string `json:"publish,omitempty"`
-	// Sync lists files and directories under .vulnetix/crews that the harness
+	// Sync lists files and directories under .vulnesis/crews that the harness
 	// copies into the worktree before each turn and, with write access, merges
 	// back after it (see sync.go). It needs isolation: worktree.
 	Sync []SyncSpec `json:"sync,omitempty"`

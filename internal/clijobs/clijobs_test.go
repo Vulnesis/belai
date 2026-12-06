@@ -53,9 +53,9 @@ func TestDocsListEveryJob(t *testing.T) {
 }
 
 // No argument can hold text from outside the table: each is a plain word, flag
-// or a fixed path under .vulnetix.
+// or a fixed path under .vulnesis.
 func TestArgvIsFixedWords(t *testing.T) {
-	word := regexp.MustCompile(`^(-{1,2}[a-z][a-z-]*|[a-z][a-z0-9-]*|\.vulnetix(/[A-Za-z0-9._-]+)*)$`)
+	word := regexp.MustCompile(`^(-{1,2}[a-z][a-z-]*|[a-z][a-z0-9-]*|\.vulnesis(/[A-Za-z0-9._-]+)*)$`)
 	for _, id := range IDs() {
 		j, _ := Lookup(id)
 		if len(j.Steps) == 0 {
@@ -64,13 +64,13 @@ func TestArgvIsFixedWords(t *testing.T) {
 		for _, s := range j.Steps {
 			for _, a := range s.Args {
 				if !word.MatchString(a) {
-					t.Errorf("%s: argument %q is not a fixed word or a .vulnetix path", id, a)
+					t.Errorf("%s: argument %q is not a fixed word or a .vulnesis path", id, a)
 				}
 			}
 		}
 		for _, n := range j.Needs {
-			if !strings.HasPrefix(n, ".vulnetix/") {
-				t.Errorf("%s: need %q is outside .vulnetix", id, n)
+			if !strings.HasPrefix(n, ".vulnesis/") {
+				t.Errorf("%s: need %q is outside .vulnesis", id, n)
 			}
 		}
 		argvs := j.Argvs("/bin/vulnetix")
@@ -106,7 +106,7 @@ func TestArgvMatchesCLIManifest(t *testing.T) {
 					flags = append(flags, strings.TrimLeft(a, "-"))
 					continue
 				}
-				if len(flags) == 0 && !strings.HasPrefix(a, ".vulnetix") {
+				if len(flags) == 0 && !strings.HasPrefix(a, ".vulnesis") {
 					path = append(path, a)
 				}
 			}
@@ -209,7 +209,7 @@ func TestDetectEmitsOnlyDeepSignals(t *testing.T) {
 
 func TestBuildReadsCBOMAndSARIF(t *testing.T) {
 	repo := t.TempDir()
-	dir := filepath.Join(repo, ".vulnetix")
+	dir := filepath.Join(repo, ".vulnesis")
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		t.Fatal(err)
 	}
@@ -275,7 +275,7 @@ func TestBuildReadersTable(t *testing.T) {
 	}
 	for _, c := range cases {
 		repo := t.TempDir()
-		dir := filepath.Join(repo, ".vulnetix")
+		dir := filepath.Join(repo, ".vulnesis")
 		if err := os.MkdirAll(dir, 0o755); err != nil {
 			t.Fatal(err)
 		}
@@ -307,7 +307,7 @@ func TestBuildReadersTable(t *testing.T) {
 // A job with an input file does not run without it.
 func TestImageNeedsItsArchive(t *testing.T) {
 	j, _ := Lookup("image")
-	if len(j.Needs) != 1 || j.Needs[0] != ".vulnetix/image.tar" {
+	if len(j.Needs) != 1 || j.Needs[0] != ".vulnesis/image.tar" {
 		t.Fatalf("needs: %v", j.Needs)
 	}
 }

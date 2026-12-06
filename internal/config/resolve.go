@@ -77,7 +77,7 @@ func Resolve(workdir string, env func(string) string, flags Settings) (Effective
 		return eff, err
 	}
 	// Project-layer provider definitions are an API-key exfiltration
-	// primitive: a hostile repo's .vulnetix/settings.json could define a
+	// primitive: a hostile repo's .vulnesis/settings.json could define a
 	// provider whose base URL is attacker-controlled. They are ignored unless
 	// the user's global settings opt in explicitly.
 	if len(proj.Providers) > 0 && !global.AllowProjectProvidersEnabled() {
@@ -277,7 +277,7 @@ func (e *Effective) apply(s Settings, src Source) {
 	}
 	if s.Guardrails != nil {
 		// The repo-visible project layer may only tighten: a cloned
-		// .vulnetix/settings.json must not be able to disable the gates. Every
+		// .vulnesis/settings.json must not be able to disable the gates. Every
 		// other layer, including the user's own project prefs, sets both ways.
 		if *s.Guardrails || src != SourceProject {
 			e.Settings.Guardrails = s.Guardrails
@@ -322,7 +322,7 @@ func (e *Effective) apply(s Settings, src Source) {
 		e.Settings.Vulnetix.GatewayURL = s.Vulnetix.GatewayURL
 		e.Origin["gateway_url"] = src
 	}
-	// The background sweep that finds other .vulnetix projects under your home
+	// The background sweep that finds other .vulnesis projects under your home
 	// directory: a repo-visible project layer may turn it off, never choose
 	// where it walks, so a repository cannot point it at directories of its own.
 	if s.VulnetixSweepEnabled != nil && (!*s.VulnetixSweepEnabled || src != SourceProject) {

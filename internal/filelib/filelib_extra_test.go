@@ -82,7 +82,7 @@ func TestRenumberStep(t *testing.T) {
 
 func TestRenumberRewritesOrdersAndFiles(t *testing.T) {
 	s, workdir := testSpec(t)
-	dir := filepath.Join(workdir, ".vulnetix", "prompts")
+	dir := filepath.Join(workdir, ".vulnesis", "prompts")
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		t.Fatal(err)
 	}
@@ -111,7 +111,7 @@ func TestRenumberRewritesOrdersAndFiles(t *testing.T) {
 
 func TestRenumberCollisionRollsBack(t *testing.T) {
 	s, workdir := testSpec(t)
-	dir := filepath.Join(workdir, ".vulnetix", "prompts")
+	dir := filepath.Join(workdir, ".vulnesis", "prompts")
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		t.Fatal(err)
 	}
@@ -136,7 +136,7 @@ func TestRenumberCollisionRollsBack(t *testing.T) {
 
 func TestSetEnabledCollisionRefused(t *testing.T) {
 	s, workdir := testSpec(t)
-	dir := filepath.Join(workdir, ".vulnetix", "prompts")
+	dir := filepath.Join(workdir, ".vulnesis", "prompts")
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		t.Fatal(err)
 	}
@@ -274,7 +274,7 @@ func TestEnabledPreservesOrder(t *testing.T) {
 func TestLoadReadErrorPropagates(t *testing.T) {
 	skipIfModesAreBypassed(t)
 	s, workdir := testSpec(t)
-	dir := filepath.Join(workdir, ".vulnetix", "prompts")
+	dir := filepath.Join(workdir, ".vulnesis", "prompts")
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		t.Fatal(err)
 	}

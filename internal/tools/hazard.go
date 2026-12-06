@@ -56,7 +56,7 @@ var ProtectedRules = []ProtectedRule{
 	{HazardPathVCS, "name", ".gitmodules"},
 	{HazardPathVCS, "segment", ".husky"},
 	{HazardPathState, "segment", ".belai"},
-	{HazardPathState, "dir", ".vulnetix/belai"},
+	{HazardPathState, "dir", ".vulnesis/belai"},
 	{HazardPathCredential, "home", ".ssh"},
 	{HazardPathCredential, "home", ".gnupg"},
 	{HazardPathCredential, "home", ".aws"},

@@ -56,6 +56,7 @@ func main() {
 	defer deciderserver.StopAll()
 	// Close the egress proxies this process started and remove their sockets.
 	defer egress.Shutdown()
+	migrateStateDirs()
 	_, _ = config.Migrate()
 	activatePlugins()
 	// Remember providers without a nonce endpoint across runs, so a session

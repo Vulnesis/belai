@@ -2,9 +2,9 @@
 // installs: one Markdown file per command, <name>.md, whose body is a prompt
 // template that /name expands into an ordinary model turn.
 //
-// There are two layers. The global layer is ~/.vulnetix/belai/commands, where a
+// There are two layers. The global layer is ~/.vulnesis/belai/commands, where a
 // library install writes the canonical document byte for byte
-// (internal/libstore). The project layer is <project>/.vulnetix/belai/commands,
+// (internal/libstore). The project layer is <project>/.vulnesis/belai/commands,
 // read and never written. A project command with the name of a global one wins.
 // Built-in slash commands win over both; the TUI resolves them first.
 //

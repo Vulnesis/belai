@@ -56,7 +56,7 @@ const core: [string, string, string?][] = [
   ['Outline · Symbol', 'Outline lists what a file declares and Symbol finds where a name is declared, so the model can locate code without reading the file. The index builds the first time it is asked, in five seconds or not at all, and its names never enter the repository map or the system block. Results are classified like a `Read`, and a file whose read was withheld or denied stays hidden. `/symbols` shows you the same answer, and a project file can only turn `symbol_index` off.', 'symbol-map.md'],
   ['Git', 'status, log, diff, show, rev-parse, ls-files, grep and describe, nothing that writes'],
   ['Bash · BashOutput · KillShell', '`run_in_background` starts a server and returns a handle, BashOutput reads what it printed since the last read, KillShell stops it. It asks and runs in the sandbox like any Bash call, and is never restarted by the recovery agent'],
-  ['Screenshot', 'a page served from this machine, rendered in headless Chrome or Chromium with every request to anywhere else blocked, or the desktop, which asks every time. Only loopback addresses are accepted, and Belai checks that a server is listening first. The PNG is kept under `~/.vulnetix/belai/screenshots` (newest 20) and the path is in the result'],
+  ['Screenshot', 'a page served from this machine, rendered in headless Chrome or Chromium with every request to anywhere else blocked, or the desktop, which asks every time. Only loopback addresses are accepted, and Belai checks that a server is listening first. The PNG is kept under `~/.vulnesis/belai/screenshots` (newest 20) and the path is in the result'],
   ['Images', 'a text classifier cannot read pixels, so Belai decodes an image from Screenshot, an `@file.png`, the clipboard or an editor, limits its size, scales it to 1568 pixels on the long edge and re-encodes it. Only the newest image is sent, and a model without image input is told it was not. A custom provider can declare it per model with `"images": true` or `false`, and `ui.clipboard_images`, `screenshot.enabled` and `screenshot.desktop` can be turned off by a project file and never on. Screenshot is in the interactive session only'],
 ];
 
@@ -78,7 +78,7 @@ const swapSteps = [
 const sandbox = [
   { what: 'Writable', items: ['the workspace roots, including folders added with `/add-dir`', 'a private `/tmp` that exists only for that command', 'with `caches` on, the usual tool caches: `~/.cache`, `~/go`, `~/.npm`, `~/.cargo`, `~/.m2`, `~/.gradle` and more'], tone: 'bg-vx-mint/25' },
   { what: 'Read-only', items: ['everything else your account can see'], tone: 'bg-vx-bone/60' },
-  { what: 'Hidden', items: ['`~/.vulnetix/belai`, which holds credentials and sessions. The command sees an empty directory'], tone: 'bg-vx-ink text-vx-cream' },
+  { what: 'Hidden', items: ['`~/.vulnesis/belai`, which holds credentials and sessions. The command sees an empty directory'], tone: 'bg-vx-ink text-vx-cream' },
   { what: 'Network', items: ['available by default, so builds work', '`"network": "deny"` turns it off', '`"network": "proxy"` reaches only the hosts you list'], tone: 'bg-vx-sand/60' },
 ];
 

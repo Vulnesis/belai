@@ -13,7 +13,7 @@ import (
 // in the index at all.
 func TestKnowledgeRowsReachGrepClassifiedOnceAtIngestion(t *testing.T) {
 	dir := t.TempDir()
-	vx := filepath.Join(dir, ".vulnetix")
+	vx := filepath.Join(dir, ".vulnesis")
 	if err := os.MkdirAll(vx, 0o755); err != nil {
 		t.Fatal(err)
 	}
@@ -48,7 +48,7 @@ func TestKnowledgeRowsReachGrepClassifiedOnceAtIngestion(t *testing.T) {
 		t.Fatal("no tool result reached the model")
 	}
 	res := tm.toolUsers[0]
-	for _, want := range []string{"kb+project/.vulnetix/sast.20260101000000.sarif:1:SARIF result rule VNX-GO-SQLI", "kb+project/.vulnetix/memory.yaml", "postgres"} {
+	for _, want := range []string{"kb+project/.vulnesis/sast.20260101000000.sarif:1:SARIF result rule VNX-GO-SQLI", "kb+project/.vulnesis/memory.yaml", "postgres"} {
 		if !strings.Contains(res, want) {
 			t.Fatalf("grep result lacks %q:\n%s", want, res)
 		}
@@ -80,7 +80,7 @@ func TestKnowledgeRowsReachGrepClassifiedOnceAtIngestion(t *testing.T) {
 // level is checked before the call.
 func TestKnowledgeIngestionSendsNothingWhenGuardrailsAreOff(t *testing.T) {
 	dir := t.TempDir()
-	vx := filepath.Join(dir, ".vulnetix")
+	vx := filepath.Join(dir, ".vulnesis")
 	if err := os.MkdirAll(vx, 0o755); err != nil {
 		t.Fatal(err)
 	}
@@ -99,7 +99,7 @@ func TestKnowledgeIngestionSendsNothingWhenGuardrailsAreOff(t *testing.T) {
 	if len(tm.securityUsers) != 0 {
 		t.Fatalf("guardrails off must send nothing to the classifier: %q", tm.securityUsers)
 	}
-	if len(tm.toolUsers) == 0 || !strings.Contains(tm.toolUsers[0], "kb+project/.vulnetix/memory.yaml") {
+	if len(tm.toolUsers) == 0 || !strings.Contains(tm.toolUsers[0], "kb+project/.vulnesis/memory.yaml") {
 		t.Fatalf("the rows are still searchable (sanitised): %q", tm.toolUsers)
 	}
 }

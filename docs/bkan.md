@@ -1,7 +1,7 @@
 # The BKAN file format
 
 `BKAN` is the on-disk format of Belai's global kanban board: the single file
-`~/.vulnetix/belai/kanban`, or `$BELAI_HOME/kanban` when `BELAI_HOME` is set.
+`~/.vulnesis/belai/kanban`, or `$BELAI_HOME/kanban` when `BELAI_HOME` is set.
 This page covers:
 
 - how that file is built, byte by byte
@@ -467,7 +467,7 @@ it. An unsupported version is treated the same way: an older Belai must not
 downgrade a board a newer Belai wrote.
 
 To recover, move the file aside, for example
-`mv ~/.vulnetix/belai/kanban ~/kanban.broken`. Belai starts a fresh board on
+`mv ~/.vulnesis/belai/kanban ~/kanban.broken`. Belai starts a fresh board on
 its next write. If sync is on, the next pull brings back everything the
 website holds.
 
@@ -521,7 +521,7 @@ There is no dump command. To confirm that a file is a board and see which
 version wrote it:
 
 ```sh
-xxd -l 6 ~/.vulnetix/belai/kanban    # 42 4b 41 4e 00 01  BKAN..
+xxd -l 6 ~/.vulnesis/belai/kanban    # 42 4b 41 4e 00 01  BKAN..
 ```
 
 To read it from Go inside this module, for example in a throwaway test:

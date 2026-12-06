@@ -19,7 +19,7 @@ func TestStoreRefreshSearchAndReopen(t *testing.T) {
 	t.Setenv("BELAI_HOME", t.TempDir())
 	root, docs := t.TempDir(), t.TempDir()
 	write(t, filepath.Join(docs, "auth.md"), "Rotate the signing key every ninety days and revoke tokens on logout.")
-	write(t, filepath.Join(root, ".vulnetix", "sast.sarif"), `{"runs":[{"tool":{"driver":{"rules":[]}},"results":[{"ruleId":"VNX-GO-SQLI","level":"error","locations":[{"physicalLocation":{"artifactLocation":{"uri":"db/query.go"},"region":{"startLine":40}}}]}]}]}`)
+	write(t, filepath.Join(root, ".vulnesis", "sast.sarif"), `{"runs":[{"tool":{"driver":{"rules":[]}},"results":[{"ruleId":"VNX-GO-SQLI","level":"error","locations":[{"physicalLocation":{"artifactLocation":{"uri":"db/query.go"},"region":{"startLine":40}}}]}]}]}`)
 	o := Options{Root: root, Profile: &Profile{ID: testProfileID, Name: "reviewer", Paths: []string{docs}}}
 
 	s := Open(o)
@@ -34,7 +34,7 @@ func TestStoreRefreshSearchAndReopen(t *testing.T) {
 	if h := set.Search("signing key rotation", 0, nil); len(h) == 0 || !strings.HasPrefix(h[0].Address, "kb+reviewer/") {
 		t.Fatalf("profile hit = %+v", h)
 	}
-	if h := set.Search("VNX-GO-SQLI query", 0, nil); len(h) == 0 || !strings.HasPrefix(h[0].Address, "kb+project/.vulnetix/") {
+	if h := set.Search("VNX-GO-SQLI query", 0, nil); len(h) == 0 || !strings.HasPrefix(h[0].Address, "kb+project/.vulnesis/") {
 		t.Fatalf("project hit = %+v", h)
 	}
 
@@ -63,7 +63,7 @@ func mustDir(t *testing.T) func(string, error) string {
 func TestStoreCorruptIndexIsEmptyWarnedAndNotOverwritten(t *testing.T) {
 	t.Setenv("BELAI_HOME", t.TempDir())
 	root := t.TempDir()
-	write(t, filepath.Join(root, ".vulnetix", "memory.yaml"), "notes: uses postgres\n")
+	write(t, filepath.Join(root, ".vulnesis", "memory.yaml"), "notes: uses postgres\n")
 	dir := mustDir(t)(config.ProjectKnowledgeDir(root))
 	if err := os.MkdirAll(dir, 0o700); err != nil {
 		t.Fatal(err)
@@ -90,7 +90,7 @@ func TestStoreCorruptIndexIsEmptyWarnedAndNotOverwritten(t *testing.T) {
 func TestStoreFailsClosedWhenTheGateErrors(t *testing.T) {
 	t.Setenv("BELAI_HOME", t.TempDir())
 	root := t.TempDir()
-	write(t, filepath.Join(root, ".vulnetix", "memory.yaml"), "notes: uses postgres\n")
+	write(t, filepath.Join(root, ".vulnesis", "memory.yaml"), "notes: uses postgres\n")
 	boom := errors.New("classifier down")
 	s := Open(Options{Root: root, ProjectGate: func(context.Context, string) (bool, error) { return false, boom }})
 	rep, err := s.Refresh(context.Background())
@@ -102,7 +102,7 @@ func TestStoreFailsClosedWhenTheGateErrors(t *testing.T) {
 func TestStoreSessionFilesShareTheProjectCap(t *testing.T) {
 	t.Setenv("BELAI_HOME", t.TempDir())
 	root := t.TempDir()
-	write(t, filepath.Join(root, ".vulnetix", "memory.yaml"), strings.Repeat("notes about the database layout and its migrations\n", 12))
+	write(t, filepath.Join(root, ".vulnesis", "memory.yaml"), strings.Repeat("notes about the database layout and its migrations\n", 12))
 	s := Open(Options{Root: root, ProjectTokens: 400})
 	if _, err := s.Refresh(context.Background()); err != nil {
 		t.Fatal(err)
@@ -195,7 +195,7 @@ func TestSetFollowsASwappedProfile(t *testing.T) {
 func TestUnchangedFilesAreNotReadAgain(t *testing.T) {
 	t.Setenv("BELAI_HOME", t.TempDir())
 	root := t.TempDir()
-	vx := filepath.Join(root, ".vulnetix")
+	vx := filepath.Join(root, ".vulnesis")
 	write(t, filepath.Join(vx, "memory.yaml"), "notes: uses postgres\n")
 	write(t, filepath.Join(vx, "a.sarif"), `{"runs":[{"tool":{"driver":{"rules":[]}},"results":[{"ruleId":"R1","level":"error"}]}]}`)
 	s := Open(Options{Root: root})
@@ -244,7 +244,7 @@ func TestRefreshAsyncIsThrottled(t *testing.T) {
 func TestSetLimitsTrimsAndGatesCanBeReplaced(t *testing.T) {
 	t.Setenv("BELAI_HOME", t.TempDir())
 	root := t.TempDir()
-	write(t, filepath.Join(root, ".vulnetix", "memory.yaml"), strings.Repeat("notes about the database layout and its migrations\n", 40))
+	write(t, filepath.Join(root, ".vulnesis", "memory.yaml"), strings.Repeat("notes about the database layout and its migrations\n", 40))
 	s := Open(Options{Root: root, ProjectTokens: 100000})
 	if _, err := s.Refresh(context.Background()); err != nil {
 		t.Fatal(err)
@@ -258,7 +258,7 @@ func TestSetLimitsTrimsAndGatesCanBeReplaced(t *testing.T) {
 	}
 	called := false
 	s.SetGates(nil, func(context.Context, string) (bool, error) { called = true; return true, nil })
-	write(t, filepath.Join(root, ".vulnetix", "memory.yaml"), "notes: a new sentence about migrations here\n")
+	write(t, filepath.Join(root, ".vulnesis", "memory.yaml"), "notes: a new sentence about migrations here\n")
 	if _, err := s.Refresh(context.Background()); err != nil || !called {
 		t.Fatalf("the replaced gate must be used: called=%v err=%v", called, err)
 	}
@@ -269,7 +269,7 @@ func TestSetLimitsTrimsAndGatesCanBeReplaced(t *testing.T) {
 func TestForcedRefreshDuringARunIsQueued(t *testing.T) {
 	t.Setenv("BELAI_HOME", t.TempDir())
 	root, docs := t.TempDir(), t.TempDir()
-	write(t, filepath.Join(root, ".vulnetix", "memory.yaml"), "notes: uses postgres\n")
+	write(t, filepath.Join(root, ".vulnesis", "memory.yaml"), "notes: uses postgres\n")
 	write(t, filepath.Join(docs, "auth.md"), "Rotate the signing key every ninety days and revoke tokens on logout.")
 	started, release := make(chan struct{}), make(chan struct{})
 	var once sync.Once
@@ -316,7 +316,7 @@ func TestForcedRefreshDuringARunIsQueued(t *testing.T) {
 }
 
 // A session whose working directory is the project gets its profile's outside
-// documents copied under .vulnetix/knowledge for the file tools, and the
+// documents copied under .vulnesis/knowledge for the file tools, and the
 // project index never indexes those copies.
 func TestRefreshCopiesOutsideDocumentsIntoTheProject(t *testing.T) {
 	t.Setenv("BELAI_HOME", t.TempDir())
@@ -327,7 +327,7 @@ func TestRefreshCopiesOutsideDocumentsIntoTheProject(t *testing.T) {
 	if _, err := s.Refresh(context.Background()); err != nil {
 		t.Fatal(err)
 	}
-	cp := filepath.Join(root, ".vulnetix", "knowledge", "handbook", "keys.md")
+	cp := filepath.Join(root, ".vulnesis", "knowledge", "handbook", "keys.md")
 	if b, err := os.ReadFile(cp); err != nil || !strings.Contains(string(b), "signing key") {
 		t.Fatalf("copy = %q %v", b, err)
 	}
@@ -340,7 +340,7 @@ func TestRefreshCopiesOutsideDocumentsIntoTheProject(t *testing.T) {
 		t.Fatalf("copy not refreshed: %q", b)
 	}
 	// The project's own document is already where it belongs: nothing is copied over it.
-	if _, err := os.Stat(filepath.Join(root, ".vulnetix", "knowledge", "docs")); err == nil {
+	if _, err := os.Stat(filepath.Join(root, ".vulnesis", "knowledge", "docs")); err == nil {
 		t.Fatal("a relative document is not copied")
 	}
 	// The project index does not index Belai's copies.

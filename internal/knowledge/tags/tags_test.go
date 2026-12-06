@@ -67,7 +67,7 @@ func TestLabelKinds(t *testing.T) {
 		{Input{Rel: ".github/workflows/ci.yml", Chunks: []string{"on: push"}}, "ci", "type:ci"},
 		{Input{Rel: "Dockerfile", Chunks: []string{"FROM scratch"}}, "iac", "type:iac"},
 		{Input{Rel: "docs/adr/0001-use-go.md", Chunks: []string{"# 1. Use Go"}}, "doc", "kind:adr"},
-		{Input{Rel: ".vulnetix/x.sarif", Artifact: "sarif", Tool: "semgrep", Records: true, Chunks: []string{"r"}}, "scanner", "tool:semgrep"},
+		{Input{Rel: ".vulnesis/x.sarif", Artifact: "sarif", Tool: "semgrep", Records: true, Chunks: []string{"r"}}, "scanner", "tool:semgrep"},
 		{Input{Rel: "scripts/run.sh", Chunks: []string{"#!/bin/sh"}}, "script", "lang:shell"},
 		{Input{Rel: "data/rows.csv", Chunks: []string{"a,b"}}, "data", "type:data"},
 	}

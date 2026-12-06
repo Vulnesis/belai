@@ -144,7 +144,7 @@ func FixArgs(scanDir string, ch Change) []string {
 }
 
 // OutputPath is where a check's CycloneDX document is written: under
-// .vulnetix/belai/, which the review's artifact enumeration treats as
+// .vulnesis/belai/, which the review's artifact enumeration treats as
 // Belai's own state, so a hook scan never shows up as a review artifact.
 func OutputPath(workdir, relPath string) string {
 	slug := strings.NewReplacer("/", "__", "\\", "__", ":", "_").Replace(relPath)

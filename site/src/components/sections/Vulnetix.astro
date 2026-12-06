@@ -106,7 +106,7 @@ const steps = [
   ['review → agent', 'the session reads every report together', 'harness'],
   ['asked you', 'one finding has two reasonable fixes, so Belai asks which to use', 'AskUserQuestion'],
   ['fix plan', 'dependency findings become a plan, a dry run unless autofix is on', 'vulnesis fix'],
-  ['report written', '.vulnetix/belai/code-review-report.md', 'harness'],
+  ['report written', '.vulnesis/belai/code-review-report.md', 'harness'],
 ];
 
 const commands = `/vulnetix review
@@ -338,7 +338,7 @@ const parts = (s: string) => s.split(/(\bsca\b|\besc\b|belai:vulnetix-review|vul
           <li>? what needs your decision</li>
           <li>✕ what could not be resolved, with the reason</li>
         </ul>
-        <p class="mono mt-3 text-xs text-vx-ink/70">.vulnetix/belai/code-review-report.md</p>
+        <p class="mono mt-3 text-xs text-vx-ink/70">.vulnesis/belai/code-review-report.md</p>
       </div>
     </aside>
   </div>

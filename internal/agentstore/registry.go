@@ -70,8 +70,8 @@ type Agent struct {
 var knownAgents = []Agent{
 	{
 		Name:     "belai",
-		Sessions: []string{"~/.vulnetix/belai/sessions/*/*.jsonl"},
-		Memory:   []string{".vulnetix/goals", ".vulnetix/prompts", ".vulnetix/plans", "~/.vulnetix/belai/agents/memory/*.md"},
+		Sessions: []string{"~/.vulnesis/belai/sessions/*/*.jsonl"},
+		Memory:   []string{".vulnesis/goals", ".vulnesis/prompts", ".vulnesis/plans", "~/.vulnesis/belai/agents/memory/*.md"},
 		Format:   FormatJSONLBelai,
 	},
 	{

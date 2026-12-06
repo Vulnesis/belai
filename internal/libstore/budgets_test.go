@@ -158,8 +158,8 @@ func TestLocalNameDefaultsAndIgnoresADamagedFile(t *testing.T) {
 func TestBudgetProjectSettingsAreNeverRead(t *testing.T) {
 	home(t)
 	proj := t.TempDir()
-	_ = os.MkdirAll(filepath.Join(proj, ".vulnetix"), 0o755)
-	_ = os.WriteFile(filepath.Join(proj, ".vulnetix", "settings.json"), []byte(`{"token_budgets":[{"provider":"a","model":"m","scope":"day","tokens":1}]}`), 0o600)
+	_ = os.MkdirAll(filepath.Join(proj, ".vulnesis"), 0o755)
+	_ = os.WriteFile(filepath.Join(proj, ".vulnesis", "settings.json"), []byte(`{"token_budgets":[{"provider":"a","model":"m","scope":"day","tokens":1}]}`), 0o600)
 	if items, _, err := List(libitem.Budget); err != nil || len(items) != 0 {
 		t.Fatalf("items = %+v %v", items, err)
 	}

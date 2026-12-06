@@ -22,7 +22,7 @@ func env(t *testing.T) (home, repo string) {
 	home = t.TempDir()
 	t.Setenv("HOME", home)
 	t.Setenv("USERPROFILE", home)
-	t.Setenv("BELAI_HOME", filepath.Join(home, ".vulnetix", "belai"))
+	t.Setenv("BELAI_HOME", filepath.Join(home, ".vulnesis", "belai"))
 	repo = filepath.Join(home, "repo")
 	if err := os.MkdirAll(repo, 0o755); err != nil {
 		t.Fatal(err)
@@ -65,21 +65,21 @@ func byPath(files []File) map[string]string {
 
 func TestCaptureReadsRelativeHomeAndAbsolutePathsAndDirectories(t *testing.T) {
 	home, repo := env(t)
-	write(t, filepath.Join(repo, ".vulnetix", "crews", "aws-infra.md"), "crew notes")
+	write(t, filepath.Join(repo, ".vulnesis", "crews", "aws-infra.md"), "crew notes")
 	write(t, filepath.Join(repo, "docs", "a.md"), "doc a")
 	write(t, filepath.Join(repo, "docs", "sub", "b.md"), "doc b")
 	write(t, filepath.Join(home, "handbook", "h.md"), "handbook")
 	abs := filepath.Join(t.TempDir(), "std.md")
 	write(t, abs, "standards")
 
-	p := profile([]string{".vulnetix/crews/aws-infra.md", "docs", "~/handbook", abs}, ".vulnetix/crews/aws-infra.md")
+	p := profile([]string{".vulnesis/crews/aws-infra.md", "docs", "~/handbook", abs}, ".vulnesis/crews/aws-infra.md")
 	files, rep, err := Capture(context.Background(), p, []string{repo})
 	if err != nil {
 		t.Fatal(err)
 	}
 	got := byPath(files)
 	want := map[string]string{
-		".vulnetix/crews/aws-infra.md": "crew notes",
+		".vulnesis/crews/aws-infra.md": "crew notes",
 		"docs/a.md":                    "doc a",
 		"docs/sub/b.md":                "doc b",
 		"~/handbook/h.md":              "handbook",
@@ -173,7 +173,7 @@ func TestCaptureHonoursTheCaps(t *testing.T) {
 func TestInstallWritesOnlyInsideTheOwnedDirAndEnumerationFindsIt(t *testing.T) {
 	home, _ := env(t)
 	files := []File{
-		{Path: ".vulnetix/crews/aws-infra.md", Content: []byte("crew notes")},
+		{Path: ".vulnesis/crews/aws-infra.md", Content: []byte("crew notes")},
 		{Path: "~/handbook/h.md", Content: []byte("handbook")},
 		{Path: "/srv/std.md", Content: []byte("standards")},
 		{Path: "docs/a.md", Content: []byte("doc a")},
@@ -186,7 +186,7 @@ func TestInstallWritesOnlyInsideTheOwnedDirAndEnumerationFindsIt(t *testing.T) {
 	}
 	dir, _ := config.ProfileFilesDir(profileID)
 	for rel, want := range map[string]string{
-		"rel/.vulnetix/crews/aws-infra.md": "crew notes", "home/handbook/h.md": "handbook", "abs/srv/std.md": "standards", "rel/docs/a.md": "doc a",
+		"rel/.vulnesis/crews/aws-infra.md": "crew notes", "home/handbook/h.md": "handbook", "abs/srv/std.md": "standards", "rel/docs/a.md": "doc a",
 	} {
 		b, err := os.ReadFile(filepath.Join(dir, filepath.FromSlash(rel)))
 		if err != nil || string(b) != want {
@@ -194,7 +194,7 @@ func TestInstallWritesOnlyInsideTheOwnedDirAndEnumerationFindsIt(t *testing.T) {
 		}
 	}
 	// The profile's own paths resolve to the owned copy where this host has none.
-	got, skipped, err := knowledge.EnumerateProfileOwned(context.Background(), "", dir, []string{".vulnetix/crews/aws-infra.md", "~/handbook", "/srv/std.md", "docs"})
+	got, skipped, err := knowledge.EnumerateProfileOwned(context.Background(), "", dir, []string{".vulnesis/crews/aws-infra.md", "~/handbook", "/srv/std.md", "docs"})
 	if err != nil || skipped != 0 || len(got) != 4 {
 		t.Fatalf("enumerate: %d files, %d skipped, %v", len(got), skipped, err)
 	}

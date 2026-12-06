@@ -7,7 +7,7 @@ import (
 	"github.com/vulnesis/belai/internal/sessionsync"
 )
 
-const goodVEX = ".vulnetix/vex/CVE-2026-9.openvex.json"
+const goodVEX = ".vulnesis/vex/CVE-2026-9.openvex.json"
 
 func securityCard(t *testing.T, s *Store) Item {
 	t.Helper()
@@ -75,7 +75,7 @@ func TestAPulledCopyNeverReplacesOrClearsALocalFinding(t *testing.T) {
 
 	// A newer pull that wins last-writer-wins, with other values.
 	other := pulled(local, func(ag *sessionsync.KanbanAgent) {
-		ag.Finding, ag.SeenRef, ag.Verdict, ag.VEX = "GHSA-other", refNew, "rejected", ".vulnetix/vex/GHSA-other.openvex.json"
+		ag.Finding, ag.SeenRef, ag.Verdict, ag.VEX = "GHSA-other", refNew, "rejected", ".vulnesis/vex/GHSA-other.openvex.json"
 	})
 	other.Dirty = false
 	if _, err := s.Merge([]Item{other}, 9); err != nil {
@@ -137,13 +137,13 @@ func TestPulledSecurityFactsKeepTheHarnessShapeOrGo(t *testing.T) {
 		"finding with markup":   func(a *sessionsync.KanbanAgent) { a.Finding = "<b>CVE</b>" },
 		"short commit":          func(a *sessionsync.KanbanAgent) { a.SeenRef = "abc123" },
 		"not a verdict":         func(a *sessionsync.KanbanAgent) { a.Verdict = "ship it" },
-		"vex path escapes":      func(a *sessionsync.KanbanAgent) { a.VEX = ".vulnetix/vex/../../../etc/passwd" },
+		"vex path escapes":      func(a *sessionsync.KanbanAgent) { a.VEX = ".vulnesis/vex/../../../etc/passwd" },
 		"vex absolute path":     func(a *sessionsync.KanbanAgent) { a.VEX = "/etc/passwd" },
 		"vex wrong directory":   func(a *sessionsync.KanbanAgent) { a.VEX = "docs/CVE-1.openvex.json" },
-		"vex wrong extension":   func(a *sessionsync.KanbanAgent) { a.VEX = ".vulnetix/vex/CVE-1.sh" },
-		"vex with a newline":    func(a *sessionsync.KanbanAgent) { a.VEX = ".vulnetix/vex/a\nb.openvex.json" },
-		"vex with a quote":      func(a *sessionsync.KanbanAgent) { a.VEX = `.vulnetix/vex/a"b.openvex.json` },
-		"vex name starts a dir": func(a *sessionsync.KanbanAgent) { a.VEX = ".vulnetix/vex/a/b.openvex.json" },
+		"vex wrong extension":   func(a *sessionsync.KanbanAgent) { a.VEX = ".vulnesis/vex/CVE-1.sh" },
+		"vex with a newline":    func(a *sessionsync.KanbanAgent) { a.VEX = ".vulnesis/vex/a\nb.openvex.json" },
+		"vex with a quote":      func(a *sessionsync.KanbanAgent) { a.VEX = `.vulnesis/vex/a"b.openvex.json` },
+		"vex name starts a dir": func(a *sessionsync.KanbanAgent) { a.VEX = ".vulnesis/vex/a/b.openvex.json" },
 	}
 	for name, f := range bad {
 		s := testStore(t)

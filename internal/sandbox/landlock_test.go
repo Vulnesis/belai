@@ -31,9 +31,9 @@ func homeTree() fakeTree {
 		"/dev/shm":                {},
 		"/etc":                    {file("passwd")},
 		"/home":                   {dir("x")},
-		"/home/x":                 {dir(".vulnetix"), dir("work"), file(".bashrc"), link("go")},
-		"/home/x/.vulnetix":       {dir("belai"), file("other")},
-		"/home/x/.vulnetix/belai": {file("credentials")},
+		"/home/x":                 {dir(".vulnesis"), dir("work"), file(".bashrc"), link("go")},
+		"/home/x/.vulnesis":       {dir("belai"), file("other")},
+		"/home/x/.vulnesis/belai": {file("credentials")},
 		"/home/x/work":            {file("main.go")},
 		"/proc":                   {},
 		"/tmp":                    {},
@@ -51,7 +51,7 @@ func rulesByPath(p llPlan) map[string]uint64 {
 }
 
 func TestLandlockPlanCarvesTheHiddenDirectoryOutOfTheReadableRoot(t *testing.T) {
-	pol := landlockPolicy{Writable: []string{"/home/x/work"}, Hidden: []string{"/home/x/.vulnetix/belai"}}
+	pol := landlockPolicy{Writable: []string{"/home/x/work"}, Hidden: []string{"/home/x/.vulnesis/belai"}}
 	plan, err := landlockPlan(pol, 5, homeTree().list)
 	if err != nil {
 		t.Fatal(err)
@@ -62,8 +62,8 @@ func TestLandlockPlanCarvesTheHiddenDirectoryOutOfTheReadableRoot(t *testing.T) 
 		"/":                       llList,
 		"/home":                   llList,
 		"/home/x":                 llList,
-		"/home/x/.vulnetix":       llList,
-		"/home/x/.vulnetix/other": llRead & llFileMask,
+		"/home/x/.vulnesis":       llList,
+		"/home/x/.vulnesis/other": llRead & llFileMask,
 		"/home/x/.bashrc":         llRead & llFileMask,
 		"/home/x/work":            rw,
 		"/etc":                    llRead,
@@ -81,7 +81,7 @@ func TestLandlockPlanCarvesTheHiddenDirectoryOutOfTheReadableRoot(t *testing.T) 
 			t.Errorf("%s: rights %#x, want %#x", path, got, want)
 		}
 	}
-	for _, none := range []string{"/home/x/.vulnetix/belai", "/home/x/.vulnetix/belai/credentials", "/bin", "/home/x/go", "/dev/sda"} {
+	for _, none := range []string{"/home/x/.vulnesis/belai", "/home/x/.vulnesis/belai/credentials", "/bin", "/home/x/go", "/dev/sda"} {
 		if _, ok := r[none]; ok {
 			t.Errorf("%s has a rule, which it must not", none)
 		}
@@ -92,17 +92,17 @@ func TestLandlockPlanCarvesTheHiddenDirectoryOutOfTheReadableRoot(t *testing.T) 
 }
 
 func TestLandlockPlanCarvesAWritableRootThatHoldsTheHiddenDirectory(t *testing.T) {
-	pol := landlockPolicy{Writable: []string{"/home/x"}, Hidden: []string{"/home/x/.vulnetix/belai"}}
+	pol := landlockPolicy{Writable: []string{"/home/x"}, Hidden: []string{"/home/x/.vulnesis/belai"}}
 	plan, err := landlockPlan(pol, 5, homeTree().list)
 	if err != nil {
 		t.Fatal(err)
 	}
 	r := rulesByPath(plan)
 	rw := llRW(5)
-	if r["/home/x"] != llList || r["/home/x/work"] != rw || r["/home/x/.vulnetix"] != llList || r["/home/x/.vulnetix/other"] != rw&llFileMask {
-		t.Fatalf("rules: %#x %#x %#x %#x", r["/home/x"], r["/home/x/work"], r["/home/x/.vulnetix"], r["/home/x/.vulnetix/other"])
+	if r["/home/x"] != llList || r["/home/x/work"] != rw || r["/home/x/.vulnesis"] != llList || r["/home/x/.vulnesis/other"] != rw&llFileMask {
+		t.Fatalf("rules: %#x %#x %#x %#x", r["/home/x"], r["/home/x/work"], r["/home/x/.vulnesis"], r["/home/x/.vulnesis/other"])
 	}
-	if _, ok := r["/home/x/.vulnetix/belai"]; ok {
+	if _, ok := r["/home/x/.vulnesis/belai"]; ok {
 		t.Fatal("the hidden directory has a rule")
 	}
 	if len(plan.Notes) != 1 || !strings.HasPrefix(plan.Notes[0], "/home/x: its top is read-only under Landlock") {

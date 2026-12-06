@@ -291,7 +291,7 @@ func TestScanKindFilterAndBelaisOwnFiles(t *testing.T) {
 	put(t, e.belai, "profiles/agents/scout.json", `{"name":"scout","description":"Scouts","system_prompt":"Look.","tools":["Read"],"mode":"single","autonomy":"supervised"}`)
 	put(t, e.belai, "profiles/crews/team.json", `{"name":"team","members":[{"profile":"scout"}]}`)
 	put(t, e.belai, "settings.json", `{"token_budgets":[{"provider":"openai","model":"gpt-5","scope":"day","tokens":1000}],"repos":[{"name":"app","url":"https://github.com/acme/app.git","visibility":"public","auth":"none","refs":[{"kind":"branch","name":"main"}]}]}`)
-	put(t, e.repo, ".vulnetix/belai/commands/proj.md", "---\nname: proj\ndescription: Project\n---\n\nProject.\n")
+	put(t, e.repo, ".vulnesis/belai/commands/proj.md", "---\nname: proj\ndescription: Project\n---\n\nProject.\n")
 
 	r := e.scan(t, Options{})
 	for _, want := range [][2]string{{"command", "mine"}, {"skill", "own"}, {"prompt", "hello"}, {"process", "build"}, {"agent", "scout"}, {"crew", "team"}, {"repo", "app"}, {"command", "proj"}} {

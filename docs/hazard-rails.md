@@ -50,7 +50,7 @@ before. Each file is matched against a fixed table and your own additions:
 | Id | Class | Matches |
 | --- | --- | --- |
 | `path.vcs` | repository control | any `.git` or `.husky` segment; `.gitmodules` |
-| `path.state` | Belai's own state | any `.belai` segment; `.vulnetix/belai` |
+| `path.state` | Belai's own state | any `.belai` segment; `.vulnesis/belai` |
 | `path.credential` | credentials and keys | under your home: `.ssh`, `.gnupg`, `.aws`, `.kube`, `.docker/config.json`, `.config/gcloud`; by file name anywhere: `.env` and `.env.*` (not `.example`, `.sample`, `.template`, `.dist`), `.netrc`, `.npmrc`, `.pypirc`, `.htpasswd`, `.pgpass`, `credentials`, `credentials.json`, `secrets.json`, `secrets.yaml`, `secrets.yml`, `secrets.env`, `id_rsa*`, `id_ed25519*`, `id_ecdsa*`, `id_dsa*`, and `.pem`, `.key`, `.p12`, `.pfx`, `.jks`, `.keystore`, `.kdbx`, `.ppk` files |
 | `path.shell` | shell start-up files | in your home: `.bashrc`, `.bash_profile`, `.bash_login`, `.profile`, `.zshrc`, `.zshenv`, `.zprofile`, `.config/fish/config.fish` |
 | `path.lockfile` | dependency lockfiles | `package-lock.json`, `npm-shrinkwrap.json`, `yarn.lock`, `pnpm-lock.yaml`, `bun.lock`, `bun.lockb`, `Cargo.lock`, `go.sum`, `poetry.lock`, `Pipfile.lock`, `uv.lock`, `Gemfile.lock`, `composer.lock`, `Package.resolved` |

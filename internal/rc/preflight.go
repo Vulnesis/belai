@@ -205,7 +205,7 @@ func localChecks(o PreflightOptions) Checks {
 	case !o.Settings.SyncEnabled():
 		out = append(out, Check{Name: CheckSync, Level: Fail,
 			Detail: "session sync is off, so " + where + " cannot see or start sessions",
-			Fix:    "run /sync on in Belai, or set \"sync\": {\"enabled\": true} in ~/.vulnetix/belai/settings.json"})
+			Fix:    "run /sync on in Belai, or set \"sync\": {\"enabled\": true} in ~/.vulnesis/belai/settings.json"})
 	case !o.Settings.SyncRemotePromptsEnabled():
 		out = append(out, Check{Name: CheckSync, Level: Warn,
 			Detail: "sync.remote_prompts is off: sessions start from " + where + " but take no follow-up prompts",

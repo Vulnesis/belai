@@ -79,7 +79,7 @@ func (a *App) knowledgeScopeNote() string {
 	st := &a.knowledgeState
 	switch st.tab {
 	case knowTabProject:
-		return "what a model in this directory can search: the engaged agent's documents, this project's .vulnetix output and your @ files"
+		return "what a model in this directory can search: the engaged agent's documents, this project's .vulnesis output and your @ files"
 	case knowTabGlobal:
 		if p := a.knowledgePick(); p != "" {
 			for _, e := range st.projects {
@@ -382,7 +382,7 @@ func (a *App) knowledgeView() string {
 func (a *App) knowledgeEmpty() string {
 	switch a.knowledgeState.tab {
 	case knowTabProject:
-		return "  Nothing is indexed for this project yet. An agent with knowledge.paths, or .vulnetix output, fills it."
+		return "  Nothing is indexed for this project yet. An agent with knowledge.paths, or .vulnesis output, fills it."
 	case knowTabGlobal:
 		return "  No project on this host has an index yet."
 	}

@@ -18,13 +18,13 @@ func knowledgeRepo(t *testing.T) string {
 	t.Setenv("BELAI_HOME", t.TempDir())
 	t.Setenv("VULNETIX_WEB_URL", "http://127.0.0.1:1")
 	dir := t.TempDir()
-	if err := os.MkdirAll(filepath.Join(dir, ".vulnetix"), 0o755); err != nil {
+	if err := os.MkdirAll(filepath.Join(dir, ".vulnesis"), 0o755); err != nil {
 		t.Fatal(err)
 	}
 	if err := os.MkdirAll(filepath.Join(dir, ".git"), 0o755); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.WriteFile(filepath.Join(dir, ".vulnetix", "memory.yaml"), []byte("notes: the service stores sessions in postgres\n"), 0o600); err != nil {
+	if err := os.WriteFile(filepath.Join(dir, ".vulnesis", "memory.yaml"), []byte("notes: the service stores sessions in postgres\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
 	t.Chdir(dir)
@@ -50,7 +50,7 @@ func TestAgentKnowledgeStatusListsAddressesAndNoText(t *testing.T) {
 		t.Fatal(err)
 	}
 	out, _, code = runKnowledge(t)
-	if code != 0 || !strings.Contains(out, "kb+project/.vulnetix/memory.yaml") || !strings.Contains(out, "project: ") {
+	if code != 0 || !strings.Contains(out, "kb+project/.vulnesis/memory.yaml") || !strings.Contains(out, "project: ") {
 		t.Fatalf("status: %d %q", code, out)
 	}
 	if strings.Contains(out, "postgres") {

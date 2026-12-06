@@ -10,7 +10,7 @@ import (
 
 func TestBuildTriageBlocksRendersFindings(t *testing.T) {
 	workdir := t.TempDir()
-	vdir := filepath.Join(workdir, ".vulnetix")
+	vdir := filepath.Join(workdir, ".vulnesis")
 	if err := os.MkdirAll(vdir, 0o755); err != nil {
 		t.Fatal(err)
 	}
@@ -47,7 +47,7 @@ func TestBuildTriageBlocksRendersFindings(t *testing.T) {
 // sast never re-reports the sbom that sca wrote earlier.
 func TestBuildTriageBlocksForFiltersByArtifact(t *testing.T) {
 	workdir := t.TempDir()
-	vdir := filepath.Join(workdir, ".vulnetix")
+	vdir := filepath.Join(workdir, ".vulnesis")
 	if err := os.MkdirAll(vdir, 0o755); err != nil {
 		t.Fatal(err)
 	}

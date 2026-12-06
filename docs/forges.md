@@ -42,7 +42,7 @@ points at.
 ```
 
 The setting is read from your own settings only, never a project's. A
-project's `.vulnetix/belai/settings.json` cannot add or change a host: the
+project's `.vulnesis/belai/settings.json` cannot add or change a host: the
 entry is dropped with a note when the settings are resolved. A repository can never
 make Belai send a forge token to a host the user did not name. The host is
 lower-cased and names no port; an unknown kind, an empty host or a host with a

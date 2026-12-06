@@ -67,15 +67,15 @@ A scan looks in three places.
    installed is counted, not searched.
 2. **Belai's own directories**: commands, skills, prompts, processes, agent profiles,
    crews and hook bundles (`hooks/<name>/hooks.json` and the scripts beside it) under
-   `~/.vulnetix/belai`, and its `settings.json` for budgets, the
+   `~/.vulnesis/belai`, and its `settings.json` for budgets, the
    rewrite table, provider sets and repositories. Belai is listed as the harness
    `belai`.
 3. **Each repository you trust** (`belai` asks the first time you open a directory;
    the choice is kept in `projects.json`, and a repository cannot trust itself). In
    each one the scan looks at the project directories of every harness, installed
-   or not, plus `.vulnetix/belai/commands`, `skills`, `profiles/agents` and
-   `profiles/crews`, `.vulnetix/prompts`, `.vulnetix/processes` and
-   `.vulnetix/settings.json`. For hooks that means the project files of Claude Code
+   or not, plus `.vulnesis/belai/commands`, `skills`, `profiles/agents` and
+   `profiles/crews`, `.vulnesis/prompts`, `.vulnesis/processes` and
+   `.vulnesis/settings.json`. For hooks that means the project files of Claude Code
    (`.claude/settings.json`, `.claude/settings.local.json`) and Codex (`.codex/hooks.json`). A repository with nothing is still listed, with the
    folders it was searched in.
 
@@ -113,7 +113,7 @@ MiB and 2000 items; past that notes are trimmed first, then the least useful ite
 are dropped (invalid first) and the report is marked partial.
 
 An item in a settings file has `#name` after the file in its `path`
-(`~/.vulnetix/belai/settings.json#my-repo`), because one file holds several. The hooks
+(`~/.vulnesis/belai/settings.json#my-repo`), because one file holds several. The hooks
 of a Claude Code settings file have `#hooks` after the file
 (`~/.claude/settings.json#hooks`); the website passes the path back unchanged.
 
@@ -192,7 +192,7 @@ event. Two dialects are read, because their layouts are verified: `claude-code` 
 `.claude/settings.local.json`) and `codex` (`~/.codex/hooks.json`, `.codex/hooks.json`).
 Cursor, Windsurf, Cline and Kiro keep hooks in other layouts; a scan names them under
 the harness as `hook: unsupported format, not read` and opens nothing. Belai's own
-bundles (`~/.vulnetix/belai/hooks/<name>/hooks.json` and the files beside it) are read
+bundles (`~/.vulnesis/belai/hooks/<name>/hooks.json` and the files beside it) are read
 as the harness `belai` and kept as they are.
 
 The name is made from the harness and where the file is: `claude-code-user`,

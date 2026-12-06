@@ -273,7 +273,7 @@ func TestGettingStartedPasswordNeverLingers(t *testing.T) {
 
 func writeVulnetixCred(t *testing.T, home string) {
 	t.Helper()
-	dir := filepath.Join(home, ".vulnetix")
+	dir := filepath.Join(home, ".vulnesis")
 	if err := os.MkdirAll(dir, 0o700); err != nil {
 		t.Fatal(err)
 	}

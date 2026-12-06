@@ -74,7 +74,7 @@ func TestSafePath(t *testing.T) {
 			t.Errorf("%q refused", ok)
 		}
 	}
-	for _, bad := range []string{"", "/etc/passwd", "../x", "a/../b", "a//b", "./a", "a/", ".git/config", "a/.git/hooks/pre-commit", ".GIT/x", ".vulnetix/belai/x",
+	for _, bad := range []string{"", "/etc/passwd", "../x", "a/../b", "a//b", "./a", "a/", ".git/config", "a/.git/hooks/pre-commit", ".GIT/x", ".vulnesis/belai/x",
 		"a b", "a\"b", "a\nb", "é.go", "a\\b", "-rf", strings.Repeat("a", 401), strings.Repeat("a", 256)} {
 		if bad == "-rf" {
 			if !SafePath(bad) {

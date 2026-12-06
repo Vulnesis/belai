@@ -98,7 +98,7 @@ type Params struct {
 	SandboxEnv []string
 	// MaxIterations is the per-pass round budget; zero is the default.
 	MaxIterations int
-	// KnowledgeRoot is the trusted repository root whose .vulnetix output is
+	// KnowledgeRoot is the trusted repository root whose .vulnesis output is
 	// searchable through Grep, Glob and Read (docs/knowledge.md); empty means
 	// Workdir. A worker sets it to its repository, never its worktree.
 	KnowledgeRoot string

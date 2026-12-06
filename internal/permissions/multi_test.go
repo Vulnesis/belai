@@ -76,12 +76,12 @@ func TestExplainAllNoRuleIsTheDefault(t *testing.T) {
 }
 
 func TestExplainAllHarnessRuleBlocksUnlessPermitted(t *testing.T) {
-	s := Settings{Harness: []string{"Edit(*.vulnetix/*)", "Write(*.vulnetix/*)"}}
-	if d, _ := s.ExplainAll("apply_patch", subs("Edit", "a.go", "Write", ".vulnetix/x")); d != DecisionBlock {
+	s := Settings{Harness: []string{"Edit(*.vulnesis/*)", "Write(*.vulnesis/*)"}}
+	if d, _ := s.ExplainAll("apply_patch", subs("Edit", "a.go", "Write", ".vulnesis/x")); d != DecisionBlock {
 		t.Fatalf("a harness rule did not block a file of the patch: %q", d)
 	}
-	s.Permit = []string{"Write(.vulnetix/x)"}
-	if d, _ := s.ExplainAll("apply_patch", subs("Write", ".vulnetix/x")); d == DecisionBlock {
+	s.Permit = []string{"Write(.vulnesis/x)"}
+	if d, _ := s.ExplainAll("apply_patch", subs("Write", ".vulnesis/x")); d == DecisionBlock {
 		t.Fatalf("a permit did not lift the harness rule")
 	}
 }

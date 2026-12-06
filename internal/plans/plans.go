@@ -1,4 +1,4 @@
-// Package plans stores plan files under <workdir>/.vulnetix/plans/.
+// Package plans stores plan files under <workdir>/.vulnesis/plans/.
 package plans
 
 import (

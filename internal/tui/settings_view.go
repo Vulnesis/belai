@@ -1449,7 +1449,7 @@ func (a *App) mutateGlobalSetting(fn func(*config.Settings)) error {
 
 // persistPref writes one project preference and reloads, so the next session
 // in this project opens with it. It never touches global settings or the
-// repository's own .vulnetix/settings.json, and it never reaches a session
+// repository's own .vulnesis/settings.json, and it never reaches a session
 // already running in another process — those read their settings at startup.
 func (a *App) persistPref(fn func(*config.ProjectPrefs)) error {
 	if err := config.MutateProjectPrefs(a.workdir, fn); err != nil {
@@ -1461,7 +1461,7 @@ func (a *App) persistPref(fn func(*config.ProjectPrefs)) error {
 // prefHonestyNotice returns a system line when a just-toggled project pref did
 // not resolve to the toggled value because a higher-precedence source won,
 // naming that source; it returns "" when the pref stuck. Env, a CLI flag, or
-// an explicit key in .vulnetix/settings.json all outrank the prefs layer.
+// an explicit key in .vulnesis/settings.json all outrank the prefs layer.
 func (a *App) prefHonestyNotice(key string, want, got bool) string {
 	if want == got {
 		return ""

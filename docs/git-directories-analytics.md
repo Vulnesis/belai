@@ -28,7 +28,7 @@ bounded and skip-dir aware:
   files reports exactly 2000 and never a larger number; the count is then a
   floor, not a total. `filepath.SkipAll` stops a walk outright rather than
   stat-ing the rest of the tree;
-- `skipDirs` — `.git`, `node_modules`, `vendor`, `target`, `dist`, `.vulnetix`,
+- `skipDirs` — `.git`, `node_modules`, `vendor`, `target`, `dist`, `.vulnesis`,
   `.idea`, `.vscode` — are never descended;
 - hidden directories (`.` prefix) are excluded from the listing.
 

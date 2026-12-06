@@ -195,7 +195,7 @@ func WriteVerification(root string, v Verification) error {
 		return fmt.Errorf("quality: %q at %q is not a card and a commit", v.Item, v.Commit)
 	}
 	dir := filepath.Join(root, filepath.FromSlash(VerifyDir))
-	for _, d := range []string{filepath.Join(root, ".vulnetix"), filepath.Join(root, ".vulnetix", "belai"), filepath.Join(root, filepath.FromSlash(Dir)), dir} {
+	for _, d := range []string{filepath.Join(root, ".vulnesis"), filepath.Join(root, ".vulnesis", "belai"), filepath.Join(root, filepath.FromSlash(Dir)), dir} {
 		if fi, err := os.Lstat(d); err == nil && fi.Mode()&os.ModeSymlink != 0 {
 			return fmt.Errorf("quality: %s is a symlink", d)
 		}

@@ -12,8 +12,8 @@ import (
 )
 
 // Custom slash commands (internal/commandlib): a /name that is not one of the
-// built-in commands expands a Markdown template from ~/.vulnetix/belai/commands
-// or the project's .vulnetix/belai/commands into an ordinary model turn. A
+// built-in commands expands a Markdown template from ~/.vulnesis/belai/commands
+// or the project's .vulnesis/belai/commands into an ordinary model turn. A
 // built-in command always wins over a custom one of the same name, so a file
 // can never replace /clear or /model.
 
@@ -80,7 +80,7 @@ func (a *App) customCommandsCommand() tea.Cmd {
 // marked, since the built-in runs instead.
 func commandsListing(set commandlib.Set, r *Registry) string {
 	if len(set.Commands) == 0 && len(set.Skipped) == 0 {
-		return "no custom commands · add a Markdown file under ~/.vulnetix/belai/commands/<name>.md (or the project's .vulnetix/belai/commands/), or install one from the website's library with `belai command import`"
+		return "no custom commands · add a Markdown file under ~/.vulnesis/belai/commands/<name>.md (or the project's .vulnesis/belai/commands/), or install one from the website's library with `belai command import`"
 	}
 	var b strings.Builder
 	fmt.Fprintf(&b, "%d custom command(s):", len(set.Commands))

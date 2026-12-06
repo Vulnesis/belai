@@ -171,7 +171,7 @@ func TestPixSecretsNeverReachToolEnvironments(t *testing.T) {
 		"PATH=/usr/bin",
 		"HOME=/home/pix",
 		"TMPDIR=/workspace/tmp",
-		"BELAI_HOME=/home/pix/.vulnetix/belai",
+		"BELAI_HOME=/home/pix/.vulnesis/belai",
 		"VULNETIX_ORG_ID=org",
 		"VULNETIX_API_KEY=abc123",
 		"VULNETIX_API_TOKEN=",

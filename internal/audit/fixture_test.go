@@ -48,7 +48,7 @@ func serverFixture(t *testing.T) *Recorder {
 		Data: map[string]string{"worker": "security-1a2b", "gate": "G1", "suite": "go", "status": "met", "exit": "0"}})
 	emit(Fact{Kind: VEXWritten, ActorKind: ActorAgent, Actor: "belai:security", ItemID: card, SessionID: session, Repo: "belai",
 		Commit: commit, VulnID: "CVE-2026-12345", Verdict: "false_positive", Outcome: "written",
-		Data: map[string]string{"worker": "security-1a2b", "justification": "vulnerable_code_not_in_execute_path", "path": ".vulnetix/vex/CVE-2026-12345.openvex.json"}})
+		Data: map[string]string{"worker": "security-1a2b", "justification": "vulnerable_code_not_in_execute_path", "path": ".vulnesis/vex/CVE-2026-12345.openvex.json"}})
 	emit(Fact{Kind: RepoPublish, ActorKind: ActorAgent, Actor: "belai:security", ItemID: card, SessionID: session, Repo: "belai",
 		Branch: "belai/K-3f9a2c/a1", VulnID: "CVE-2026-12345", Outcome: "draft",
 		Data: map[string]string{"worker": "security-1a2b", "pr": "https://github.com/vulnesis/belai/pull/12", "forge": "github.com"}})

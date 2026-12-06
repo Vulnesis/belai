@@ -41,7 +41,7 @@ type Doc struct {
 	// document indexed before tags existed has the zero value and is tagged on
 	// the next sync.
 	Tags tags.Result
-	// Artifact and Tool name the scanner artefact a .vulnetix file is, and
+	// Artifact and Tool name the scanner artefact a .vulnesis file is, and
 	// Records says each chunk is one scanner record; they feed the tagger.
 	Artifact string
 	Tool     string

@@ -53,9 +53,9 @@ rules behind it.
 - **A killed scanner does not stop the run.** The old loop broke on the first
   non-zero exit; the fan-out lets the remaining scanners finish, and only a
   parent-context cancellation stops all of them.
-- **Artifacts live under `.vulnetix/`, summary state under `.vulnetix/belai/`.**
+- **Artifacts live under `.vulnesis/`, summary state under `.vulnesis/belai/`.**
   `code-review-summary.md` and `code-review-manifest.json` are written to
-  `<workdir>/.vulnetix/belai/` so they stay outside `@file` admission and
+  `<workdir>/.vulnesis/belai/` so they stay outside `@file` admission and
   Vulnetix's own scans.
 - **Belai's own files are excluded from the manifest.** The manifest uses
   `scanartifacts.Enumerate`, which classifies `settings.json`, `prompts.json`
@@ -74,7 +74,7 @@ rules behind it.
   condition is missing, the toggle is stored but the run falls back to the
   native provider. A provider whose key could not be stored on the gateway
   (see *Provider keys* below) also stays direct. A repository's
-  `.vulnetix/settings.json` can turn the firewall off but never on; the
+  `.vulnesis/settings.json` can turn the firewall off but never on; the
   per-project toggle (`F10`) overrides the global value, and the CLI flag /
   environment variable overrides both.
 - **Gateway routing uses the provider slug, not the URL.** The Vulnetix
@@ -139,7 +139,7 @@ Belai runs with its default settings until the file is fixed.
 | `vulnetix.firewall_enabled` | off | The legacy firewall switch, read as `firewall.enabled` when that key is unset. Writers use `firewall.enabled`. |
 | `vulnetix.dep_watch` | `true` | The [dependency hook](#dependency-hook). |
 | `vulnetix.continue_on_error`, `vulnetix.org_id` | | Accepted when present and ignored. A failing scanner never stops the others (see *A killed scanner does not stop the run*), and the organisation is the one the Vulnetix CLI is logged in to. |
-| `vulnetix_sweep_enabled` | `true` | The background sweep for other `.vulnetix` projects, below. |
+| `vulnetix_sweep_enabled` | `true` | The background sweep for other `.vulnesis` projects, below. |
 | `vulnetix_sweep_roots` | `$HOME` and the working directory's parent | The directories the sweep walks. Each must be an absolute path. |
 
 Which layer may set what follows the rule used everywhere else: a repository
@@ -155,7 +155,7 @@ file can tighten and never loosen.
 
 **The sweep** runs when `/vulnetix list` opens, and at most once every 24 hours
 (the project registry records the last run). It walks the roots to six levels
-for up to 20 seconds, looking for directories named `.vulnetix`, and records
+for up to 20 seconds, looking for directories named `.vulnesis`, and records
 each one it finds in the project registry as a sweep discovery, up to 2000. It
 does not descend into dot-directories, `node_modules`, `vendor`, `target`,
 `dist`, `build`, `.venv`, symbolic links, or `/proc`, `/sys`, `/dev` and `/run`
@@ -208,7 +208,7 @@ reopen it.
      the verification page. The resulting org id and API key go to
      `vulnesis auth login --noninteractive --store home` through that child's
      environment only (never its argv), so the CLI stays the only writer of
-     `~/.vulnetix/credentials.json`.
+     `~/.vulnesis/credentials.json`.
      The CLI checks the key against the Vulnetix API before saving it, and
      the API can refuse a key it issued moments ago for up to a minute (it
      reads organisations from a replica and caches a missing secret for 60
@@ -333,7 +333,7 @@ looks idle while the scanners work (`internal/tui/review.go`).
   | `aibom` | AI tools · AI libraries · models, or `no AI usage detected` | tool, library and model names |
   | `cbom` | algorithms · certificates · libraries, or `no cryptography detected` | quantum-safe, quantum-vulnerable and hybrid tallies; deprecated and quantum-vulnerable algorithms named |
 
-  Every card also names its artifact under `.vulnetix/`, any report block
+  Every card also names its artifact under `.vulnesis/`, any report block
   the classifier withheld, and the background agent reviewing it. An
   activity without a template falls back to a finding count.
 - **Snapshot links.** When the CLI is logged in to an organisation (not the
@@ -428,7 +428,7 @@ session as one triage turn:
    `vulnesis fix`: a dry-run plan by default, `--yes` only when
    `vulnetix.autofix` is true. Code findings (SAST, secrets, IaC, container,
    malscan) are patched in the session under the normal permission prompts.
-5. **Final report.** The model writes `.vulnetix/belai/code-review-report.md`
+5. **Final report.** The model writes `.vulnesis/belai/code-review-report.md`
    with three sections. *Remediated* lists what was fixed. *Needs direction*
    lists each unresolved choice and its options. *Inconclusive* gives the
    rationale for every finding that has no remediation and that further
@@ -475,7 +475,7 @@ The tool takes the arguments after `vulnesis` and builds the argv itself:
   ([Facts](agent-profiles.md#facts)) set `VULNETIX_ORG_ID`, `VULNETIX_PROJECT`,
   `VULNETIX_NAMESPACE` and `VULNETIX_ENVIRONMENT` for the call, after the
   environment scrub. `VULNETIX_API_URL` and the key are never set from a fact.
-- Scans run one at a time, because they write the same `.vulnetix/`
+- Scans run one at a time, because they write the same `.vulnesis/`
   artifacts, under a 15-minute limit.
 - Output is stripped of ANSI codes, progress bars and spinner redraws, then
   capped at 48 KiB (head and tail), before it is classified as `KindRemote`.
@@ -510,7 +510,7 @@ no file is read.
    with `--block-malware --block-eol --block-eol-severity low --exploits poc
    --severity low`, so its exit status says whether anything was found
    (vulnerabilities, public exploits, end-of-life components, malware). The
-   CycloneDX output goes to `.vulnetix/belai/deps/`, outside the review's
+   CycloneDX output goes to `.vulnesis/belai/deps/`, outside the review's
    artifact list. Memory stays disabled, so `memory.yaml` keeps one writer. On
    a Pro or Enterprise plan (read from `vulnesis auth status` once per
    session) `vulnesis fix --dry-run` adds the Safe Harbour target versions.
@@ -549,7 +549,7 @@ no file is read.
 
 `vulnetix.dep_watch` (default `true`) turns the hook off when set to `false`
 in the user's global settings or project prefs. A repo-visible
-`.vulnetix/settings.json` may turn it on but never off, so a cloned repository
+`.vulnesis/settings.json` may turn it on but never off, so a cloned repository
 cannot silence the check on the dependencies it asks you to add.
 
 ## AI Firewall (`/vulnetix firewall` and `F10`)
@@ -565,7 +565,7 @@ the active instance, rather than a Vulnetix-specific switch.
 a `firewall: <name>` chip while it is on. The toggle is persisted in the
 per-project preferences (kept in the user's global directory, keyed by the
 working directory) and overrides the global `firewall.enabled`; the CLI flag
-overrides both. A repository's `.vulnetix/settings.json` can turn it off but
+overrides both. A repository's `.vulnesis/settings.json` can turn it off but
 never on. Turning it on also stores the configured provider keys with the
 gateway (see *Provider keys*).
 
@@ -607,7 +607,7 @@ terminals shorter than six rows so the chat input remains usable.
 
 ## Searching the scan output
 
-The files a review leaves in `.vulnetix` (SARIF, CycloneDX, OpenVEX, `memory.yaml`
+The files a review leaves in `.vulnesis` (SARIF, CycloneDX, OpenVEX, `memory.yaml`
 and the like) are indexed so an agent can search them by meaning with `Grep`,
 `Glob` and `Read`, in every mode and in fleet workers. Each finding or component
 is one passage built from its identifiers (rule id, severity, file and line,
@@ -668,9 +668,9 @@ finding is keyed by its advisory id, or for a SARIF result by
 `<kind>:<rule>:<hash of the file>`, so one card covers a rule in one file.
 
 A verdict leaves an [OpenVEX](https://openvex.dev) 0.2.0 document at
-`.vulnetix/vex/<finding>.openvex.json` in the repository, written by the harness
+`.vulnesis/vex/<finding>.openvex.json` in the repository, written by the harness
 and never by a model. A finding id is a plain identifier, so it cannot name a
-path, and a symlinked `.vulnetix` or `vex` directory is refused. Each rewrite
+path, and a symlinked `.vulnesis` or `vex` directory is refused. Each rewrite
 raises the document version.
 
 | Verdict | VEX status |

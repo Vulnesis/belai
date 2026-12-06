@@ -60,7 +60,7 @@ const agentUsage = `usage: belai agent <command> [flags] [args]
   files adopt DIR [-dry-run]     attach each DIR/<agent>.md to the agent of that name
   memory NAME [-clear]           a worker's lessons
   knowledge [-index] [-json] [NAME]  the retrieval indexes: this project's
-                                 .vulnetix output and NAME's listed documents;
+                                 .vulnesis output and NAME's listed documents;
                                  -index brings them up to date first
   run [flags] NAME | -prompt TEXT  run a worker in the foreground
       -prompt TEXT               a worker made from this prompt, no stored

@@ -70,7 +70,7 @@ Software Factory worker or crew request that names its GitHub repository adopts
 a checkout this machine already has (a primary checkout before a linked
 worktree), or clones the default branch once at
 `<worktrees directory>/repos/<owner>/<name>` (`BELAI_WORKTREES_DIR`, else
-`~/.vulnetix/worktrees`). The workers run in that checkout only when the
+`~/.vulnesis/worktrees`). The workers run in that checkout only when the
 request is for the default branch and the checkout has it checked out with no
 change to a tracked file; otherwise they run in a worktree of it for the
 request's branch, so your own work in progress is never touched. It goes

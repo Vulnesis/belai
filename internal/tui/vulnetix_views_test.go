@@ -60,7 +60,7 @@ func TestVulnetixArtifactsViewLoadsOnOpen(t *testing.T) {
 	t.Setenv("BELAI_HOME", t.TempDir())
 	t.Setenv("XDG_CACHE_HOME", t.TempDir())
 	workdir := t.TempDir()
-	vdir := filepath.Join(workdir, ".vulnetix")
+	vdir := filepath.Join(workdir, ".vulnesis")
 	if err := os.MkdirAll(vdir, 0o755); err != nil {
 		t.Fatal(err)
 	}

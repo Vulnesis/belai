@@ -42,7 +42,7 @@ attachment is still above. A file that changed on disk is attached again.
 - **Root-relative walk.** The walk starts at the touched directory and goes up to
   the root, never above it. An absolute path, a `..` that climbs out, a NUL byte
   and a path through one of `.git`, `node_modules`, `vendor`, `target`, `dist`,
-  `.vulnetix`, `.idea` or `.vscode` list nothing (`repomap.NestedAgentsFiles`).
+  `.vulnesis`, `.idea` or `.vscode` list nothing (`repomap.NestedAgentsFiles`).
 - **No links.** Every directory step and the file itself are checked with
   `lstat`. A symbolic link to a directory ends the walk, and a link in place of
   a file is not listed. The `Read` that follows confines the path to the session

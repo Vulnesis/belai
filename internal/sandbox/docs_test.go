@@ -21,7 +21,7 @@ func TestSandboxPageListsTheCacheDirectories(t *testing.T) {
 	}
 	named := map[string]bool{}
 	for _, m := range regexp.MustCompile("`~/([^`]+)`").FindAllStringSubmatch(doc, -1) {
-		if strings.HasPrefix(m[1], ".ssh") || strings.HasPrefix(m[1], ".vulnetix") {
+		if strings.HasPrefix(m[1], ".ssh") || strings.HasPrefix(m[1], ".vulnesis") {
 			continue
 		}
 		named[m[1]] = true

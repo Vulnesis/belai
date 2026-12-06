@@ -22,7 +22,7 @@ import (
 const crewUsage = `usage: belai crew log [-run ID|-crew NAME] [-follow] [-class C] [-worker W]
                       [-audit] [-verify] [-json] [-limit N]
 
-Read a crew run's local log (~/.vulnetix/belai/crews/<run>/). With no -run
+Read a crew run's local log (~/.vulnesis/belai/crews/<run>/). With no -run
 or -crew it reads the newest run. It prints the run's worker faults by
 default, its crew-scoped audit entries with -audit, and whether the audit
 chain is intact with -verify.

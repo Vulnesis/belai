@@ -14,7 +14,7 @@ func TestVerificationIsDocumented(t *testing.T) {
 	doc := strings.Join(strings.Fields(docparity.Read(t, "docs/fleet.md")), " ")
 	for _, want := range []string{
 		"#### Verification",
-		"`.vulnetix/belai/quality/verify/<card>-<commit>.json`",
+		"`.vulnesis/belai/quality/verify/<card>-<commit>.json`",
 		fmt.Sprintf("The last %d are kept", keepVerifications),
 		"a run that tested nothing is not a pass",
 		"go test -count=1 ./DIR",

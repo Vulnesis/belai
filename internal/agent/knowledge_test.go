@@ -25,14 +25,14 @@ func (c *countingTransport) RoundTrip(*http.Request) (*http.Response, error) {
 	return nil, http.ErrHandlerTimeout
 }
 
-// knowledgeSession builds a session over a project root that has a .vulnetix
+// knowledgeSession builds a session over a project root that has a .vulnesis
 // memory file and a profile document, both indexed without a gate.
 func knowledgeSession(t *testing.T, pol posture.Policy, perms permissions.Settings) (*Session, string, *countingTransport) {
 	t.Helper()
 	t.Setenv("BELAI_HOME", t.TempDir())
 	root, docs := t.TempDir(), t.TempDir()
 	mustWrite(t, filepath.Join(root, "main.go"), "package main\n\nfunc authenticate() {}\n")
-	mustWrite(t, filepath.Join(root, ".vulnetix", "memory.yaml"), "notes: the service stores sessions in postgres and rotates keys monthly\n")
+	mustWrite(t, filepath.Join(root, ".vulnesis", "memory.yaml"), "notes: the service stores sessions in postgres and rotates keys monthly\n")
 	mustWrite(t, filepath.Join(docs, "auth.md"), "Rotate the signing key every ninety days and revoke tokens on logout.")
 	store := knowledge.Open(knowledge.Options{
 		Root:    root,
@@ -79,7 +79,7 @@ func TestGrepRowsReachTheModelWithoutAClassifierCall(t *testing.T) {
 		t.Fatalf("a search must not call a model: %d calls (chunks were classified at ingestion)", tr.calls.Load())
 	}
 	call.Args = map[string]any{"pattern": "postgres sessions"}
-	if out := s.executeCall(context.Background(), call, func(Event) {}, nil); !strings.Contains(out, "kb+project/.vulnetix/memory.yaml") {
+	if out := s.executeCall(context.Background(), call, func(Event) {}, nil); !strings.Contains(out, "kb+project/.vulnesis/memory.yaml") {
 		t.Fatalf("the project passage is searchable too:\n%s", out)
 	}
 }
@@ -87,7 +87,7 @@ func TestGrepRowsReachTheModelWithoutAClassifierCall(t *testing.T) {
 func TestGlobFindsKnowledgeDocuments(t *testing.T) {
 	s, _, _ := knowledgeSession(t, posture.Defaults(), permissions.Settings{})
 	out := s.executeCall(context.Background(), rolemanager.ToolCall{ID: "c1", Name: "Glob", Args: map[string]any{"pattern": "**/*.yaml"}}, func(Event) {}, nil)
-	if !strings.Contains(out, "kb+project/.vulnetix/memory.yaml") {
+	if !strings.Contains(out, "kb+project/.vulnesis/memory.yaml") {
 		t.Fatalf("glob result:\n%s", out)
 	}
 }
@@ -143,12 +143,12 @@ func TestWithholdGrepLeavesKnowledgeRowsAlone(t *testing.T) {
 	flagged := filepath.Join(root, "bad.txt")
 	mustWrite(t, flagged, "x")
 	f.paths[flagged] = rolemanager.Sentinel("UNSAFE")
-	content := "bad.txt:1:hello\nok.go:2:fine\n" + tools.KnowledgeRowsHeader + "\nkb+project/.vulnetix/memory.yaml:1:notes: postgres"
+	content := "bad.txt:1:hello\nok.go:2:fine\n" + tools.KnowledgeRowsHeader + "\nkb+project/.vulnesis/memory.yaml:1:notes: postgres"
 	got := f.withholdGrep(content, root, root)
 	if strings.Contains(got, "bad.txt:1:hello") {
 		t.Fatal("the flagged file's row must still be withheld")
 	}
-	for _, keep := range []string{"ok.go:2:fine", tools.KnowledgeRowsHeader, "kb+project/.vulnetix/memory.yaml:1:notes: postgres"} {
+	for _, keep := range []string{"ok.go:2:fine", tools.KnowledgeRowsHeader, "kb+project/.vulnesis/memory.yaml:1:notes: postgres"} {
 		if !strings.Contains(got, keep) {
 			t.Fatalf("withholdGrep dropped %q:\n%s", keep, got)
 		}

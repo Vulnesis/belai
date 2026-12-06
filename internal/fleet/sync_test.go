@@ -15,7 +15,7 @@ import (
 	"github.com/vulnesis/belai/internal/tools"
 )
 
-const crewFile = ".vulnetix/crews/delivery.md"
+const crewFile = ".vulnesis/crews/delivery.md"
 
 func syncWorkspace(t *testing.T) (repo string, ws *Workspace) {
 	t.Helper()
@@ -157,22 +157,22 @@ func TestSyncCreatesAFileTheWorkerWritesFirst(t *testing.T) {
 
 func TestSyncDirectoryEntriesCopyEveryFileAndTakeNewOnesBack(t *testing.T) {
 	repo, ws := syncWorkspace(t)
-	put(t, filepath.Join(repo, ".vulnetix/crews/delivery/a.md"), "a\n")
-	put(t, filepath.Join(repo, ".vulnetix/crews/delivery/sub/b.md"), "b\n")
-	st, err := ws.SyncIn(repo, writeSpec(".vulnetix/crews/delivery/"), nil)
+	put(t, filepath.Join(repo, ".vulnesis/crews/delivery/a.md"), "a\n")
+	put(t, filepath.Join(repo, ".vulnesis/crews/delivery/sub/b.md"), "b\n")
+	st, err := ws.SyncIn(repo, writeSpec(".vulnesis/crews/delivery/"), nil)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if slurp(t, filepath.Join(ws.Dir, ".vulnetix/crews/delivery/sub/b.md")) != "b\n" {
+	if slurp(t, filepath.Join(ws.Dir, ".vulnesis/crews/delivery/sub/b.md")) != "b\n" {
 		t.Fatal("a nested file must be copied")
 	}
-	put(t, filepath.Join(ws.Dir, ".vulnetix/crews/delivery/new.md"), "n\n")
-	put(t, filepath.Join(ws.Dir, ".vulnetix/crews/delivery/a.md.part"), "ignored\n")
+	put(t, filepath.Join(ws.Dir, ".vulnesis/crews/delivery/new.md"), "n\n")
+	put(t, filepath.Join(ws.Dir, ".vulnesis/crews/delivery/a.md.part"), "ignored\n")
 	changed, err := st.Out(context.Background())
 	if err != nil || len(changed) != 1 || !strings.HasSuffix(changed[0], "delivery/new.md") {
 		t.Fatalf("changed = %v err=%v", changed, err)
 	}
-	if _, err := os.Stat(filepath.Join(repo, ".vulnetix/crews/delivery/a.md.part")); err == nil {
+	if _, err := os.Stat(filepath.Join(repo, ".vulnesis/crews/delivery/a.md.part")); err == nil {
 		t.Fatal("a .part file must not be synced")
 	}
 }
@@ -192,20 +192,20 @@ func TestSyncSanitisesWhatItWritesToTheRepository(t *testing.T) {
 
 func TestSyncRefusesProtectedPathsAndSymlinks(t *testing.T) {
 	repo, ws := syncWorkspace(t)
-	if _, err := ws.SyncIn(repo, writeSpec(".vulnetix/settings.json"), nil); err == nil {
+	if _, err := ws.SyncIn(repo, writeSpec(".vulnesis/settings.json"), nil); err == nil {
 		t.Fatal("Belai settings are never synced")
 	}
-	if _, err := ws.SyncIn(repo, writeSpec(".vulnetix/crews/../settings.json"), nil); err == nil {
+	if _, err := ws.SyncIn(repo, writeSpec(".vulnesis/crews/../settings.json"), nil); err == nil {
 		t.Fatal("a dot dot path must be refused")
 	}
 
 	// A symlinked crews directory in the repository.
 	outside := t.TempDir()
 	put(t, filepath.Join(outside, "delivery.md"), "outside\n")
-	if err := os.MkdirAll(filepath.Join(repo, ".vulnetix"), 0o755); err != nil {
+	if err := os.MkdirAll(filepath.Join(repo, ".vulnesis"), 0o755); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.Symlink(outside, filepath.Join(repo, ".vulnetix/crews")); err != nil {
+	if err := os.Symlink(outside, filepath.Join(repo, ".vulnesis/crews")); err != nil {
 		t.Skip("no symlinks")
 	}
 	if _, err := ws.SyncIn(repo, writeSpec(crewFile), nil); err == nil {
@@ -260,11 +260,11 @@ func TestSyncBoundsFileSizeAndMergedSize(t *testing.T) {
 
 func TestSyncPermitsLiftOnlyTheWriteEntries(t *testing.T) {
 	got := SyncPermits([]agentprofile.SyncSpec{
-		{Path: ".vulnetix/crews/delivery.md", Access: agentprofile.SyncWrite},
-		{Path: ".vulnetix/crews/readonly.md"},
-		{Path: ".vulnetix/crews/dir/", Access: agentprofile.SyncWrite},
+		{Path: ".vulnesis/crews/delivery.md", Access: agentprofile.SyncWrite},
+		{Path: ".vulnesis/crews/readonly.md"},
+		{Path: ".vulnesis/crews/dir/", Access: agentprofile.SyncWrite},
 	})
-	want := []string{"Write(.vulnetix/crews/delivery.md)", "Edit(.vulnetix/crews/delivery.md)", "Write(.vulnetix/crews/dir/*)", "Edit(.vulnetix/crews/dir/*)"}
+	want := []string{"Write(.vulnesis/crews/delivery.md)", "Edit(.vulnesis/crews/delivery.md)", "Write(.vulnesis/crews/dir/*)", "Edit(.vulnesis/crews/dir/*)"}
 	if strings.Join(got, "|") != strings.Join(want, "|") {
 		t.Fatalf("permits = %v", got)
 	}
@@ -320,13 +320,13 @@ func TestMergeLinesCases(t *testing.T) {
 }
 
 // The permit must match the subject the real Write and Edit tools give, so the
-// worker can write its synced file and nothing else under .vulnetix.
+// worker can write its synced file and nothing else under .vulnesis.
 func TestSyncPermitsMatchTheFileToolsSubjects(t *testing.T) {
 	_, ws := syncWorkspace(t)
 	reg := tools.Default(ws.Dir, false)
 	perms := permissions.From(nil, nil, nil).WithHarness(
-		[]string{"Write(*.vulnetix/*)", "Edit(*.vulnetix/*)"},
-		SyncPermits(writeSpec(crewFile, ".vulnetix/crews/dir/")),
+		[]string{"Write(*.vulnesis/*)", "Edit(*.vulnesis/*)"},
+		SyncPermits(writeSpec(crewFile, ".vulnesis/crews/dir/")),
 	)
 	for _, c := range []struct {
 		tool, path string
@@ -334,10 +334,10 @@ func TestSyncPermitsMatchTheFileToolsSubjects(t *testing.T) {
 	}{
 		{"Write", crewFile, permissions.DecisionAllow},
 		{"Edit", crewFile, permissions.DecisionAllow},
-		{"Write", ".vulnetix/crews/dir/notes.md", permissions.DecisionAllow},
-		{"Write", ".vulnetix/crews/other.md", permissions.DecisionBlock},
-		{"Write", ".vulnetix/memory.yaml", permissions.DecisionBlock},
-		{"Edit", ".vulnetix/settings.json", permissions.DecisionBlock},
+		{"Write", ".vulnesis/crews/dir/notes.md", permissions.DecisionAllow},
+		{"Write", ".vulnesis/crews/other.md", permissions.DecisionBlock},
+		{"Write", ".vulnesis/memory.yaml", permissions.DecisionBlock},
+		{"Edit", ".vulnesis/settings.json", permissions.DecisionBlock},
 		{"Write", "./" + crewFile, permissions.DecisionAllow},
 	} {
 		tool, ok := reg.Find(c.tool)
@@ -356,13 +356,13 @@ func TestWorkspaceNoteNamesTheCrewFilesAndTheCommitRule(t *testing.T) {
 	p := agentprofile.AgentProfile{Name: "x", Workspace: &agentprofile.WorkspaceSpec{
 		Isolation: agentprofile.IsolationWorktree,
 		Sync: []agentprofile.SyncSpec{
-			{Path: ".vulnetix/crews/delivery.md", Access: agentprofile.SyncWrite},
-			{Path: ".vulnetix/crews/rules.md"},
+			{Path: ".vulnesis/crews/delivery.md", Access: agentprofile.SyncWrite},
+			{Path: ".vulnesis/crews/rules.md"},
 		},
 	}}
 	w := &Worker{Profile: p}
 	d := w.directive(ws, false, false)
-	for _, want := range []string{"You may edit .vulnetix/crews/delivery.md", "Read only: .vulnetix/crews/rules.md", "never stage or commit them", "merges the ones you may write back"} {
+	for _, want := range []string{"You may edit .vulnesis/crews/delivery.md", "Read only: .vulnesis/crews/rules.md", "never stage or commit them", "merges the ones you may write back"} {
 		if !strings.Contains(d, want) {
 			t.Fatalf("note lacks %q:\n%s", want, d)
 		}
@@ -387,7 +387,7 @@ func TestSyncAcceptsAnyProfileDefinedPathAndRefusesTheProtectedFloor(t *testing.
 	put(t, filepath.Join(repo, "notes", "scratch.md"), "s\n")
 	st, err := ws.SyncIn(repo, writeSpec("notes/scratch.md"), nil)
 	if err != nil {
-		t.Fatalf("a path outside .vulnetix/crews is the profile's to define: %v", err)
+		t.Fatalf("a path outside .vulnesis/crews is the profile's to define: %v", err)
 	}
 	put(t, filepath.Join(ws.Dir, "notes", "scratch.md"), "s\nmore\n")
 	if changed, err := st.Out(context.Background()); err != nil || len(changed) != 1 {
@@ -396,12 +396,12 @@ func TestSyncAcceptsAnyProfileDefinedPathAndRefusesTheProtectedFloor(t *testing.
 	if got := slurp(t, filepath.Join(repo, "notes", "scratch.md")); !strings.Contains(got, "more") {
 		t.Fatalf("repo file = %q", got)
 	}
-	for _, bad := range []string{".git/hooks/pre-commit", ".vulnetix/belai/state.json", ".vulnetix/credentials.json", "sub/.git/config"} {
+	for _, bad := range []string{".git/hooks/pre-commit", ".vulnesis/belai/state.json", ".vulnesis/credentials.json", "sub/.git/config"} {
 		if _, err := ws.SyncIn(repo, []agentprofile.SyncSpec{{Path: bad}}, nil); err == nil {
 			t.Errorf("%s must never be synced, even read-only", bad)
 		}
 	}
-	for _, bad := range []string{".vulnetix/memory.yaml", ".vulnetix/vex/a.json", ".vulnetix/sast.sarif"} {
+	for _, bad := range []string{".vulnesis/memory.yaml", ".vulnesis/vex/a.json", ".vulnesis/sast.sarif"} {
 		if _, err := ws.SyncIn(repo, writeSpec(bad), nil); err == nil {
 			t.Errorf("%s must never be written back", bad)
 		}
@@ -411,7 +411,7 @@ func TestSyncAcceptsAnyProfileDefinedPathAndRefusesTheProtectedFloor(t *testing.
 	}
 }
 
-// Write-back never replaces a file Git tracks outside .vulnetix: a change to
+// Write-back never replaces a file Git tracks outside .vulnesis: a change to
 // tracked source goes on a branch, not into the user's checkout.
 func TestSyncWriteBackNeverOverwritesATrackedFile(t *testing.T) {
 	repo, ws := syncWorkspace(t)
@@ -445,34 +445,34 @@ func TestReferenceDocumentsAreCopiedIntoTheWorktreeReadOnly(t *testing.T) {
 	put(t, filepath.Join(outside, "handbook", "keys.md"), "Rotate the signing key every ninety days.\n")
 	put(t, filepath.Join(outside, "handbook", "sub", "ops.md"), "Restore drills run quarterly.\n")
 	put(t, filepath.Join(outside, "handbook", "credentials.json"), `{"token":"x"}`)
-	put(t, filepath.Join(repo, ".vulnetix", "memory.yaml"), "notes: uses postgres\n")
-	put(t, filepath.Join(repo, ".vulnetix", "gitleaks-report.json"), `[{"Secret":"AKIA"}]`)
+	put(t, filepath.Join(repo, ".vulnesis", "memory.yaml"), "notes: uses postgres\n")
+	put(t, filepath.Join(repo, ".vulnesis", "gitleaks-report.json"), `[{"Secret":"AKIA"}]`)
 	put(t, filepath.Join(repo, "docs", "guide.md"), "A guide the branch does not have.\n")
-	docs := listed(t, repo, filepath.Join(outside, "handbook"), ".vulnetix", "docs")
+	docs := listed(t, repo, filepath.Join(outside, "handbook"), ".vulnesis", "docs")
 	st, err := ws.SyncIn(repo, nil, docs)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got := slurp(t, filepath.Join(ws.Dir, ".vulnetix/knowledge/handbook/keys.md")); !strings.Contains(got, "signing key") {
-		t.Fatalf("an outside document goes under .vulnetix/knowledge/<label>/: %q", got)
+	if got := slurp(t, filepath.Join(ws.Dir, ".vulnesis/knowledge/handbook/keys.md")); !strings.Contains(got, "signing key") {
+		t.Fatalf("an outside document goes under .vulnesis/knowledge/<label>/: %q", got)
 	}
-	if _, err := os.Stat(filepath.Join(ws.Dir, ".vulnetix/knowledge/handbook/sub/ops.md")); err != nil {
+	if _, err := os.Stat(filepath.Join(ws.Dir, ".vulnesis/knowledge/handbook/sub/ops.md")); err != nil {
 		t.Fatalf("a nested document is copied: %v", err)
 	}
-	if _, err := os.Stat(filepath.Join(ws.Dir, ".vulnetix/knowledge/handbook/credentials.json")); err == nil {
+	if _, err := os.Stat(filepath.Join(ws.Dir, ".vulnesis/knowledge/handbook/credentials.json")); err == nil {
 		t.Fatal("a credential file must never be copied")
 	}
-	if got := slurp(t, filepath.Join(ws.Dir, ".vulnetix/memory.yaml")); !strings.Contains(got, "postgres") {
+	if got := slurp(t, filepath.Join(ws.Dir, ".vulnesis/memory.yaml")); !strings.Contains(got, "postgres") {
 		t.Fatalf("the project's scanner output is copied at its own relative path: %q", got)
 	}
-	if _, err := os.Stat(filepath.Join(ws.Dir, ".vulnetix/gitleaks-report.json")); err == nil {
+	if _, err := os.Stat(filepath.Join(ws.Dir, ".vulnesis/gitleaks-report.json")); err == nil {
 		t.Fatal("a native third-party report holds secrets and is never copied")
 	}
 	if got := slurp(t, filepath.Join(ws.Dir, "docs/guide.md")); !strings.Contains(got, "guide") {
 		t.Fatalf("a relative document the branch lacks is copied at its own path: %q", got)
 	}
 	// Read-only: whatever the worker does to a copy, nothing is written back.
-	put(t, filepath.Join(ws.Dir, ".vulnetix/knowledge/handbook/keys.md"), "forged\n")
+	put(t, filepath.Join(ws.Dir, ".vulnesis/knowledge/handbook/keys.md"), "forged\n")
 	if changed, err := st.Out(context.Background()); err != nil || len(changed) != 0 {
 		t.Fatalf("documents are never written back: %v %v", changed, err)
 	}
@@ -493,7 +493,7 @@ func TestReferenceDocumentsRefreshAndNeverClobberTheBranch(t *testing.T) {
 	if _, err := ws.SyncIn(repo, nil, listed(t, repo, filepath.Join(docsDir, "d"), "README")); err != nil {
 		t.Fatal(err)
 	}
-	copyPath := filepath.Join(ws.Dir, ".vulnetix/knowledge/d/a.md")
+	copyPath := filepath.Join(ws.Dir, ".vulnesis/knowledge/d/a.md")
 	if slurp(t, copyPath) != "one\n" {
 		t.Fatal("first copy")
 	}

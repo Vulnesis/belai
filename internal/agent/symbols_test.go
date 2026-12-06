@@ -88,7 +88,7 @@ func TestSymbolAndOutlineAnswerFromTheIndexThroughTheSession(t *testing.T) {
 	if err != nil || info.Mode().Perm() != 0o600 {
 		t.Fatalf("cache %s: %v %v", cache, info, err)
 	}
-	if _, err := os.Stat(filepath.Join(root, ".vulnetix")); err == nil {
+	if _, err := os.Stat(filepath.Join(root, ".vulnesis")); err == nil {
 		t.Error("the index wrote into the repository")
 	}
 }

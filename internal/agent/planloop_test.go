@@ -209,10 +209,10 @@ func newPlanPassSessionWithWorkdir(t *testing.T, srv *httptest.Server, allowPass
 }
 
 // assertPlanFileContains fails unless at least one recorded plan file under
-// <workdir>/.vulnetix/plans contains want.
+// <workdir>/.vulnesis/plans contains want.
 func assertPlanFileContains(t *testing.T, workdir, want string) {
 	t.Helper()
-	dir := filepath.Join(workdir, ".vulnetix", "plans")
+	dir := filepath.Join(workdir, ".vulnesis", "plans")
 	entries, err := os.ReadDir(dir)
 	if err != nil {
 		t.Fatalf("read plans dir: %v", err)

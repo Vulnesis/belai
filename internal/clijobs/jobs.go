@@ -4,8 +4,8 @@
 // A job is an id, a fixed argv, the artifacts to read afterwards and a
 // Mutates flag. The argv is built from this table alone: no card text, model
 // argument or setting reaches an argument, and every path in it is a fixed
-// location under the repository's .vulnetix directory. A mutating job is one
-// that changes a file outside .vulnetix, the forge or a Vulnetix
+// location under the repository's .vulnesis directory. A mutating job is one
+// that changes a file outside .vulnesis, the forge or a Vulnetix
 // organisation; it runs only for a profile that sets kanban.cli.write and for
 // a card whose acceptance gates are all met (internal/fleet/clijob.go).
 //
@@ -70,7 +70,7 @@ type Step struct {
 // Job is one entry of the closed table.
 type Job struct {
 	ID string
-	// Mutates is true for a job that changes something outside .vulnetix.
+	// Mutates is true for a job that changes something outside .vulnesis.
 	Mutates bool
 	// Steps run in order; the result's exit code is the first step that is not
 	// OK, or OK.
@@ -78,11 +78,11 @@ type Job struct {
 	// Needs are files, relative to the repository root, that must exist before
 	// the job runs; a job whose input is missing is not evaluable.
 	Needs []string
-	// Artifacts are the files, relative to .vulnetix, the job leaves.
+	// Artifacts are the files, relative to .vulnesis, the job leaves.
 	Artifacts []string
-	// Commits are the files, relative to .vulnetix, that are the job's intended
+	// Commits are the files, relative to .vulnesis, that are the job's intended
 	// change: a mutating job's branch keeps them. Any other untracked file the
-	// job leaves under .vulnetix is scan output and is removed before the commit.
+	// job leaves under .vulnesis is scan output and is removed before the commit.
 	Commits []string
 	Reader  Reader
 	// Kinds are the review kinds ReadReview keeps; Kind names the finding kind
@@ -113,45 +113,45 @@ var table = []Job{
 	{ID: "sast", Steps: one("sast", "--disable-memory"), Artifacts: []string{"sast.sarif"}, Reader: ReadReview, Kinds: []string{"sast"}},
 	{ID: "secrets", Steps: one("secrets", "--disable-memory", "--ignore-git"), Artifacts: []string{"secrets.sarif"}, Reader: ReadReview, Kinds: []string{"secrets"}},
 	{ID: "iac", Steps: one("iac", "--disable-memory"), Artifacts: []string{"iac.sarif"}, Reader: ReadReview, Kinds: []string{"iac"}},
-	{ID: "containers", Steps: one("containers", "--disable-memory", "-o", ".vulnetix/containers.cdx.json"), Artifacts: []string{"containers.sarif", "containers.cdx.json"}, Reader: ReadSARIF, Kind: "container", File: "containers.sarif"},
-	{ID: "image", Steps: one("image", ".vulnetix/image.tar", "--disable-memory", "--no-upload", "--output", ".vulnetix/image.cdx.json"), Needs: []string{".vulnetix/image.tar"}, Artifacts: []string{"image.cdx.json"}, Reader: ReadBOMVulns, File: "image.cdx.json"},
+	{ID: "containers", Steps: one("containers", "--disable-memory", "-o", ".vulnesis/containers.cdx.json"), Artifacts: []string{"containers.sarif", "containers.cdx.json"}, Reader: ReadSARIF, Kind: "container", File: "containers.sarif"},
+	{ID: "image", Steps: one("image", ".vulnesis/image.tar", "--disable-memory", "--no-upload", "--output", ".vulnesis/image.cdx.json"), Needs: []string{".vulnesis/image.tar"}, Artifacts: []string{"image.cdx.json"}, Reader: ReadBOMVulns, File: "image.cdx.json"},
 	{ID: "cbom", Steps: one("cbom", "--disable-memory", "--no-upload"), Artifacts: []string{"cbom.cdx.json"}, Reader: ReadCBOM, File: "cbom.cdx.json"},
 	{ID: "aibom", Steps: one("aibom", "--disable-memory", "--no-upload"), Artifacts: []string{"ai-bom.cdx.json"}, Reader: ReadAIBOM, File: "ai-bom.cdx.json"},
 	{ID: "license", Steps: one("license"), Artifacts: []string{"license.sarif"}, Reader: ReadSARIF, Kind: "license", File: "license.sarif"},
 	{ID: "malscan", Steps: one("malscan", "--disable-memory", "--no-upload"), Artifacts: []string{"malscan.sarif"}, Reader: ReadReview, Kinds: []string{"malscan"}},
-	{ID: "sbom", Steps: one("sbom", "--output-file", ".vulnetix/inventory.cdx.json"), Artifacts: []string{"inventory.cdx.json"}, Reader: ReadBOMVulns, File: "inventory.cdx.json"},
-	{ID: "bom-diff", Steps: one("bom", "diff", ".vulnetix/baseline.cdx.json", ".vulnetix/inventory.cdx.json"), Needs: []string{".vulnetix/baseline.cdx.json", ".vulnetix/inventory.cdx.json"}, Reader: ReadNone},
-	{ID: "bom-validate", Steps: one("bom", "validate", ".vulnetix/inventory.cdx.json"), Needs: []string{".vulnetix/inventory.cdx.json"}, Reader: ReadNone},
-	{ID: "bom-skew", Steps: one("bom", "skew", "--from", ".vulnetix"), Reader: ReadNone},
-	{ID: "triage", Steps: one("triage", "--format", "json", "--vex-format", "json", "--vex-output", ".vulnetix/triage.json"), Artifacts: []string{"triage.json"}, Reader: ReadTriage, File: "triage.json"},
+	{ID: "sbom", Steps: one("sbom", "--output-file", ".vulnesis/inventory.cdx.json"), Artifacts: []string{"inventory.cdx.json"}, Reader: ReadBOMVulns, File: "inventory.cdx.json"},
+	{ID: "bom-diff", Steps: one("bom", "diff", ".vulnesis/baseline.cdx.json", ".vulnesis/inventory.cdx.json"), Needs: []string{".vulnesis/baseline.cdx.json", ".vulnesis/inventory.cdx.json"}, Reader: ReadNone},
+	{ID: "bom-validate", Steps: one("bom", "validate", ".vulnesis/inventory.cdx.json"), Needs: []string{".vulnesis/inventory.cdx.json"}, Reader: ReadNone},
+	{ID: "bom-skew", Steps: one("bom", "skew", "--from", ".vulnesis"), Reader: ReadNone},
+	{ID: "triage", Steps: one("triage", "--format", "json", "--vex-format", "json", "--vex-output", ".vulnesis/triage.json"), Artifacts: []string{"triage.json"}, Reader: ReadTriage, File: "triage.json"},
 	{ID: "jail", Steps: one("jail"), Artifacts: []string{"jail.sarif", "jail.vex.json"}, Reader: ReadSARIF, Kind: "jail", File: "jail.sarif"},
 	{ID: "jail-explain", Steps: one("jail", "explain"), Reader: ReadNone},
-	{ID: "gha-audit", Steps: one("gha", "audit", "--offline", "--format", "sarif", "--output", ".vulnetix/gha-audit.sarif"), Artifacts: []string{"gha-audit.sarif"}, Reader: ReadSARIF, Kind: "gha", File: "gha-audit.sarif"},
-	{ID: "config-plan", Steps: one("config", "plan", "--file", ".vulnetix/config.yaml"), Needs: []string{".vulnetix/config.yaml"}, Reader: ReadNone},
+	{ID: "gha-audit", Steps: one("gha", "audit", "--offline", "--format", "sarif", "--output", ".vulnesis/gha-audit.sarif"), Artifacts: []string{"gha-audit.sarif"}, Reader: ReadSARIF, Kind: "gha", File: "gha-audit.sarif"},
+	{ID: "config-plan", Steps: one("config", "plan", "--file", ".vulnesis/config.yaml"), Needs: []string{".vulnesis/config.yaml"}, Reader: ReadNone},
 	{ID: "ai-firewall-status", Steps: one("ai-firewall", "status"), Reader: ReadNone},
-	{ID: "attest-verify", Steps: one("attest", "verify", ".vulnetix/inventory.cdx.json", "--envelope", ".vulnetix/attestation.json"), Needs: []string{".vulnetix/inventory.cdx.json", ".vulnetix/attestation.json"}, Reader: ReadNone},
+	{ID: "attest-verify", Steps: one("attest", "verify", ".vulnesis/inventory.cdx.json", "--envelope", ".vulnesis/attestation.json"), Needs: []string{".vulnesis/inventory.cdx.json", ".vulnesis/attestation.json"}, Reader: ReadNone},
 	{ID: "api-discover", Steps: one("api", "discover", "--no-upload"), Reader: ReadNone},
 	{ID: "surface-liveness", Steps: one("surface", "liveness"), Reader: ReadNone},
-	{ID: "analyze", Steps: one("analyze", "--no-upload", "--output-file", ".vulnetix/analyze.report.json"), Artifacts: []string{"analyze.report.json"}, Reader: ReadNone},
+	{ID: "analyze", Steps: one("analyze", "--no-upload", "--output-file", ".vulnesis/analyze.report.json"), Artifacts: []string{"analyze.report.json"}, Reader: ReadNone},
 	{ID: "report", Steps: one("report"), Reader: ReadNone},
 	{ID: ScoutID, Steps: []Step{
 		{Args: []string{"agent", "capabilities"}},
 		{Args: []string{"scan", "--dry-run", "--show-detected"}},
-		{Args: []string{"analyze", "--no-upload", "--output-file", ".vulnetix/analyze.report.json"}},
+		{Args: []string{"analyze", "--no-upload", "--output-file", ".vulnesis/analyze.report.json"}},
 	}, Artifacts: []string{"capabilities.yaml", "analyze.report.json"}, Reader: ReadScout},
 
 	{ID: "fix", Mutates: true, Steps: one("fix", "--yes"), Reader: ReadNone},
-	{ID: "vex-apply", Mutates: true, Steps: one("vex", "apply", "--bom", ".vulnetix/sbom.cdx.json", "--vex", ".vulnetix/vex", "--out", ".vulnetix/sbom.effective.cdx.json"), Needs: []string{".vulnetix/sbom.cdx.json"}, Artifacts: []string{"sbom.effective.cdx.json"}, Commits: []string{"sbom.effective.cdx.json"}, Reader: ReadNone},
+	{ID: "vex-apply", Mutates: true, Steps: one("vex", "apply", "--bom", ".vulnesis/sbom.cdx.json", "--vex", ".vulnesis/vex", "--out", ".vulnesis/sbom.effective.cdx.json"), Needs: []string{".vulnesis/sbom.cdx.json"}, Artifacts: []string{"sbom.effective.cdx.json"}, Commits: []string{"sbom.effective.cdx.json"}, Reader: ReadNone},
 	{ID: "ignore-sync", Mutates: true, Steps: one("ignore", "sync"), Artifacts: []string{"memory.yaml"}, Commits: []string{"memory.yaml"}, Reader: ReadNone},
-	{ID: "bom-merge", Mutates: true, Steps: one("bom", "merge", "--out", ".vulnetix/merged.cdx.json", ".vulnetix/sbom.cdx.json", ".vulnetix/inventory.cdx.json"), Needs: []string{".vulnetix/sbom.cdx.json", ".vulnetix/inventory.cdx.json"}, Artifacts: []string{"merged.cdx.json"}, Commits: []string{"merged.cdx.json"}, Reader: ReadNone},
-	{ID: "bom-enrich", Mutates: true, Steps: one("bom", "enrich", ".vulnetix/inventory.cdx.json"), Needs: []string{".vulnetix/inventory.cdx.json"}, Reader: ReadNone},
+	{ID: "bom-merge", Mutates: true, Steps: one("bom", "merge", "--out", ".vulnesis/merged.cdx.json", ".vulnesis/sbom.cdx.json", ".vulnesis/inventory.cdx.json"), Needs: []string{".vulnesis/sbom.cdx.json", ".vulnesis/inventory.cdx.json"}, Artifacts: []string{"merged.cdx.json"}, Commits: []string{"merged.cdx.json"}, Reader: ReadNone},
+	{ID: "bom-enrich", Mutates: true, Steps: one("bom", "enrich", ".vulnesis/inventory.cdx.json"), Needs: []string{".vulnesis/inventory.cdx.json"}, Reader: ReadNone},
 	{ID: "gha-init", Mutates: true, Steps: one("gha", "init"), Reader: ReadNone},
 	{ID: "gha-setup", Mutates: true, Steps: one("gha", "setup", "--all"), Reader: ReadNone},
 	{ID: "gha-code-scanning", Mutates: true, Steps: one("gha", "publish", "code-scanning"), Reader: ReadNone},
 	{ID: "gha-dep-graph", Mutates: true, Steps: one("gha", "publish", "dependency-graph"), Reader: ReadNone},
 	{ID: "gha-advisories", Mutates: true, Steps: one("gha", "publish", "advisories"), Reader: ReadNone},
-	{ID: "config-apply", Mutates: true, Steps: one("config", "apply", "--file", ".vulnetix/config.yaml", "--auto-approve"), Needs: []string{".vulnetix/config.yaml"}, Reader: ReadNone},
-	{ID: "ai-firewall-apply", Mutates: true, Steps: one("ai-firewall", "apply", "--file", ".vulnetix/ai-firewall.yaml"), Needs: []string{".vulnetix/ai-firewall.yaml"}, Reader: ReadNone},
+	{ID: "config-apply", Mutates: true, Steps: one("config", "apply", "--file", ".vulnesis/config.yaml", "--auto-approve"), Needs: []string{".vulnesis/config.yaml"}, Reader: ReadNone},
+	{ID: "ai-firewall-apply", Mutates: true, Steps: one("ai-firewall", "apply", "--file", ".vulnesis/ai-firewall.yaml"), Needs: []string{".vulnesis/ai-firewall.yaml"}, Reader: ReadNone},
 	{ID: "api-upload", Mutates: true, Steps: one("api", "upload"), Reader: ReadNone},
 	{ID: "tea-release", Mutates: true, Steps: one("tea", "release", "--auto-version"), Reader: ReadNone},
 }
@@ -159,13 +159,13 @@ var table = []Job{
 // ScoutID is the composite job whose result carries profile signals.
 const ScoutID = "scout"
 
-// ClearArtifacts removes the job's declared artifacts under repo/.vulnetix
+// ClearArtifacts removes the job's declared artifacts under repo/.vulnesis
 // before its steps run, so a file a repository carries (or an earlier run left)
 // is never read as this run's output. memory.yaml is kept: the review reader
 // counts it only when it records the run's commit. A link is removed, never
-// followed, and a .vulnetix that is itself a link is left alone.
+// followed, and a .vulnesis that is itself a link is left alone.
 func (j Job) ClearArtifacts(repo string) {
-	dir := filepath.Join(repo, ".vulnetix")
+	dir := filepath.Join(repo, ".vulnesis")
 	if fi, err := os.Lstat(dir); err != nil || !fi.IsDir() {
 		return
 	}
@@ -204,11 +204,11 @@ func IDs() []string {
 }
 
 // ReadOnlyIDs returns the ids of the jobs that change nothing outside
-// .vulnetix, sorted.
+// .vulnesis, sorted.
 func ReadOnlyIDs() []string { return idsWhere(false) }
 
 // MutatingIDs returns the ids of the jobs that change something outside
-// .vulnetix, sorted.
+// .vulnesis, sorted.
 func MutatingIDs() []string { return idsWhere(true) }
 
 func idsWhere(mutates bool) []string {

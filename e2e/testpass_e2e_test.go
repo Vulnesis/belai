@@ -75,10 +75,10 @@ func runTestPass(t *testing.T, srv *httptest.Server, dir, globalSettings, projec
 	t.Helper()
 	home := newHome(t, globalSettings)
 	if projectSettings != "" {
-		if err := os.MkdirAll(filepath.Join(dir, ".vulnetix"), 0o700); err != nil {
+		if err := os.MkdirAll(filepath.Join(dir, ".vulnesis"), 0o700); err != nil {
 			t.Fatal(err)
 		}
-		if err := os.WriteFile(filepath.Join(dir, ".vulnetix", "settings.json"), []byte(projectSettings), 0o600); err != nil {
+		if err := os.WriteFile(filepath.Join(dir, ".vulnesis", "settings.json"), []byte(projectSettings), 0o600); err != nil {
 			t.Fatal(err)
 		}
 	}

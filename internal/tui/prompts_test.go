@@ -324,7 +324,7 @@ func TestLegacyNoticeFiresOnceAndNeverTouchesPromptsJson(t *testing.T) {
 	t.Setenv("BELAI_HOME", t.TempDir())
 	workdir := t.TempDir()
 
-	legacy := filepath.Join(workdir, ".vulnetix", "prompts.json")
+	legacy := filepath.Join(workdir, ".vulnesis", "prompts.json")
 	if err := os.MkdirAll(filepath.Dir(legacy), 0o755); err != nil {
 		t.Fatal(err)
 	}

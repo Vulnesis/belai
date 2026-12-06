@@ -106,7 +106,7 @@ Rules:
   explicitly `true`; any other value is off. An unrecognised `post_end` is off, and an
   unrecognised `on_fail` is `off`, so a typo never widens the pass to editing
   files. An unrecognised `scope` is `affected`.
-- **A project layer may only tighten.** A repository's `.vulnetix/settings.json`
+- **A project layer may only tighten.** A repository's `.vulnesis/settings.json`
   may set `tests.post_end` to `off` (which also closes `tests.each_turn`), set
   `tests.each_turn` to `false`, and lower `max_fix_passes` and
   `timeout_seconds`. It can never turn the pass on, set `tests.each_turn` to
@@ -318,7 +318,7 @@ under the same permission rules, sandbox and scrubbed environment, and a
 suite's failure is never fed to a model. A Go suite runs as `go test -cover
 ./...`, and a Go module whose suites are all recipes gets that run as well.
 
-What the run showed is written to `.vulnetix/belai/quality/<commit>.json` (the
+What the run showed is written to `.vulnesis/belai/quality/<commit>.json` (the
 last twenty are kept): each suite's status, exit code and duration, the failing
 test and package names, per-package coverage, packages with no test files, and
 which mutation tool marker files exist. Test names, package paths and numbers

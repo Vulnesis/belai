@@ -70,7 +70,7 @@ func TestReviewScanShowsCardImmediately(t *testing.T) {
 	if !ok {
 		t.Fatal("a finished scanner must add a report card")
 	}
-	if card.ToolName != "vulnesis sast" || !strings.Contains(card.Content, "3 code issues") || !strings.Contains(card.Content, "2 high · 1 low") || !strings.Contains(card.Content, ".vulnetix/sast.sarif") {
+	if card.ToolName != "vulnesis sast" || !strings.Contains(card.Content, "3 code issues") || !strings.Contains(card.Content, "2 high · 1 low") || !strings.Contains(card.Content, ".vulnesis/sast.sarif") {
 		t.Fatalf("card = %+v", card)
 	}
 	if strings.Contains(card.Content, "a.go:1") {

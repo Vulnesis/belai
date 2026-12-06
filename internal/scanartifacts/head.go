@@ -22,7 +22,7 @@ type Evidence struct {
 	Files  []string // names relative to the artefact directory, sorted
 }
 
-// ReviewedAt reports whether any artefact under dir (a `.vulnetix`
+// ReviewedAt reports whether any artefact under dir (a `.vulnesis`
 // directory) records a scan of head, by equality of the full commit id.
 // Sources are `memory.yaml` (`last_scan.git_commit`), a CycloneDX file's
 // `vulnetix:git/commit` property and a SARIF file's `runs[].properties.git.commit`.

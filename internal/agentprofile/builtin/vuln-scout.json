@@ -28,5 +28,5 @@
   },
   "budget": {"max_cost_usd_per_item": 8, "finalize_at": 0.85, "max_passes_per_item": 20, "max_wall_per_item": "2h"},
   "memory": {"enabled": true},
-  "knowledge": {"paths": [".vulnetix"]}
+  "knowledge": {"paths": [".vulnesis"]}
 }

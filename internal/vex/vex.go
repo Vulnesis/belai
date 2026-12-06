@@ -1,5 +1,5 @@
 // Package vex composes OpenVEX 0.2.0 documents for the security crew's
-// verdicts and writes them under a repository's `.vulnetix/vex` directory.
+// verdicts and writes them under a repository's `.vulnesis/vex` directory.
 //
 // The harness composes every byte. A verdict and an enum justification pick
 // the status; every string a model supplied (the impact, the action, the
@@ -27,7 +27,7 @@ import (
 )
 
 // Dir is where documents go, relative to the repository root.
-const Dir = ".vulnetix/vex"
+const Dir = ".vulnesis/vex"
 
 // Context is the OpenVEX 0.2.0 JSON-LD context.
 const Context = "https://openvex.dev/ns/v0.2.0"
@@ -235,9 +235,9 @@ func Compose(in Input) ([]byte, error) {
 	return json.MarshalIndent(doc, "", "  ")
 }
 
-// Write composes the document and writes it to <root>/.vulnetix/vex/. It
+// Write composes the document and writes it to <root>/.vulnesis/vex/. It
 // returns the path relative to root. root is the trusted repository root,
-// never a worktree. A symlink at .vulnetix or .vulnetix/vex is refused, an
+// never a worktree. A symlink at .vulnesis or .vulnesis/vex is refused, an
 // existing document's version is continued, and the file appears whole or not
 // at all.
 func Write(root string, in Input) (string, error) {
@@ -246,7 +246,7 @@ func Write(root string, in Input) (string, error) {
 		return "", fmt.Errorf("vex: %q is not a finding id", in.Finding)
 	}
 	dir := filepath.Join(root, filepath.FromSlash(Dir))
-	for _, d := range []string{filepath.Join(root, ".vulnetix"), dir} {
+	for _, d := range []string{filepath.Join(root, ".vulnesis"), dir} {
 		if fi, err := os.Lstat(d); err == nil && fi.Mode()&os.ModeSymlink != 0 {
 			return "", fmt.Errorf("vex: %s is a symlink", d)
 		}

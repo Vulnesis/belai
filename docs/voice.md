@@ -466,7 +466,7 @@ cleanup failure never loses what you said. Route the role like any other with
   and then it is ordinary composer text. It is admitted, classified and
   permission-checked like typed text.
 - **Only you choose it.** `voice` is read from the user's own settings
-  layers; a repository's `.vulnetix/settings.json` cannot enable it, choose
+  layers; a repository's `.vulnesis/settings.json` cannot enable it, choose
   the helper device or change the delivery. The microphone never opens in a
   headless run or over ACP.
 - **On by default only where it is safe to be.** Voice starts on its own only
@@ -516,7 +516,7 @@ An invalid `mode`, `delivery`, `key` or `device`, or a `wake_word` without
 `listen`, fails settings resolution
 with a message naming the key, the same way an invalid routing entry does.
 Voice is a per-user preference, so the whole key is ignored in a project's
-`.vulnetix/settings.json`. Set it in your global `settings.json`, or with
+`.vulnesis/settings.json`. Set it in your global `settings.json`, or with
 `/settings` and `/voice`.
 
 `/settings` has eight rows, all written to the global file: `voice input`

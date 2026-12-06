@@ -39,7 +39,7 @@ working directory.
 
 | Agent | Sessions | Prompts | Memory |
 | ----- | -------- | ------- | ------ |
-| `belai` | `~/.vulnetix/belai/sessions/*/*.jsonl` | — | `.vulnetix/goals`, `.vulnetix/prompts`, `.vulnetix/plans`, `~/.vulnetix/belai/agents/memory/*.md` |
+| `belai` | `~/.vulnesis/belai/sessions/*/*.jsonl` | — | `.vulnesis/goals`, `.vulnesis/prompts`, `.vulnesis/plans`, `~/.vulnesis/belai/agents/memory/*.md` |
 | `claude-code` | `~/.claude/projects/*/*.jsonl` | `~/.claude/history.jsonl` | `~/.claude/CLAUDE.md`, `~/.claude/projects/*/memory/*.md` |
 | `codex` | `~/.codex/sessions/**/rollout-*.jsonl`, `~/.codex-or/sessions/**/rollout-*.jsonl` | `~/.codex/history.jsonl`, `~/.codex-or/history.jsonl` | `~/.codex/memories/**`, `~/.codex-or/memories/**`, `~/.codex/AGENTS.md`, `~/.codex-or/AGENTS.md` |
 | `pi` | `~/.pi/agent/sessions/*/*.jsonl` | — | `~/.pi/agent/plans/*/*.md` |

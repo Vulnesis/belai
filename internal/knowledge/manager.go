@@ -25,20 +25,20 @@ type Profile struct {
 
 // Options says what a Store covers and how big each part may be.
 type Options struct {
-	// Root is the trusted repository root whose .vulnetix output is indexed;
+	// Root is the trusted repository root whose .vulnesis output is indexed;
 	// empty means no project index.
 	Root string
 	// Profile is the agent profile whose documents are indexed, or nil.
 	Profile *Profile
 	// IndexTokens caps the profile's corpus, ProjectTokens the project's
-	// (.vulnetix output and session files together); zero or less means the
+	// (.vulnesis output and session files together); zero or less means the
 	// config default.
 	IndexTokens, ProjectTokens int
 	// ProfileGate and ProjectGate admit chunks at ingestion; nil is sanitising
 	// alone (the guardrails-off posture).
 	ProfileGate, ProjectGate Gate
 	// CopyOutside has a refresh also place copies of the profile's documents
-	// that live outside the project under Root/.vulnetix/knowledge, so an agent
+	// that live outside the project under Root/.vulnesis/knowledge, so an agent
 	// whose working directory is the project can open them with its file
 	// tools. A fleet worker is copied to by the harness in its worktree
 	// instead, so it leaves this off.
@@ -285,7 +285,7 @@ func (s *Store) indexes() []*Index {
 	return out
 }
 
-// Refresh re-reads the profile's documents and the project's .vulnetix output,
+// Refresh re-reads the profile's documents and the project's .vulnesis output,
 // ingests what changed through the gates, drops what has gone, and saves the
 // indexes. It is safe to run while searches go on. Only a cancelled context
 // returns an error; every other problem is a warning in the report.
@@ -481,7 +481,7 @@ func saveIfUsed(ix *Index, dir string) error {
 // only: the text is chunked into the in-memory session index and dropped when
 // the session ends. The file was already admitted by the attachment path, so
 // there is no second classification. It shares the project cap with the
-// .vulnetix output, which was indexed first.
+// .vulnesis output, which was indexed first.
 func (s *Store) AddSessionText(ctx context.Context, name, source, text string) (Stats, error) {
 	if s == nil {
 		return Stats{}, nil

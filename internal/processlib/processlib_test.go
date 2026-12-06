@@ -205,7 +205,7 @@ func TestProcessDirCreated(t *testing.T) {
 	if _, err := CreateUnique(config.ScopeProject, dir, "sleep 1"); err != nil {
 		t.Fatal(err)
 	}
-	pd := filepath.Join(dir, ".vulnetix", "processes")
+	pd := filepath.Join(dir, ".vulnesis", "processes")
 	if _, err := os.Stat(pd); err != nil {
 		t.Fatalf("process dir not created: %v", err)
 	}

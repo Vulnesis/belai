@@ -85,7 +85,7 @@ type Input struct {
 	Rel  string
 	Size int64
 	// Artifact and Tool are the scanner artefact kind and tool for a
-	// .vulnetix file; empty for any other document.
+	// .vulnesis file; empty for any other document.
 	Artifact string
 	Tool     string
 	// Records is true when each chunk is one scanner record.

@@ -452,7 +452,7 @@ func modelRow(name, meta string, selected bool) string {
 func budgets() string {
 	head := components.SectionHeader("Token budgets", "esc back", width)
 	chip := components.Chip("global", components.ColorTealSoft) + "  " +
-		components.MutedStyle.Render("~/.vulnetix/belai/settings.json") + "\n\n"
+		components.MutedStyle.Render("~/.vulnesis/belai/settings.json") + "\n\n"
 	row := func(selected bool, scope, limit, used string, g components.BudgetGauge, timeLeft string) string {
 		style := lipgloss.NewStyle().Foreground(g.Colour())
 		label := fmt.Sprintf("%-8s", scope)
