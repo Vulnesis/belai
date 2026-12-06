@@ -669,6 +669,16 @@ the handoff is recorded as a `security_fallback` activity. Any other failure
 fails closed. On a CPU, Decider-4B and Plumb-4B answer a short check in about
 0.5 to 1 s; an ~800-token tool result takes 2 to 3 s per question.
 
+#### Classifier fallbacks
+
+`classifier.fallbacks` lists models tried in order when the classifier model fails
+(see [Model fallbacks](settings.md#model-fallbacks)). An entry naming an OpenRouter
+decision model (`typesafe/jev-*`, `microsoft/microsoft-decision-*`, `liquid/d1*`) backs
+the Decisions call and reuses the classifier's own OpenRouter key, never a firewall
+credential; any other entry backs the chat guard. A refused key or a model that is gone
+leaves that entry out until restart, a rate limit or an outage moves to the next one, and
+an out-of-credit reply stops every model call until belai restarts.
+
 ### Testing a selection before it is saved
 
 Every `/model` edit that selects a model is tested first and written only when

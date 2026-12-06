@@ -177,7 +177,7 @@ func egressTurns(turns []Turn, pool *nonce.Pool) []Turn {
 // the retryable, pre-first-byte half of the streaming path: a failed
 // attempt drains and closes the response body before returning so the
 // backoff sleep does not hold a live connection.
-func openStream(ctx context.Context, cfg Config, system string, turns []Turn, client *http.Client, openAITools []wire.OpenAITool, anthropicTools []wire.AnthropicToolDef, onRetry func(resilience.Attempt)) (*http.Response, dialect, error) {
+func openStream(ctx context.Context, cfg Config, system string, turns []Turn, client *http.Client, openAITools []wire.OpenAITool, anthropicTools []wire.AnthropicToolDef, onRetry func(resilience.Attempt), failover bool) (*http.Response, dialect, error) {
 	factory, d, err := newRequestFactory(cfg, system, turns, true, openAITools, anthropicTools)
 	if err != nil {
 		return nil, d, err
@@ -214,11 +214,27 @@ func openStream(ctx context.Context, cfg Config, system string, turns []Turn, cl
 		return resp, nil
 	}
 
-	resp, err := resilience.Do(ctx, defaultRetryPolicy, resilience.DefaultClassifier{}, do, onRetry)
+	policy, classifier := retryFor(failover)
+	attempt := do
+	if failover {
+		// Only the wait for the response headers is timed: once the model
+		// is streaming, the idle watchdog guards the body.
+		attempt = func(ctx context.Context) (*http.Response, error) {
+			return latencyGuard(ctx, cfg.FallbackLatency, true, do)
+		}
+	}
+	resp, err := resilience.Do(ctx, policy, classifier, attempt, onRetry)
 	if err != nil {
 		cfg.KeepAlive.finish()
 	}
 	return resp, d, err
+}
+
+// openedStream is the model that answered a streaming call, and its stream.
+type openedStream struct {
+	resp *http.Response
+	d    dialect
+	cfg  Config
 }
 
 // drainStream reads an already-open SSE (or, for Kiro, event-stream) response until completion or error.
@@ -419,10 +435,14 @@ func (w *idleWatchdog) fired() bool { return w.firedFlag.Load() }
 // caller's goroutine so an error return means the final attempt failed.
 func streamTurns(ctx context.Context, cfg Config, system string, turns []Turn, client *http.Client, pool *nonce.Pool, openAITools []wire.OpenAITool, anthropicTools []wire.AnthropicToolDef, onRetry func(resilience.Attempt)) (<-chan Chunk, error) {
 	sanitized := egressTurns(turns, pool)
-	resp, d, err := openStream(withNoncePool(ctx, pool), cfg, system, sanitized, client, openAITools, anthropicTools, onRetry)
+	opened, err := withFallbacks(withNoncePool(ctx, pool), cfg, func(ctx context.Context, c Config, failover bool) (openedStream, error) {
+		resp, d, err := openStream(ctx, c, system, sanitized, client, openAITools, anthropicTools, onRetry, failover)
+		return openedStream{resp: resp, d: d, cfg: c}, err
+	})
 	if err != nil {
 		return nil, err
 	}
+	resp, d, cfg := opened.resp, opened.d, opened.cfg
 	ch := make(chan Chunk, 256)
 	// Every streaming call completes in drainStream; report what it spent.
 	toolDefs := toolDefTokens(openAITools, anthropicTools)

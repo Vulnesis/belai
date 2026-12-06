@@ -1109,6 +1109,7 @@ func New(opts Options) *App {
 		}
 		initial.Routing = rc
 	}
+	initial, _ = run.WithFallbacks(initial, eff.Settings, run.EnvSource(os.Getenv))
 
 	pol := opts.Posture
 	if len(pol) == 0 {
@@ -5554,6 +5555,7 @@ func (a *App) resolveCredentialsCmd() tea.Cmd {
 			}
 			cfg.Routing = rc
 		}
+		cfg, _ = run.WithFallbacks(cfg, a.settings, src)
 		return credentialsResolvedMsg{cfg: cfg, status: status}
 	}
 }
@@ -5644,6 +5646,7 @@ func (a *App) refreshProvider() tea.Cmd {
 		}
 		cfg.Routing = rc
 	}
+	cfg, _ = run.WithFallbacks(cfg, a.settings, src)
 	a.cfg = cfg
 	a.status = status
 	a.classifier = nil
@@ -5702,6 +5705,7 @@ func (a *App) reResolveCredentials() bool {
 		}
 		cfg.Routing = rc
 	}
+	cfg, _ = run.WithFallbacks(cfg, a.settings, src)
 	a.cfg = cfg
 	a.status = status
 	a.classifier = nil

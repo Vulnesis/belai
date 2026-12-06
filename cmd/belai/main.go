@@ -710,7 +710,35 @@ func withClassifier(cfg run.Config, settings config.Settings, resolver *credenti
 		}
 		cfg.Routing = rc
 	}
+	var notes []string
+	cfg, notes = run.WithFallbacks(cfg, settings, src)
+	for _, n := range notes {
+		fallbackNotices.Do(n, func() { fmt.Fprintln(os.Stderr, "belai: "+n) })
+	}
 	return cfg, nil
+}
+
+// fallbackNotices prints each skipped-fallback note once per process,
+// however many sessions resolve the same settings.
+var fallbackNotices onceSet
+
+// onceSet runs f the first time a key is seen.
+type onceSet struct {
+	mu   sync.Mutex
+	seen map[string]bool
+}
+
+func (o *onceSet) Do(key string, f func()) {
+	o.mu.Lock()
+	if o.seen == nil {
+		o.seen = map[string]bool{}
+	}
+	first := !o.seen[key]
+	o.seen[key] = true
+	o.mu.Unlock()
+	if first {
+		f()
+	}
 }
 
 // securityFallbackOnce keeps the fallback notice to one line per process,

@@ -273,7 +273,15 @@ func TestEveryTopLevelSettingReachesTheEffectiveSettings(t *testing.T) {
 }
 
 // fillNonZero sets v and everything under it to a non-zero value.
-func fillNonZero(v reflect.Value) {
+func fillNonZero(v reflect.Value) { fillNonZeroDepth(v, 0) }
+
+// fillNonZeroDepth stops at a nesting depth, so a type that contains itself
+// (RoutingTarget.Fallbacks) ends with an empty slice instead of recursing
+// forever.
+func fillNonZeroDepth(v reflect.Value, depth int) {
+	if depth > 6 {
+		return
+	}
 	switch v.Kind() {
 	case reflect.String:
 		v.SetString("x")
@@ -285,23 +293,23 @@ func fillNonZero(v reflect.Value) {
 		v.SetFloat(0.5)
 	case reflect.Pointer:
 		v.Set(reflect.New(v.Type().Elem()))
-		fillNonZero(v.Elem())
+		fillNonZeroDepth(v.Elem(), depth+1)
 	case reflect.Slice:
 		s := reflect.MakeSlice(v.Type(), 1, 1)
-		fillNonZero(s.Index(0))
+		fillNonZeroDepth(s.Index(0), depth+1)
 		v.Set(s)
 	case reflect.Map:
 		m := reflect.MakeMap(v.Type())
 		k := reflect.New(v.Type().Key()).Elem()
-		fillNonZero(k)
+		fillNonZeroDepth(k, depth+1)
 		e := reflect.New(v.Type().Elem()).Elem()
-		fillNonZero(e)
+		fillNonZeroDepth(e, depth+1)
 		m.SetMapIndex(k, e)
 		v.Set(m)
 	case reflect.Struct:
 		for i := 0; i < v.NumField(); i++ {
 			if v.Type().Field(i).IsExported() {
-				fillNonZero(v.Field(i))
+				fillNonZeroDepth(v.Field(i), depth+1)
 			}
 		}
 	}

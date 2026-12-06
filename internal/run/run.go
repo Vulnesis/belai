@@ -92,6 +92,12 @@ type Config struct {
 	// KeepAlive, when set, remembers each main-turn request so an idle session
 	// can refresh its cache. Only the interactive session sets it.
 	KeepAlive *KeepAlive
+	// Fallbacks are the models asked, in order, when this one fails over
+	// (internal/modelhealth); each is a resolved config of its own.
+	Fallbacks []Config
+	// FallbackLatency is how long a model with a fallback after it may take
+	// before the next is asked; 0 means modelhealth.DefaultLatency.
+	FallbackLatency time.Duration
 }
 
 // ClassifierConfig is a provider/model/credentials tuple scoped to the
@@ -123,6 +129,10 @@ type ClassifierConfig struct {
 	// CodeScanFull is classifier.code_scan "full": the security classifier
 	// reads whole code files, not only their comments.
 	CodeScanFull bool
+	// Fallbacks are classifier.fallbacks resolved: decision models extend a
+	// decision classifier's list, chat models an llm classifier's.
+	Fallbacks       []Config
+	FallbackLatency time.Duration
 }
 
 // SecurityClassifierConfig is the resolved ML classifier-stack config. It is
@@ -186,6 +196,10 @@ func (c ClassifierConfig) config() Config {
 		Kind:      c.Kind,
 		MaxTokens: c.MaxTokens,
 		Firewall:  c.Firewall,
+		// A decision model never answers a chat request, so only chat
+		// fallbacks ride on the chat config.
+		Fallbacks:       chatFallbacks(c.Fallbacks),
+		FallbackLatency: c.FallbackLatency,
 	}
 }
 
@@ -1766,6 +1780,9 @@ func mainClassifierConfig(cfg Config) Config {
 		Auth:     cfg.Auth,
 		Kind:     cfg.Kind,
 		Firewall: cfg.Firewall,
+		// The role calls on a tier ride that tier's fallbacks.
+		Fallbacks:       cfg.Fallbacks,
+		FallbackLatency: cfg.FallbackLatency,
 	}
 }
 
@@ -2044,7 +2061,8 @@ func securityGuard(cfg Config, client *http.Client, onRetry func(resilience.Atte
 		return jev.NewSecurityWith(cc.Decisions.NewDecider(client), guard)
 	}
 	if jev.IsDecisionsModel(cc.Provider, cc.Model) && cc.Firewall == nil {
-		guard = jev.NewSecurity(func() (string, error) { return strings.TrimSpace(cc.APIKey), nil }, guard)
+		models := append([]string{cc.Model}, decisionFallbacks(cc.Fallbacks)...)
+		guard = jev.NewSecurity(func() (string, error) { return strings.TrimSpace(cc.APIKey), nil }, guard).WithModels(models...)
 	}
 	return guard
 }
@@ -2403,6 +2421,14 @@ var defaultRetryPolicy = resilience.Policy{
 // request factory plus roundTrip so pre-first-byte failures (status and
 // transport) are retried without consuming the iteration budget.
 func sendTurnsWithTools(ctx context.Context, cfg Config, system string, turns []Turn, client *http.Client, openAITools []wire.OpenAITool, anthropicTools []wire.AnthropicToolDef, onRetry func(resilience.Attempt)) (Assistant, error) {
+	return withFallbacks(ctx, cfg, func(ctx context.Context, c Config, failover bool) (Assistant, error) {
+		return sendTurnsOnce(ctx, c, system, turns, client, openAITools, anthropicTools, onRetry, failover)
+	})
+}
+
+// sendTurnsOnce is one model's blocking call. failover marks a model with a
+// fallback after it: it gives up sooner, and within the latency threshold.
+func sendTurnsOnce(ctx context.Context, cfg Config, system string, turns []Turn, client *http.Client, openAITools []wire.OpenAITool, anthropicTools []wire.AnthropicToolDef, onRetry func(resilience.Attempt), failover bool) (Assistant, error) {
 	if client == nil {
 		client = httpclient.Default()
 	}
@@ -2427,7 +2453,14 @@ func sendTurnsWithTools(ctx context.Context, cfg Config, system string, turns []
 		return httpResult{body: body, status: status, limits: limits}, nil
 	}
 
-	res, err := resilience.Do(ctx, defaultRetryPolicy, resilience.DefaultClassifier{}, do, onRetry)
+	policy, classifier := retryFor(failover)
+	attempt := do
+	if failover {
+		attempt = func(ctx context.Context) (httpResult, error) {
+			return latencyGuard(ctx, cfg.FallbackLatency, false, do)
+		}
+	}
+	res, err := resilience.Do(ctx, policy, classifier, attempt, onRetry)
 	if err != nil {
 		cfg.KeepAlive.finish()
 		return Assistant{}, err
