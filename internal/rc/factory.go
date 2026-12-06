@@ -158,7 +158,7 @@ func (d *Daemon) runFactory(ctx context.Context) error {
 		NativeChanged: nativeChanged,
 		Status: func() *nodev1.HostStatus {
 			inv := d.o.Inventory()
-			return d.withPlanLimits(factorylink.HostStatusOf(d.running(), inv.Workers, inv.Runs))
+			return withMachine(d.withPlanLimits(factorylink.HostStatusOf(d.running(), inv.Workers, inv.Runs)))
 		},
 		State: func(st factorylink.NodeStatus) {
 			online := st.Owner && st.State == factorylink.StateOnline

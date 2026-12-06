@@ -299,6 +299,14 @@ the forge logins it holds (`forges`: every gh, glab and tea login with the host,
 its status check passed, read every minute; never a token).
 Keleustes offers nothing a host does not list.
 
+Each host status also carries the machine (`machine`): CPU count with the
+1-minute load, available memory, free disk in the home folder, and each
+NVIDIA GPU's name, memory and use (from `nvidia-smi`, at most 8, given 5 s).
+It is read at most every 30 s. Keleustes routes work away from a host that
+is overloaded or short of memory. Where `/proc/loadavg` is missing (macOS,
+Windows) neither the CPU count nor the load is sent, so Keleustes reads the
+load as unknown rather than idle.
+
 Beyond `session`, `worker` and `crew`, a dispatch may be `stop` (a session
 id), `pause` or `resume` (a worker id), or `crew_control` (a crew run
 change). Each runs through the same call the website's request uses. A
