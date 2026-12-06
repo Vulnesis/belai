@@ -688,7 +688,13 @@ func TestResumeForkStopsContinuityUnverified(t *testing.T) {
 }
 
 func TestQuestionAskAnsweredAsNextPrompt(t *testing.T) {
-	e := setup(t, func(c *Config) { c.Prompt = "please ask me which option" })
+	// The test holds the kill switch on to check an answer is refused; a
+	// kill-switch poll inside that window would stop the harness. Poll
+	// drives only that ticker here (the tails cap it at 250-300 ms).
+	e := setup(t, func(c *Config) {
+		c.Prompt = "please ask me which option"
+		c.Poll = time.Hour
+	})
 	e.waitFor("question ask", func() bool { return e.mirror.has("ask", "Which option would you like, A or B?") })
 	var id string
 	for _, en := range e.mirror.all() {
