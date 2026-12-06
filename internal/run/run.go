@@ -953,6 +953,17 @@ func reasoningEnabled(effort string) bool {
 }
 
 // maxTokensOr returns v when positive, else the surface default.
+// toolChoice is "auto" when the request carries tools and empty otherwise:
+// several gateways (Workers AI's OpenAI route among them) refuse a request
+// that names a tool_choice with no tools, and a tool-less request is what a
+// classifier, a title or a summary sends.
+func toolChoice(tools int) string {
+	if tools == 0 {
+		return ""
+	}
+	return "auto"
+}
+
 func maxTokensOr(v, def int) int {
 	if v > 0 {
 		return v
@@ -2256,7 +2267,7 @@ func newRequestFactory(cfg Config, system string, turns []Turn, stream bool, ope
 				Messages:     buildAnthropicMessages(turns, replayFor),
 				Stream:       stream,
 				Tools:        anthropicTools,
-				ToolChoice:   "auto",
+				ToolChoice:   toolChoice(len(anthropicTools)),
 				Thinking:     thinking,
 				OutputConfig: outputConfig,
 			}
@@ -2274,7 +2285,7 @@ func newRequestFactory(cfg Config, system string, turns []Turn, stream bool, ope
 				Stream:          stream,
 				MaxTokens:       cfg.MaxTokens,
 				Tools:           openAITools,
-				ToolChoice:      "auto",
+				ToolChoice:      toolChoice(len(openAITools)),
 				ReasoningEffort: reasoningEffort,
 				StreamOptions:   streamOpts,
 			}

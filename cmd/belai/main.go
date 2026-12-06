@@ -659,6 +659,19 @@ func exportSessionCLI(idOrPrefix, workdir string) error {
 	return nil
 }
 
+// headlessModel is the provider and model a run started from the command
+// line uses: the flags, else the settings and the saved TUI selection, as
+// every other headless entry point resolves it. A model named alone belongs to
+// the host's default provider. Without this a -prompt run ignored the
+// configured provider and fell through to the built-in openai default.
+func headlessModel(flagProvider, flagModel string, s config.Settings, loadState func() (config.State, error)) (provider, model string) {
+	provider, model = workerModel(flagProvider, flagModel, s, loadState)
+	if flagProvider == "" && flagModel != "" {
+		provider, _ = workerModel("", "", s, loadState)
+	}
+	return provider, model
+}
+
 func interactive(stdoutTTY, stdinTTY bool, env func(string) string) bool {
 	if env("BELAI_NO_TUI") != "" || env("CI") != "" {
 		return false
@@ -727,7 +740,8 @@ func runPromptOrTUI(ctx context.Context, prompt, model, providerName string, det
 	if err != nil {
 		return 0, err
 	}
-	cfg, err := run.ResolveWithSource(model, providerName, os.Getenv, resolver)
+	wantProvider, wantModel := headlessModel(providerName, model, settings, config.LoadState)
+	cfg, err := run.ResolveWithSource(wantModel, wantProvider, os.Getenv, resolver)
 	if err != nil {
 		var nce *run.NotConfiguredError
 		if errors.As(err, &nce) && !ho.Format.Structured() && interactive(isCharDevice(os.Stdout), isCharDevice(os.Stdin), os.Getenv) {
@@ -958,7 +972,8 @@ func runAgentCreate(ctx context.Context, description, model, providerName, workd
 	if err != nil {
 		return err
 	}
-	cfg, err := run.ResolveWithSource(model, providerName, os.Getenv, resolver)
+	wantProvider, wantModel := headlessModel(providerName, model, settings, config.LoadState)
+	cfg, err := run.ResolveWithSource(wantModel, wantProvider, os.Getenv, resolver)
 	if err != nil {
 		return err
 	}
@@ -985,7 +1000,8 @@ func runAgentForeground(ctx context.Context, name, model, providerName, workdir 
 	if err != nil {
 		return err
 	}
-	cfg, err := run.ResolveWithSource(model, providerName, os.Getenv, resolver)
+	wantProvider, wantModel := headlessModel(providerName, model, settings, config.LoadState)
+	cfg, err := run.ResolveWithSource(wantModel, wantProvider, os.Getenv, resolver)
 	if err != nil {
 		return err
 	}
