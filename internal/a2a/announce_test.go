@@ -3,6 +3,7 @@ package a2a
 import (
 	"context"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 	"unicode/utf8"
@@ -131,10 +132,18 @@ func TestNodeAnnounceAck(t *testing.T) {
 		}
 		return n
 	}
+	// Steps run in goroutines; wait for them after the nodes close, so none
+	// writes into dir while TempDir removes it ("directory not empty" in CI).
+	var steps sync.WaitGroup
+	defer steps.Wait()
 	a, b := open(sessA), open(sessB)
 	defer a.Close()
 	defer b.Close()
 	ctx := context.Background()
+	step := func(n *Node) {
+		steps.Add(1)
+		go func() { defer steps.Done(); n.Step(ctx, false, false) }()
+	}
 	if _, err := a.Announce("  "); err == nil {
 		t.Fatal("an empty announce was sent")
 	}
@@ -142,7 +151,7 @@ func TestNodeAnnounceAck(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	go b.Step(ctx, false, false)
+	step(b)
 	var got Envelope
 	for deadline := time.Now().Add(5 * time.Second); got.MessageID == "" && time.Now().Before(deadline); {
 		select {
@@ -151,7 +160,7 @@ func TestNodeAnnounceAck(t *testing.T) {
 				got = ev.Env
 			}
 		case <-time.After(20 * time.Millisecond):
-			go b.Step(ctx, false, false)
+			step(b)
 		}
 	}
 	if got.MessageID != ann.MessageID {
@@ -188,7 +197,7 @@ func TestNodeAnnounceAck(t *testing.T) {
 	// The announcer gets the ack tied to its announce.
 	var in Event
 	for deadline := time.Now().Add(5 * time.Second); in.Env.MessageID == "" && time.Now().Before(deadline); {
-		go a.Step(ctx, false, false)
+		step(a)
 		select {
 		case ev := <-a.Events():
 			if ev.Env.Kind == KindAck && !ev.Out {

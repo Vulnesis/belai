@@ -128,7 +128,12 @@ func (d *Daemon) runFactory(ctx context.Context) error {
 		go d.o.HostManage(ctx, d.hostHooks())
 	}
 	go proc.ReapOrphans(ctx, 10*time.Second, d.logf)
+	// In the wait group shutdown waits on, as in Run: a beat after shutdown
+	// rewrote rc.json into a removed BELAI_HOME (CI: TempDir cleanup of
+	// TestKeleustesTeleportJobFailsWhenTheUploadIsRefused, "directory not empty").
+	d.wg.Add(1)
 	go func() {
+		defer d.wg.Done()
 		// The record's beat says the daemon is alive.
 		t := time.NewTicker(d.o.HeartbeatEvery)
 		defer t.Stop()
