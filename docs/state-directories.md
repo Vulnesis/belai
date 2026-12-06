@@ -33,8 +33,8 @@ A key that is present means that migration never runs again on this host,
 even if a `.vulnetix` directory turns up later (for example from checking out
 an old branch). Delete the key to run it again.
 
-The Vulnesis CLI (`vulnesis`) runs the same migration and records it in
-`~/.vulnesis/config.json`. Whichever tool starts first moves the home
+The home key is also written to `~/.vulnesis/config.json`, the host file the
+Vulnesis CLI (`vulnesis`) records its runs in. Whichever tool starts first moves the home
 directory, and the other then finds nothing left to move and only records the
 key.
 
@@ -47,6 +47,16 @@ key.
   modification time) stays at the live path. The older copy is kept under
   `<destination>/.migration-conflicts/<UTC timestamp>/` at the same relative
   path, and the record's `conflicts` names that directory.
+- **One record for both tools.** The home key is also written to the host file
+  `~/.vulnesis/config.json`, and a key in either the tool's own file or the
+  host file means done for both tools. Without this, upgrading one tool while
+  an older version of the other kept running (and recreated a small
+  `~/.vulnetix`) let the second tool merge that newer, near-empty skeleton
+  over the moved data, which put append-only histories such as
+  `belai/memory/*.jsonl` into `.migration-conflicts` (2026-12-06). A
+  `~/.vulnetix` that reappears after the migration is left alone and not read.
+- **Never under `go test`.** A test binary that reaches a start does nothing
+  to the real home; tests pass `Home` explicitly.
 - **A failure is not recorded.** Belai prints a warning and starts anyway, and
   the next start tries again. Entries already moved stay moved.
 - **One migrator at a time.** A lock file, `~/.vulnesis.migrate.lock`, stops

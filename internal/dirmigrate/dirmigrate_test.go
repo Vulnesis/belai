@@ -237,3 +237,53 @@ func TestProjectRootsFindsTheWorkTree(t *testing.T) {
 		t.Fatalf("roots at the root = %q", got)
 	}
 }
+
+// The 2026-12-06 incident: one tool migrated, an older tool still running
+// recreated a small ~/.vulnetix, and the other tool, finding no record in its
+// own store, merged that skeleton over the moved data. The host file is
+// shared, so the second tool must see the first tool's record and leave the
+// skeleton alone.
+func TestSecondToolDoesNotMergeASkeletonOverMovedData(t *testing.T) {
+	home := t.TempDir()
+	write(t, filepath.Join(home, OldDirName, "belai", "memory", "a.jsonl"), "full history", old)
+	if _, err := Run(Options{Version: "cli", Home: home, CacheDir: t.TempDir(), Now: now}); err != nil {
+		t.Fatal(err)
+	}
+	// An older belai, still on the old path, writes a fresh small file.
+	write(t, filepath.Join(home, OldDirName, "belai", "memory", "a.jsonl"), "x", now)
+
+	own := Store{Path: filepath.Join(home, DirName, "belai", "settings.json")}
+	notes, err := Run(Options{Version: "belai", Home: home, CacheDir: t.TempDir(), Store: own, Now: now.Add(time.Hour)})
+	if err != nil || len(notes) != 0 {
+		t.Fatalf("notes=%q err=%v", notes, err)
+	}
+	if got := read(t, filepath.Join(home, DirName, "belai", "memory", "a.jsonl")); got != "full history" {
+		t.Fatalf("live = %q: the skeleton was merged over the moved data", got)
+	}
+	gone(t, filepath.Join(home, DirName, ConflictsDirName))
+}
+
+func TestOwnStoreAlsoRecordsInTheHostFile(t *testing.T) {
+	home := t.TempDir()
+	write(t, filepath.Join(home, OldDirName, "x"), "x", old)
+	own := Store{Path: filepath.Join(home, DirName, "belai", "settings.json")}
+	if _, err := Run(Options{Version: "belai", Home: home, CacheDir: t.TempDir(), Store: own, Now: now}); err != nil {
+		t.Fatal(err)
+	}
+	if !own.Done(HomeKey) || !(Store{Path: filepath.Join(home, DirName, "config.json")}).Done(HomeKey) {
+		t.Fatal("the record is not in both the tool's store and the host file")
+	}
+}
+
+// A test binary must never migrate the real home.
+func TestRunWithoutHomeIsANoopUnderTest(t *testing.T) {
+	home := t.TempDir()
+	write(t, filepath.Join(home, OldDirName, "x"), "x", old)
+	t.Setenv("HOME", home)
+	notes, err := Run(Options{Version: "v1"})
+	if err != nil || len(notes) != 0 {
+		t.Fatalf("notes=%q err=%v", notes, err)
+	}
+	read(t, filepath.Join(home, OldDirName, "x"))
+	gone(t, filepath.Join(home, DirName))
+}
