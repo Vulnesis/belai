@@ -165,3 +165,18 @@ func TestJevModelOnAnotherProviderFallsBackToMain(t *testing.T) {
 		t.Fatal("jev applies to openrouter only")
 	}
 }
+
+func TestOpenRouterServesVendorNamespacedModels(t *testing.T) {
+	for _, m := range []string{"anthropic/claude-haiku-5.5", "openai/gpt-5-mini", "deepseek/deepseek-v4.1-flash-1017", "qwen/qwen3.8-flash"} {
+		if !classifierModelApplies("openrouter", m) {
+			t.Errorf("openrouter cannot serve %q", m)
+		}
+	}
+	// The stale-default guard still holds on a direct provider.
+	if classifierModelApplies("anthropic", "openrouter/free") {
+		t.Error("anthropic accepted openrouter/free")
+	}
+	if classifierModelApplies("openai", "anthropic/claude-haiku-5.5") {
+		t.Error("openai accepted an anthropic-namespaced id")
+	}
+}
