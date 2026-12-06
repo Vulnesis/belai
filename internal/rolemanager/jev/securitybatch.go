@@ -15,9 +15,12 @@ import (
 // parallel tool calls, a prefetch, attachments, session-start doc warming) go
 // out as one request, one noul question per item and category, instead of
 // one request each. docs/role-manager.md, "Security classification".
+// batchLinger is how long the first check of a batch waits for others. It is a
+// variable so the package's tests can widen it: checks started together from
+// goroutines can arrive more than 8ms apart on a loaded CI runner.
+var batchLinger = 8 * time.Millisecond
+
 const (
-	// batchLinger is how long the first check of a batch waits for others.
-	batchLinger = 8 * time.Millisecond
 	// batchMaxItems is the most items one request carries.
 	batchMaxItems = 250
 	// batchMaxBytes bounds the content one request carries, the size of one
