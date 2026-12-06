@@ -823,6 +823,30 @@ the broker as this user's systemd unit or launchd agent. A preview carries no
 token, and no other action's grant is read. Steps that need root are handed to
 a person with the exact command; belai never runs `sudo`.
 
+### Readiness
+
+With the gate at `read` or above, `belai rc` also reports readiness on
+`Host.Readiness` (`internal/hostmgmt/readiness.go`; see the Keleustes
+readiness guide). This report covers the machine's git repositories, the
+tools their CI names, forge CLI sign-in, and git identity and signing.
+
+belai is the lowest-priority reporter for a machine:
+
+- It starts with a heartbeat every 20 s. It walks folders only when
+  Keleustes says belai owns the machine, that is, when no Keleustes,
+  satellite or `kls-broker` reports for it.
+- When Keleustes asks, it sends a full or targeted report. Keleustes gives
+  the folders to walk, their depth and time budget, and the programs to
+  look for.
+- It identifies the machine by the same key Keleustes computes:
+  `/etc/machine-id` or the platform UUID, plus `$USER` (`$USERNAME` on
+  Windows). It reads the hostname from `$HOSTNAME`, `/etc/hostname` or
+  `$COMPUTERNAME`.
+- It sends paths home-relative, strips credentials from remote URLs, and
+  never sends file contents or tool output.
+- It runs no readiness fixes. A fix Keleustes asks for is answered with a
+  note to run the command on the machine.
+
 ## Commands
 
 | Command | What it does |

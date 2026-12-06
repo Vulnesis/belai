@@ -317,6 +317,12 @@ func (m *Manager) Run(ctx context.Context, t Transport) error {
 	go func() { defer wg.Done(); m.reportLoop(ctx) }()
 	go func() { defer wg.Done(); m.streamLoop(ctx) }()
 	go func() { defer wg.Done(); m.workLoop(ctx) }()
+	// Readiness (readiness.go): heartbeats, and a scan only when Keleustes
+	// says belai owns the machine. Needs at least the read gate.
+	if rt, ok := t.(ReadinessTransport); ok && m.o.Level >= LevelRead {
+		wg.Add(1)
+		go func() { defer wg.Done(); m.readinessLoop(ctx, rt) }()
+	}
 	wg.Wait()
 	return nil
 }
