@@ -40,6 +40,11 @@ type Group struct {
 // Questionnaire is the classifier's reply to the clarifier prompt.
 type Questionnaire struct {
 	Groups []Group `json:"groups"`
+	// ForgeURL is the issue or pull request the agent filed to carry these
+	// questions (AskUserQuestion issue_url): an https link, sent to Keleustes
+	// as PendingAsk.forge_url so people can answer there. Keleustes checks it
+	// is in the session's repository; here it is only shape-checked.
+	ForgeURL string `json:"forge_url,omitempty"`
 }
 
 // Empty reports whether the classifier explicitly signalled the end of
@@ -246,6 +251,7 @@ func (a Answers) SkippedAll() bool {
 // sanitizeQuestionnaire applies sanitize.Sanitize to every human-readable
 // string in the parsed questionnaire.
 func sanitizeQuestionnaire(q Questionnaire) Questionnaire {
+	q.ForgeURL = CleanForgeURL(q.ForgeURL)
 	for gi := range q.Groups {
 		q.Groups[gi].Context = sanitize.Sanitize(q.Groups[gi].Context)
 		for oi := range q.Groups[gi].Options {
@@ -259,3 +265,21 @@ func sanitizeQuestionnaire(q Questionnaire) Questionnaire {
 // Sanitized returns q with every human-readable string sanitized, so a
 // questionnaire from any source renders the same safe way.
 func (q Questionnaire) Sanitized() Questionnaire { return sanitizeQuestionnaire(q) }
+
+// MaxForgeURL is the longest issue or pull request link kept.
+const MaxForgeURL = 300
+
+// CleanForgeURL returns u when it is a plain https link of at most
+// MaxForgeURL bytes with no spaces or control characters, else "".
+func CleanForgeURL(u string) string {
+	u = strings.TrimSpace(u)
+	if len(u) > MaxForgeURL || !strings.HasPrefix(u, "https://") || len(u) == len("https://") {
+		return ""
+	}
+	for _, r := range u {
+		if r <= ' ' || r == 0x7f {
+			return ""
+		}
+	}
+	return u
+}

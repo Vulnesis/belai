@@ -5,6 +5,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
+	"github.com/vulnesis/belai/internal/clarify"
 	"github.com/vulnesis/belai/internal/factorylink/nodev1"
 	"github.com/vulnesis/belai/internal/sanitize"
 	"github.com/vulnesis/belai/internal/sessionctl"
@@ -112,6 +113,14 @@ func (t *tracked) observe(e sessionsync.Entry) bool {
 		}
 		if len(m.Questionnaire) > 0 && json.Valid(m.Questionnaire) && len(m.Questionnaire) <= 64<<10 {
 			a.QuestionsJson = string(m.Questionnaire)
+			// The issue or pull request the agent filed for the questions
+			// (AskUserQuestion issue_url): Keleustes checks the repository.
+			var f struct {
+				ForgeURL string `json:"forge_url"`
+			}
+			if json.Unmarshal(m.Questionnaire, &f) == nil {
+				a.ForgeUrl = clarify.CleanForgeURL(f.ForgeURL)
+			}
 		}
 		if m.Relay != nil && len(m.Relay.Text) <= 64<<10 {
 			// The handoff draft (model text, admitted by the host): data for

@@ -42,3 +42,22 @@ func TestAskUserDescriptionCautions(t *testing.T) {
 		}
 	}
 }
+
+// P4: issue_url carries the issue or pull request the agent filed for the
+// questions; only an https link is taken.
+func TestAskUserIssueURL(t *testing.T) {
+	q := map[string]any{"question": "Which one?", "options": []any{map[string]any{"label": "A"}, map[string]any{"label": "B"}}}
+	got, err := QuestionnaireFromArgs(map[string]any{"questions": []any{q}, "issue_url": " https://github.com/acme/api/issues/7 "})
+	if err != nil || got.ForgeURL != "https://github.com/acme/api/issues/7" {
+		t.Fatalf("questionnaire = %+v, %v", got, err)
+	}
+	if _, err := QuestionnaireFromArgs(map[string]any{"questions": []any{q}, "issue_url": "ftp://x"}); err == nil {
+		t.Fatal("a non-https issue_url was accepted")
+	}
+	if got, err := QuestionnaireFromArgs(map[string]any{"questions": []any{q}}); err != nil || got.ForgeURL != "" {
+		t.Fatalf("no issue_url: %+v, %v", got, err)
+	}
+	if _, ok := (AskUserQuestion{}).Definition().Properties["issue_url"]; !ok {
+		t.Fatal("issue_url is not offered to the model")
+	}
+}

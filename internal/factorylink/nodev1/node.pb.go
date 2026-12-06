@@ -5041,7 +5041,12 @@ type PendingAsk struct {
 	AskedAtMs     int64  `protobuf:"varint,7,opt,name=asked_at_ms,json=askedAtMs,proto3" json:"asked_at_ms,omitempty"`
 	// relay_review: the handoff draft for review, {"text","direction"} (model
 	// text: untrusted).
-	RelayJson     string `protobuf:"bytes,8,opt,name=relay_json,json=relayJson,proto3" json:"relay_json,omitempty"`
+	RelayJson string `protobuf:"bytes,8,opt,name=relay_json,json=relayJson,proto3" json:"relay_json,omitempty"`
+	// The issue or pull request that carries this question (P4), when the
+	// session filed one: https://<forge host>/<owner>/<repo>/(issues|pull)/<n>.
+	// Keleustes checks it is in the session's repository before it links the
+	// checkpoint to it; a trusted comment there then answers the ask.
+	ForgeUrl      string `protobuf:"bytes,9,opt,name=forge_url,json=forgeUrl,proto3" json:"forge_url,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -5128,6 +5133,13 @@ func (x *PendingAsk) GetAskedAtMs() int64 {
 func (x *PendingAsk) GetRelayJson() string {
 	if x != nil {
 		return x.RelayJson
+	}
+	return ""
+}
+
+func (x *PendingAsk) GetForgeUrl() string {
+	if x != nil {
+		return x.ForgeUrl
 	}
 	return ""
 }
@@ -12622,7 +12634,7 @@ const file_keleustes_node_v1_node_proto_rawDesc = "" +
 	"\ventry_index\x18\x04 \x01(\x04R\n" +
 	"entryIndex\x12\x19\n" +
 	"\bentry_id\x18\x05 \x01(\tR\aentryId\x12\x14\n" +
-	"\x05files\x18\x06 \x01(\rR\x05files\"\xf8\x01\n" +
+	"\x05files\x18\x06 \x01(\rR\x05files\"\x95\x02\n" +
 	"\n" +
 	"PendingAsk\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
@@ -12633,7 +12645,8 @@ const file_keleustes_node_v1_node_proto_rawDesc = "" +
 	"\x0equestions_json\x18\x06 \x01(\tR\rquestionsJson\x12\x1e\n" +
 	"\vasked_at_ms\x18\a \x01(\x03R\taskedAtMs\x12\x1d\n" +
 	"\n" +
-	"relay_json\x18\b \x01(\tR\trelayJson\"1\n" +
+	"relay_json\x18\b \x01(\tR\trelayJson\x12\x1b\n" +
+	"\tforge_url\x18\t \x01(\tR\bforgeUrl\"1\n" +
 	"\tAskOption\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05label\x18\x02 \x01(\tR\x05label\"\xbd\x01\n" +
