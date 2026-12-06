@@ -2069,6 +2069,1434 @@ func (x *HostActionUpdate) GetHandoffReason() string {
 	return ""
 }
 
+type ReadinessReport struct {
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	Machine   *ReadinessMachine      `protobuf:"bytes,1,opt,name=machine,proto3" json:"machine,omitempty"`
+	Scope     *ReadinessScope        `protobuf:"bytes,2,opt,name=scope,proto3" json:"scope,omitempty"`
+	Repos     []*ReadinessRepo       `protobuf:"bytes,3,rep,name=repos,proto3" json:"repos,omitempty"`
+	Tools     []*ReadinessTool       `protobuf:"bytes,4,rep,name=tools,proto3" json:"tools,omitempty"`
+	ForgeClis []*ReadinessForgeCli   `protobuf:"bytes,5,rep,name=forge_clis,json=forgeClis,proto3" json:"forge_clis,omitempty"`
+	Keys      []*ReadinessKey        `protobuf:"bytes,6,rep,name=keys,proto3" json:"keys,omitempty"`
+	// Global git config (repo values override it in ReadinessRepo.git).
+	GitGlobal     *ReadinessGitConfig `protobuf:"bytes,7,opt,name=git_global,json=gitGlobal,proto3" json:"git_global,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReadinessReport) Reset() {
+	*x = ReadinessReport{}
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReadinessReport) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReadinessReport) ProtoMessage() {}
+
+func (x *ReadinessReport) ProtoReflect() protoreflect.Message {
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReadinessReport.ProtoReflect.Descriptor instead.
+func (*ReadinessReport) Descriptor() ([]byte, []int) {
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{21}
+}
+
+func (x *ReadinessReport) GetMachine() *ReadinessMachine {
+	if x != nil {
+		return x.Machine
+	}
+	return nil
+}
+
+func (x *ReadinessReport) GetScope() *ReadinessScope {
+	if x != nil {
+		return x.Scope
+	}
+	return nil
+}
+
+func (x *ReadinessReport) GetRepos() []*ReadinessRepo {
+	if x != nil {
+		return x.Repos
+	}
+	return nil
+}
+
+func (x *ReadinessReport) GetTools() []*ReadinessTool {
+	if x != nil {
+		return x.Tools
+	}
+	return nil
+}
+
+func (x *ReadinessReport) GetForgeClis() []*ReadinessForgeCli {
+	if x != nil {
+		return x.ForgeClis
+	}
+	return nil
+}
+
+func (x *ReadinessReport) GetKeys() []*ReadinessKey {
+	if x != nil {
+		return x.Keys
+	}
+	return nil
+}
+
+func (x *ReadinessReport) GetGitGlobal() *ReadinessGitConfig {
+	if x != nil {
+		return x.GitGlobal
+	}
+	return nil
+}
+
+type ReadinessMachine struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// sha256(machine id + OS user), hex. Stable across reinstalls of the
+	// reporter, distinct per user on a shared machine.
+	Key      string `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	Hostname string `protobuf:"bytes,2,opt,name=hostname,proto3" json:"hostname,omitempty"`
+	// "linux", "macos", "windows".
+	Os   string `protobuf:"bytes,3,opt,name=os,proto3" json:"os,omitempty"`
+	Arch string `protobuf:"bytes,4,opt,name=arch,proto3" json:"arch,omitempty"`
+	// "keleustes-main", "keleustes-satellite", "keleustes-headless-db",
+	// "broker", "belai", or another reporter's name.
+	Reporter        string `protobuf:"bytes,5,opt,name=reporter,proto3" json:"reporter,omitempty"`
+	ReporterVersion string `protobuf:"bytes,6,opt,name=reporter_version,json=reporterVersion,proto3" json:"reporter_version,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *ReadinessMachine) Reset() {
+	*x = ReadinessMachine{}
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[22]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReadinessMachine) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReadinessMachine) ProtoMessage() {}
+
+func (x *ReadinessMachine) ProtoReflect() protoreflect.Message {
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[22]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReadinessMachine.ProtoReflect.Descriptor instead.
+func (*ReadinessMachine) Descriptor() ([]byte, []int) {
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{22}
+}
+
+func (x *ReadinessMachine) GetKey() string {
+	if x != nil {
+		return x.Key
+	}
+	return ""
+}
+
+func (x *ReadinessMachine) GetHostname() string {
+	if x != nil {
+		return x.Hostname
+	}
+	return ""
+}
+
+func (x *ReadinessMachine) GetOs() string {
+	if x != nil {
+		return x.Os
+	}
+	return ""
+}
+
+func (x *ReadinessMachine) GetArch() string {
+	if x != nil {
+		return x.Arch
+	}
+	return ""
+}
+
+func (x *ReadinessMachine) GetReporter() string {
+	if x != nil {
+		return x.Reporter
+	}
+	return ""
+}
+
+func (x *ReadinessMachine) GetReporterVersion() string {
+	if x != nil {
+		return x.ReporterVersion
+	}
+	return ""
+}
+
+type ReadinessScope struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Home-relative where possible ("~", "~/src", "/srv/git").
+	Roots []string `protobuf:"bytes,1,rep,name=roots,proto3" json:"roots,omitempty"`
+	// True when every root was walked without hitting a limit or an error;
+	// only a complete report may retire repositories that went missing.
+	Complete   bool  `protobuf:"varint,2,opt,name=complete,proto3" json:"complete,omitempty"`
+	StartedMs  int64 `protobuf:"varint,3,opt,name=started_ms,json=startedMs,proto3" json:"started_ms,omitempty"`
+	FinishedMs int64 `protobuf:"varint,4,opt,name=finished_ms,json=finishedMs,proto3" json:"finished_ms,omitempty"`
+	// Per reporter, strictly increasing.
+	Generation uint64 `protobuf:"varint,5,opt,name=generation,proto3" json:"generation,omitempty"`
+	// sha256 of the facts (everything but scope), hex.
+	Digest string `protobuf:"bytes,6,opt,name=digest,proto3" json:"digest,omitempty"`
+	// Limits hit or errors, short phrases ("time budget", "~/x: permission
+	// denied").
+	Notes []string `protobuf:"bytes,7,rep,name=notes,proto3" json:"notes,omitempty"`
+	// Set when only these repo paths were rescanned (a targeted check).
+	OnlyRepos []string `protobuf:"bytes,8,rep,name=only_repos,json=onlyRepos,proto3" json:"only_repos,omitempty"`
+	// A heartbeat: no facts, only machine, generation and the digest of the
+	// last full report. Main answers want = "full" when it differs.
+	DigestOnly bool `protobuf:"varint,9,opt,name=digest_only,json=digestOnly,proto3" json:"digest_only,omitempty"`
+	// The rescan requests this report answers (ReadinessRescan.id).
+	Answers []string `protobuf:"bytes,10,rep,name=answers,proto3" json:"answers,omitempty"`
+	// The fixes run for those requests, before the rescan.
+	FixResults    []*ReadinessFixResult `protobuf:"bytes,11,rep,name=fix_results,json=fixResults,proto3" json:"fix_results,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReadinessScope) Reset() {
+	*x = ReadinessScope{}
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[23]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReadinessScope) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReadinessScope) ProtoMessage() {}
+
+func (x *ReadinessScope) ProtoReflect() protoreflect.Message {
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[23]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReadinessScope.ProtoReflect.Descriptor instead.
+func (*ReadinessScope) Descriptor() ([]byte, []int) {
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{23}
+}
+
+func (x *ReadinessScope) GetRoots() []string {
+	if x != nil {
+		return x.Roots
+	}
+	return nil
+}
+
+func (x *ReadinessScope) GetComplete() bool {
+	if x != nil {
+		return x.Complete
+	}
+	return false
+}
+
+func (x *ReadinessScope) GetStartedMs() int64 {
+	if x != nil {
+		return x.StartedMs
+	}
+	return 0
+}
+
+func (x *ReadinessScope) GetFinishedMs() int64 {
+	if x != nil {
+		return x.FinishedMs
+	}
+	return 0
+}
+
+func (x *ReadinessScope) GetGeneration() uint64 {
+	if x != nil {
+		return x.Generation
+	}
+	return 0
+}
+
+func (x *ReadinessScope) GetDigest() string {
+	if x != nil {
+		return x.Digest
+	}
+	return ""
+}
+
+func (x *ReadinessScope) GetNotes() []string {
+	if x != nil {
+		return x.Notes
+	}
+	return nil
+}
+
+func (x *ReadinessScope) GetOnlyRepos() []string {
+	if x != nil {
+		return x.OnlyRepos
+	}
+	return nil
+}
+
+func (x *ReadinessScope) GetDigestOnly() bool {
+	if x != nil {
+		return x.DigestOnly
+	}
+	return false
+}
+
+func (x *ReadinessScope) GetAnswers() []string {
+	if x != nil {
+		return x.Answers
+	}
+	return nil
+}
+
+func (x *ReadinessScope) GetFixResults() []*ReadinessFixResult {
+	if x != nil {
+		return x.FixResults
+	}
+	return nil
+}
+
+type ReadinessRepo struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Path  string                 `protobuf:"bytes,1,opt,name=path,proto3" json:"path,omitempty"`
+	// A linked worktree (".git" is a file).
+	Worktree bool               `protobuf:"varint,2,opt,name=worktree,proto3" json:"worktree,omitempty"`
+	Head     string             `protobuf:"bytes,3,opt,name=head,proto3" json:"head,omitempty"`
+	Branch   string             `protobuf:"bytes,4,opt,name=branch,proto3" json:"branch,omitempty"`
+	Detached bool               `protobuf:"varint,5,opt,name=detached,proto3" json:"detached,omitempty"`
+	Dirty    bool               `protobuf:"varint,6,opt,name=dirty,proto3" json:"dirty,omitempty"`
+	Branches []*ReadinessBranch `protobuf:"bytes,7,rep,name=branches,proto3" json:"branches,omitempty"`
+	Remotes  []*ReadinessRemote `protobuf:"bytes,8,rep,name=remotes,proto3" json:"remotes,omitempty"`
+	// Effective config for this repository (global + local).
+	Git           *ReadinessGitConfig `protobuf:"bytes,9,opt,name=git,proto3" json:"git,omitempty"`
+	Commits       []*ReadinessCommit  `protobuf:"bytes,10,rep,name=commits,proto3" json:"commits,omitempty"`
+	Ci            []*ReadinessCiFile  `protobuf:"bytes,11,rep,name=ci,proto3" json:"ci,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReadinessRepo) Reset() {
+	*x = ReadinessRepo{}
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[24]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReadinessRepo) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReadinessRepo) ProtoMessage() {}
+
+func (x *ReadinessRepo) ProtoReflect() protoreflect.Message {
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[24]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReadinessRepo.ProtoReflect.Descriptor instead.
+func (*ReadinessRepo) Descriptor() ([]byte, []int) {
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{24}
+}
+
+func (x *ReadinessRepo) GetPath() string {
+	if x != nil {
+		return x.Path
+	}
+	return ""
+}
+
+func (x *ReadinessRepo) GetWorktree() bool {
+	if x != nil {
+		return x.Worktree
+	}
+	return false
+}
+
+func (x *ReadinessRepo) GetHead() string {
+	if x != nil {
+		return x.Head
+	}
+	return ""
+}
+
+func (x *ReadinessRepo) GetBranch() string {
+	if x != nil {
+		return x.Branch
+	}
+	return ""
+}
+
+func (x *ReadinessRepo) GetDetached() bool {
+	if x != nil {
+		return x.Detached
+	}
+	return false
+}
+
+func (x *ReadinessRepo) GetDirty() bool {
+	if x != nil {
+		return x.Dirty
+	}
+	return false
+}
+
+func (x *ReadinessRepo) GetBranches() []*ReadinessBranch {
+	if x != nil {
+		return x.Branches
+	}
+	return nil
+}
+
+func (x *ReadinessRepo) GetRemotes() []*ReadinessRemote {
+	if x != nil {
+		return x.Remotes
+	}
+	return nil
+}
+
+func (x *ReadinessRepo) GetGit() *ReadinessGitConfig {
+	if x != nil {
+		return x.Git
+	}
+	return nil
+}
+
+func (x *ReadinessRepo) GetCommits() []*ReadinessCommit {
+	if x != nil {
+		return x.Commits
+	}
+	return nil
+}
+
+func (x *ReadinessRepo) GetCi() []*ReadinessCiFile {
+	if x != nil {
+		return x.Ci
+	}
+	return nil
+}
+
+type ReadinessBranch struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	Head          string                 `protobuf:"bytes,2,opt,name=head,proto3" json:"head,omitempty"`
+	Upstream      string                 `protobuf:"bytes,3,opt,name=upstream,proto3" json:"upstream,omitempty"`
+	Ahead         uint32                 `protobuf:"varint,4,opt,name=ahead,proto3" json:"ahead,omitempty"`
+	Behind        uint32                 `protobuf:"varint,5,opt,name=behind,proto3" json:"behind,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReadinessBranch) Reset() {
+	*x = ReadinessBranch{}
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[25]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReadinessBranch) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReadinessBranch) ProtoMessage() {}
+
+func (x *ReadinessBranch) ProtoReflect() protoreflect.Message {
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[25]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReadinessBranch.ProtoReflect.Descriptor instead.
+func (*ReadinessBranch) Descriptor() ([]byte, []int) {
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{25}
+}
+
+func (x *ReadinessBranch) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *ReadinessBranch) GetHead() string {
+	if x != nil {
+		return x.Head
+	}
+	return ""
+}
+
+func (x *ReadinessBranch) GetUpstream() string {
+	if x != nil {
+		return x.Upstream
+	}
+	return ""
+}
+
+func (x *ReadinessBranch) GetAhead() uint32 {
+	if x != nil {
+		return x.Ahead
+	}
+	return 0
+}
+
+func (x *ReadinessBranch) GetBehind() uint32 {
+	if x != nil {
+		return x.Behind
+	}
+	return 0
+}
+
+type ReadinessRemote struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Name  string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	// Credentials stripped.
+	Url   string `protobuf:"bytes,2,opt,name=url,proto3" json:"url,omitempty"`
+	Host  string `protobuf:"bytes,3,opt,name=host,proto3" json:"host,omitempty"`
+	Owner string `protobuf:"bytes,4,opt,name=owner,proto3" json:"owner,omitempty"`
+	Repo  string `protobuf:"bytes,5,opt,name=repo,proto3" json:"repo,omitempty"`
+	// "github", "gitlab", "gitea", "forgejo", "codeberg", "bitbucket", "".
+	Forge         string `protobuf:"bytes,6,opt,name=forge,proto3" json:"forge,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReadinessRemote) Reset() {
+	*x = ReadinessRemote{}
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[26]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReadinessRemote) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReadinessRemote) ProtoMessage() {}
+
+func (x *ReadinessRemote) ProtoReflect() protoreflect.Message {
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[26]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReadinessRemote.ProtoReflect.Descriptor instead.
+func (*ReadinessRemote) Descriptor() ([]byte, []int) {
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{26}
+}
+
+func (x *ReadinessRemote) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *ReadinessRemote) GetUrl() string {
+	if x != nil {
+		return x.Url
+	}
+	return ""
+}
+
+func (x *ReadinessRemote) GetHost() string {
+	if x != nil {
+		return x.Host
+	}
+	return ""
+}
+
+func (x *ReadinessRemote) GetOwner() string {
+	if x != nil {
+		return x.Owner
+	}
+	return ""
+}
+
+func (x *ReadinessRemote) GetRepo() string {
+	if x != nil {
+		return x.Repo
+	}
+	return ""
+}
+
+func (x *ReadinessRemote) GetForge() string {
+	if x != nil {
+		return x.Forge
+	}
+	return ""
+}
+
+type ReadinessGitConfig struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	UserName      string                 `protobuf:"bytes,1,opt,name=user_name,json=userName,proto3" json:"user_name,omitempty"`
+	UserEmail     string                 `protobuf:"bytes,2,opt,name=user_email,json=userEmail,proto3" json:"user_email,omitempty"`
+	CommitGpgsign bool                   `protobuf:"varint,3,opt,name=commit_gpgsign,json=commitGpgsign,proto3" json:"commit_gpgsign,omitempty"`
+	TagGpgsign    bool                   `protobuf:"varint,4,opt,name=tag_gpgsign,json=tagGpgsign,proto3" json:"tag_gpgsign,omitempty"`
+	// "openpgp", "ssh", "x509" ("" means openpgp).
+	GpgFormat string `protobuf:"bytes,5,opt,name=gpg_format,json=gpgFormat,proto3" json:"gpg_format,omitempty"`
+	// A key id, a path (home-relative) or "key::<pubkey>" reduced to its
+	// fingerprint.
+	SigningKey         string `protobuf:"bytes,6,opt,name=signing_key,json=signingKey,proto3" json:"signing_key,omitempty"`
+	AllowedSignersFile string `protobuf:"bytes,7,opt,name=allowed_signers_file,json=allowedSignersFile,proto3" json:"allowed_signers_file,omitempty"`
+	// SHA256:… of the SSH signing key when it can be read (the key itself,
+	// or the ".pub" next to a key path).
+	SigningKeyFingerprint string `protobuf:"bytes,8,opt,name=signing_key_fingerprint,json=signingKeyFingerprint,proto3" json:"signing_key_fingerprint,omitempty"`
+	unknownFields         protoimpl.UnknownFields
+	sizeCache             protoimpl.SizeCache
+}
+
+func (x *ReadinessGitConfig) Reset() {
+	*x = ReadinessGitConfig{}
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[27]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReadinessGitConfig) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReadinessGitConfig) ProtoMessage() {}
+
+func (x *ReadinessGitConfig) ProtoReflect() protoreflect.Message {
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[27]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReadinessGitConfig.ProtoReflect.Descriptor instead.
+func (*ReadinessGitConfig) Descriptor() ([]byte, []int) {
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{27}
+}
+
+func (x *ReadinessGitConfig) GetUserName() string {
+	if x != nil {
+		return x.UserName
+	}
+	return ""
+}
+
+func (x *ReadinessGitConfig) GetUserEmail() string {
+	if x != nil {
+		return x.UserEmail
+	}
+	return ""
+}
+
+func (x *ReadinessGitConfig) GetCommitGpgsign() bool {
+	if x != nil {
+		return x.CommitGpgsign
+	}
+	return false
+}
+
+func (x *ReadinessGitConfig) GetTagGpgsign() bool {
+	if x != nil {
+		return x.TagGpgsign
+	}
+	return false
+}
+
+func (x *ReadinessGitConfig) GetGpgFormat() string {
+	if x != nil {
+		return x.GpgFormat
+	}
+	return ""
+}
+
+func (x *ReadinessGitConfig) GetSigningKey() string {
+	if x != nil {
+		return x.SigningKey
+	}
+	return ""
+}
+
+func (x *ReadinessGitConfig) GetAllowedSignersFile() string {
+	if x != nil {
+		return x.AllowedSignersFile
+	}
+	return ""
+}
+
+func (x *ReadinessGitConfig) GetSigningKeyFingerprint() string {
+	if x != nil {
+		return x.SigningKeyFingerprint
+	}
+	return ""
+}
+
+type ReadinessCommit struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Sha            string                 `protobuf:"bytes,1,opt,name=sha,proto3" json:"sha,omitempty"`
+	AuthorEmail    string                 `protobuf:"bytes,2,opt,name=author_email,json=authorEmail,proto3" json:"author_email,omitempty"`
+	CommitterEmail string                 `protobuf:"bytes,3,opt,name=committer_email,json=committerEmail,proto3" json:"committer_email,omitempty"`
+	// git's %G?: "G" good, "U" good untrusted, "B" bad, "X"/"Y" expired,
+	// "R" revoked, "E" cannot check, "N" none.
+	Signature string `protobuf:"bytes,4,opt,name=signature,proto3" json:"signature,omitempty"`
+	// %GK.
+	SignerKey     string `protobuf:"bytes,5,opt,name=signer_key,json=signerKey,proto3" json:"signer_key,omitempty"`
+	AtMs          int64  `protobuf:"varint,6,opt,name=at_ms,json=atMs,proto3" json:"at_ms,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReadinessCommit) Reset() {
+	*x = ReadinessCommit{}
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReadinessCommit) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReadinessCommit) ProtoMessage() {}
+
+func (x *ReadinessCommit) ProtoReflect() protoreflect.Message {
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReadinessCommit.ProtoReflect.Descriptor instead.
+func (*ReadinessCommit) Descriptor() ([]byte, []int) {
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{28}
+}
+
+func (x *ReadinessCommit) GetSha() string {
+	if x != nil {
+		return x.Sha
+	}
+	return ""
+}
+
+func (x *ReadinessCommit) GetAuthorEmail() string {
+	if x != nil {
+		return x.AuthorEmail
+	}
+	return ""
+}
+
+func (x *ReadinessCommit) GetCommitterEmail() string {
+	if x != nil {
+		return x.CommitterEmail
+	}
+	return ""
+}
+
+func (x *ReadinessCommit) GetSignature() string {
+	if x != nil {
+		return x.Signature
+	}
+	return ""
+}
+
+func (x *ReadinessCommit) GetSignerKey() string {
+	if x != nil {
+		return x.SignerKey
+	}
+	return ""
+}
+
+func (x *ReadinessCommit) GetAtMs() int64 {
+	if x != nil {
+		return x.AtMs
+	}
+	return 0
+}
+
+type ReadinessCiFile struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Repo-relative.
+	Path string `protobuf:"bytes,1,opt,name=path,proto3" json:"path,omitempty"`
+	// "github-actions", "gitlab-ci", "bitbucket-pipelines".
+	System string `protobuf:"bytes,2,opt,name=system,proto3" json:"system,omitempty"`
+	// `uses:` references ("actions/checkout@v4"), images and the first word
+	// of each script line, de-duplicated.
+	Tokens        []string `protobuf:"bytes,3,rep,name=tokens,proto3" json:"tokens,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReadinessCiFile) Reset() {
+	*x = ReadinessCiFile{}
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReadinessCiFile) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReadinessCiFile) ProtoMessage() {}
+
+func (x *ReadinessCiFile) ProtoReflect() protoreflect.Message {
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReadinessCiFile.ProtoReflect.Descriptor instead.
+func (*ReadinessCiFile) Descriptor() ([]byte, []int) {
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *ReadinessCiFile) GetPath() string {
+	if x != nil {
+		return x.Path
+	}
+	return ""
+}
+
+func (x *ReadinessCiFile) GetSystem() string {
+	if x != nil {
+		return x.System
+	}
+	return ""
+}
+
+func (x *ReadinessCiFile) GetTokens() []string {
+	if x != nil {
+		return x.Tokens
+	}
+	return nil
+}
+
+type ReadinessTool struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Name  string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	// Home-relative where possible.
+	Path          string `protobuf:"bytes,2,opt,name=path,proto3" json:"path,omitempty"`
+	Version       string `protobuf:"bytes,3,opt,name=version,proto3" json:"version,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReadinessTool) Reset() {
+	*x = ReadinessTool{}
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReadinessTool) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReadinessTool) ProtoMessage() {}
+
+func (x *ReadinessTool) ProtoReflect() protoreflect.Message {
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReadinessTool.ProtoReflect.Descriptor instead.
+func (*ReadinessTool) Descriptor() ([]byte, []int) {
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{30}
+}
+
+func (x *ReadinessTool) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *ReadinessTool) GetPath() string {
+	if x != nil {
+		return x.Path
+	}
+	return ""
+}
+
+func (x *ReadinessTool) GetVersion() string {
+	if x != nil {
+		return x.Version
+	}
+	return ""
+}
+
+type ReadinessForgeCli struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// "gh", "glab", "tea".
+	Cli     string `protobuf:"bytes,1,opt,name=cli,proto3" json:"cli,omitempty"`
+	Version string `protobuf:"bytes,2,opt,name=version,proto3" json:"version,omitempty"`
+	// Forge host the state is for ("github.com").
+	Host     string `protobuf:"bytes,3,opt,name=host,proto3" json:"host,omitempty"`
+	SignedIn bool   `protobuf:"varint,4,opt,name=signed_in,json=signedIn,proto3" json:"signed_in,omitempty"`
+	Account  string `protobuf:"bytes,5,opt,name=account,proto3" json:"account,omitempty"`
+	// Short reason when not signed in.
+	Note          string `protobuf:"bytes,6,opt,name=note,proto3" json:"note,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReadinessForgeCli) Reset() {
+	*x = ReadinessForgeCli{}
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReadinessForgeCli) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReadinessForgeCli) ProtoMessage() {}
+
+func (x *ReadinessForgeCli) ProtoReflect() protoreflect.Message {
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReadinessForgeCli.ProtoReflect.Descriptor instead.
+func (*ReadinessForgeCli) Descriptor() ([]byte, []int) {
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{31}
+}
+
+func (x *ReadinessForgeCli) GetCli() string {
+	if x != nil {
+		return x.Cli
+	}
+	return ""
+}
+
+func (x *ReadinessForgeCli) GetVersion() string {
+	if x != nil {
+		return x.Version
+	}
+	return ""
+}
+
+func (x *ReadinessForgeCli) GetHost() string {
+	if x != nil {
+		return x.Host
+	}
+	return ""
+}
+
+func (x *ReadinessForgeCli) GetSignedIn() bool {
+	if x != nil {
+		return x.SignedIn
+	}
+	return false
+}
+
+func (x *ReadinessForgeCli) GetAccount() string {
+	if x != nil {
+		return x.Account
+	}
+	return ""
+}
+
+func (x *ReadinessForgeCli) GetNote() string {
+	if x != nil {
+		return x.Note
+	}
+	return ""
+}
+
+type ReadinessKey struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// "ssh", "openpgp", "gitsign".
+	Kind string `protobuf:"bytes,1,opt,name=kind,proto3" json:"kind,omitempty"`
+	// SHA256:… for ssh, the long key id for openpgp.
+	Fingerprint string `protobuf:"bytes,2,opt,name=fingerprint,proto3" json:"fingerprint,omitempty"`
+	// Home-relative public key path (ssh).
+	Path string `protobuf:"bytes,3,opt,name=path,proto3" json:"path,omitempty"`
+	// "ssh-ed25519", "rsa4096", …
+	Algorithm     string `protobuf:"bytes,4,opt,name=algorithm,proto3" json:"algorithm,omitempty"`
+	Comment       string `protobuf:"bytes,5,opt,name=comment,proto3" json:"comment,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReadinessKey) Reset() {
+	*x = ReadinessKey{}
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[32]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReadinessKey) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReadinessKey) ProtoMessage() {}
+
+func (x *ReadinessKey) ProtoReflect() protoreflect.Message {
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[32]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReadinessKey.ProtoReflect.Descriptor instead.
+func (*ReadinessKey) Descriptor() ([]byte, []int) {
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{32}
+}
+
+func (x *ReadinessKey) GetKind() string {
+	if x != nil {
+		return x.Kind
+	}
+	return ""
+}
+
+func (x *ReadinessKey) GetFingerprint() string {
+	if x != nil {
+		return x.Fingerprint
+	}
+	return ""
+}
+
+func (x *ReadinessKey) GetPath() string {
+	if x != nil {
+		return x.Path
+	}
+	return ""
+}
+
+func (x *ReadinessKey) GetAlgorithm() string {
+	if x != nil {
+		return x.Algorithm
+	}
+	return ""
+}
+
+func (x *ReadinessKey) GetComment() string {
+	if x != nil {
+		return x.Comment
+	}
+	return ""
+}
+
+type ReadinessAck struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The generation main stored for this reporter.
+	AcceptedGeneration uint64 `protobuf:"varint,1,opt,name=accepted_generation,json=acceptedGeneration,proto3" json:"accepted_generation,omitempty"`
+	// This reporter owns readiness for the machine (the highest-priority
+	// live reporter). A reporter that does not own it sends heartbeats only.
+	Owner bool `protobuf:"varint,2,opt,name=owner,proto3" json:"owner,omitempty"`
+	// "full" (send a full report now), "digest" (heartbeats until the next
+	// interval), or "none" (another reporter owns the machine).
+	Want string `protobuf:"bytes,3,opt,name=want,proto3" json:"want,omitempty"`
+	// Seconds until the next full scan.
+	IntervalS uint32 `protobuf:"varint,4,opt,name=interval_s,json=intervalS,proto3" json:"interval_s,omitempty"`
+	// Seconds between heartbeats.
+	HeartbeatS    uint32             `protobuf:"varint,5,opt,name=heartbeat_s,json=heartbeatS,proto3" json:"heartbeat_s,omitempty"`
+	Config        *ReadinessConfig   `protobuf:"bytes,6,opt,name=config,proto3" json:"config,omitempty"`
+	Rescans       []*ReadinessRescan `protobuf:"bytes,7,rep,name=rescans,proto3" json:"rescans,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReadinessAck) Reset() {
+	*x = ReadinessAck{}
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[33]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReadinessAck) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReadinessAck) ProtoMessage() {}
+
+func (x *ReadinessAck) ProtoReflect() protoreflect.Message {
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[33]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReadinessAck.ProtoReflect.Descriptor instead.
+func (*ReadinessAck) Descriptor() ([]byte, []int) {
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{33}
+}
+
+func (x *ReadinessAck) GetAcceptedGeneration() uint64 {
+	if x != nil {
+		return x.AcceptedGeneration
+	}
+	return 0
+}
+
+func (x *ReadinessAck) GetOwner() bool {
+	if x != nil {
+		return x.Owner
+	}
+	return false
+}
+
+func (x *ReadinessAck) GetWant() string {
+	if x != nil {
+		return x.Want
+	}
+	return ""
+}
+
+func (x *ReadinessAck) GetIntervalS() uint32 {
+	if x != nil {
+		return x.IntervalS
+	}
+	return 0
+}
+
+func (x *ReadinessAck) GetHeartbeatS() uint32 {
+	if x != nil {
+		return x.HeartbeatS
+	}
+	return 0
+}
+
+func (x *ReadinessAck) GetConfig() *ReadinessConfig {
+	if x != nil {
+		return x.Config
+	}
+	return nil
+}
+
+func (x *ReadinessAck) GetRescans() []*ReadinessRescan {
+	if x != nil {
+		return x.Rescans
+	}
+	return nil
+}
+
+// Main's scan settings for the machine.
+type ReadinessConfig struct {
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	Roots        []string               `protobuf:"bytes,1,rep,name=roots,proto3" json:"roots,omitempty"`
+	Excludes     []string               `protobuf:"bytes,2,rep,name=excludes,proto3" json:"excludes,omitempty"`
+	MaxDepth     uint32                 `protobuf:"varint,3,opt,name=max_depth,json=maxDepth,proto3" json:"max_depth,omitempty"`
+	CommitWindow uint32                 `protobuf:"varint,4,opt,name=commit_window,json=commitWindow,proto3" json:"commit_window,omitempty"`
+	BudgetS      uint32                 `protobuf:"varint,5,opt,name=budget_s,json=budgetS,proto3" json:"budget_s,omitempty"`
+	// Forge hosts the machine's known repositories use, so a partial scan
+	// still probes every forge CLI: "forge|host".
+	ForgeHosts []string `protobuf:"bytes,6,rep,name=forge_hosts,json=forgeHosts,proto3" json:"forge_hosts,omitempty"`
+	// Programs to look for, as "name|program": a reporter without the tool
+	// catalogue (belai) reports each one it finds under that name.
+	Tools         []string `protobuf:"bytes,7,rep,name=tools,proto3" json:"tools,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReadinessConfig) Reset() {
+	*x = ReadinessConfig{}
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[34]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReadinessConfig) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReadinessConfig) ProtoMessage() {}
+
+func (x *ReadinessConfig) ProtoReflect() protoreflect.Message {
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[34]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReadinessConfig.ProtoReflect.Descriptor instead.
+func (*ReadinessConfig) Descriptor() ([]byte, []int) {
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{34}
+}
+
+func (x *ReadinessConfig) GetRoots() []string {
+	if x != nil {
+		return x.Roots
+	}
+	return nil
+}
+
+func (x *ReadinessConfig) GetExcludes() []string {
+	if x != nil {
+		return x.Excludes
+	}
+	return nil
+}
+
+func (x *ReadinessConfig) GetMaxDepth() uint32 {
+	if x != nil {
+		return x.MaxDepth
+	}
+	return 0
+}
+
+func (x *ReadinessConfig) GetCommitWindow() uint32 {
+	if x != nil {
+		return x.CommitWindow
+	}
+	return 0
+}
+
+func (x *ReadinessConfig) GetBudgetS() uint32 {
+	if x != nil {
+		return x.BudgetS
+	}
+	return 0
+}
+
+func (x *ReadinessConfig) GetForgeHosts() []string {
+	if x != nil {
+		return x.ForgeHosts
+	}
+	return nil
+}
+
+func (x *ReadinessConfig) GetTools() []string {
+	if x != nil {
+		return x.Tools
+	}
+	return nil
+}
+
+type ReadinessRescan struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Id    string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// Repo paths to rescan; empty with machine_only false means everything.
+	Repos       []string `protobuf:"bytes,2,rep,name=repos,proto3" json:"repos,omitempty"`
+	MachineOnly bool     `protobuf:"varint,3,opt,name=machine_only,json=machineOnly,proto3" json:"machine_only,omitempty"`
+	// A fix to run first (one of a closed set: git_config, enable_signing,
+	// ssh_keygen, upload_signing_key, allowed_signers) with its arguments as
+	// JSON. The reporter checks both and may refuse.
+	Fix           string `protobuf:"bytes,4,opt,name=fix,proto3" json:"fix,omitempty"`
+	FixArgsJson   string `protobuf:"bytes,5,opt,name=fix_args_json,json=fixArgsJson,proto3" json:"fix_args_json,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReadinessRescan) Reset() {
+	*x = ReadinessRescan{}
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[35]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReadinessRescan) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReadinessRescan) ProtoMessage() {}
+
+func (x *ReadinessRescan) ProtoReflect() protoreflect.Message {
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[35]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReadinessRescan.ProtoReflect.Descriptor instead.
+func (*ReadinessRescan) Descriptor() ([]byte, []int) {
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{35}
+}
+
+func (x *ReadinessRescan) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *ReadinessRescan) GetRepos() []string {
+	if x != nil {
+		return x.Repos
+	}
+	return nil
+}
+
+func (x *ReadinessRescan) GetMachineOnly() bool {
+	if x != nil {
+		return x.MachineOnly
+	}
+	return false
+}
+
+func (x *ReadinessRescan) GetFix() string {
+	if x != nil {
+		return x.Fix
+	}
+	return ""
+}
+
+func (x *ReadinessRescan) GetFixArgsJson() string {
+	if x != nil {
+		return x.FixArgsJson
+	}
+	return ""
+}
+
+type ReadinessFixResult struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ReadinessRescan.id.
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Ok bool   `protobuf:"varint,2,opt,name=ok,proto3" json:"ok,omitempty"`
+	// What it printed, or why it failed (capped).
+	Output        string `protobuf:"bytes,3,opt,name=output,proto3" json:"output,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReadinessFixResult) Reset() {
+	*x = ReadinessFixResult{}
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[36]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReadinessFixResult) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReadinessFixResult) ProtoMessage() {}
+
+func (x *ReadinessFixResult) ProtoReflect() protoreflect.Message {
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[36]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReadinessFixResult.ProtoReflect.Descriptor instead.
+func (*ReadinessFixResult) Descriptor() ([]byte, []int) {
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{36}
+}
+
+func (x *ReadinessFixResult) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *ReadinessFixResult) GetOk() bool {
+	if x != nil {
+		return x.Ok
+	}
+	return false
+}
+
+func (x *ReadinessFixResult) GetOutput() string {
+	if x != nil {
+		return x.Output
+	}
+	return ""
+}
+
 var File_keleustes_node_v1_host_proto protoreflect.FileDescriptor
 
 const file_keleustes_node_v1_host_proto_rawDesc = "" +
@@ -2278,11 +3706,146 @@ const file_keleustes_node_v1_host_proto_rawDesc = "" +
 	"\x05error\x18\n" +
 	" \x01(\tR\x05error\x12'\n" +
 	"\x0fhandoff_command\x18\v \x01(\tR\x0ehandoffCommand\x12%\n" +
-	"\x0ehandoff_reason\x18\f \x01(\tR\rhandoffReason2\xe4\x01\n" +
+	"\x0ehandoff_reason\x18\f \x01(\tR\rhandoffReason\"\xb9\x03\n" +
+	"\x0fReadinessReport\x12=\n" +
+	"\amachine\x18\x01 \x01(\v2#.keleustes.node.v1.ReadinessMachineR\amachine\x127\n" +
+	"\x05scope\x18\x02 \x01(\v2!.keleustes.node.v1.ReadinessScopeR\x05scope\x126\n" +
+	"\x05repos\x18\x03 \x03(\v2 .keleustes.node.v1.ReadinessRepoR\x05repos\x126\n" +
+	"\x05tools\x18\x04 \x03(\v2 .keleustes.node.v1.ReadinessToolR\x05tools\x12C\n" +
+	"\n" +
+	"forge_clis\x18\x05 \x03(\v2$.keleustes.node.v1.ReadinessForgeCliR\tforgeClis\x123\n" +
+	"\x04keys\x18\x06 \x03(\v2\x1f.keleustes.node.v1.ReadinessKeyR\x04keys\x12D\n" +
+	"\n" +
+	"git_global\x18\a \x01(\v2%.keleustes.node.v1.ReadinessGitConfigR\tgitGlobal\"\xab\x01\n" +
+	"\x10ReadinessMachine\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x1a\n" +
+	"\bhostname\x18\x02 \x01(\tR\bhostname\x12\x0e\n" +
+	"\x02os\x18\x03 \x01(\tR\x02os\x12\x12\n" +
+	"\x04arch\x18\x04 \x01(\tR\x04arch\x12\x1a\n" +
+	"\breporter\x18\x05 \x01(\tR\breporter\x12)\n" +
+	"\x10reporter_version\x18\x06 \x01(\tR\x0freporterVersion\"\xf2\x02\n" +
+	"\x0eReadinessScope\x12\x14\n" +
+	"\x05roots\x18\x01 \x03(\tR\x05roots\x12\x1a\n" +
+	"\bcomplete\x18\x02 \x01(\bR\bcomplete\x12\x1d\n" +
+	"\n" +
+	"started_ms\x18\x03 \x01(\x03R\tstartedMs\x12\x1f\n" +
+	"\vfinished_ms\x18\x04 \x01(\x03R\n" +
+	"finishedMs\x12\x1e\n" +
+	"\n" +
+	"generation\x18\x05 \x01(\x04R\n" +
+	"generation\x12\x16\n" +
+	"\x06digest\x18\x06 \x01(\tR\x06digest\x12\x14\n" +
+	"\x05notes\x18\a \x03(\tR\x05notes\x12\x1d\n" +
+	"\n" +
+	"only_repos\x18\b \x03(\tR\tonlyRepos\x12\x1f\n" +
+	"\vdigest_only\x18\t \x01(\bR\n" +
+	"digestOnly\x12\x18\n" +
+	"\aanswers\x18\n" +
+	" \x03(\tR\aanswers\x12F\n" +
+	"\vfix_results\x18\v \x03(\v2%.keleustes.node.v1.ReadinessFixResultR\n" +
+	"fixResults\"\xc6\x03\n" +
+	"\rReadinessRepo\x12\x12\n" +
+	"\x04path\x18\x01 \x01(\tR\x04path\x12\x1a\n" +
+	"\bworktree\x18\x02 \x01(\bR\bworktree\x12\x12\n" +
+	"\x04head\x18\x03 \x01(\tR\x04head\x12\x16\n" +
+	"\x06branch\x18\x04 \x01(\tR\x06branch\x12\x1a\n" +
+	"\bdetached\x18\x05 \x01(\bR\bdetached\x12\x14\n" +
+	"\x05dirty\x18\x06 \x01(\bR\x05dirty\x12>\n" +
+	"\bbranches\x18\a \x03(\v2\".keleustes.node.v1.ReadinessBranchR\bbranches\x12<\n" +
+	"\aremotes\x18\b \x03(\v2\".keleustes.node.v1.ReadinessRemoteR\aremotes\x127\n" +
+	"\x03git\x18\t \x01(\v2%.keleustes.node.v1.ReadinessGitConfigR\x03git\x12<\n" +
+	"\acommits\x18\n" +
+	" \x03(\v2\".keleustes.node.v1.ReadinessCommitR\acommits\x122\n" +
+	"\x02ci\x18\v \x03(\v2\".keleustes.node.v1.ReadinessCiFileR\x02ci\"\x83\x01\n" +
+	"\x0fReadinessBranch\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12\x12\n" +
+	"\x04head\x18\x02 \x01(\tR\x04head\x12\x1a\n" +
+	"\bupstream\x18\x03 \x01(\tR\bupstream\x12\x14\n" +
+	"\x05ahead\x18\x04 \x01(\rR\x05ahead\x12\x16\n" +
+	"\x06behind\x18\x05 \x01(\rR\x06behind\"\x8b\x01\n" +
+	"\x0fReadinessRemote\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12\x10\n" +
+	"\x03url\x18\x02 \x01(\tR\x03url\x12\x12\n" +
+	"\x04host\x18\x03 \x01(\tR\x04host\x12\x14\n" +
+	"\x05owner\x18\x04 \x01(\tR\x05owner\x12\x12\n" +
+	"\x04repo\x18\x05 \x01(\tR\x04repo\x12\x14\n" +
+	"\x05forge\x18\x06 \x01(\tR\x05forge\"\xc2\x02\n" +
+	"\x12ReadinessGitConfig\x12\x1b\n" +
+	"\tuser_name\x18\x01 \x01(\tR\buserName\x12\x1d\n" +
+	"\n" +
+	"user_email\x18\x02 \x01(\tR\tuserEmail\x12%\n" +
+	"\x0ecommit_gpgsign\x18\x03 \x01(\bR\rcommitGpgsign\x12\x1f\n" +
+	"\vtag_gpgsign\x18\x04 \x01(\bR\n" +
+	"tagGpgsign\x12\x1d\n" +
+	"\n" +
+	"gpg_format\x18\x05 \x01(\tR\tgpgFormat\x12\x1f\n" +
+	"\vsigning_key\x18\x06 \x01(\tR\n" +
+	"signingKey\x120\n" +
+	"\x14allowed_signers_file\x18\a \x01(\tR\x12allowedSignersFile\x126\n" +
+	"\x17signing_key_fingerprint\x18\b \x01(\tR\x15signingKeyFingerprint\"\xc1\x01\n" +
+	"\x0fReadinessCommit\x12\x10\n" +
+	"\x03sha\x18\x01 \x01(\tR\x03sha\x12!\n" +
+	"\fauthor_email\x18\x02 \x01(\tR\vauthorEmail\x12'\n" +
+	"\x0fcommitter_email\x18\x03 \x01(\tR\x0ecommitterEmail\x12\x1c\n" +
+	"\tsignature\x18\x04 \x01(\tR\tsignature\x12\x1d\n" +
+	"\n" +
+	"signer_key\x18\x05 \x01(\tR\tsignerKey\x12\x13\n" +
+	"\x05at_ms\x18\x06 \x01(\x03R\x04atMs\"U\n" +
+	"\x0fReadinessCiFile\x12\x12\n" +
+	"\x04path\x18\x01 \x01(\tR\x04path\x12\x16\n" +
+	"\x06system\x18\x02 \x01(\tR\x06system\x12\x16\n" +
+	"\x06tokens\x18\x03 \x03(\tR\x06tokens\"Q\n" +
+	"\rReadinessTool\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12\x12\n" +
+	"\x04path\x18\x02 \x01(\tR\x04path\x12\x18\n" +
+	"\aversion\x18\x03 \x01(\tR\aversion\"\x9e\x01\n" +
+	"\x11ReadinessForgeCli\x12\x10\n" +
+	"\x03cli\x18\x01 \x01(\tR\x03cli\x12\x18\n" +
+	"\aversion\x18\x02 \x01(\tR\aversion\x12\x12\n" +
+	"\x04host\x18\x03 \x01(\tR\x04host\x12\x1b\n" +
+	"\tsigned_in\x18\x04 \x01(\bR\bsignedIn\x12\x18\n" +
+	"\aaccount\x18\x05 \x01(\tR\aaccount\x12\x12\n" +
+	"\x04note\x18\x06 \x01(\tR\x04note\"\x90\x01\n" +
+	"\fReadinessKey\x12\x12\n" +
+	"\x04kind\x18\x01 \x01(\tR\x04kind\x12 \n" +
+	"\vfingerprint\x18\x02 \x01(\tR\vfingerprint\x12\x12\n" +
+	"\x04path\x18\x03 \x01(\tR\x04path\x12\x1c\n" +
+	"\talgorithm\x18\x04 \x01(\tR\talgorithm\x12\x18\n" +
+	"\acomment\x18\x05 \x01(\tR\acomment\"\xa3\x02\n" +
+	"\fReadinessAck\x12/\n" +
+	"\x13accepted_generation\x18\x01 \x01(\x04R\x12acceptedGeneration\x12\x14\n" +
+	"\x05owner\x18\x02 \x01(\bR\x05owner\x12\x12\n" +
+	"\x04want\x18\x03 \x01(\tR\x04want\x12\x1d\n" +
+	"\n" +
+	"interval_s\x18\x04 \x01(\rR\tintervalS\x12\x1f\n" +
+	"\vheartbeat_s\x18\x05 \x01(\rR\n" +
+	"heartbeatS\x12:\n" +
+	"\x06config\x18\x06 \x01(\v2\".keleustes.node.v1.ReadinessConfigR\x06config\x12<\n" +
+	"\arescans\x18\a \x03(\v2\".keleustes.node.v1.ReadinessRescanR\arescans\"\xd7\x01\n" +
+	"\x0fReadinessConfig\x12\x14\n" +
+	"\x05roots\x18\x01 \x03(\tR\x05roots\x12\x1a\n" +
+	"\bexcludes\x18\x02 \x03(\tR\bexcludes\x12\x1b\n" +
+	"\tmax_depth\x18\x03 \x01(\rR\bmaxDepth\x12#\n" +
+	"\rcommit_window\x18\x04 \x01(\rR\fcommitWindow\x12\x19\n" +
+	"\bbudget_s\x18\x05 \x01(\rR\abudgetS\x12\x1f\n" +
+	"\vforge_hosts\x18\x06 \x03(\tR\n" +
+	"forgeHosts\x12\x14\n" +
+	"\x05tools\x18\a \x03(\tR\x05tools\"\x90\x01\n" +
+	"\x0fReadinessRescan\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
+	"\x05repos\x18\x02 \x03(\tR\x05repos\x12!\n" +
+	"\fmachine_only\x18\x03 \x01(\bR\vmachineOnly\x12\x10\n" +
+	"\x03fix\x18\x04 \x01(\tR\x03fix\x12\"\n" +
+	"\rfix_args_json\x18\x05 \x01(\tR\vfixArgsJson\"L\n" +
+	"\x12ReadinessFixResult\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x0e\n" +
+	"\x02ok\x18\x02 \x01(\bR\x02ok\x12\x16\n" +
+	"\x06output\x18\x03 \x01(\tR\x06output2\xb6\x02\n" +
 	"\x04Host\x12A\n" +
 	"\x06Report\x12 .keleustes.node.v1.HostInventory\x1a\x15.keleustes.node.v1.Ok\x12Q\n" +
 	"\aActions\x12%.keleustes.node.v1.HostActionsRequest\x1a\x1d.keleustes.node.v1.HostAction0\x01\x12F\n" +
-	"\bProgress\x12#.keleustes.node.v1.HostActionUpdate\x1a\x15.keleustes.node.v1.OkB>Z<github.com/vulnesis/belai/internal/factorylink/nodev1;nodev1b\x06proto3"
+	"\bProgress\x12#.keleustes.node.v1.HostActionUpdate\x1a\x15.keleustes.node.v1.Ok\x12P\n" +
+	"\tReadiness\x12\".keleustes.node.v1.ReadinessReport\x1a\x1f.keleustes.node.v1.ReadinessAckB>Z<github.com/vulnesis/belai/internal/factorylink/nodev1;nodev1b\x06proto3"
 
 var (
 	file_keleustes_node_v1_host_proto_rawDescOnce sync.Once
@@ -2296,7 +3859,7 @@ func file_keleustes_node_v1_host_proto_rawDescGZIP() []byte {
 	return file_keleustes_node_v1_host_proto_rawDescData
 }
 
-var file_keleustes_node_v1_host_proto_msgTypes = make([]protoimpl.MessageInfo, 23)
+var file_keleustes_node_v1_host_proto_msgTypes = make([]protoimpl.MessageInfo, 39)
 var file_keleustes_node_v1_host_proto_goTypes = []any{
 	(*HostActionsRequest)(nil), // 0: keleustes.node.v1.HostActionsRequest
 	(*HostInventory)(nil),      // 1: keleustes.node.v1.HostInventory
@@ -2319,11 +3882,27 @@ var file_keleustes_node_v1_host_proto_goTypes = []any{
 	(*HostAction)(nil),         // 18: keleustes.node.v1.HostAction
 	(*HostOrigin)(nil),         // 19: keleustes.node.v1.HostOrigin
 	(*HostActionUpdate)(nil),   // 20: keleustes.node.v1.HostActionUpdate
-	nil,                        // 21: keleustes.node.v1.HostRepo.PrefsEntry
-	nil,                        // 22: keleustes.node.v1.HostAction.ParamsEntry
-	(*GitFacts)(nil),           // 23: keleustes.node.v1.GitFacts
-	(*VaultGrant)(nil),         // 24: keleustes.node.v1.VaultGrant
-	(*Ok)(nil),                 // 25: keleustes.node.v1.Ok
+	(*ReadinessReport)(nil),    // 21: keleustes.node.v1.ReadinessReport
+	(*ReadinessMachine)(nil),   // 22: keleustes.node.v1.ReadinessMachine
+	(*ReadinessScope)(nil),     // 23: keleustes.node.v1.ReadinessScope
+	(*ReadinessRepo)(nil),      // 24: keleustes.node.v1.ReadinessRepo
+	(*ReadinessBranch)(nil),    // 25: keleustes.node.v1.ReadinessBranch
+	(*ReadinessRemote)(nil),    // 26: keleustes.node.v1.ReadinessRemote
+	(*ReadinessGitConfig)(nil), // 27: keleustes.node.v1.ReadinessGitConfig
+	(*ReadinessCommit)(nil),    // 28: keleustes.node.v1.ReadinessCommit
+	(*ReadinessCiFile)(nil),    // 29: keleustes.node.v1.ReadinessCiFile
+	(*ReadinessTool)(nil),      // 30: keleustes.node.v1.ReadinessTool
+	(*ReadinessForgeCli)(nil),  // 31: keleustes.node.v1.ReadinessForgeCli
+	(*ReadinessKey)(nil),       // 32: keleustes.node.v1.ReadinessKey
+	(*ReadinessAck)(nil),       // 33: keleustes.node.v1.ReadinessAck
+	(*ReadinessConfig)(nil),    // 34: keleustes.node.v1.ReadinessConfig
+	(*ReadinessRescan)(nil),    // 35: keleustes.node.v1.ReadinessRescan
+	(*ReadinessFixResult)(nil), // 36: keleustes.node.v1.ReadinessFixResult
+	nil,                        // 37: keleustes.node.v1.HostRepo.PrefsEntry
+	nil,                        // 38: keleustes.node.v1.HostAction.ParamsEntry
+	(*GitFacts)(nil),           // 39: keleustes.node.v1.GitFacts
+	(*VaultGrant)(nil),         // 40: keleustes.node.v1.VaultGrant
+	(*Ok)(nil),                 // 41: keleustes.node.v1.Ok
 }
 var file_keleustes_node_v1_host_proto_depIdxs = []int32{
 	3,  // 0: keleustes.node.v1.HostInventory.belai:type_name -> keleustes.node.v1.BelaiFacts
@@ -2342,24 +3921,41 @@ var file_keleustes_node_v1_host_proto_depIdxs = []int32{
 	17, // 13: keleustes.node.v1.HostInventory.worktrees:type_name -> keleustes.node.v1.WorktreeFact
 	5,  // 14: keleustes.node.v1.ProductStatus.parts:type_name -> keleustes.node.v1.Toggle
 	6,  // 15: keleustes.node.v1.ProductStatus.checks:type_name -> keleustes.node.v1.Check
-	23, // 16: keleustes.node.v1.HostRepo.git:type_name -> keleustes.node.v1.GitFacts
+	39, // 16: keleustes.node.v1.HostRepo.git:type_name -> keleustes.node.v1.GitFacts
 	8,  // 17: keleustes.node.v1.HostRepo.detections:type_name -> keleustes.node.v1.RepoDetections
 	5,  // 18: keleustes.node.v1.HostRepo.agents:type_name -> keleustes.node.v1.Toggle
-	21, // 19: keleustes.node.v1.HostRepo.prefs:type_name -> keleustes.node.v1.HostRepo.PrefsEntry
-	22, // 20: keleustes.node.v1.HostAction.params:type_name -> keleustes.node.v1.HostAction.ParamsEntry
-	24, // 21: keleustes.node.v1.HostAction.vault:type_name -> keleustes.node.v1.VaultGrant
+	37, // 19: keleustes.node.v1.HostRepo.prefs:type_name -> keleustes.node.v1.HostRepo.PrefsEntry
+	38, // 20: keleustes.node.v1.HostAction.params:type_name -> keleustes.node.v1.HostAction.ParamsEntry
+	40, // 21: keleustes.node.v1.HostAction.vault:type_name -> keleustes.node.v1.VaultGrant
 	19, // 22: keleustes.node.v1.HostAction.origin:type_name -> keleustes.node.v1.HostOrigin
-	1,  // 23: keleustes.node.v1.Host.Report:input_type -> keleustes.node.v1.HostInventory
-	0,  // 24: keleustes.node.v1.Host.Actions:input_type -> keleustes.node.v1.HostActionsRequest
-	20, // 25: keleustes.node.v1.Host.Progress:input_type -> keleustes.node.v1.HostActionUpdate
-	25, // 26: keleustes.node.v1.Host.Report:output_type -> keleustes.node.v1.Ok
-	18, // 27: keleustes.node.v1.Host.Actions:output_type -> keleustes.node.v1.HostAction
-	25, // 28: keleustes.node.v1.Host.Progress:output_type -> keleustes.node.v1.Ok
-	26, // [26:29] is the sub-list for method output_type
-	23, // [23:26] is the sub-list for method input_type
-	23, // [23:23] is the sub-list for extension type_name
-	23, // [23:23] is the sub-list for extension extendee
-	0,  // [0:23] is the sub-list for field type_name
+	22, // 23: keleustes.node.v1.ReadinessReport.machine:type_name -> keleustes.node.v1.ReadinessMachine
+	23, // 24: keleustes.node.v1.ReadinessReport.scope:type_name -> keleustes.node.v1.ReadinessScope
+	24, // 25: keleustes.node.v1.ReadinessReport.repos:type_name -> keleustes.node.v1.ReadinessRepo
+	30, // 26: keleustes.node.v1.ReadinessReport.tools:type_name -> keleustes.node.v1.ReadinessTool
+	31, // 27: keleustes.node.v1.ReadinessReport.forge_clis:type_name -> keleustes.node.v1.ReadinessForgeCli
+	32, // 28: keleustes.node.v1.ReadinessReport.keys:type_name -> keleustes.node.v1.ReadinessKey
+	27, // 29: keleustes.node.v1.ReadinessReport.git_global:type_name -> keleustes.node.v1.ReadinessGitConfig
+	36, // 30: keleustes.node.v1.ReadinessScope.fix_results:type_name -> keleustes.node.v1.ReadinessFixResult
+	25, // 31: keleustes.node.v1.ReadinessRepo.branches:type_name -> keleustes.node.v1.ReadinessBranch
+	26, // 32: keleustes.node.v1.ReadinessRepo.remotes:type_name -> keleustes.node.v1.ReadinessRemote
+	27, // 33: keleustes.node.v1.ReadinessRepo.git:type_name -> keleustes.node.v1.ReadinessGitConfig
+	28, // 34: keleustes.node.v1.ReadinessRepo.commits:type_name -> keleustes.node.v1.ReadinessCommit
+	29, // 35: keleustes.node.v1.ReadinessRepo.ci:type_name -> keleustes.node.v1.ReadinessCiFile
+	34, // 36: keleustes.node.v1.ReadinessAck.config:type_name -> keleustes.node.v1.ReadinessConfig
+	35, // 37: keleustes.node.v1.ReadinessAck.rescans:type_name -> keleustes.node.v1.ReadinessRescan
+	1,  // 38: keleustes.node.v1.Host.Report:input_type -> keleustes.node.v1.HostInventory
+	0,  // 39: keleustes.node.v1.Host.Actions:input_type -> keleustes.node.v1.HostActionsRequest
+	20, // 40: keleustes.node.v1.Host.Progress:input_type -> keleustes.node.v1.HostActionUpdate
+	21, // 41: keleustes.node.v1.Host.Readiness:input_type -> keleustes.node.v1.ReadinessReport
+	41, // 42: keleustes.node.v1.Host.Report:output_type -> keleustes.node.v1.Ok
+	18, // 43: keleustes.node.v1.Host.Actions:output_type -> keleustes.node.v1.HostAction
+	41, // 44: keleustes.node.v1.Host.Progress:output_type -> keleustes.node.v1.Ok
+	33, // 45: keleustes.node.v1.Host.Readiness:output_type -> keleustes.node.v1.ReadinessAck
+	42, // [42:46] is the sub-list for method output_type
+	38, // [38:42] is the sub-list for method input_type
+	38, // [38:38] is the sub-list for extension type_name
+	38, // [38:38] is the sub-list for extension extendee
+	0,  // [0:38] is the sub-list for field type_name
 }
 
 func init() { file_keleustes_node_v1_host_proto_init() }
@@ -2374,7 +3970,7 @@ func file_keleustes_node_v1_host_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_keleustes_node_v1_host_proto_rawDesc), len(file_keleustes_node_v1_host_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   23,
+			NumMessages:   39,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
