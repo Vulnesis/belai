@@ -40,10 +40,10 @@ func knowledgeFixture(t *testing.T) (*Registry, string, *fakeKnowledge) {
 	}
 	reg := Default(root, false)
 	fk := &fakeKnowledge{
-		docs: []string{"kb+project/.vulnetix/sast.sarif", "kb+prof/handbook/auth.md"},
+		docs: []string{"kb+project/.vulnesis/sast.sarif", "kb+prof/handbook/auth.md"},
 		hits: []KnowledgeHit{
 			{Address: "kb+prof/handbook/auth.md", Source: "/docs/auth.md", Start: 4, End: 5, Text: "Rotate the signing key every ninety days.\nRevoke tokens on logout.", Score: 0.62},
-			{Address: "kb+project/.vulnetix/sast.sarif", Source: "/p/.vulnetix/sast.sarif", Start: 7, End: 7, Text: "SARIF result rule VNX-GO-SQLI severity high in db/query.go line 40", Score: 0.31},
+			{Address: "kb+project/.vulnesis/sast.sarif", Source: "/p/.vulnesis/sast.sarif", Start: 7, End: 7, Text: "SARIF result rule VNX-GO-SQLI severity high in db/query.go line 40", Score: 0.31},
 			{Address: "kb+prof/handbook/ops.md", Source: "/docs/ops.md", Start: 1, End: 1, Text: "weak", Score: 0.12},
 		},
 	}
@@ -100,7 +100,7 @@ func TestGrepAddsKnowledgeRowsOnlyForAModelCall(t *testing.T) {
 		KnowledgeRowsHeader,
 		"kb+prof/handbook/auth.md:4:Rotate the signing key every ninety days.",
 		"kb+prof/handbook/auth.md:5:Revoke tokens on logout.",
-		"kb+project/.vulnetix/sast.sarif:7:SARIF result rule VNX-GO-SQLI",
+		"kb+project/.vulnesis/sast.sarif:7:SARIF result rule VNX-GO-SQLI",
 	} {
 		if !strings.Contains(res.Content, want) {
 			t.Fatalf("missing %q in\n%s", want, res.Content)
@@ -159,7 +159,7 @@ func TestGlobListsMatchingAndSimilarDocuments(t *testing.T) {
 	ctx := WithKnowledge(context.Background())
 
 	res := run(t, reg, ctx, "Glob", map[string]any{"pattern": "**/*.sarif"})
-	if res.Kind != KindGlob || !strings.Contains(res.Content, "kb+project/.vulnetix/sast.sarif") || strings.Contains(res.Content, "(similar)\n") && false {
+	if res.Kind != KindGlob || !strings.Contains(res.Content, "kb+project/.vulnesis/sast.sarif") || strings.Contains(res.Content, "(similar)\n") && false {
 		t.Fatalf("glob = %q", res.Content)
 	}
 	if !strings.Contains(res.Content, KnowledgeFilesHeader) {
@@ -268,7 +268,7 @@ func TestPreviewsAreTheToolsOwnKnowledgeSections(t *testing.T) {
 	if list == "" || !strings.Contains(glob.Content, list) {
 		t.Fatalf("glob:\n%s\n--- in ---\n%s", list, glob.Content)
 	}
-	if len(addrs) == 0 || addrs[0] != "kb+project/.vulnetix/sast.sarif" {
+	if len(addrs) == 0 || addrs[0] != "kb+project/.vulnesis/sast.sarif" {
 		t.Fatalf("addresses %v", addrs)
 	}
 

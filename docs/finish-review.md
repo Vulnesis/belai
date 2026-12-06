@@ -67,7 +67,7 @@ A report lists at most 20 findings, most serious first, then by path; the rest a
 counted. A path appears in a finding only if it is made of letters, digits and
 `. _ - / @ +`. A file with any other name is counted ("3 new file(s) with unusual
 names") and never echoed, so a file name cannot carry text into a directive.
-Anything under `.git` or `.vulnetix` is Belai's and git's own state and is not
+Anything under `.git` or `.vulnesis` is Belai's and git's own state and is not
 reviewed.
 
 An `unreviewed` finding alone never sends a completion back: there is nothing for

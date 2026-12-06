@@ -14,7 +14,7 @@ const oneResult = `{"runs":[{"tool":{"driver":{"rules":[]}},"results":[{"ruleId"
 // the current ones.
 func TestSyncProjectIndexesOnlyTheNewestCopyOfARepeatedScan(t *testing.T) {
 	root := t.TempDir()
-	vx := filepath.Join(root, ".vulnetix")
+	vx := filepath.Join(root, ".vulnesis")
 	write(t, filepath.Join(vx, "sast.20260101000000.sarif"), oneResult)
 	write(t, filepath.Join(vx, "sast.20260201000000.sarif"), oneResult)
 
@@ -37,10 +37,10 @@ func TestSyncProjectIndexesOnlyTheNewestCopyOfARepeatedScan(t *testing.T) {
 	if _, err := SyncProject(context.Background(), ix, root, nil, 0); err != nil {
 		t.Fatal(err)
 	}
-	if has(ix, Address(ProjectScope, ".vulnetix/sast.20260201000000.sarif")) {
+	if has(ix, Address(ProjectScope, ".vulnesis/sast.20260201000000.sarif")) {
 		t.Fatal("the superseded scan stayed in the index")
 	}
-	if !has(ix, Address(ProjectScope, ".vulnetix/sast.20260301000000.sarif")) {
+	if !has(ix, Address(ProjectScope, ".vulnesis/sast.20260301000000.sarif")) {
 		t.Fatal("the new scan was not indexed")
 	}
 }

@@ -436,15 +436,15 @@ func TestCustomProviderFromProjectSettings(t *testing.T) {
 	defer srv.Close()
 
 	workdir := t.TempDir()
-	if err := os.MkdirAll(filepath.Join(workdir, ".vulnetix", "belai"), 0o755); err != nil {
+	if err := os.MkdirAll(filepath.Join(workdir, ".vulnesis", "belai"), 0o755); err != nil {
 		t.Fatalf("mkdir: %v", err)
 	}
 	settings := `{"providers":{"my-llm":{"base_url":"https://llm.example/v1","api":"openai-chat","api_key_env":"MY_LLM_KEY"}}}`
-	if err := os.WriteFile(filepath.Join(workdir, ".vulnetix", "settings.json"), []byte(settings), 0o600); err != nil {
+	if err := os.WriteFile(filepath.Join(workdir, ".vulnesis", "settings.json"), []byte(settings), 0o600); err != nil {
 		t.Fatalf("write settings: %v", err)
 	}
 	creds := `{"version":1,"providers":{"my-llm":{"api_key":{"source":"env","name":"MY_LLM_KEY"}}}}`
-	if err := os.WriteFile(filepath.Join(workdir, ".vulnetix", "belai", "credentials.json"), []byte(creds), 0o600); err != nil {
+	if err := os.WriteFile(filepath.Join(workdir, ".vulnesis", "belai", "credentials.json"), []byte(creds), 0o600); err != nil {
 		t.Fatalf("write credentials: %v", err)
 	}
 
@@ -758,10 +758,10 @@ func TestDenyRuleWithholdsTool(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(dir, "safe.txt"), []byte("hello default-allow-world"), 0o600); err != nil {
 		t.Fatalf("write safe.txt: %v", err)
 	}
-	if err := os.MkdirAll(filepath.Join(dir, ".vulnetix"), 0o755); err != nil {
-		t.Fatalf("mkdir .vulnetix: %v", err)
+	if err := os.MkdirAll(filepath.Join(dir, ".vulnesis"), 0o755); err != nil {
+		t.Fatalf("mkdir .vulnesis: %v", err)
 	}
-	if err := os.WriteFile(filepath.Join(dir, ".vulnetix", "settings.json"),
+	if err := os.WriteFile(filepath.Join(dir, ".vulnesis", "settings.json"),
 		[]byte(`{"permissions":{"deny":["Read"]}}`), 0o600); err != nil {
 		t.Fatalf("write project settings: %v", err)
 	}
@@ -1434,7 +1434,7 @@ func TestGuardrailsSettingIgnoresEveryGate(t *testing.T) {
 
 // TestPlanModeExitPlanModeRecordsStructuredFile pins the end-to-end A1 contract:
 // a plan-mode turn that calls ExitPlanMode with markdown produces a structured
-// .vulnetix/plans/*.md file (canonicalised through plans.Doc.Render).
+// .vulnesis/plans/*.md file (canonicalised through plans.Doc.Render).
 func TestPlanModeExitPlanModeRecordsStructuredFile(t *testing.T) {
 	dir := t.TempDir()
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -1476,7 +1476,7 @@ func TestPlanModeExitPlanModeRecordsStructuredFile(t *testing.T) {
 		t.Fatalf("exit = %d (stderr %q)", code, errOut)
 	}
 
-	plansDir := filepath.Join(dir, ".vulnetix", "plans")
+	plansDir := filepath.Join(dir, ".vulnesis", "plans")
 	entries, err := os.ReadDir(plansDir)
 	if err != nil || len(entries) != 1 {
 		t.Fatalf("plan files = %v, %v; want exactly one", entries, err)
@@ -1528,7 +1528,7 @@ func TestPlanModeExitPlanModeEmptyPlanErrors(t *testing.T) {
 	if code == 0 {
 		t.Fatal("empty plan should fail the turn, got exit 0")
 	}
-	entries, _ := os.ReadDir(filepath.Join(dir, ".vulnetix", "plans"))
+	entries, _ := os.ReadDir(filepath.Join(dir, ".vulnesis", "plans"))
 	if len(entries) != 0 {
 		t.Fatalf("empty plan must not record a file, got %v", entries)
 	}

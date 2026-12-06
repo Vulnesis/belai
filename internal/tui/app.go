@@ -5394,8 +5394,8 @@ func (a *App) maybeNoticeLegacyPrompts() {
 			return
 		}
 	}
-	if legacy(filepath.Join(a.workdir, ".vulnetix", "prompts.json"), config.ProjectPromptsDir(a.workdir)) {
-		a.addSystem("prompt library moved to .vulnetix/prompts/; prompts.json is no longer read")
+	if legacy(filepath.Join(a.workdir, ".vulnesis", "prompts.json"), config.ProjectPromptsDir(a.workdir)) {
+		a.addSystem("prompt library moved to .vulnesis/prompts/; prompts.json is no longer read")
 	}
 }
 
@@ -6900,7 +6900,7 @@ type reviewSend struct {
 // to the user and what the final report holds is the belai:vulnetix-review
 // profile's job; the per-scanner subagents' reports precede this turn and the
 // clarifier has already asked about findings with more than one fix.
-const reviewPrompt = "Remediate every finding of this Vulnetix review and write .vulnetix/belai/code-review-report.md. The per-scanner subagent reports precede this message; the scanner reports are attached."
+const reviewPrompt = "Remediate every finding of this Vulnetix review and write .vulnesis/belai/code-review-report.md. The per-scanner subagent reports precede this message; the scanner reports are attached."
 
 // reviewPromptWith is the triage objective plus what the user typed while the
 // review ran. It is the user's own direction, so it rides on the prompt and

@@ -17,9 +17,9 @@ func TestSweepFindsProjects(t *testing.T) {
 		}
 		return full
 	}
-	mkDir("proj1/.vulnetix")
-	mkDir("proj2/.vulnetix")
-	mkDir("proj2/node_modules/.vulnetix") // should be skipped
+	mkDir("proj1/.vulnesis")
+	mkDir("proj2/.vulnesis")
+	mkDir("proj2/node_modules/.vulnesis") // should be skipped
 
 	out := make(chan Found, 10)
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
@@ -37,7 +37,7 @@ func TestSweepFindsProjects(t *testing.T) {
 
 func TestSweepSkipsSymlinks(t *testing.T) {
 	root := t.TempDir()
-	real := filepath.Join(root, "real", ".vulnetix")
+	real := filepath.Join(root, "real", ".vulnesis")
 	if err := os.MkdirAll(real, 0o755); err != nil {
 		t.Fatal(err)
 	}
@@ -59,7 +59,7 @@ func TestSweepSkipsSymlinks(t *testing.T) {
 
 func TestSweepBudget(t *testing.T) {
 	root := t.TempDir()
-	if err := os.MkdirAll(filepath.Join(root, "proj", ".vulnetix"), 0o755); err != nil {
+	if err := os.MkdirAll(filepath.Join(root, "proj", ".vulnesis"), 0o755); err != nil {
 		t.Fatal(err)
 	}
 	out := make(chan Found, 10)

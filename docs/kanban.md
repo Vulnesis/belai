@@ -353,7 +353,7 @@ In `/kanban`, `a` assigns, `L` edits labels, `+` and `-` change priority, and
 
 ## Storage
 
-The board is the file `~/.vulnetix/belai/kanban` (under `$BELAI_HOME` when
+The board is the file `~/.vulnesis/belai/kanban` (under `$BELAI_HOME` when
 set), mode 0600. It has four parts:
 
 1. the magic `BKAN`
@@ -430,7 +430,7 @@ documents the mirror in its `belai-github-sync.md`.
 `kanban` turns the whole feature on or off: the tools, the directive, the
 wrap-up, the pane, `/kanban` and sync. It is on by default; the pane itself
 shows only when `ui.idle_pane` is `kanban`. A project's
-`.vulnetix/settings.json` may turn it off, but never on.
+`.vulnesis/settings.json` may turn it off, but never on.
 
 ## Security
 

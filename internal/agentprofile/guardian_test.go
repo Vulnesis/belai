@@ -151,7 +151,7 @@ func TestGuardianPromptsCarryNoMechanicsOrDashes(t *testing.T) {
 	resetDir(t)
 	banned := []string{
 		tools.KanbanSearchName, tools.KanbanUpdateName, tools.KanbanMoveName, tools.KanbanAddName,
-		tools.KanbanHandoffName, tools.PublishBranchName, "the harness", ".vulnetix/",
+		tools.KanbanHandoffName, tools.PublishBranchName, "the harness", ".vulnesis/",
 		"—", "–", "‘", "’", "“", "”",
 	}
 	names := []string{guardianRemediator}

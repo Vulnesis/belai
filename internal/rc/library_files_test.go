@@ -210,10 +210,10 @@ func ownedFile(t *testing.T, id, rel string) (string, bool) {
 
 func TestBackupUploadsTheFilesAProfileNamesAndListsThemInTheManifest(t *testing.T) {
 	h := newFullHarness(t, true)
-	h.write(".vulnetix/crews/aws-infra.md", "crew notes")
+	h.write(".vulnesis/crews/aws-infra.md", "crew notes")
 	h.write("docs/a.md", "doc a")
 	h.write("docs/leak.md", "-----BEGIN RSA PRIVATE KEY-----\nabc")
-	p := withDocs(installable("reviewer", libID), ".vulnetix/crews/aws-infra.md", "docs", "missing.md")
+	p := withDocs(installable("reviewer", libID), ".vulnesis/crews/aws-infra.md", "docs", "missing.md")
 	if _, err := agentprofile.Save(p); err != nil {
 		t.Fatal(err)
 	}
@@ -241,7 +241,7 @@ func TestBackupUploadsTheFilesAProfileNamesAndListsThemInTheManifest(t *testing.
 		m := f.(map[string]any)
 		got[m["path"].(string)] = m["sha256"].(string)
 	}
-	if len(got) != 2 || got[".vulnetix/crews/aws-infra.md"] != agentfiles.Sum([]byte("crew notes")) || got["docs/a.md"] != agentfiles.Sum([]byte("doc a")) {
+	if len(got) != 2 || got[".vulnesis/crews/aws-infra.md"] != agentfiles.Sum([]byte("crew notes")) || got["docs/a.md"] != agentfiles.Sum([]byte("doc a")) {
 		t.Fatalf("manifest = %v", got)
 	}
 }
@@ -291,8 +291,8 @@ func TestBackupStillBacksTheProfileUpOnAServerThatTakesNoFiles(t *testing.T) {
 
 func TestInstallWritesTheFilesIntoTheOwnedDirAndIndexesThem(t *testing.T) {
 	h := newFullHarness(t, true)
-	p := withDocs(installable("reviewer", libID), ".vulnetix/crews/aws-infra.md", "~/handbook")
-	h.serve(p, map[string]string{".vulnetix/crews/aws-infra.md": "crew notes", "~/handbook/h.md": "handbook"})
+	p := withDocs(installable("reviewer", libID), ".vulnesis/crews/aws-infra.md", "~/handbook")
+	h.serve(p, map[string]string{".vulnesis/crews/aws-infra.md": "crew notes", "~/handbook/h.md": "handbook"})
 	status, report := h.run(sessionsync.Dispatch{Kind: "profile_install", Library: libID, Version: libVer})
 	if status != sessionsync.DispatchStarted {
 		t.Fatalf("ack = %s %q", status, report)
@@ -302,7 +302,7 @@ func TestInstallWritesTheFilesIntoTheOwnedDirAndIndexesThem(t *testing.T) {
 			t.Errorf("report %q lacks %q", report, want)
 		}
 	}
-	if got, ok := ownedFile(t, libID, "rel/.vulnetix/crews/aws-infra.md"); !ok || got != "crew notes" {
+	if got, ok := ownedFile(t, libID, "rel/.vulnesis/crews/aws-infra.md"); !ok || got != "crew notes" {
 		t.Fatalf("owned rel file = %q %v", got, ok)
 	}
 	if got, ok := ownedFile(t, libID, "home/handbook/h.md"); !ok || got != "handbook" {
@@ -312,7 +312,7 @@ func TestInstallWritesTheFilesIntoTheOwnedDirAndIndexesThem(t *testing.T) {
 		t.Fatalf("index calls = %v", h.index)
 	}
 	// Nothing was written into the repository or the home directory.
-	if _, err := os.Stat(filepath.Join(h.repo, ".vulnetix")); err == nil {
+	if _, err := os.Stat(filepath.Join(h.repo, ".vulnesis")); err == nil {
 		t.Fatal("an install wrote into the repository")
 	}
 	if _, err := os.Stat(filepath.Join(h.home, "handbook")); err == nil {

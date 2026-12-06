@@ -60,7 +60,7 @@ func TestCLIJobRunsTheFixedArgvAndRecordsIdsOnly(t *testing.T) {
 	var plans []testrun.Plan
 	w.RunTests = func(_ context.Context, plan testrun.Plan) []testrun.Result {
 		plans = append(plans, plan)
-		dir := filepath.Join(w.Repo, ".vulnetix")
+		dir := filepath.Join(w.Repo, ".vulnesis")
 		_ = os.MkdirAll(dir, 0o755)
 		cbom := `{"components":[{"type":"cryptographic-asset","name":"RSA-2048","properties":[{"name":"vulnetix:crypto/pqc-status","value":"quantum-vulnerable"}]}]}`
 		_ = os.WriteFile(filepath.Join(dir, "cbom.cdx.json"), []byte(cbom), 0o600)
@@ -415,7 +415,7 @@ func TestCLIStaleArtifactIsNotRead(t *testing.T) {
 	for _, exit := range []int{0, 2} {
 		w, store := cliWorker(t, cliProfile("containers"))
 		it := addCLICard(t, store, "cli-job:containers")
-		dir := filepath.Join(w.Repo, ".vulnetix")
+		dir := filepath.Join(w.Repo, ".vulnesis")
 		_ = os.MkdirAll(dir, 0o755)
 		planted := filepath.Join(dir, "containers.sarif")
 		_ = os.WriteFile(planted, []byte(sarif), 0o600)
@@ -442,7 +442,7 @@ func TestCLIStaleArtifactIsNotRead(t *testing.T) {
 	}
 }
 
-// ignore-sync's only output is .vulnetix/memory.yaml: it is committed, and the
+// ignore-sync's only output is .vulnesis/memory.yaml: it is committed, and the
 // scan output beside it is not.
 func TestCLIIgnoreSyncCommitsItsMemoryFile(t *testing.T) {
 	t.Setenv("PATH", "/usr/bin:/bin:/usr/local/bin")
@@ -466,7 +466,7 @@ func TestCLIIgnoreSyncCommitsItsMemoryFile(t *testing.T) {
 	}
 	w.RunTests = func(_ context.Context, p testrun.Plan) []testrun.Result {
 		if wt := worktreeOf(t, w.Repo); wt != "" {
-			d := filepath.Join(wt, ".vulnetix")
+			d := filepath.Join(wt, ".vulnesis")
 			_ = os.MkdirAll(d, 0o755)
 			_ = os.WriteFile(filepath.Join(d, "memory.yaml"), []byte("ignored: []\n"), 0o644)
 			_ = os.WriteFile(filepath.Join(d, "sast.sarif"), []byte("{}"), 0o644)
@@ -480,7 +480,7 @@ func TestCLIIgnoreSyncCommitsItsMemoryFile(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(string(out), ".vulnetix/memory.yaml") || strings.Contains(string(out), "sast.sarif") {
+	if !strings.Contains(string(out), ".vulnesis/memory.yaml") || strings.Contains(string(out), "sast.sarif") {
 		t.Fatalf("committed paths:\n%s", out)
 	}
 }

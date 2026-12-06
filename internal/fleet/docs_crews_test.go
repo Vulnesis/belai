@@ -63,7 +63,7 @@ func TestFleetDocDescribesTheSecurityCrewAsCoded(t *testing.T) {
 		}
 	}
 	for _, want := range []string{
-		"`.vulnetix/belai/quality/<commit>.json`",
+		"`.vulnesis/belai/quality/<commit>.json`",
 		fmt.Sprintf("under %d%%", int(quality.LowCoverage)),
 		"at most 20 cards", // maxEnrichTargets
 	} {
@@ -120,10 +120,10 @@ func TestVulnetixDocNamesTheVEXContract(t *testing.T) {
 			t.Errorf("docs/vulnetix.md does not name the %q VEX status", s)
 		}
 	}
-	if !strings.Contains(doc, ".vulnetix/vex/<finding>.openvex.json") || vex.Dir != ".vulnetix/vex" {
+	if !strings.Contains(doc, ".vulnesis/vex/<finding>.openvex.json") || vex.Dir != ".vulnesis/vex" {
 		t.Errorf("the VEX directory %q is not documented", vex.Dir)
 	}
-	if !strings.Contains(docparity.Read(t, "docs/testing.md"), "."+"vulnetix/belai/quality") || quality.Dir != ".vulnetix/belai/quality" {
+	if !strings.Contains(docparity.Read(t, "docs/testing.md"), ".vulnesis/belai/quality") || quality.Dir != ".vulnesis/belai/quality" {
 		t.Errorf("the quality directory %q is not documented", quality.Dir)
 	}
 	if !strings.Contains(docparity.Read(t, "docs/agent-profiles.md"), "0 to "+fmt.Sprint(agentprofile.MaxRounds)) {

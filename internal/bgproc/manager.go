@@ -188,7 +188,7 @@ func NewManager(workdir string, cfg run.Config, client *http.Client,
 	settings config.Settings, pol posture.Policy, caps tools.Capabilities) *Manager {
 	logsDir, _ := config.ProcessLogsDir()
 	if logsDir == "" {
-		logsDir = filepath.Join(workdir, ".vulnetix", "logs")
+		logsDir = filepath.Join(workdir, ".vulnesis", "logs")
 	}
 	_ = os.MkdirAll(logsDir, 0o700)
 	pruneLogs(logsDir)

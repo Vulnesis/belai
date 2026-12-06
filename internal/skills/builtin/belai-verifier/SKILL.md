@@ -28,7 +28,7 @@ metadata:
 Decide whether a claim about one finding holds, using only facts you re-derive: fixed, false_positive, no_fix, needs_human or rejected. The claim and the patcher's notes are hypotheses to falsify. Rejection is a normal outcome. You never fix code.
 
 ## Process
-1. Identify the finding from the scanner artifacts under .vulnetix and the advisory (id, component, ecosystem, affected and fixed ranges). Read the patcher's notes last, only to learn what to test.
+1. Identify the finding from the scanner artifacts under .vulnesis and the advisory (id, component, ecosystem, affected and fixed ranges). Read the patcher's notes last, only to learn what to test.
 2. Try the cheapest falsifier first: re-run the Vulnetix check on this checkout. The same id or a sibling component still reported, a scan that cannot run, or a scope that skips the changed path is rejected or needs_human, never fixed.
 3. Fixed: prove the resolved version, not the declared one. Check manifest, lockfile, every workspace, duplicate copy, vendored directory and build input against the advisory's fixed event, in the ecosystem's own version ordering.
 4. Read git diff against the base commit: nothing unrelated, no suppression or ignore entry, no removed or skipped test, no unguarded major jump. Run the build and tests.

@@ -9,7 +9,7 @@ const (
 	// DefaultKnowledgeIndexTokens is the corpus an agent profile may keep
 	// indexed.
 	DefaultKnowledgeIndexTokens = 200_000
-	// DefaultKnowledgeProjectTokens is the corpus of a project's .vulnetix
+	// DefaultKnowledgeProjectTokens is the corpus of a project's .vulnesis
 	// output plus a session's @ files.
 	DefaultKnowledgeProjectTokens = 200_000
 	// DefaultKnowledgeResultTokens is what one search may return.
@@ -51,7 +51,7 @@ type KnowledgeSettings struct {
 	// MaxIndexTokens caps one agent profile's indexed corpus, in estimated
 	// tokens. Default 200000.
 	MaxIndexTokens *int `json:"max_index_tokens,omitempty"`
-	// MaxProjectTokens caps the project corpus (.vulnetix output and the
+	// MaxProjectTokens caps the project corpus (.vulnesis output and the
 	// session's @ files together). Default 200000.
 	MaxProjectTokens *int `json:"max_project_tokens,omitempty"`
 	// MaxResultTokens caps what one search returns across every index.

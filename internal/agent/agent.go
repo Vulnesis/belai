@@ -55,7 +55,7 @@ import (
 // Options configures a new agent session.
 type Options struct {
 	// Knowledge is the retrieval store behind the file tools (docs/knowledge.md):
-	// a profile's documents, the project's .vulnetix output and the session's
+	// a profile's documents, the project's .vulnesis output and the session's
 	// @ files. nil leaves Grep, Glob and Read filesystem-only. Subagents built
 	// with their own registry never inherit it.
 	Knowledge *knowledge.Store

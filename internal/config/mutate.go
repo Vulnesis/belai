@@ -21,7 +21,7 @@ const (
 
 // Document is a settings file opened for read-modify-write. It preserves
 // unmanaged keys byte-for-byte so editing one setting cannot destroy another
-// tool's configuration in the shared .vulnetix/settings.json namespace.
+// tool's configuration in the shared .vulnesis/settings.json namespace.
 type Document struct {
 	Path     string
 	Settings Settings

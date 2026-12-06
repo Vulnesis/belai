@@ -97,6 +97,8 @@ behaviour, and implementation details.
   its turns, turning it off per session or globally, and the git state the
   website shows
 - [Session sync](session-sync.md): mirroring sessions to the Vulnetix website
+- [State directories](state-directories.md): `~/.vulnesis` and `.vulnesis`, and
+  the one-time move from `.vulnetix` recorded under `migrations`
 - [Session measures](session-measures.md): the cache tokens, cost, `check_run`
   and `commit` entries and the finish rollup a session records for the
   Software Factory

@@ -186,7 +186,7 @@ func TestRemoveScanArtefactsNeverFollowsALink(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(outside, "keep"), nil, 0o600); err != nil {
 		t.Fatal(err)
 	}
-	link := filepath.Join(dir, ".vulnetix")
+	link := filepath.Join(dir, ".vulnesis")
 	if err := os.Symlink(outside, link); err != nil {
 		t.Skip("no symlinks here")
 	}
@@ -197,7 +197,7 @@ func TestRemoveScanArtefactsNeverFollowsALink(t *testing.T) {
 	if _, err := os.Lstat(link); !os.IsNotExist(err) {
 		t.Fatal("the link was not removed")
 	}
-	real := filepath.Join(dir, "real", ".vulnetix")
+	real := filepath.Join(dir, "real", ".vulnesis")
 	_ = os.MkdirAll(real, 0o700)
 	_ = os.WriteFile(filepath.Join(real, "memory.yaml"), nil, 0o600)
 	removeScanArtefacts(real)

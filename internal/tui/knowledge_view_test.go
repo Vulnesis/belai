@@ -24,10 +24,10 @@ func knowledgeScreenApp(t *testing.T) (*App, string, string) {
 	t.Helper()
 	a, dir := knowledgeTUI(t)
 	a.Update(tea.WindowSizeMsg{Width: 120, Height: 40})
-	if err := os.MkdirAll(filepath.Join(dir, ".vulnetix"), 0o700); err != nil {
+	if err := os.MkdirAll(filepath.Join(dir, ".vulnesis"), 0o700); err != nil {
 		t.Fatal(err)
 	}
-	mem := filepath.Join(dir, ".vulnetix", "memory.yaml")
+	mem := filepath.Join(dir, ".vulnesis", "memory.yaml")
 	if err := os.WriteFile(mem, []byte("scan memory for the repository\nlast review found an authentication weakness in the login handler\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
@@ -41,7 +41,7 @@ func knowledgeScreenApp(t *testing.T) (*App, string, string) {
 		t.Fatal(err)
 	}
 	ix := knowledge.NewIndex(knowledge.ProjectScope)
-	in := knowledge.Input{Address: "kb+project/.vulnetix/sbom.cdx.json", Source: filepath.Join(other, ".vulnetix", "sbom.cdx.json"), Size: 20,
+	in := knowledge.Input{Address: "kb+project/.vulnesis/sbom.cdx.json", Source: filepath.Join(other, ".vulnesis", "sbom.cdx.json"), Size: 20,
 		SHA: "x", Chunks: knowledge.SplitText("cyclonedx sbom component purl for the dependency inventory")}
 	in.Artifact, in.Tool = "cyclonedx-sbom", "syft"
 	if _, err := ix.Ingest(context.Background(), in, nil, 0); err != nil {
@@ -153,7 +153,7 @@ func TestKnowledgeProjectTabListsDocumentsWithTheirTags(t *testing.T) {
 	shown := a.knowledgeShown()
 	var found bool
 	for _, r := range shown {
-		if r.kind == knowRowDoc && strings.HasSuffix(r.doc.Address, ".vulnetix/memory.yaml") {
+		if r.kind == knowRowDoc && strings.HasSuffix(r.doc.Address, ".vulnesis/memory.yaml") {
 			found = true
 			if r.doc.Tags.Kind != "scanner" || !r.doc.Tags.Has("kind:memory") {
 				t.Fatalf("tags = %+v", r.doc.Tags)
@@ -282,7 +282,7 @@ func TestKnowledgeSearchRunsTheModelToolsOverTheScope(t *testing.T) {
 		t.Fatalf("grep: ran=%v cmd=%q", st.ran, st.resultCmd)
 	}
 	out := strings.Join(st.result, "\n")
-	if !strings.Contains(out, tools.KnowledgeRowsHeader) || !strings.Contains(out, "kb+project/.vulnetix/memory.yaml:") {
+	if !strings.Contains(out, tools.KnowledgeRowsHeader) || !strings.Contains(out, "kb+project/.vulnesis/memory.yaml:") {
 		t.Fatalf("grep output is not what a model gets:\n%s", out)
 	}
 
@@ -290,7 +290,7 @@ func TestKnowledgeSearchRunsTheModelToolsOverTheScope(t *testing.T) {
 	if st.mode != knowModeGlob || !strings.Contains(st.resultCmd, "Glob") {
 		t.Fatalf("mode %d cmd %q", st.mode, st.resultCmd)
 	}
-	if out := strings.Join(st.result, "\n"); !strings.Contains(out, tools.KnowledgeFilesHeader) || !strings.Contains(out, "kb+project/.vulnetix/memory.yaml") {
+	if out := strings.Join(st.result, "\n"); !strings.Contains(out, tools.KnowledgeFilesHeader) || !strings.Contains(out, "kb+project/.vulnesis/memory.yaml") {
 		t.Fatalf("glob output:\n%s", out)
 	}
 
@@ -313,7 +313,7 @@ func TestKnowledgeSearchFindsDocumentsByLabel(t *testing.T) {
 	typeKnowledge(t, a, "kind memory type scanner")
 	knowKey(t, a, "enter")
 	out := strings.Join(a.knowledgeState.result, "\n")
-	if !strings.Contains(out, "kb+project/.vulnetix/memory.yaml:0:labels:") {
+	if !strings.Contains(out, "kb+project/.vulnesis/memory.yaml:0:labels:") {
 		t.Fatalf("a search by label must reach the label row:\n%s", out)
 	}
 }

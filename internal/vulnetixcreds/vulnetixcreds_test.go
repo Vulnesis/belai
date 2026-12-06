@@ -179,7 +179,7 @@ func TestLoadEnvVVDOrgWithoutSecretFallsThrough(t *testing.T) {
 
 func TestLoadWorkdirCredentialsDir(t *testing.T) {
 	workdir := t.TempDir()
-	credDir := filepath.Join(workdir, ".vulnetix")
+	credDir := filepath.Join(workdir, ".vulnesis")
 	if err := os.MkdirAll(credDir, 0o755); err != nil {
 		t.Fatal(err)
 	}
@@ -282,7 +282,7 @@ func TestLoadFileMissing(t *testing.T) {
 
 func writeCred(t *testing.T, home, body string) {
 	t.Helper()
-	dir := filepath.Join(home, ".vulnetix")
+	dir := filepath.Join(home, ".vulnesis")
 	if err := os.MkdirAll(dir, 0o700); err != nil {
 		t.Fatal(err)
 	}

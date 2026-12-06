@@ -115,7 +115,7 @@ func TestPurl(t *testing.T) {
 func TestWriteIsConfinedAtomicAndVersioned(t *testing.T) {
 	root := t.TempDir()
 	rel, err := Write(root, base(kanban.VerdictFixed))
-	if err != nil || rel != ".vulnetix/vex/GHSA-aaaa-bbbb-cccc.openvex.json" {
+	if err != nil || rel != ".vulnesis/vex/GHSA-aaaa-bbbb-cccc.openvex.json" {
 		t.Fatalf("write: %q %v", rel, err)
 	}
 	path := filepath.Join(root, filepath.FromSlash(rel))
@@ -144,11 +144,11 @@ func TestWriteIsConfinedAtomicAndVersioned(t *testing.T) {
 func TestWriteRefusesSymlinksAndBadNames(t *testing.T) {
 	root := t.TempDir()
 	outside := t.TempDir()
-	if err := os.Symlink(outside, filepath.Join(root, ".vulnetix")); err != nil {
+	if err := os.Symlink(outside, filepath.Join(root, ".vulnesis")); err != nil {
 		t.Skip("no symlinks here")
 	}
 	if _, err := Write(root, base(kanban.VerdictFixed)); err == nil {
-		t.Fatal("wrote through a symlinked .vulnetix")
+		t.Fatal("wrote through a symlinked .vulnesis")
 	}
 	if entries, _ := os.ReadDir(outside); len(entries) != 0 {
 		t.Fatalf("something was written outside the root: %v", entries)

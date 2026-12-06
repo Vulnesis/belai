@@ -207,7 +207,7 @@ func TestCommitSettingsRoundTripAndAreNotPrefKeys(t *testing.T) {
 
 func TestProjectCommitsDir(t *testing.T) {
 	got := ProjectCommitsDir("/w")
-	if got != filepath.Join("/w", ".vulnetix", "belai", "commits") {
+	if got != filepath.Join("/w", ".vulnesis", "belai", "commits") {
 		t.Fatalf("got %s", got)
 	}
 }

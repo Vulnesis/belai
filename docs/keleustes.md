@@ -23,7 +23,7 @@ certificate from its local CA and returns it with the CA certificate.
 Every later connection is mutual TLS 1.3 against that CA, with the server
 name `keleustes.node`.
 
-The profile lives in `~/.vulnetix/belai/factory/<server id>/` (or under
+The profile lives in `~/.vulnesis/belai/factory/<server id>/` (or under
 `$BELAI_HOME`):
 
 | File | What it holds |
@@ -36,7 +36,7 @@ The profile lives in `~/.vulnetix/belai/factory/<server id>/` (or under
 | `a2a.cursor` | the highest A2A envelope seq this host received from Keleustes |
 | `node.key` | the private key, only when there is no OS keychain (mode 0600); otherwise it is in the keychain under `keleustes-node:<server id>` |
 
-`~/.vulnetix/belai/factory/active` names the profile in use. A host belongs
+`~/.vulnesis/belai/factory/active` names the profile in use. A host belongs
 to one Keleustes server at a time.
 
 ## The link
@@ -478,7 +478,7 @@ agent files): its document lists their paths and hashes and `LibraryDoc.files`
 carries the bytes. The daemon checks every one before the profile is saved
 (its hash, bounded UTF-8 text within 256 KiB a file, 32 files and 2 MiB, a path
 that keeps inside the profile's own directory, no private key or known
-token), then writes them into `~/.vulnetix/belai/profiles/files/<profile id>/`
+token), then writes them into `~/.vulnesis/belai/profiles/files/<profile id>/`
 with `agentfiles.Install`, never into a repository. A Keleustes agent's file
 paths become its knowledge paths. The install is audited `host.dispatch`
 (`profile_files`) with the count and hash prefixes.

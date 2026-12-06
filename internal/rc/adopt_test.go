@@ -61,7 +61,7 @@ func TestDecideAdopt(t *testing.T) {
 		}), adoptPlan{Action: actNew, Path: base + "/rc-main-2", Detach: true, Start: "refs/remotes/origin/main"}, ""},
 		{"dirty main, a detached worktree that is not ours is not reused", f(func(x *adoptFacts) {
 			x.Dirty = true
-			x.Worktrees = []adoptWorktree{{Path: "/home/u/.vulnetix/worktrees/api-1/tp-1", Rel: relSame}}
+			x.Worktrees = []adoptWorktree{{Path: "/home/u/.vulnesis/worktrees/api-1/tp-1", Rel: relSame}}
 		}), adoptPlan{Action: actNew, Path: base + "/rc-main", Detach: true, Start: "refs/remotes/origin/main"}, ""},
 		{"clone on a feature branch", f(func(x *adoptFacts) { x.Branch = "feat/x"; x.Rel = relNone }),
 			adoptPlan{Action: actNew, Path: base + "/rc-main", Detach: true, Start: "refs/remotes/origin/main"}, "is on feat/x, not main"},

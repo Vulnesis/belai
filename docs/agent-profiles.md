@@ -1,13 +1,13 @@
 # Agent Profiles
 
 Agent profiles are named, reusable agent definitions stored on disk under
-`~/.vulnetix/belai/profiles/agents/`. They are richer than the flat prompt
+`~/.vulnesis/belai/profiles/agents/`. They are richer than the flat prompt
 profiles used by `/profile`: each profile defines a system prompt, a tool
 allow-list, an operating mode, and an autonomy level.
 
 The directory is `agentprofile.Dir()` — `config.GlobalDir()/profiles/agents`,
 where `GlobalDir()` honours `BELAI_HOME` and otherwise resolves to
-`~/.vulnetix/belai`.
+`~/.vulnesis/belai`.
 
 ## Profile schema
 
@@ -243,7 +243,7 @@ and the profile's `worker` mode, kanban block and workspace do not apply. See
 
 ### Validation rules
 
-- `workspace.sync` needs `workspace.isolation: worktree`, lists at most 8 distinct, non-overlapping repository-relative paths made of letters, digits and `. _ - /` only, with `access` of `read` or `write`. A path under `.git`, `.vulnetix/belai`, `.vulnetix/settings.json` or `.vulnetix/credentials.json` is refused, and so is write access to the scanner evidence in `.vulnetix` (`memory.yaml`, scan artefacts, `vex/`, `quality/`).
+- `workspace.sync` needs `workspace.isolation: worktree`, lists at most 8 distinct, non-overlapping repository-relative paths made of letters, digits and `. _ - /` only, with `access` of `read` or `write`. A path under `.git`, `.vulnesis/belai`, `.vulnesis/settings.json` or `.vulnesis/credentials.json` is refused, and so is write access to the scanner evidence in `.vulnesis` (`memory.yaml`, scan artefacts, `vex/`, `quality/`).
 - `knowledge.paths` must list one to 32 distinct paths, each absolute, starting with `~/` or relative to the project, at most 1024 bytes, with no control character and no `..` segment; a relative path may not name the project root itself.
 - `facts` keys must be lowercase letters, digits and underscores starting with a letter, with at most 64 keys, 32 values per key and one clean line of at most 512 characters per value. A key that names a secret and a value shaped like an AWS access key id are refused. A well-known key must hold a value of its shape and the number of values it takes (see [Facts](#facts)).
 - `name` must be non-empty and filesystem-safe (`[a-zA-Z0-9._-]+`).
@@ -400,7 +400,7 @@ Bash call still goes through the permission rules. See
   findings in the repository and replies one line per finding, the same
   contract as the triage turn's per-scanner subagent. `max_iterations` is 6.
 - `belai:triage-vulns`: `t` on the artifacts screen or a runs-panel row
-  starts it on that project, keyed per project. It reads the `.vulnetix/`
+  starts it on that project, keyed per project. It reads the `.vulnesis/`
   artifacts, cites file and line, and proposes fixes without patching.
 - `belai:triage`: the button on a [vulnerability row](vuln-row.md) starts it on
   one advisory identifier, keyed `belai:triage#<n>`. Its tools are `Vulnetix`,
@@ -452,12 +452,12 @@ items and works each as a goal. It adds these fields:
 | `kanban.gates.coverage` | bool | The worker records the clauses of a request card with `KanbanContract`, gives every handoff the clauses it covers, and the harness files a gap card for a clause no handoff covers. Needs `handoff_to` or `handoff_labels`. See [request coverage](fleet.md#request-coverage). |
 | `kanban.gates.draft` | bool | When the worker claims a card that has no gates, the fast model drafts manual gates for it, so a reviewer has criteria to check. A drafted gate is always manual. See [drafted gates](fleet.md#drafted-gates-and-the-delivery-note). |
 | `kanban.cli.jobs` | string[] | The Vulnetix CLI job ids the worker may run for a card labelled `cli-job:<id>`, each in the closed table of [CLI jobs](cli-jobs.md). The harness runs the job's fixed argv and records the result on the card; no model runs the CLI. A card naming an id not listed is blocked. A profile may list read-only jobs only unless `kanban.cli.write` is set. |
-| `kanban.cli.write` | bool | Allows mutating jobs (the ones that change files outside `.vulnetix`, the forge or an organisation) in `kanban.cli.jobs`. A mutating job runs in the item's worktree and only for a card whose acceptance gates are all met. Needs `workspace.isolation: worktree`. |
+| `kanban.cli.write` | bool | Allows mutating jobs (the ones that change files outside `.vulnesis`, the forge or an organisation) in `kanban.cli.jobs`. A mutating job runs in the item's worktree and only for a card whose acceptance gates are all met. Needs `workspace.isolation: worktree`. |
 | `kanban.conflicts.max_checkouts` | int | For a card labelled `merge-conflict`, the harness runs the merge-conflict loop: up to this many fresh checkouts of the pull request's head with its base merged in, each told the earlier attempts and a strategy, none allowed to repeat an earlier one's choices, each checked for markers, duplicate imports, the build, the linters and the tests, and the passing merge pushed to the head as a fast-forward. 1 to 10, default 5. Needs `workspace.isolation: worktree` and `Edit` or `Write`. See [Merge conflicts](merge-conflicts.md). |
 | `kanban.conflicts.prefer` | string | The choice the first attempt makes for every hunk, and the one later variations keep where they change nothing: `both` (default, the current side first), `current` or `incoming`. |
 | `workspace.isolation` | string | `worktree` (a git worktree per item), `shared` (the repository), or `none`. |
 | `workspace.read_only` | bool | The worker runs checks in its worktree but changes nothing: leftovers are not committed, and the worktree and branch are deleted after each item. See [Read-only workspaces](fleet.md#read-only-workspaces). |
-| `workspace.sync` | object[] | Files and directories the profile defines, which the harness copies from the repository into the worktree before each turn and, for `access: write` (default `read`), merges back after it. Up to 8 entries of `{ "path": ".vulnetix/crews/delivery.md", "access": "write" }`; a path ending in `/` is a directory. It needs `workspace.isolation: worktree`. A write entry lifts the worker's deny on writing exactly that path. Git's files, Belai's state and credentials and the scanner evidence are never synced, and a tracked file outside `.vulnetix` is never written back. It travels with the profile like `knowledge`. See [Files placed in a worktree](fleet.md#files-placed-in-a-worktree). |
+| `workspace.sync` | object[] | Files and directories the profile defines, which the harness copies from the repository into the worktree before each turn and, for `access: write` (default `read`), merges back after it. Up to 8 entries of `{ "path": ".vulnesis/crews/delivery.md", "access": "write" }`; a path ending in `/` is a directory. It needs `workspace.isolation: worktree`. A write entry lifts the worker's deny on writing exactly that path. Git's files, Belai's state and credentials and the scanner evidence are never synced, and a tracked file outside `.vulnesis` is never written back. It travels with the profile like `knowledge`. See [Files placed in a worktree](fleet.md#files-placed-in-a-worktree). |
 | `workspace.base`, `workspace.keep`, `workspace.publish` | | The commit new branches start from; keep the worktree after release; `publish` is `none`, `agent` (the agent may push its branch and open a draft pull request with `PublishBranch`) or `draft_pr` (the harness does so when the item reaches `done`); see [Publishing](fleet.md#publishing). |
 | `memory.enabled`, `memory.max_bytes` | | The worker's lessons file (default 8 KiB, at most 64 KiB). |
 | `budget.max_cost_usd_per_item` | number | The estimated cost of the item's model calls, in US dollars, at which the claim ends: the real bound for an autonomous worker. The prices come from the Software Factory's dispatch, or from Belai's built-in table; a model with no known price falls back to the token, pass and wall bounds. |
@@ -613,7 +613,7 @@ never blocked. Events are forwarded into the TUI update loop through
 
 ## Storage namespace
 
-User-built agents live under `~/.vulnetix/belai/profiles/agents/` to avoid
+User-built agents live under `~/.vulnesis/belai/profiles/agents/` to avoid
 clashing with the flat `profiles/` namespace used by `/profile`. The two
 namespaces are disjoint; no migration is required. Setting `BELAI_HOME` moves
 both.

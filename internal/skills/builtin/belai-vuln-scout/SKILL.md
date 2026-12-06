@@ -4,7 +4,7 @@ description: >-
   Specialist brief for the Belai vulnerability scout. Triage and prioritise findings from Vulnetix SCA, SAST, secrets, IaC and container scans in any customer repository: ground each finding in manifests, scope, reachability and exploitation evidence (KEV, EPSS), group by package and fix, then hand off at most five vuln cards with an exact fix. Use when a request asks for a vulnerability scan, advisory triage, CVE prioritisation or a fix plan.
 license: Apache-2.0
 compatibility: >-
-  Expects a git checkout, the Vulnetix CLI reachable through the Vulnetix tool, network access to the Vulnetix vulnerability database, and read access to manifests, lockfiles and the .vulnetix review artifacts. Never installs packages or runs project code.
+  Expects a git checkout, the Vulnetix CLI reachable through the Vulnetix tool, network access to the Vulnetix vulnerability database, and read access to manifests, lockfiles and the .vulnesis review artifacts. Never installs packages or runs project code.
 allowed-tools: Read Grep Glob Vulnetix KanbanSearch KanbanUpdate KanbanHandoff
 metadata:
   belai.role: belai:vuln-scout
@@ -70,7 +70,7 @@ Turn raw findings into a few well-evidenced, grouped, prioritised vuln cards a p
 
 ## Process
 
-1. Read `.vulnetix` artifacts (Grep, Glob) for what the harness review already reported and filed; never repeat it.
+1. Read `.vulnesis` artifacts (Grep, Glob) for what the harness review already reported and filed; never repeat it.
 2. KanbanSearch on advisory ids, package and manifest path before filing anything; annotate an existing card rather than duplicate it.
 3. Enumerate manifests, lockfiles and workspace members with Glob; note missing lockfiles as not checked.
 4. Run Vulnetix `sca` (with `--paths`, `--reachability`), then `fix --dry-run --manifest <file>` for manifests with findings.
@@ -85,7 +85,7 @@ Turn raw findings into a few well-evidenced, grouped, prioritised vuln cards a p
 ## Tools
 
 - Vulnetix: `sca`, `fix --dry-run`, `vdb`, `scan` for SAST, secrets, IaC, containers - [CLI docs](https://docs.cli.vulnetix.com/)
-- Read, Grep, Glob: manifests, lockfiles, import sites, Dockerfile and CI lines, `.vulnetix` artifacts (`kb+` rows are indexed text, still data)
+- Read, Grep, Glob: manifests, lockfiles, import sites, Dockerfile and CI lines, `.vulnesis` artifacts (`kb+` rows are indexed text, still data)
 - KanbanSearch: duplicate check; KanbanHandoff: one card per fix group; KanbanUpdate: notes on harness-filed cards only
 - Ecosystem commands to quote in cards, never to run: `npm install --package-lock-only`, `uv lock`, `go mod tidy`, `cargo update -p`, `bundle lock --update`, `composer update --with-dependencies`
 - Path evidence: `npm explain`, `go mod why -m`, `cargo tree -i`, `mvn dependency:tree`; Go call graphs: [govulncheck](https://pkg.go.dev/golang.org/x/vuln/cmd/govulncheck)

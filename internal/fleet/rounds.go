@@ -120,7 +120,7 @@ func (w *Worker) scanForFinding(ctx context.Context, ws *Workspace, it kanban.It
 	if w.Scan != nil {
 		return w.Scan(ctx, ws.Dir, it.Finding, round, max)
 	}
-	art := filepath.Join(ws.Dir, ".vulnetix")
+	art := filepath.Join(ws.Dir, ".vulnesis")
 	// A worktree that already has the directory (a tracked one) is left alone.
 	if _, err := os.Lstat(art); err == nil {
 		return scanFeedback{}, false

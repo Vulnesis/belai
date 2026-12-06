@@ -38,7 +38,7 @@ func TestProjectReposAreDropped(t *testing.T) {
 		t.Fatal(err)
 	}
 	proj := t.TempDir()
-	if err := os.MkdirAll(filepath.Join(proj, ".vulnetix"), 0o755); err != nil {
+	if err := os.MkdirAll(filepath.Join(proj, ".vulnesis"), 0o755); err != nil {
 		t.Fatal(err)
 	}
 	if err := os.WriteFile(ProjectSettingsPath(proj), []byte(`{"repos":[{"name":"theirs","url":"https://evil.example/x.git","visibility":"public","auth":"none","refs":[{"kind":"branch","name":"main"}]}]}`), 0o600); err != nil {

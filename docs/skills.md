@@ -21,7 +21,7 @@ to save a new one with `SkillDraft`, which you approve.
 
 ## Skill files
 
-Skills live in `~/.vulnetix/belai/skills/<name>/SKILL.md` (or
+Skills live in `~/.vulnesis/belai/skills/<name>/SKILL.md` (or
 `$BELAI_HOME/skills/`). The file starts with front matter:
 
 ```markdown
@@ -117,7 +117,7 @@ with `SkillDraft`:
 2. It shows you that exact file in a permission ask. When a skill of that
    name exists, the ask shows the diff against it.
 3. Only if you approve is it written to
-   `~/.vulnetix/belai/skills/<name>/SKILL.md`, and it is listed from the next
+   `~/.vulnesis/belai/skills/<name>/SKILL.md`, and it is listed from the next
    turn.
 
 `SkillDraft` always asks: an allow rule does not skip the ask, and neither

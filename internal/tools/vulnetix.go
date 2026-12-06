@@ -32,7 +32,7 @@ import (
 //   - reachability is off unless the model asks for it;
 //   - the secrets stage scans the working tree, not git history (the CLI's
 //     default walks up to 500 commits), unless the model asks for history;
-//   - scans run one at a time, because they write the same .vulnetix/
+//   - scans run one at a time, because they write the same .vulnesis/
 //     artifacts, under a 15-minute limit;
 //   - progress, spinner and ANSI noise is stripped before the output is
 //     classified or shown.
@@ -60,7 +60,7 @@ const VulnetixTimeout = 15 * time.Minute
 type scanFlags struct{ path, memory, reachability bool }
 
 // vulnetixScans are the scan-family subcommands. They write artifacts under
-// .vulnetix/, so they are serialised.
+// .vulnesis/, so they are serialised.
 var vulnetixScans = map[string]scanFlags{
 	"scan":       {true, true, true},
 	"sca":        {true, true, true},
@@ -96,7 +96,7 @@ var vulnetixDeniedFlags = map[string]string{
 }
 
 // vulnetixScanLock serialises scans: two concurrent scans write the same
-// .vulnetix/ artifacts and double the CPU cost of both.
+// .vulnesis/ artifacts and double the CPU cost of both.
 var vulnetixScanLock sync.Mutex
 
 // Definition returns the tool metadata. The description is the usage guide
@@ -109,7 +109,7 @@ func (v *Vulnetix) Definition() Definition {
 			"Allowed: scan, sca, sast, secrets, iac, containers, malscan, sbom, aibom, cbom, license, fix (always --dry-run), vdb lookups, env, version, auth status, and --help on any of them. " +
 			"The harness adds --no-banner --no-progress --no-analytics --disable-memory, passes --path (the working directory unless you give one), and turns reachability off unless you pass --reachability direct|transitive|both, because it is the slowest stage, and scans secrets in the working tree only (--ignore-git) unless you pass --git-history, because walking commit history is slow. " +
 			"A scan takes one to three minutes on a large repository: scope it with --path DIR --depth 1, run it once, and use -o json-cyclonedx or -o json-sarif when you need structured output rather than re-running with a different view. " +
-			"Before scanning, look in .vulnetix/ for the last /vulnetix review's results (sbom.cdx.json, sast.sarif, secrets.sarif, …). " +
+			"Before scanning, look in .vulnesis/ for the last /vulnetix review's results (sbom.cdx.json, sast.sarif, secrets.sarif, …). " +
 			"`fix` only plans: apply the manifest edits it proposes with Edit, then re-scan that directory. " +
 			"Exit status 1 means a gate found something (a vulnerability, exploit, end-of-life component or malware), not that the command failed. " +
 			"Do not run vulnetix through Bash.",

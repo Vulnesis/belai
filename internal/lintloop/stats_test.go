@@ -44,11 +44,11 @@ func TestRecordKeepsCountsOnly(t *testing.T) {
 func TestRecordRefusesASymlinkedDirectory(t *testing.T) {
 	root := t.TempDir()
 	elsewhere := t.TempDir()
-	if err := os.Symlink(elsewhere, filepath.Join(root, ".vulnetix")); err != nil {
+	if err := os.Symlink(elsewhere, filepath.Join(root, ".vulnesis")); err != nil {
 		t.Skip("no symlinks:", err)
 	}
 	if err := Record(root, Report{Status: Clean, Tool: "ruff"}); err == nil {
-		t.Fatal("wrote through a symlinked .vulnetix")
+		t.Fatal("wrote through a symlinked .vulnesis")
 	}
 	if entries, _ := os.ReadDir(elsewhere); len(entries) != 0 {
 		t.Fatalf("wrote into the link target: %v", entries)

@@ -86,7 +86,7 @@ func TestModelAgentProviderGlobalScopePersistsToSettings(t *testing.T) {
 }
 
 // Changing the provider in /model with project scope persists it to
-// .vulnetix/settings.json and a fresh TUI picks it up through config.Resolve.
+// .vulnesis/settings.json and a fresh TUI picks it up through config.Resolve.
 func TestModelAgentProviderProjectScopePersistsToSettings(t *testing.T) {
 	t.Setenv("OPENAI_API_KEY", "sk-openai")
 	t.Setenv("OPENROUTER_API_KEY", "or-key")

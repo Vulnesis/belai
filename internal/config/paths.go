@@ -10,7 +10,7 @@ import (
 )
 
 // GlobalDir returns the global Belai state directory.
-// It honours $BELAI_HOME when set, otherwise ~/.vulnetix/belai.
+// It honours $BELAI_HOME when set, otherwise ~/.vulnesis/belai.
 func GlobalDir() (string, error) {
 	if v := os.Getenv("BELAI_HOME"); v != "" {
 		return v, nil
@@ -19,7 +19,7 @@ func GlobalDir() (string, error) {
 	if err != nil {
 		return "", fmt.Errorf("locate home dir: %w", err)
 	}
-	return filepath.Join(home, ".vulnetix", "belai"), nil
+	return filepath.Join(home, ".vulnesis", "belai"), nil
 }
 
 // LegacyGlobalDir returns the legacy global directory (~/.belai).
@@ -90,7 +90,7 @@ func ReviewsDir() (string, error) {
 
 // ProjectDir returns the project-local state directory for a working directory.
 func ProjectDir(workdir string) string {
-	return filepath.Join(workdir, ".vulnetix")
+	return filepath.Join(workdir, ".vulnesis")
 }
 
 // SymbolIndexDir returns <GlobalDir>/symbols, where the symbol index caches
@@ -148,35 +148,35 @@ func GlobalPromptsDir() (string, error) {
 	return filepath.Join(dir, "prompts"), nil
 }
 
-// ProjectPromptsDir returns <workdir>/.vulnetix/prompts, the directory of
+// ProjectPromptsDir returns <workdir>/.vulnesis/prompts, the directory of
 // named prompt files that make up the project-local prompt library.
 func ProjectPromptsDir(workdir string) string {
 	return filepath.Join(ProjectDir(workdir), "prompts")
 }
 
-// ProjectSettingsPath returns <workdir>/.vulnetix/settings.json.
+// ProjectSettingsPath returns <workdir>/.vulnesis/settings.json.
 func ProjectSettingsPath(workdir string) string {
 	return filepath.Join(ProjectDir(workdir), "settings.json")
 }
 
-// ProjectCredentialsPath returns <workdir>/.vulnetix/belai/credentials.json.
+// ProjectCredentialsPath returns <workdir>/.vulnesis/belai/credentials.json.
 func ProjectCredentialsPath(workdir string) string {
 	return filepath.Join(ProjectBelaiDir(workdir), "credentials.json")
 }
 
-// ProjectPlansDir returns <workdir>/.vulnetix/plans.
+// ProjectPlansDir returns <workdir>/.vulnesis/plans.
 func ProjectPlansDir(workdir string) string {
 	return filepath.Join(ProjectDir(workdir), "plans")
 }
 
-// ProjectExportsDir returns <workdir>/.vulnetix/exports, the directory that
+// ProjectExportsDir returns <workdir>/.vulnesis/exports, the directory that
 // holds exported session Markdown. Exports contain raw tool output, so the
 // directory is created 0700 and files are written 0600.
 func ProjectExportsDir(workdir string) string {
 	return filepath.Join(ProjectDir(workdir), "exports")
 }
 
-// ProjectGoalsDir returns <workdir>/.vulnetix/goals.
+// ProjectGoalsDir returns <workdir>/.vulnesis/goals.
 func ProjectGoalsDir(workdir string) string {
 	return filepath.Join(ProjectDir(workdir), "goals")
 }
@@ -191,7 +191,7 @@ func GlobalProcessesDir() (string, error) {
 	return filepath.Join(dir, "processes"), nil
 }
 
-// ProjectProcessesDir returns <workdir>/.vulnetix/processes, the directory of
+// ProjectProcessesDir returns <workdir>/.vulnesis/processes, the directory of
 // named process files that make up the project-local process library.
 func ProjectProcessesDir(workdir string) string {
 	return filepath.Join(ProjectDir(workdir), "processes")
@@ -209,7 +209,7 @@ func ProcessLogsDir() (string, error) {
 
 // ForgeDir returns <GlobalDir>/forge, where a worker leaves the git bundle of a
 // branch it handed to the forge coordinator. The Pix sandbox's coordinator
-// reads <requestId>.bundle from exactly $HOME/.vulnetix/belai/forge, so this is
+// reads <requestId>.bundle from exactly $HOME/.vulnesis/belai/forge, so this is
 // GlobalDir's default location there; the model's OS sandbox hides it like the
 // rest of the state directory.
 func ForgeDir() (string, error) {
@@ -261,7 +261,7 @@ func GlobalCommandsDir() (string, error) {
 	return filepath.Join(dir, "commands"), nil
 }
 
-// ProjectCommandsDir returns <workdir>/.vulnetix/belai/commands, the read-only
+// ProjectCommandsDir returns <workdir>/.vulnesis/belai/commands, the read-only
 // project layer of custom slash commands.
 func ProjectCommandsDir(workdir string) string {
 	return filepath.Join(ProjectBelaiDir(workdir), "commands")
@@ -313,7 +313,7 @@ func InputHistoryPath(workdir string) (string, error) {
 	return filepath.Join(dir, "inputhistory", WorkdirKey(workdir)+".json"), nil
 }
 
-// Migrate is a one-shot migration from ~/.belai to ~/.vulnetix/belai.
+// Migrate is a one-shot migration from ~/.belai to ~/.vulnesis/belai.
 // It runs only when the legacy directory exists and the new one does not.
 // If os.Rename fails across filesystems, it falls back to a recursive copy
 // and leaves a .migrated marker in the legacy directory.

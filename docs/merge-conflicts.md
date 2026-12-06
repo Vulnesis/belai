@@ -219,7 +219,7 @@ The website's card drawer and Checkpoints inspector read these notes as a table
 and ignore every other note.
 
 Beside the notes, the ledger is kept as JSON in the state directory
-(`~/.vulnetix/belai/agents/conflicts/<item id>.json`, mode 0600, written by an
+(`~/.vulnesis/belai/agents/conflicts/<item id>.json`, mode 0600, written by an
 atomic rename, a symlinked directory or file refused). It holds the head and
 base commits, the round number and whether the round ended, the current round's
 attempts with their per-hunk choices, every fingerprint any round tried on those

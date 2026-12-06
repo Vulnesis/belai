@@ -48,7 +48,7 @@ func TestProjectPrefsRequestWritesHostPrefsOnly(t *testing.T) {
 	if st, err := os.Stat(path); err != nil || st.Mode().Perm()&0o077 != 0 {
 		t.Fatalf("prefs file mode: %v %v", st, err)
 	}
-	if _, err := os.Stat(filepath.Join(dir, ".vulnetix")); !os.IsNotExist(err) {
+	if _, err := os.Stat(filepath.Join(dir, ".vulnesis")); !os.IsNotExist(err) {
 		t.Fatal("the repository was written")
 	}
 	// The advertisement carries what was set and where each value comes from.

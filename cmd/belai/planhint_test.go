@@ -6,11 +6,11 @@ import (
 )
 
 func TestPlanReviewHintOffersApproveRefineAndCancel(t *testing.T) {
-	got := planReviewHint("/work/proj/.vulnetix/plans/plan-x.md", "/work/proj")
+	got := planReviewHint("/work/proj/.vulnesis/plans/plan-x.md", "/work/proj")
 	for _, want := range []string{
-		"plan written: /work/proj/.vulnetix/plans/plan-x.md\n",
-		`approve: belai -allow-ask-without-tty -prompt "@.vulnetix/plans/plan-x.md"`,
-		`refine:  belai -plan -prompt "Revise @.vulnetix/plans/plan-x.md: <what to change>"`,
+		"plan written: /work/proj/.vulnesis/plans/plan-x.md\n",
+		`approve: belai -allow-ask-without-tty -prompt "@.vulnesis/plans/plan-x.md"`,
+		`refine:  belai -plan -prompt "Revise @.vulnesis/plans/plan-x.md: <what to change>"`,
 		"cancel:",
 	} {
 		if !strings.Contains(got, want) {

@@ -15,7 +15,7 @@ func TestDirResolvesScope(t *testing.T) {
 	t.Setenv("BELAI_HOME", home)
 	workdir := t.TempDir()
 
-	if got, err := Dir(config.ScopeProject, workdir); err != nil || got != filepath.Join(workdir, ".vulnetix", "prompts") {
+	if got, err := Dir(config.ScopeProject, workdir); err != nil || got != filepath.Join(workdir, ".vulnesis", "prompts") {
 		t.Fatalf("Dir(project) = %q, %v", got, err)
 	}
 	if got, err := Dir(config.ScopeGlobal, workdir); err != nil || got != filepath.Join(home, "prompts") {
@@ -576,7 +576,7 @@ func stringsContainsRune(s string, r rune) bool {
 // promptsDir returns the project prompt directory for a workdir, created.
 func promptsDir(t *testing.T, workdir string) string {
 	t.Helper()
-	d := filepath.Join(workdir, ".vulnetix", "prompts")
+	d := filepath.Join(workdir, ".vulnesis", "prompts")
 	if err := os.MkdirAll(d, 0o755); err != nil {
 		t.Fatal(err)
 	}

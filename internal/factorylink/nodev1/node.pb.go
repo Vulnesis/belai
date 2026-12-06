@@ -2435,7 +2435,7 @@ type HostAdvert struct {
 	Os           string                 `protobuf:"bytes,2,opt,name=os,proto3" json:"os,omitempty"`
 	Arch         string                 `protobuf:"bytes,3,opt,name=arch,proto3" json:"arch,omitempty"`
 	BelaiVersion string                 `protobuf:"bytes,4,opt,name=belai_version,json=belaiVersion,proto3" json:"belai_version,omitempty"`
-	// The host's belai host id (~/.vulnetix/belai/sync/host-id).
+	// The host's belai host id (~/.vulnesis/belai/sync/host-id).
 	HostId       string        `protobuf:"bytes,5,opt,name=host_id,json=hostId,proto3" json:"host_id,omitempty"`
 	Capabilities *Capabilities `protobuf:"bytes,6,opt,name=capabilities,proto3" json:"capabilities,omitempty"`
 	// Directories the host offers for dispatched sessions (/trusted).

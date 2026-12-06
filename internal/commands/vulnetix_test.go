@@ -44,16 +44,16 @@ if [ "$FAKE_SLEEP" = "1" ]; then
 	sleep 0.12
 fi
 
-mkdir -p .vulnetix
-printf '%s\n' "$*" > ".vulnetix/ran-$sub"
+mkdir -p .vulnesis
+printf '%s\n' "$*" > ".vulnesis/ran-$sub"
 
 if [ "$FAKE_SARIF" = "1" ] && [ "$sub" = "sast" ]; then
-	printf '%s' '{"runs":[{"tool":{"driver":{"name":"sast","rules":[]}},"results":[{"ruleId":"S1","level":"error","locations":[{"physicalLocation":{"artifactLocation":{"uri":"a.go"},"region":{"startLine":3}}}]}]}]}' > .vulnetix/sast.sarif
+	printf '%s' '{"runs":[{"tool":{"driver":{"name":"sast","rules":[]}},"results":[{"ruleId":"S1","level":"error","locations":[{"physicalLocation":{"artifactLocation":{"uri":"a.go"},"region":{"startLine":3}}}]}]}]}' > .vulnesis/sast.sarif
 fi
 
 if [ "$FAKE_LANE" = "1" ] && [ "$sub" = "containers" ]; then
-	if [ -f .vulnetix/ran-sca ]; then
-		printf 'after-sca\n' > .vulnetix/containers-after-sca
+	if [ -f .vulnesis/ran-sca ]; then
+		printf 'after-sca\n' > .vulnesis/containers-after-sca
 	fi
 fi
 exit 0
@@ -84,7 +84,7 @@ func TestVulnetixRunsSubcommandsAndWritesArtifacts(t *testing.T) {
 		t.Fatalf("Run: %v", err)
 	}
 	for _, sub := range []string{"sca", "containers", "sast", "secrets", "iac", "malscan", "sbom", "aibom", "cbom", "fix"} {
-		if _, err := os.Stat(filepath.Join(workdir, ".vulnetix", "ran-"+sub)); err != nil {
+		if _, err := os.Stat(filepath.Join(workdir, ".vulnesis", "ran-"+sub)); err != nil {
 			t.Fatalf("scanner %s did not run: %v", sub, err)
 		}
 	}
@@ -129,7 +129,7 @@ func TestVulnetixSecretsSkipsGitHistory(t *testing.T) {
 	if _, err := (Vulnetix{CLI: cli, Workdir: workdir, Subcommands: []string{"secrets"}}).Run(context.Background()); err != nil {
 		t.Fatalf("Run: %v", err)
 	}
-	raw, err := os.ReadFile(filepath.Join(workdir, ".vulnetix", "ran-secrets"))
+	raw, err := os.ReadFile(filepath.Join(workdir, ".vulnesis", "ran-secrets"))
 	if err != nil {
 		t.Fatalf("secrets did not run: %v", err)
 	}
@@ -221,7 +221,7 @@ func TestVulnetixFailureDoesNotStopSiblings(t *testing.T) {
 		t.Fatalf("Run: %v", err)
 	}
 	for _, sub := range []string{"containers", "sast", "secrets", "iac", "malscan", "sbom", "aibom", "cbom"} {
-		if _, err := os.Stat(filepath.Join(workdir, ".vulnetix", "ran-"+sub)); err != nil {
+		if _, err := os.Stat(filepath.Join(workdir, ".vulnesis", "ran-"+sub)); err != nil {
 			t.Fatalf("scanner %s did not run after sca failed: %v", sub, err)
 		}
 	}
@@ -261,7 +261,7 @@ func TestVulnetixContainersWaitsForSca(t *testing.T) {
 	if _, err := (Vulnetix{CLI: cli, Workdir: workdir}).Run(context.Background()); err != nil {
 		t.Fatalf("Run: %v", err)
 	}
-	if _, err := os.Stat(filepath.Join(workdir, ".vulnetix", "containers-after-sca")); err != nil {
+	if _, err := os.Stat(filepath.Join(workdir, ".vulnesis", "containers-after-sca")); err != nil {
 		t.Fatalf("containers did not observe sca finishing first: %v", err)
 	}
 }
@@ -302,7 +302,7 @@ func TestVulnetixKilledScannerDoesNotAbortSiblings(t *testing.T) {
 		cancel()
 	}
 	for _, sub := range []string{"sast", "secrets", "iac", "malscan", "sbom", "aibom", "cbom"} {
-		if _, err := os.Stat(filepath.Join(workdir, ".vulnetix", "ran-"+sub)); err != nil {
+		if _, err := os.Stat(filepath.Join(workdir, ".vulnesis", "ran-"+sub)); err != nil {
 			t.Fatalf("scanner %s was aborted by a sibling kill: %v", sub, err)
 		}
 	}
@@ -328,7 +328,7 @@ func TestVulnetixParentCancellationStopsAll(t *testing.T) {
 	time.Sleep(200 * time.Millisecond)
 	ran := 0
 	for _, sub := range []string{"sca", "containers", "sast", "secrets", "iac", "malscan", "sbom", "aibom", "cbom"} {
-		if _, err := os.Stat(filepath.Join(workdir, ".vulnetix", "ran-"+sub)); err == nil {
+		if _, err := os.Stat(filepath.Join(workdir, ".vulnesis", "ran-"+sub)); err == nil {
 			ran++
 		}
 	}

@@ -27,7 +27,7 @@ import (
 )
 
 // Dir is where records live, relative to the repository root.
-const Dir = ".vulnetix/belai/quality"
+const Dir = ".vulnesis/belai/quality"
 
 // RecordVersion is the record format.
 const RecordVersion = 1
@@ -285,7 +285,7 @@ func WriteRecord(root string, rec Record) error {
 		return fmt.Errorf("quality: %q is not a commit id", rec.Commit)
 	}
 	dir := filepath.Join(root, filepath.FromSlash(Dir))
-	for _, d := range []string{filepath.Join(root, ".vulnetix"), filepath.Join(root, ".vulnetix", "belai"), dir} {
+	for _, d := range []string{filepath.Join(root, ".vulnesis"), filepath.Join(root, ".vulnesis", "belai"), dir} {
 		if fi, err := os.Lstat(d); err == nil && fi.Mode()&os.ModeSymlink != 0 {
 			return fmt.Errorf("quality: %s is a symlink", d)
 		}

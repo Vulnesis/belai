@@ -19,7 +19,7 @@ func TestBuiltinPromptsCarryNoMechanics(t *testing.T) {
 		tools.KanbanSearchName, tools.KanbanUpdateName, tools.KanbanMoveName, tools.KanbanAddName,
 		tools.KanbanHandoffName, tools.KanbanVerdictName, tools.KanbanGateName, tools.KanbanContractName,
 		tools.PublishBranchName, tools.CloseDuplicatePRName,
-		".vulnetix/", "the harness", "kb+", "workspace note", "described below",
+		".vulnesis/", "the harness", "kb+", "workspace note", "described below",
 	}
 	for _, name := range workerProfiles {
 		p, err := Load(name)

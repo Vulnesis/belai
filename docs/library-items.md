@@ -35,17 +35,17 @@ offline; the library is a copy, never the thing that is read at run time.
 
 | Kind | Command | Document | Lives on the host in | Setting |
 | --- | --- | --- | --- | --- |
-| `skill` | `belai skill` | Markdown with front matter | `~/.vulnetix/belai/skills/<name>/SKILL.md` | `sync.skills` |
-| `prompt` | `belai prompt` | Markdown with front matter | `~/.vulnetix/belai/prompts/<NNN>-<name>.md` | `sync.prompts` |
-| `command` | `belai command` | Markdown with front matter | `~/.vulnetix/belai/commands/<name>.md` | `sync.commands` |
-| `process` | `belai process` | JSON object | `~/.vulnetix/belai/processes/<NNN>-<name>.json` (or a legacy `.sh`) | `sync.processes` |
-| `repo` | `belai repo` | JSON object | the `repos` list of `~/.vulnetix/belai/settings.json`; clones under `~/.vulnetix/belai/repos/<dir>` | `sync.repos` |
-| `budget` | `belai budget` | JSON object | `token_budgets` and the footer settings in `~/.vulnetix/belai/settings.json` | `sync.budgets` |
-| `rewrite` | `belai rewrite` | JSON object | `bash_rewrite` in `~/.vulnetix/belai/settings.json` | `sync.rewrites` |
+| `skill` | `belai skill` | Markdown with front matter | `~/.vulnesis/belai/skills/<name>/SKILL.md` | `sync.skills` |
+| `prompt` | `belai prompt` | Markdown with front matter | `~/.vulnesis/belai/prompts/<NNN>-<name>.md` | `sync.prompts` |
+| `command` | `belai command` | Markdown with front matter | `~/.vulnesis/belai/commands/<name>.md` | `sync.commands` |
+| `process` | `belai process` | JSON object | `~/.vulnesis/belai/processes/<NNN>-<name>.json` (or a legacy `.sh`) | `sync.processes` |
+| `repo` | `belai repo` | JSON object | the `repos` list of `~/.vulnesis/belai/settings.json`; clones under `~/.vulnesis/belai/repos/<dir>` | `sync.repos` |
+| `budget` | `belai budget` | JSON object | `token_budgets` and the footer settings in `~/.vulnesis/belai/settings.json` | `sync.budgets` |
+| `rewrite` | `belai rewrite` | JSON object | `bash_rewrite` in `~/.vulnesis/belai/settings.json` | `sync.rewrites` |
 | `launch` | none | JSON object | never on a host: a launch configuration the website keeps and applies, refused in every host path | none |
-| `provider` | `belai provider` | JSON object | `providers` and `firewall` in `~/.vulnetix/belai/settings.json`; keys in the credentials resolver | `sync.providers` |
-| `mcp` | `belai mcp` | JSON object | one entry of `mcp.servers` in `~/.vulnetix/belai/settings.json`; secrets in the credentials resolver | `sync.mcps` |
-| `hook` | none | JSON object plus script files | a bundle directory, `~/.vulnetix/belai/hooks/<name>/`, install on request only | `sync.hooks` |
+| `provider` | `belai provider` | JSON object | `providers` and `firewall` in `~/.vulnesis/belai/settings.json`; keys in the credentials resolver | `sync.providers` |
+| `mcp` | `belai mcp` | JSON object | one entry of `mcp.servers` in `~/.vulnesis/belai/settings.json`; secrets in the credentials resolver | `sync.mcps` |
+| `hook` | none | JSON object plus script files | a bundle directory, `~/.vulnesis/belai/hooks/<name>/`, install on request only | `sync.hooks` |
 
 An item is identified by its kind and its name. On the website each item also
 has a uuid; across hosts the kind and name are what match, so the same skill on
@@ -143,7 +143,7 @@ A prompt document is Markdown with these front-matter keys, and nothing else:
 | `enabled` | optional; `false` disables the prompt (default `true`) |
 
 The body is the prompt text and must not be empty. Only the **global** prompt
-library is synced: a project prompt (`.vulnetix/prompts`) is never listed, sent
+library is synced: a project prompt (`.vulnesis/prompts`) is never listed, sent
 or written.
 
 The host keeps a prompt as a plain-text file, `<NNN>-<name>.md` (`_<NNN>-<name>.md`
@@ -151,7 +151,7 @@ when disabled), holding the prompt text alone. The file name carries the order a
 the enabled state, so a prompt's name must be one a file name can hold (lowercase
 letters, digits and single hyphens); a library prompt named `my.prompt` is refused
 on install with that reason. The description has no place in the file, so the host
-keeps it, with the document it installed, in `~/.vulnetix/belai/library/prompts.json`.
+keeps it, with the document it installed, in `~/.vulnesis/belai/library/prompts.json`.
 While the file still matches what was installed the host exports the installed
 document byte for byte; after an edit, a reorder or a disable it composes a fresh
 document from the file and keeps the description. That is what stops an install
@@ -174,7 +174,7 @@ checked. The body is the template and must not be empty. These are the rules of
 `vdb-site` `belaiValidateCommand`, and `internal/libitem` mirrors them
 (`ParseCommand`, `ComposeCommand`).
 
-On the host a command is `~/.vulnetix/belai/commands/<name>.md` holding the canonical
+On the host a command is `~/.vulnesis/belai/commands/<name>.md` holding the canonical
 bytes exactly, so an installed command hashes to what the library holds and no side
 file is needed. The file name must be `<name>.md`; a file whose name and `name` key
 disagree, that does not validate, that is a symbolic link or that is over 64 KiB is
@@ -183,8 +183,8 @@ directory is listed, synced or written.
 
 **Layers.** `internal/commandlib` loads two directories and merges them by name:
 
-1. `~/.vulnetix/belai/commands` (global; a library install writes here).
-2. `<project>/.vulnetix/belai/commands` (project; read only, never written or synced).
+1. `~/.vulnesis/belai/commands` (global; a library install writes here).
+2. `<project>/.vulnesis/belai/commands` (project; read only, never written or synced).
 
 A project command wins over a global one of the same name. **A built-in slash
 command always wins over both**, so a file can never replace `/clear` or `/model`;
@@ -281,7 +281,7 @@ a legacy file replaces it.
 order, enabled}`; a body over 1024 bytes does not fit one argument and is skipped.
 When both a `.sh` and a `.json` hold one slug the structured one wins and the
 other is a stray. Only the global library is synced: a project process
-(`.vulnetix/processes`) is never listed, sent or written.
+(`.vulnesis/processes`) is never listed, sent or written.
 
 **Recovery.** When a supervised process exits unexpectedly the recovery subagent may
 amend the flags of a shell command a user typed. A structured process restarts
@@ -401,7 +401,7 @@ Belai's own `ValidateTokenBudgets` also runs on the result.
 **On the host** there is one budget configuration, not a list, so there is at most one
 local budget item: it exists while any of `token_budgets`, `ui.budget_cycle_seconds`
 or `ui.budget_warn` is set. Its library name is the name the host last installed or
-exported it under, remembered in `~/.vulnetix/belai/library/names.json` (`default`
+exported it under, remembered in `~/.vulnesis/belai/library/names.json` (`default`
 until then). A backup request names that set, and a request for another name is
 refused. An install **replaces the whole configuration**, including a footer setting
 the new document leaves out, so it is refused unless the request says replace
@@ -514,7 +514,7 @@ marks a host on a Belai older than the rename, which refuses a `systemone` set.
 **On the host** there is one provider configuration, not a list, so there is at most
 one local provider item: it exists while `providers` or any firewall setting is
 configured. Its library name is the name the host last installed or exported it under
-(`~/.vulnetix/belai/library/names.json`, `default` until then); a backup request names
+(`~/.vulnesis/belai/library/names.json`, `default` until then); a backup request names
 that set. An install **replaces the whole configuration**: the `providers` map and the
 `firewall` block, including a firewall the new document leaves out. It is refused unless
 the request says replace whenever either exists, and Belai's own validators
@@ -687,7 +687,7 @@ line per file in path order (`libitem.HashBundle`, vdb-site `belaiBundleHash`; b
 pin the same golden value). The library's version hash and the host's advertised hash
 are this, so an edited script shows as drift.
 
-**On the host.** An install builds `~/.vulnetix/belai/hooks/<name>/` (the document as
+**On the host.** An install builds `~/.vulnesis/belai/hooks/<name>/` (the document as
 `hooks.json` plus the files) in a dot-prefixed directory beside it and swaps it in. Before
 it does, the bundle is checked the way the loader will check it: every command's
 first word must be a file the bundle carries or a program listed in

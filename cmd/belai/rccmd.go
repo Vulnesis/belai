@@ -124,7 +124,7 @@ func runRCCLI(ctx context.Context, args []string, stdout, stderr io.Writer) int 
 	maxWorkers := fs.Int("max-workers", 0, "fleet workers to run at once, in place of agents.max_workers; sessions stay capped by --max")
 	reservedWorkers := fs.Int("factory-reserved-workers", 0, "slots of the fleet worker cap only a Software Factory dispatch may fill, in place of agents.factory_reserved_workers")
 	idle := fs.Duration("idle", rc.DefaultIdle, "end a session after this long without a prompt")
-	detach := fs.Bool("detach", false, "run in the background; logs go to ~/.vulnetix/belai/rc/rc.log")
+	detach := fs.Bool("detach", false, "run in the background; logs go to ~/.vulnesis/belai/rc/rc.log")
 	status := fs.Bool("status", false, "show whether remote control is running")
 	stop := fs.Bool("stop", false, "stop the running remote control and its sessions")
 	webControls := fs.Bool("web-controls", false, "let web sessions change their mode, model, guardrails, ask and display with the TUI's slash commands and keys (that session only)")
@@ -266,7 +266,7 @@ func runRCCLI(ctx context.Context, args []string, stdout, stderr io.Writer) int 
 				return clientErr
 			}
 			if hostID == "" {
-				return errors.New("could not create this host's id under ~/.vulnetix/belai/sync")
+				return errors.New("could not create this host's id under ~/.vulnesis/belai/sync")
 			}
 			return client.PutHost(ctx, hostID, host)
 		}

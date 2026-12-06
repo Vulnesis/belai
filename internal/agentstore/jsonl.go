@@ -374,7 +374,7 @@ type belaiAdapter struct {
 }
 
 func (s belaiAdapter) Sources(path string) ([]Source, error) {
-	// path is a concrete ~/.vulnetix/belai/sessions/<key>/<id>.jsonl file.
+	// path is a concrete ~/.vulnesis/belai/sessions/<key>/<id>.jsonl file.
 	fi, err := os.Stat(path)
 	if err != nil {
 		return nil, err

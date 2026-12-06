@@ -154,7 +154,7 @@ func TestToggleCavemanPersistsToProjectPrefs(t *testing.T) {
 	a := New(Options{Workdir: workdir})
 
 	// Toggle on writes the per-project user preference, not the repository's
-	// .vulnetix/settings.json.
+	// .vulnesis/settings.json.
 	_ = a.toggleCaveman()
 	prefs, err := config.LoadProjectPrefs(workdir)
 	if err != nil {

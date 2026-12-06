@@ -51,7 +51,7 @@ new HEAD, the way `kanban.quality.sweep` runs the test suites. The built-in
 2. It runs each linter's fixed argv through the same runner as the test suites
    (see [testing](testing.md)): no shell, your permission rules, the OS sandbox,
    the scrubbed environment and the `tests.timeout_seconds` bound.
-3. It writes `.vulnetix/belai/lint/<commit>.json` (the last twenty are kept):
+3. It writes `.vulnesis/belai/lint/<commit>.json` (the last twenty are kept):
    each linter's name, tool, argv, rule file, status, exit code, duration, a
    finding count and whether it is drift. A record for HEAD means the linters do
    not run again on that commit. A run in which no linter started (denied, not
@@ -147,10 +147,10 @@ What the model sees:
   should move on; later passes are quiet until the findings change or clear. This
   counter is the loop's own and is separate from the language-server triage.
 
-The loop writes `.vulnetix/belai/lint_loop.json`: for each tool, run, finding and
+The loop writes `.vulnesis/belai/lint_loop.json`: for each tool, run, finding and
 skip counts, the last exit code and the last duration. No path, rule name or
 message is kept. The file is written whole through a `.part` name and a symlinked
-`.vulnetix` is refused. Each run also leaves a `lint_loop` trace row with the
+`.vulnesis` is refused. Each run also leaves a `lint_loop` trace row with the
 status, a reason word and the counts.
 
 Reason words are a closed set: `no_linter`, `unsupported_file`, `outside_root`,

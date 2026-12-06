@@ -243,7 +243,7 @@ message -> Prepare -> pieces -> Synthesize (up to 4 at once) -> PCM -> cache
 
 An invalid `voice`, `speed` or `cache_mb` fails settings resolution with a
 message naming the key. Reading aloud sends text off the machine, so the whole
-`tts` key is ignored in a project's `.vulnetix/settings.json`: set it in your
+`tts` key is ignored in a project's `.vulnesis/settings.json`: set it in your
 global `settings.json`, or with `/settings` and `/tts`.
 
 `/settings` has five rows, all written to the global file: `read aloud`

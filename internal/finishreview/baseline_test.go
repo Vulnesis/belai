@@ -110,9 +110,9 @@ func TestCaptureIsStrictWhenTheTreeIsNotWhole(t *testing.T) {
 	if b := baselineOf(workdiff.Snapshot{Unavailable: "x"}); b.Complete {
 		t.Error("an unreadable tree made a complete baseline")
 	}
-	snap := workdiff.Snapshot{Files: []workdiff.File{{Path: "z.txt"}, {Path: "a.txt"}, {Path: ".vulnetix/x"}}}
+	snap := workdiff.Snapshot{Files: []workdiff.File{{Path: "z.txt"}, {Path: "a.txt"}, {Path: ".vulnesis/x"}}}
 	b := baselineOf(snap)
-	if !b.Complete || len(b.Paths) != 2 || b.Paths[0] != "a.txt" || b.Has(".vulnetix/x") {
+	if !b.Complete || len(b.Paths) != 2 || b.Paths[0] != "a.txt" || b.Has(".vulnesis/x") {
 		t.Fatalf("baseline = %+v", b)
 	}
 	dir := repo(t)

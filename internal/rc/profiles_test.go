@@ -428,7 +428,7 @@ func TestInstallRefusalsCarryNoControlOrMarkup(t *testing.T) {
 }
 
 func withKnowledge(p agentprofile.AgentProfile) agentprofile.AgentProfile {
-	p.Knowledge = &agentprofile.KnowledgeSpec{Paths: []string{"/home/me/handbook", ".vulnetix"}}
+	p.Knowledge = &agentprofile.KnowledgeSpec{Paths: []string{"/home/me/handbook", ".vulnesis"}}
 	return p
 }
 
@@ -442,7 +442,7 @@ func TestInstallKeepsTheDocumentsAProfileLists(t *testing.T) {
 		t.Fatalf("ack = %s %q", status, why)
 	}
 	got, err := agentprofile.Load("dep-reviewer")
-	if err != nil || len(got.KnowledgePaths()) != 2 || got.KnowledgePaths()[1] != ".vulnetix" {
+	if err != nil || len(got.KnowledgePaths()) != 2 || got.KnowledgePaths()[1] != ".vulnesis" {
 		t.Fatalf("installed = %+v %v", got.Knowledge, err)
 	}
 }
@@ -503,7 +503,7 @@ func withSync(p agentprofile.AgentProfile) agentprofile.AgentProfile {
 	p.Kanban = &agentprofile.KanbanSpec{Lists: []string{"backlog"}, OnSuccess: agentprofile.Route{List: "done"}}
 	p.Workspace = &agentprofile.WorkspaceSpec{
 		Isolation: agentprofile.IsolationWorktree,
-		Sync:      []agentprofile.SyncSpec{{Path: ".vulnetix/crews/team.md", Access: agentprofile.SyncWrite}},
+		Sync:      []agentprofile.SyncSpec{{Path: ".vulnesis/crews/team.md", Access: agentprofile.SyncWrite}},
 	}
 	return p
 }
@@ -550,7 +550,7 @@ func TestBackupCarriesSyncAndAReplaceKeepsLocalSyncWhenTheCopyHasNone(t *testing
 	if err != nil || got.Description != "version two" {
 		t.Fatalf("replace did not apply: %+v %v", got, err)
 	}
-	if sp := got.SyncPaths(); len(sp) != 1 || sp[0].Path != ".vulnetix/crews/team.md" || !sp[0].Writes() {
+	if sp := got.SyncPaths(); len(sp) != 1 || sp[0].Path != ".vulnesis/crews/team.md" || !sp[0].Writes() {
 		t.Fatalf("a copy with no sync entries keeps this host's: %+v", got.Workspace)
 	}
 }
@@ -589,7 +589,7 @@ func TestALibraryProfilesDocumentsWorkEndToEnd(t *testing.T) {
 	if hits := store.Set().Search("how often is the signing key rotated", 0, nil); len(hits) == 0 || !strings.HasPrefix(hits[0].Address, "kb+handbook-reviewer/handbook/") {
 		t.Fatalf("hits = %+v", hits)
 	}
-	if b, err := os.ReadFile(filepath.Join(project, ".vulnetix", "knowledge", "handbook", "keys.md")); err != nil || !strings.Contains(string(b), "signing key") {
+	if b, err := os.ReadFile(filepath.Join(project, ".vulnesis", "knowledge", "handbook", "keys.md")); err != nil || !strings.Contains(string(b), "signing key") {
 		t.Fatalf("the copy for the agent's file tools: %q %v", b, err)
 	}
 }

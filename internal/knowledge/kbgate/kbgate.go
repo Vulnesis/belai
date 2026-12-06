@@ -49,14 +49,14 @@ type Setup struct {
 	Cache    *rolemanager.Cache
 	Levels   Levels
 	Settings config.Settings
-	// Root is the trusted repository root whose .vulnetix output is indexed;
+	// Root is the trusted repository root whose .vulnesis output is indexed;
 	// empty means no project index. A worker passes its repository, never its
 	// worktree.
 	Root string
 	// Profile is the agent profile whose documents are indexed, or nil.
 	Profile *knowledge.Profile
 	// CopyOutside places copies of the profile's documents that live outside
-	// the project under Root/.vulnetix/knowledge (knowledge.Options).
+	// the project under Root/.vulnesis/knowledge (knowledge.Options).
 	CopyOutside bool
 }
 

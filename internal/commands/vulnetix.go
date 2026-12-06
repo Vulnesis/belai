@@ -39,12 +39,12 @@ type Scanner struct {
 // working tree.
 var reviewScanners = []Scanner{
 	{Name: "sca", Args: []string{"sca"}, Lane: "sbom", Artifacts: []string{"sbom.cdx.json"}},
-	{Name: "containers", Args: []string{"containers", "--disable-memory", "-o", ".vulnetix/containers.cdx.json"}, Lane: "sbom", Artifacts: []string{"containers.sarif", "containers.cdx.json"}},
+	{Name: "containers", Args: []string{"containers", "--disable-memory", "-o", ".vulnesis/containers.cdx.json"}, Lane: "sbom", Artifacts: []string{"containers.sarif", "containers.cdx.json"}},
 	{Name: "sast", Args: []string{"sast", "--disable-memory"}, Artifacts: []string{"sast.sarif"}},
 	{Name: "secrets", Args: []string{"secrets", "--disable-memory", "--ignore-git"}, Artifacts: []string{"secrets.sarif"}},
 	{Name: "iac", Args: []string{"iac", "--disable-memory"}, Artifacts: []string{"iac.sarif"}},
 	{Name: "malscan", Args: []string{"malscan", "--disable-memory"}, Artifacts: []string{"malscan.sarif"}},
-	{Name: "sbom", Args: []string{"sbom", "--output-file", ".vulnetix/inventory.cdx.json"}, Artifacts: []string{"inventory.cdx.json"}},
+	{Name: "sbom", Args: []string{"sbom", "--output-file", ".vulnesis/inventory.cdx.json"}, Artifacts: []string{"inventory.cdx.json"}},
 	{Name: "aibom", Args: []string{"aibom", "--disable-memory"}, Artifacts: []string{"ai-bom.cdx.json"}},
 	{Name: "cbom", Args: []string{"cbom", "--disable-memory"}, Artifacts: []string{"cbom.cdx.json"}},
 }
@@ -193,7 +193,7 @@ func (r Vulnetix) scannerList() ([]Scanner, error) {
 
 // Run fans the fixed scanner table out with bounded concurrency, never
 // promotes arbitrary repository bytes to the model, and writes a summary plus
-// a manifest under .vulnetix/belai/.
+// a manifest under .vulnesis/belai/.
 func (r Vulnetix) Run(ctx context.Context) (Report, error) {
 	if r.CLI == nil {
 		return Report{}, fmt.Errorf("vulnetix CLI not available")

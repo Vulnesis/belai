@@ -1,5 +1,5 @@
 // Package scanartifacts parses the artifact files Vulnetix leaves under a
-// project's .vulnetix directory and turns them into severity-aggregated
+// project's .vulnesis directory and turns them into severity-aggregated
 // summaries. It treats every file as untrusted until its structure is proven.
 package scanartifacts
 
@@ -148,7 +148,7 @@ func isBelaiDir(rel string) bool {
 	return belaiDirs[parts[0]]
 }
 
-// isBelaiPath matches belai files stored directly in .vulnetix.
+// isBelaiPath matches belai files stored directly in .vulnesis.
 func isBelaiPath(rel string) bool {
 	base := filepath.Base(rel)
 	switch base {

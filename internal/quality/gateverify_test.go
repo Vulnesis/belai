@@ -198,10 +198,10 @@ func TestWriteVerificationRefusesBadNamesAndSymlinks(t *testing.T) {
 		t.Fatal("a traversal is not a card id")
 	}
 	out := t.TempDir()
-	if err := os.MkdirAll(filepath.Join(root, ".vulnetix"), 0o700); err != nil {
+	if err := os.MkdirAll(filepath.Join(root, ".vulnesis"), 0o700); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.Symlink(out, filepath.Join(root, ".vulnetix", "belai")); err != nil {
+	if err := os.Symlink(out, filepath.Join(root, ".vulnesis", "belai")); err != nil {
 		t.Skip("no symlinks")
 	}
 	if err := WriteVerification(root, NewVerification("K-abc123", vcommit, "", time.Now())); err == nil {

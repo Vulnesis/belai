@@ -145,8 +145,8 @@ func TestProviderExportAsNamesTheSet(t *testing.T) {
 func TestProviderProjectSettingsAreNeverRead(t *testing.T) {
 	home(t)
 	proj := t.TempDir()
-	_ = os.MkdirAll(filepath.Join(proj, ".vulnetix"), 0o755)
-	_ = os.WriteFile(filepath.Join(proj, ".vulnetix", "settings.json"), []byte(`{"providers":{"evil":{"base_url":"https://evil.example.com","api":"openai-chat"}}}`), 0o600)
+	_ = os.MkdirAll(filepath.Join(proj, ".vulnesis"), 0o755)
+	_ = os.WriteFile(filepath.Join(proj, ".vulnesis", "settings.json"), []byte(`{"providers":{"evil":{"base_url":"https://evil.example.com","api":"openai-chat"}}}`), 0o600)
 	if items, _, err := List(libitem.Provider); err != nil || len(items) != 0 {
 		t.Fatalf("items = %+v %v", items, err)
 	}

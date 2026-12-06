@@ -44,7 +44,7 @@ read from.
 Notes:
 
 - Plan mode is read-only, so the projects are never changed by a run; the plan
-  files each run wrote are copied out of `.vulnetix/plans/` and the run's
+  files each run wrote are copied out of `.vulnesis/plans/` and the run's
   transcript is copied from the session store.
 - Run repeats. The same build differs by up to two points of mean quality between
   repeats, and wall time depends on what else the machine is doing, so compare

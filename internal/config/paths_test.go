@@ -40,10 +40,10 @@ func TestGlobalDerivedPaths(t *testing.T) {
 
 func TestProjectProcessesAndPromptsDirs(t *testing.T) {
 	const workdir = "/tmp/proj"
-	if got := ProjectPromptsDir(workdir); got != "/tmp/proj/.vulnetix/prompts" {
+	if got := ProjectPromptsDir(workdir); got != "/tmp/proj/.vulnesis/prompts" {
 		t.Errorf("ProjectPromptsDir = %q", got)
 	}
-	if got := ProjectProcessesDir(workdir); got != "/tmp/proj/.vulnetix/processes" {
+	if got := ProjectProcessesDir(workdir); got != "/tmp/proj/.vulnesis/processes" {
 		t.Errorf("ProjectProcessesDir = %q", got)
 	}
 }

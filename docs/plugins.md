@@ -71,7 +71,7 @@ belai plugin install ./local/plugin
 3. It prints everything the plugin would add, including each hook's event
    and the command it runs, and asks you to confirm. Without a terminal it
    installs only with `-yes`, and still prints the listing.
-4. The plugin is stored at `~/.vulnetix/belai/plugins/<name>/`, and
+4. The plugin is stored at `~/.vulnesis/belai/plugins/<name>/`, and
    `plugins.json` beside it records the source and the commit it is pinned to
    (`local` for a directory copy).
 

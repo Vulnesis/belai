@@ -30,7 +30,7 @@ vendor/
 Thumbs.db
 
 # Project-local state
-.vulnetix/
+.vulnesis/
 
 # Marketing site (site/)
 site/.env
@@ -48,5 +48,5 @@ site/terraform/*.auto.tfvars
 # Embedded classifier weights (populated by `just modelprep`, never committed)
 internal/mlclassify/assets/
 internal/voice/assets/
-.plan-handoff.md!.vulnetix/workflow.yaml
-!.vulnetix/workflow.yaml
+.plan-handoff.md!.vulnesis/workflow.yaml
+!.vulnesis/workflow.yaml

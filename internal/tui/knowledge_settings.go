@@ -24,7 +24,7 @@ func knowledgeRows(s config.Settings, origin map[string]config.Source) []setting
 		{key: "knowledge.max_index_tokens", label: "knowledge per profile", kind: "text", value: strconv.Itoa(index), src: src,
 			help: fmt.Sprintf("most estimated tokens of documents one agent profile keeps indexed, %d to %d; global only", config.MinKnowledgeCorpusTokens, config.MaxKnowledgeCorpusTokens)},
 		{key: "knowledge.max_project_tokens", label: "knowledge for project", kind: "text", value: strconv.Itoa(project), src: src,
-			help: fmt.Sprintf("most estimated tokens of .vulnetix output and @ files kept indexed for a project, %d to %d; global only", config.MinKnowledgeCorpusTokens, config.MaxKnowledgeCorpusTokens)},
+			help: fmt.Sprintf("most estimated tokens of .vulnesis output and @ files kept indexed for a project, %d to %d; global only", config.MinKnowledgeCorpusTokens, config.MaxKnowledgeCorpusTokens)},
 		{key: "knowledge.max_result_tokens", label: "knowledge per search", kind: "text", value: strconv.Itoa(result), src: src,
 			help: fmt.Sprintf("most estimated tokens one search returns across every index, %d to %d; global only", config.MinKnowledgeResultTokens, config.MaxKnowledgeResultTokens)},
 		{key: "knowledge.topic_chunks", label: "knowledge topic chunks", kind: "text", value: strconv.Itoa(topicChunks), src: src,

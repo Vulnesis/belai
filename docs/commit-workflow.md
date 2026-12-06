@@ -36,7 +36,7 @@ lands in exactly one list.
 | --- | --- | --- |
 | Task | Changed by the session, and clean when the session first touched it. | Yes |
 | Mixed | Dirty before the session touched it, and touched by it. Your earlier edits cannot be told from the session's. | Never |
-| Withheld | A rule refused it: a credential store (`.env`, `*.pem`, `id_rsa` and the like), Git's own files, Belai's state and scanner evidence under `.vulnetix`, a `commit_exclude` match, or a file over 8 MiB. | Never |
+| Withheld | A rule refused it: a credential store (`.env`, `*.pem`, `id_rsa` and the like), Git's own files, Belai's state and scanner evidence under `.vulnesis`, a `commit_exclude` match, or a file over 8 MiB. | Never |
 | Already changed | Dirty before the prompt and not touched by it. | Never |
 | Outside the tools | Dirty now, clean before, and not reported by a tool (an editor's save, a build). | Never |
 
@@ -106,7 +106,7 @@ trailers (see [Bot attribution](bot-attribution.md)). Elsewhere it adds none.
 | `commit_draft` | A model writes the words of the message. Your own layers only. | `false` |
 | `commit_exclude` | Relative path globs the harness never commits, at most 64 of at most 200 characters, no `..`. `*.log` matches at any depth, `build/` names a directory, `generated/api` names a path. | none |
 
-A project file (`.vulnetix/settings.json`) cannot set `commit_mode` or
+A project file (`.vulnesis/settings.json`) cannot set `commit_mode` or
 `commit_draft`; the value is dropped with a note. It may add `commit_exclude`
 patterns, never remove one of yours, and an invalid pattern is dropped with a
 note rather than stopping startup. Neither `commit_mode` nor `commit_draft` is a
@@ -116,7 +116,7 @@ web project preference. The settings screen has the rows "commit mode" and
 ## Records and audit
 
 Each commit or refusal appends one entry to
-`.vulnetix/belai/commits/<session>.json` (mode 0600, directory 0700, atomic
+`.vulnesis/belai/commits/<session>.json` (mode 0600, directory 0700, atomic
 write, no symlink followed). It holds the mode, the outcome (`committed` or
 `refused`), the full commit id, the branch, a harness-worded reason, the number
 of paths committed and the left-behind paths, cleaned and capped at 100 per list.

@@ -12,7 +12,7 @@ import (
 // TestMain points the whole package at a scratch home. A test's t.Setenv is
 // undone when the test returns, but a daemon goroutine it started (a
 // session's wait, which rewrites rc.json) can still run after that, and it
-// then resolved the developer's real ~/.vulnetix/belai/rc/rc.json. With the
+// then resolved the developer's real ~/.vulnesis/belai/rc/rc.json. With the
 // package's own BELAI_HOME and HOME underneath, a late write lands here.
 func TestMain(m *testing.M) {
 	home, err := os.MkdirTemp("", "belai-rc-test-home-")

@@ -21,7 +21,7 @@ func TestKnowledgeLimitMatchesTheStore(t *testing.T) {
 }
 
 func TestKnowledgeAcceptsAbsoluteAndHomePaths(t *testing.T) {
-	if err := knowledgeProfile("/srv/docs", "~/handbook/policy.md", ".vulnetix", "docs/handbook").Validate(); err != nil {
+	if err := knowledgeProfile("/srv/docs", "~/handbook/policy.md", ".vulnesis", "docs/handbook").Validate(); err != nil {
 		t.Fatal(err)
 	}
 	if err := (AgentProfile{Name: "plain", Description: "d", SystemPrompt: "s", Mode: ModeSingle}).Validate(); err != nil {
@@ -40,7 +40,7 @@ func TestKnowledgeRefusesWhatItCannotRead(t *testing.T) {
 		"leading dot dot":    knowledgeProfile("../outside"),
 		"project root":       knowledgeProfile("."),
 		"project root slash": knowledgeProfile("./"),
-		"relative duplicate": knowledgeProfile(".vulnetix", "./.vulnetix/"),
+		"relative duplicate": knowledgeProfile(".vulnesis", "./.vulnesis/"),
 		"dot dot":            knowledgeProfile("/srv/../etc"),
 		"home dot dot":       knowledgeProfile("~/../x"),
 		"blank":              knowledgeProfile("  "),
@@ -75,8 +75,8 @@ func TestSecurityCrewMembersListTheReviewArtifacts(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if got := p.KnowledgePaths(); len(got) != 1 || got[0] != ".vulnetix" {
-			t.Errorf("%s lists %v, want [.vulnetix]", m.Profile, got)
+		if got := p.KnowledgePaths(); len(got) != 1 || got[0] != ".vulnesis" {
+			t.Errorf("%s lists %v, want [.vulnesis]", m.Profile, got)
 		}
 		if p.ID == "" {
 			t.Errorf("%s has no id, so its index could not be keyed", m.Profile)

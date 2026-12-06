@@ -173,7 +173,7 @@ func readText(p string, max int64) ([]byte, os.FileInfo, error) {
 // user's own say-so (it comes from the profile file, never from a model or a
 // repository), absolute, under the home directory (~/), or relative to root,
 // the project's trusted repository root. Chunks go through gate; the relative
-// path .vulnetix is the project's scanner output, read as the project index
+// path .vulnesis is the project's scanner output, read as the project index
 // reads it and classified through scannerGate. The index is trimmed to
 // capTokens.
 func SyncProfile(ctx context.Context, ix *Index, scope, root string, paths []string, gate, scannerGate Gate, capTokens int) (Stats, error) {
@@ -265,9 +265,9 @@ func ingest(ctx context.Context, ix *Index, st *Stats, keep map[string]bool, in 
 }
 
 // vulnetixDir is the scanner output directory under a project root.
-const vulnetixDir = ".vulnetix"
+const vulnetixDir = ".vulnesis"
 
-// SyncProject brings ix in line with root/.vulnetix. The harness enumerates it
+// SyncProject brings ix in line with root/.vulnesis. The harness enumerates it
 // itself through scanartifacts (which skips symlinks, special files and
 // Belai's own state, and marks superseded copies); no path comes from a model.
 // SARIF, CycloneDX and OpenVEX become one chunk per record, composed from
@@ -286,7 +286,7 @@ func SyncProject(ctx context.Context, ix *Index, root string, gate Gate, capToke
 	return st, nil
 }
 
-// syncVulnetix ingests root/.vulnetix under the given address scope. A missing
+// syncVulnetix ingests root/.vulnesis under the given address scope. A missing
 // directory adds nothing; one that is a symlink, or not a directory, is an
 // error. stop is true once the cap is reached.
 func syncVulnetix(ctx context.Context, ix *Index, st *Stats, keep map[string]bool, root, scope string, gate Gate, capTokens int) (bool, error) {

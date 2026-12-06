@@ -12,7 +12,7 @@ import (
 
 func put(t *testing.T, dir, name, body string) {
 	t.Helper()
-	d := filepath.Join(dir, ".vulnetix", "processes")
+	d := filepath.Join(dir, ".vulnesis", "processes")
 	if err := os.MkdirAll(d, 0o755); err != nil {
 		t.Fatal(err)
 	}

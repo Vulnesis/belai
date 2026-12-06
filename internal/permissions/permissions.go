@@ -36,7 +36,7 @@ type Settings struct {
 	// Block is accepted as an alias for Deny.
 	Block []string `json:"block,omitempty"`
 	// Harness are deny rules the harness added for one session, such as a
-	// worker's refusal to write under .vulnetix. They behave as Deny, except
+	// worker's refusal to write under .vulnesis. They behave as Deny, except
 	// that a Permit rule can exempt a call from them. Never read from a
 	// settings file.
 	Harness []string `json:"-"`

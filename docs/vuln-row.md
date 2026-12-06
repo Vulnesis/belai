@@ -130,7 +130,7 @@ install or run a shell. It looks the identifier up with `vdb`, finds whether thi
 repository's manifests and lockfiles name an affected package, and replies with a
 verdict, the evidence (file and line) and the recommended fix. The main session
 applies it. (`belai:triage-vulns` is the different agent that triages a scan's
-`.vulnetix` artifacts.)
+`.vulnesis` artifacts.)
 
 The launch is the ordinary background-agent path
 (`bgagent.Manager.StartTask`): the permission rules, the trust gate, the OS

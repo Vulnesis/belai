@@ -206,10 +206,10 @@ func TestProjectLayerCannotSetTheOutputFormat(t *testing.T) {
 	srv, _ := newReplyServer(t, "mock reply")
 	defer srv.Close()
 	dir := t.TempDir()
-	if err := os.MkdirAll(filepath.Join(dir, ".vulnetix", "belai"), 0o755); err != nil {
+	if err := os.MkdirAll(filepath.Join(dir, ".vulnesis", "belai"), 0o755); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.WriteFile(filepath.Join(dir, ".vulnetix", "belai", "settings.json"), []byte(`{"headless":{"output_format":"json"}}`), 0o600); err != nil {
+	if err := os.WriteFile(filepath.Join(dir, ".vulnesis", "belai", "settings.json"), []byte(`{"headless":{"output_format":"json"}}`), 0o600); err != nil {
 		t.Fatal(err)
 	}
 	out, errOut, code := runBelaiStdin(t, dir, newHome(t, ""), srv.URL, "", append([]string{"-prompt", "hi"}, headlessArgs...)...)

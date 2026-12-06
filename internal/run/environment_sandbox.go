@@ -143,7 +143,7 @@ var (
 	// image's pinned nixpkgs: nixhub:jq@1.7.1, flakehub:org/flake#cli@0.1.5.
 	extensionPattern = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9._:@/#+-]{0,127}$`)
 	versionPattern   = regexp.MustCompile(`^v\d+\.\d+\.\d+(-[A-Za-z0-9.]{1,20})?$`)
-	consolePattern   = regexp.MustCompile(`^https://[a-z0-9-]+(\.[a-z0-9-]+)*\.vulnetix\.com$`)
+	consolePattern   = regexp.MustCompile(`^https://[a-z0-9-]+(\.[a-z0-9-]+)*\.vulnesis\.com$`)
 )
 
 // section is one object of the tree, or nil.

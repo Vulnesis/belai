@@ -86,7 +86,7 @@ five-second timeout, off the UI goroutine.
 | `min_turn_seconds` | `30` | dropped |
 
 Notifications are a per-user preference, so the whole key is ignored in a
-project's `.vulnetix/settings.json`. Set it in your global `settings.json`.
+project's `.vulnesis/settings.json`. Set it in your global `settings.json`.
 
 ## Limitations
 

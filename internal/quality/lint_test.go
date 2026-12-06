@@ -155,7 +155,7 @@ func TestLintRecordRoundTripAndGuards(t *testing.T) {
 	if !ok || len(got.Tools) != 1 || got.Tools[0].Findings != 1 || !got.Tools[0].Drift {
 		t.Fatalf("read %+v %v", got, ok)
 	}
-	if fi, err := os.Stat(filepath.Join(root, ".vulnetix", "belai", "lint", commitA+".json")); err != nil || fi.Mode().Perm() != 0o600 {
+	if fi, err := os.Stat(filepath.Join(root, ".vulnesis", "belai", "lint", commitA+".json")); err != nil || fi.Mode().Perm() != 0o600 {
 		t.Fatalf("record file: %v %v", fi, err)
 	}
 	if _, ok := ReadLintRecord(root, "not-a-commit"); ok {
@@ -169,16 +169,16 @@ func TestLintRecordRoundTripAndGuards(t *testing.T) {
 	}
 	// A record whose commit differs from its file name is refused.
 	other := strings.Repeat("c", 40)
-	data, _ := os.ReadFile(filepath.Join(root, ".vulnetix", "belai", "lint", commitA+".json"))
-	_ = os.WriteFile(filepath.Join(root, ".vulnetix", "belai", "lint", other+".json"), data, 0o600)
+	data, _ := os.ReadFile(filepath.Join(root, ".vulnesis", "belai", "lint", commitA+".json"))
+	_ = os.WriteFile(filepath.Join(root, ".vulnesis", "belai", "lint", other+".json"), data, 0o600)
 	if _, ok := ReadLintRecord(root, other); ok {
 		t.Fatal("a record whose commit differs from its file name was accepted")
 	}
 	// A symlinked state directory is refused and nothing is written outside.
 	linked, outside := t.TempDir(), t.TempDir()
-	if err := os.Symlink(outside, filepath.Join(linked, ".vulnetix")); err == nil {
+	if err := os.Symlink(outside, filepath.Join(linked, ".vulnesis")); err == nil {
 		if err := WriteLintRecord(linked, rec); err == nil {
-			t.Fatal("wrote through a symlinked .vulnetix")
+			t.Fatal("wrote through a symlinked .vulnesis")
 		}
 		if e, _ := os.ReadDir(outside); len(e) != 0 {
 			t.Fatalf("wrote outside the root: %v", e)

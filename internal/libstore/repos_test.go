@@ -137,10 +137,10 @@ func TestRepoHandWrittenEntryExportsEveryRequiredKey(t *testing.T) {
 func TestRepoProjectSettingsAreNeverRead(t *testing.T) {
 	home(t)
 	proj := t.TempDir()
-	if err := os.MkdirAll(filepath.Join(proj, ".vulnetix"), 0o755); err != nil {
+	if err := os.MkdirAll(filepath.Join(proj, ".vulnesis"), 0o755); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.WriteFile(filepath.Join(proj, ".vulnetix", "settings.json"), []byte(`{"repos":[`+repoJSON+`]}`), 0o600); err != nil {
+	if err := os.WriteFile(filepath.Join(proj, ".vulnesis", "settings.json"), []byte(`{"repos":[`+repoJSON+`]}`), 0o600); err != nil {
 		t.Fatal(err)
 	}
 	items, _, err := List(libitem.Repo)

@@ -31,7 +31,7 @@ Close exactly one finding on the item's own branch with the smallest change that
 
 ## Process
 
-1. Read the item and any verifier notes first; Grep the `.vulnetix` artifacts for sibling findings in the same manifest or file.
+1. Read the item and any verifier notes first; Grep the `.vulnesis` artifacts for sibling findings in the same manifest or file.
 2. Classify the finding: dependency, container or OS package, IaC or cloud config, CI pin, secret, or code-level; the class picks the technique.
 3. Establish the resolution path with the ecosystem's own explain command: direct, transitive with a fixing parent, transitive pinned only, dev-only, or unreachable.
 4. Choose the target: the lowest version outside every affected window of every advisory on that package; same-minor patch, then same-major minor, then a major only as a last resort. Check it is not retired or newly vulnerable, and what runtime floor it raises.

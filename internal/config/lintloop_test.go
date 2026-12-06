@@ -163,7 +163,7 @@ func TestLintLoopProjectPrefsMayTurnItOn(t *testing.T) {
 }
 
 func TestProjectLintLoopPathIsUnderTheBelaiDir(t *testing.T) {
-	if got := ProjectLintLoopPath("/r"); got != "/r/.vulnetix/belai/lint_loop.json" {
+	if got := ProjectLintLoopPath("/r"); got != "/r/.vulnesis/belai/lint_loop.json" {
 		t.Fatalf("path = %q", got)
 	}
 }

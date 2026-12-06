@@ -247,7 +247,7 @@ func fillFinding(dst *Item, src Item) bool {
 	return changed
 }
 
-var vexPathRE = regexp.MustCompile(`^\.vulnetix/vex/[A-Za-z0-9._-]{1,80}\.openvex\.json$`)
+var vexPathRE = regexp.MustCompile(`^\.vulnesis/vex/[A-Za-z0-9._-]{1,80}\.openvex\.json$`)
 
 // cleanRemote applies the local write rules to a pulled item.
 func cleanRemote(r Item) Item {

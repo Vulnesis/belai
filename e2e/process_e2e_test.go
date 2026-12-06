@@ -189,7 +189,7 @@ func TestProcessStartAndRecovery(t *testing.T) {
 
 	// Poll for the project process entry; retry Enter once after a grace
 	// period in case the first was consumed during startup.
-	procDir := filepath.Join(dir, ".vulnetix", "processes")
+	procDir := filepath.Join(dir, ".vulnesis", "processes")
 	typed := time.Now()
 	retried := false
 	waitFor(t, out, 10*time.Second, func() bool {

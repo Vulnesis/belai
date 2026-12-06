@@ -238,8 +238,8 @@ func TestTaggerBudgetIsPerRefresh(t *testing.T) {
 func TestTaggerSendsNothingForScannerRecordsOrEmptyDocuments(t *testing.T) {
 	f := &fakeRater{items: 128, bytes: 38_000, answer: scoring(nil)}
 	tg := newTopicTagger(f, 12, 40, 0.7)
-	tg.Tag(context.Background(), tags.Input{Rel: ".vulnetix/a.sarif", Artifact: "sarif", Records: true, Chunks: []string{"VNX-GO-SQLI"}})
-	tg.Tag(context.Background(), tags.Input{Rel: ".vulnetix/memory.yaml", Artifact: "memory", Chunks: []string{"scan memory"}})
+	tg.Tag(context.Background(), tags.Input{Rel: ".vulnesis/a.sarif", Artifact: "sarif", Records: true, Chunks: []string{"VNX-GO-SQLI"}})
+	tg.Tag(context.Background(), tags.Input{Rel: ".vulnesis/memory.yaml", Artifact: "memory", Chunks: []string{"scan memory"}})
 	tg.Tag(context.Background(), tags.Input{Rel: "empty.md"})
 	if f.calls != 0 {
 		t.Fatalf("%d backend calls for documents that are not prose", f.calls)

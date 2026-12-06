@@ -56,7 +56,7 @@ func TestReviewCloseCountsIssuesOnly(t *testing.T) {
 func TestReviewCardWithheldAndAgentLines(t *testing.T) {
 	o := commands.ScanOutcome{Name: "sast", Artifact: "sast.sarif", SARIF: &scanartifacts.RunFacts{Results: 1}}
 	body := reviewScanCard(o, cardFor(o), []string{"sast report (Unsafe)"}, "belai:vulnetix-scanner@sast#1")
-	for _, want := range []string{"withheld from the model: sast report (Unsafe)", "`belai:vulnetix-scanner@sast#1` · f8 to follow", "`.vulnetix/sast.sarif`"} {
+	for _, want := range []string{"withheld from the model: sast report (Unsafe)", "`belai:vulnetix-scanner@sast#1` · f8 to follow", "`.vulnesis/sast.sarif`"} {
 		if !strings.Contains(body, want) {
 			t.Errorf("card lacks %q:\n%s", want, body)
 		}

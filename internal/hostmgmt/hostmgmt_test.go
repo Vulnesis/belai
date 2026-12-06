@@ -443,7 +443,7 @@ func TestSecretCanaryNeverLeaves(t *testing.T) {
 	e := newEnv(t, LevelProvision)
 	t.Setenv("ANTHROPIC_API_KEY", canary)
 	e.writeSettings(`{"providers":{"anthropic":{"api_key":"` + canary + `"}},"mcp":{"servers":{"x":{"command":"x","env":{"TOKEN":"` + canary + `"},"headers":{"Authorization":"Bearer ` + canary + `"}}}}}`)
-	credDir := filepath.Join(e.user, ".vulnetix")
+	credDir := filepath.Join(e.user, ".vulnesis")
 	_ = os.MkdirAll(credDir, 0o700)
 	_ = os.WriteFile(filepath.Join(credDir, "credentials.json"), []byte(`{"apiKey":"`+canary+`"}`), 0o600)
 	vaultenv.Default.Conceal("ANTHROPIC_API_KEY", canary)

@@ -27,7 +27,7 @@ func TestCommitWorkflowPageStatesTheModesAndLimits(t *testing.T) {
 		fmt.Sprintf("more than %d dirty paths", forge.MaxDirtyPaths),
 		fmt.Sprintf("over %d MiB", forge.MaxCommitFileBytes>>20),
 		"`commit_ask`", "`auto_commit`", "`refused`",
-		".vulnetix/belai/commits/<session>.json",
+		".vulnesis/belai/commits/<session>.json",
 		"nothing is pushed",
 	)
 	for _, typ := range forge.ConventionalTypes {

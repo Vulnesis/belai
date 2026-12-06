@@ -163,7 +163,7 @@ type Settings struct {
 	// Git configures what Belai does to the repository around a session
 	// (docs/git-sync.md). The project layer may turn it off, never on.
 	Git *GitSettings `json:"git,omitempty"`
-	// Sweep enables the background filesystem sweep for .vulnetix projects.
+	// Sweep enables the background filesystem sweep for .vulnesis projects.
 	VulnetixSweepEnabled *bool `json:"vulnetix_sweep_enabled,omitempty"`
 	// SweepRoots restricts the sweep to a list of paths. Empty means $HOME and
 	// the current workdir's parent.
@@ -315,6 +315,12 @@ type Settings struct {
 	// while a decision backend is configured. The project layer may turn a job
 	// off, never on.
 	Jev *JevSettings `json:"jev,omitempty"`
+	// Migrations records the one-time migrations that ran on this host, by key
+	// (internal/dirmigrate; "vulnetix-to-vulnesis-home" moved ~/.vulnesis to
+	// ~/.vulnesis), with the belai version and date. Belai writes it; only the
+	// global file holds it, and a key present means that migration never runs
+	// again.
+	Migrations map[string]MigrationRecord `json:"migrations,omitempty"`
 }
 
 // SyncSettings configures session sync (docs/session-sync.md).
@@ -354,7 +360,7 @@ type SyncSettings struct {
 	// `firewall`) and for the website's provider key requests.
 	Providers *bool `json:"providers,omitempty"`
 	// Commands is the same switch for the custom slash commands in
-	// ~/.vulnetix/belai/commands.
+	// ~/.vulnesis/belai/commands.
 	Commands *bool `json:"commands,omitempty"`
 	// MCPs is the same switch for the MCP servers in mcp.servers and for the
 	// website's requests to push or remove a server's secrets.
@@ -2192,7 +2198,7 @@ func (s Settings) Override(proj Settings) Settings {
 	}
 	// A project-layer settings file may turn the firewall off but never on,
 	// and never names or picks one. A repo must not be able to redirect
-	// prompts to a gateway by shipping a .vulnetix/belai/settings.json.
+	// prompts to a gateway by shipping a .vulnesis/belai/settings.json.
 	out = normalizeFirewall(out)
 	if p := normalizeFirewall(proj); p.Firewall != nil {
 		fw := FirewallSettings{}
@@ -2487,7 +2493,7 @@ func LoadGlobal() (Settings, error) {
 	return loadSettings(path)
 }
 
-// LoadProject reads the project settings file (<workdir>/.vulnetix/settings.json).
+// LoadProject reads the project settings file (<workdir>/.vulnesis/settings.json).
 // A missing file yields zero-value settings with no error.
 func LoadProject(workdir string) (Settings, error) {
 	return loadSettings(ProjectSettingsPath(workdir))
@@ -2532,7 +2538,7 @@ func SaveGlobal(s Settings) error {
 	return saveSettings(path, s)
 }
 
-// SaveProject writes settings to <workdir>/.vulnetix/settings.json, creating
+// SaveProject writes settings to <workdir>/.vulnesis/settings.json, creating
 // directories as needed.
 func SaveProject(workdir string, s Settings) error {
 	return saveSettings(ProjectSettingsPath(workdir), s)
@@ -2753,4 +2759,14 @@ const (
 // code files rather than only their comments.
 func (s Settings) ClassifierCodeScanFull() bool {
 	return s.Classifier != nil && s.Classifier.CodeScan == CodeScanFull
+}
+
+// MigrationRecord is one entry of Settings.Migrations, written by
+// internal/dirmigrate.
+type MigrationRecord struct {
+	Version   string `json:"version"`
+	Date      string `json:"date"`
+	From      string `json:"from,omitempty"`
+	To        string `json:"to,omitempty"`
+	Conflicts string `json:"conflicts,omitempty"`
 }

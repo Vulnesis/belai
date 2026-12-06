@@ -109,7 +109,7 @@ only after an update succeeded.
 
 ## Settings
 
-All of these are your own settings. A project's `.vulnetix/settings.json` cannot
+All of these are your own settings. A project's `.vulnesis/settings.json` cannot
 set any of them: it can only set `worktrees.update_mode` to `off`, and every other
 key it names is dropped with a note.
 

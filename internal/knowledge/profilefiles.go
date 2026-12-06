@@ -17,8 +17,8 @@ import (
 // copies of documents that live outside the project (a path under ~/ or an
 // absolute path in a profile's knowledge.paths). The index's address for such a
 // document is kb+<profile>/<label>/<path>; the copy is at
-// .vulnetix/knowledge/<label>/<path>.
-const KnowledgeCopyDir = ".vulnetix/knowledge"
+// .vulnesis/knowledge/<label>/<path>.
+const KnowledgeCopyDir = ".vulnesis/knowledge"
 
 // ProfileFile is one file a profile's knowledge.paths names, after the
 // eligibility rules.
@@ -33,7 +33,7 @@ type ProfileFile struct {
 	Dest string
 	// Relative is true when the listed path was relative to the project.
 	Relative bool
-	// Artifact is set for a file of the project's .vulnetix scanner output,
+	// Artifact is set for a file of the project's .vulnesis scanner output,
 	// which is read as scanner output rather than as a document.
 	Artifact *scanartifacts.Artifact
 }
@@ -104,7 +104,7 @@ func hasDotGit(rel string) bool {
 // locate inventory's: no symlinks, hidden, binary, oversized, dependency or
 // credential-bearing files; a relative path may not leave root, even through a
 // symlink, and no path may name .git or a blocked location (BlockedAbsolute).
-// The relative path .vulnetix lists the project's scanner output, with the
+// The relative path .vulnesis lists the project's scanner output, with the
 // files the project index reads (see SyncProject), as artefacts. skipped counts
 // the paths and files that were left out.
 func EnumerateProfile(ctx context.Context, root string, paths []string) (files []ProfileFile, skipped int, err error) {
@@ -240,7 +240,7 @@ func EnumerateProfileOwned(ctx context.Context, root, owned string, paths []stri
 	return files, skipped, nil
 }
 
-// wantArtifact reports whether the index reads a .vulnetix artefact: the
+// wantArtifact reports whether the index reads a .vulnesis artefact: the
 // structured scanner kinds, the Belai memory-style files and unrecognised text
 // files. Native third-party reports (a secret scanner's findings hold the
 // secrets) and tool logs are never read.

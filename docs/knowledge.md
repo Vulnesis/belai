@@ -8,7 +8,7 @@ resemble what it asked for.
 - **Profile knowledge** is the documents an [agent profile](agent-profiles.md)
   lists: a handbook, a style guide, runbooks, a standards folder.
 - **Project knowledge** is the scanner output the Vulnetix tools leave in the
-  project's `.vulnetix` directory (SARIF, CycloneDX, OpenVEX and the rest), and
+  project's `.vulnesis` directory (SARIF, CycloneDX, OpenVEX and the rest), and
   the files you attach to a session with `@`.
 - **The source index** is the repository's own files, cut at declarations, when
   you turn it on. It is off by default (see [Source index](#source-index)).
@@ -22,9 +22,9 @@ release build.
 | Knowledge | Searched by |
 | --- | --- |
 | A profile's documents | A fleet worker running that profile, a background agent running it, and the foreground session while that agent is engaged, in agent, plan and goal mode |
-| The project's `.vulnetix` output | Every session in the project: foreground in any mode, fleet workers, background agents, headless and ACP sessions |
+| The project's `.vulnesis` output | Every session in the project: foreground in any mode, fleet workers, background agents, headless and ACP sessions |
 | Files attached with `@` | The foreground session that attached them, until it ends |
-| The repository's source tree, when `knowledge.source_index` is on | Every session that opens the project's store, as for the `.vulnetix` output |
+| The repository's source tree, when `knowledge.source_index` is on | Every session that opens the project's store, as for the `.vulnesis` output |
 
 A handoff subagent restricted to the paths a plan names does not get knowledge,
 because its reads are limited to those paths. Explore subagents read the
@@ -51,7 +51,7 @@ src/auth.go:42:func rotateKey() {
 [knowledge: passages from reference documents, ranked by similarity rather than exact match; rows are kb+address:line:text]
 kb+handbook/security/keys.md:12:Rotate the signing key every ninety days.
 kb+handbook/security/keys.md:13:Revoke refresh tokens when a key is rotated.
-kb+project/.vulnetix/sast.20260901101500.sarif:7:SARIF result rule VNX-GO-SQLI severity high in db/query.go line 40
+kb+project/.vulnesis/sast.20260901101500.sarif:7:SARIF result rule VNX-GO-SQLI severity high in db/query.go line 40
 ```
 
 In `files_with_matches` mode it lists the addresses only. The filesystem search
@@ -62,7 +62,7 @@ document is listed when its address matches the pattern, or, marked
 `(similar)`, when its text resembles the pattern's words:
 
 ```
-kb+project/.vulnetix/sast.20260901101500.sarif
+kb+project/.vulnesis/sast.20260901101500.sarif
 kb+handbook/security/keys.md  (similar)
 ```
 
@@ -96,7 +96,7 @@ directories, binary files, files over 16 MiB and files that hold credentials
 (`.env`, key stores, `credentials*`, `id_rsa*`) are never indexed. A listed path
 that is itself a symlink is skipped.
 
-The relative path `.vulnetix` is read the way the project index reads that
+The relative path `.vulnesis` is read the way the project index reads that
 directory (see [Project knowledge](#project-knowledge)): one passage per finding,
 classified as third-party text, with native reports left out. The built-in
 `belai:security` crew lists it in all three of its profiles, so its scout,
@@ -125,7 +125,7 @@ The paths a profile lists name files on one host, so a profile restored on anoth
 host used to come back without the documents it was written around. Those files
 now travel with the profile (see
 [remote-control.md](remote-control.md#files-an-agent-carries)) and an install keeps
-them in a directory the daemon owns, `~/.vulnetix/belai/profiles/files/<profile
+them in a directory the daemon owns, `~/.vulnesis/belai/profiles/files/<profile
 id>/`, never in a repository. The listed paths keep their meaning: a path that does
 not exist on this host resolves to the owned copy, and the project's own file of
 the same name always wins. Inside the directory the three forms of path live apart
@@ -153,25 +153,25 @@ it with `Read` as well as find it by meaning:
 
 | Listed path | Copied to |
 | --- | --- |
-| relative (`docs/`, `.vulnetix`) | the same relative path |
-| under `~/` or absolute | `.vulnetix/knowledge/<label>/<path>`, where `<label>` is the listed path's last name (the same label the `kb+` address uses) |
+| relative (`docs/`, `.vulnesis`) | the same relative path |
+| under `~/` or absolute | `.vulnesis/knowledge/<label>/<path>`, where `<label>` is the listed path's last name (the same label the `kb+` address uses) |
 
 The copy follows the index's rules (the same files, no credentials, no native
 scanner reports) and is bounded (2000 files, 4 MiB a file, 32 MiB in all; past
 that the rest is still searchable). A file is refreshed when its source changes,
 and a file the branch already has, or the worker made, is never replaced. The
 copies are never written back and never committed, and the workspace note tells
-the worker where they are. `.vulnetix/knowledge` is Belai's own directory: the
+the worker where they are. `.vulnesis/knowledge` is Belai's own directory: the
 project index skips it.
 
 A foreground session and a background agent work in the project itself, where a
 relative document already is. For a listed path outside the project, a refresh
-places the copy under the project's `.vulnetix/knowledge/<label>/`, so those
+places the copy under the project's `.vulnesis/knowledge/<label>/`, so those
 agents can open it with their file tools too.
 
 ## Project knowledge
 
-Belai reads `<project>/.vulnetix` itself, at a fixed place, and never takes a
+Belai reads `<project>/.vulnesis` itself, at a fixed place, and never takes a
 path from a model. The index follows what the Vulnetix tools write:
 
 | File | Indexed as |
@@ -184,17 +184,17 @@ path from a model. The index follows what the Vulnetix tools write:
 A structured passage is composed from identifier fields only. It never holds a
 result's message, a code snippet or a matched secret value. Native third-party
 reports (a secret scanner's findings hold the secrets), tool logs, symlinks,
-and Belai's own state under `.vulnetix` are never indexed. Only the newest copy
+and Belai's own state under `.vulnesis` are never indexed. Only the newest copy
 of a repeated scan is.
 
 The index is refreshed in the background when a session starts and at the start
 of each turn, at most every twenty seconds, so a scan you ran a moment ago is
 searchable within a turn or two. A file that has gone leaves the index at the next refresh. A
-fleet worker uses the project's own `.vulnetix`, not its worktree's.
+fleet worker uses the project's own `.vulnesis`, not its worktree's.
 
 Files attached with `@` are indexed for the session only. They are added after
 Belai admits the attachment, are not written to disk, and go when the session
-ends. They share the project size limit with the `.vulnetix` output, which is
+ends. They share the project size limit with the `.vulnesis` output, which is
 indexed first.
 
 ## Source index
@@ -293,7 +293,7 @@ what you are charged.
 | Key | Default | Range | Project layer |
 | --- | --- | --- | --- |
 | `knowledge.max_index_tokens` | `200000`; the most one agent profile keeps indexed | 1000 to 5000000 | dropped |
-| `knowledge.max_project_tokens` | `200000`; the most the project keeps indexed (`.vulnetix` output and `@` files together) | 1000 to 5000000 | dropped |
+| `knowledge.max_project_tokens` | `200000`; the most the project keeps indexed (`.vulnesis` output and `@` files together) | 1000 to 5000000 | dropped |
 | `knowledge.max_result_tokens` | `3000`; the most one search returns, across every index | 200 to 50000 | dropped |
 | `knowledge.topic_chunks` | `12`; the most chunks of one document sent to a decision backend to find its topics (a longer document is sampled) | 1 to 64 | dropped |
 | `knowledge.topic_budget_docs` | `40`; the most documents one refresh sends to a decision backend for topics; 0 sends none | 0 to 1000 | dropped |
@@ -303,7 +303,7 @@ what you are charged.
 
 A value outside its range fails settings resolution with a message naming the
 key. A repository cannot raise a limit, so the whole `knowledge` key is ignored
-in a project's `.vulnetix/settings.json`. Set it in your global `settings.json`
+in a project's `.vulnesis/settings.json`. Set it in your global `settings.json`
 or in `/settings`, which has eight rows in the *Knowledge* group, always saved
 to your global file: `knowledge per profile`, `knowledge for project`,
 `knowledge per search`, `knowledge topic chunks`, `knowledge topic documents`,
@@ -382,7 +382,7 @@ a view for you: nothing it shows goes to a model, a transcript, telemetry or syn
 
 | Scope | Shows |
 | --- | --- |
-| project | What a model in this directory can search: the engaged agent's documents, this project's `.vulnetix` output and your `@` files. Your `Read` deny rules apply, as they do to the model |
+| project | What a model in this directory can search: the engaged agent's documents, this project's `.vulnesis` output and your `@` files. Your `Read` deny rules apply, as they do to the model |
 | global | Every project on this host that has an index, this one first. `enter` picks one and lists its documents; `esc` shows every project again. A project the registry does not know is listed as an unknown project |
 | agents | The agent profiles that list documents or have an index. `enter` picks one and lists its documents |
 
@@ -492,12 +492,12 @@ test files is not named here, so this table and the code move together.
 | K12 | A directory is walked with the `/locate` rules: only eligible files are indexed, a symlinked root is refused and a missing path is skipped | `TestSyncProfileIndexesEligibleFilesOnly`, `TestSyncProfileRefusesSymlinkRootAndSkipsMissing` |
 | K13 | A profile from the library that lists documents installs with them, a backup carries them, a replace takes the library copy and keeps this host's paths only when the copy lists none | `TestInstallKeepsTheDocumentsAProfileLists`, `TestBackupCarriesDocumentsAndAReplaceTakesThem`, `TestReplaceKeepsLocalDocumentsWhenTheLibraryCopyListsNone` |
 | K14 | The engaged agent's documents are searchable in agent, plan and goal mode, follow a swapped agent, and the session build carries the store | `TestEngagedProfileDocumentsFollowTheEngagedAgentInEveryMode`, `TestSetFollowsASwappedProfile`, `TestSessionBuildCarriesTheKnowledgeStore` |
-| K15 | The project index comes from `<project>/.vulnetix` at a fixed place: structured artifacts become one passage per record, composed from identifier fields only, and secrets, logs and Belai's own state are never indexed | `TestSyncProjectStructuredAndSkipsSecrets`, `TestRecordsSARIFOnePerResultAndNoMessage`, `TestRecordsCycloneDXComponentsAndVulns`, `TestRecordsOpenVEXAndOtherKinds` |
+| K15 | The project index comes from `<project>/.vulnesis` at a fixed place: structured artifacts become one passage per record, composed from identifier fields only, and secrets, logs and Belai's own state are never indexed | `TestSyncProjectStructuredAndSkipsSecrets`, `TestRecordsSARIFOnePerResultAndNoMessage`, `TestRecordsCycloneDXComponentsAndVulns`, `TestRecordsOpenVEXAndOtherKinds` |
 | K16 | Only the newest copy of a repeated scan is indexed, and a newer scan replaces it at the next refresh | `TestSyncProjectIndexesOnlyTheNewestCopyOfARepeatedScan` |
 | K17 | The project index refreshes in the background at session start and each turn, at most every 20 seconds; a forced refresh during a run is queued | `TestKnowledgeRefreshIntervalIsTwentySeconds`, `TestRefreshAsyncIsThrottled`, `TestForcedRefreshDuringARunIsQueued` |
 | K18 | A document is read again only when its size or modification time changes, and its passages are classified again only when its SHA-256 changes | `TestUnchangedFilesAreNotReadAgain`, `TestIngestIsIncrementalOnSHA` |
 | K19 | A file that has gone leaves the index at the next refresh | `TestRetainRemovesGoneDocuments`, `TestSyncProfileIsIncrementalAndDropsGoneFiles`, `TestSyncProjectDroppedDirectoryDropsChunks` |
-| K20 | Files attached with `@` are indexed for the session only, after the attachment is admitted, and share the project limit with the `.vulnetix` output | `TestAttachedFilesAreIndexedForTheSessionOnly`, `TestAddTextSessionFile`, `TestStoreSessionFilesShareTheProjectCap` |
+| K20 | Files attached with `@` are indexed for the session only, after the attachment is admitted, and share the project limit with the `.vulnesis` output | `TestAttachedFilesAreIndexedForTheSessionOnly`, `TestAddTextSessionFile`, `TestStoreSessionFilesShareTheProjectCap` |
 | K21 | The three size settings have defaults and ranges, name the key when out of range, and are the user's alone (a project layer's `knowledge` key is dropped) | `TestKnowledgeLimitsDefaultAndOverride`, `TestValidateKnowledgeNamesTheKey`, `TestKnowledgeIsPerUser`, `TestKnowledgeGlobalOutOfRangeFailsResolve` |
 | K22 | `/settings` has three rows in the Knowledge group, always saved to the global file, which reject an out-of-range value and return to the default on `x` | `TestSettingsKnowledgeRowsDefaultAndGrouped`, `TestSettingsKnowledgeIsSavedGlobalWhateverTheScope`, `TestSettingsKnowledgeRejectsOutOfRangeAndClears` |
 | K23 | When a corpus is larger than its limit documents are taken in order and the rest are left out; lowering a limit trims an existing index | `TestCapStopsIngestion`, `TestSyncProfileCap`, `TestSetLimitsTrimsAndGatesCanBeReplaced` |
@@ -513,11 +513,11 @@ test files is not named here, so this table and the code move together.
 | K33 | With no store, or no profile, every tool is filesystem only | `TestStoreNilAndNoProfileAreInert`, `TestNoStoreMeansFilesystemOnly`, `TestGrepWithoutAStoreIsUnchanged` |
 | K34 | A knowledge address is plain text of the form `kb+scope/path`, never a path that exists | `TestAddressIsPlain` |
 | K35 | A relative path resolves under the trusted repository root and cannot leave it, even through a symlinked directory; with no root it names nothing | `TestSyncProfileRelativePathsResolveUnderTheRootAndCannotLeaveIt` |
-| K36 | A profile that lists `.vulnetix` gets the scanner output as the project index reads it (one passage per finding, no native reports, no matched secrets), classified as third-party text | `TestSyncProfileVulnetixIsReadAsScannerOutput` |
-| K37 | Each member of the `belai:security` crew lists `.vulnetix` and tells its agent where the artifacts are | `TestSecurityCrewMembersListTheReviewArtifacts` |
-| K38 | Every file a profile lists is enumerated once, with its address and the place a copy goes: a relative path keeps its place, one outside the project goes under `.vulnetix/knowledge/<label>/`, scanner output is flagged as such | `TestEnumerateProfileGivesEachFileAnAddressAndADestination` |
+| K36 | A profile that lists `.vulnesis` gets the scanner output as the project index reads it (one passage per finding, no native reports, no matched secrets), classified as third-party text | `TestSyncProfileVulnetixIsReadAsScannerOutput` |
+| K37 | Each member of the `belai:security` crew lists `.vulnesis` and tells its agent where the artifacts are | `TestSecurityCrewMembersListTheReviewArtifacts` |
+| K38 | Every file a profile lists is enumerated once, with its address and the place a copy goes: a relative path keeps its place, one outside the project goes under `.vulnesis/knowledge/<label>/`, scanner output is flagged as such | `TestEnumerateProfileGivesEachFileAnAddressAndADestination` |
 | K39 | A profile can never list the filesystem root, the home directory, `.git`, a credential store, a system directory or Belai's state, whoever wrote it | `TestBlockedAbsoluteRefusesCredentialStoresAndSystemPlaces`, `TestEnumerateProfileSkipsTheFloorAndSymlinks` |
-| K40 | A session that works in the project itself gets a copy of the profile's outside documents under `.vulnetix/knowledge/<label>/`, refreshed when the source changes, and the project index never indexes those copies | `TestRefreshCopiesOutsideDocumentsIntoTheProject` |
+| K40 | A session that works in the project itself gets a copy of the profile's outside documents under `.vulnesis/knowledge/<label>/`, refreshed when the source changes, and the project index never indexes those copies | `TestRefreshCopiesOutsideDocumentsIntoTheProject` |
 | K41 | A copy never replaces a file the harness did not place (a tracked file, the worker's own), and never goes into `.git` | `TestCopyDocsNeverReplacesAFileItDidNotPlace` |
 | K42 | Every document is tagged at ingestion with labels from fixed tables; the label line is indexed beside its passages, holds nothing from the document, and is not counted as a passage | `TestIngestTagsEveryDocumentAndLabelsAreSearchable`, `TestLabelChunkHoldsOnlyHarnessText`, `TestDetectLabelsAGoTestFile`, `TestLabelKinds`, `TestLabelsAreCleanAndBounded`, `TestLabelTextHoldsOnlyVocabulary`, `TestResultAllIsSortedAndHasIgnoresCase` |
 | K43 | The vocabulary is about three hundred unique topics, each with patterns; the detector splits identifiers, uses path hints, reads at most 64 KiB and scores a topic as a confidence of at least 0.5 | `TestVocabularyIsWellFormed`, `TestMatchFindsTopicsFromWordsAndRegexes`, `TestMatchSplitsIdentifiers`, `TestMatchUsesPathHints`, `TestMatchBoundsItsWork`, `TestMatchEmptyDocument`, `TestScoresAreConfidences` |
@@ -556,8 +556,8 @@ test files is not named here, so this table and the code move together.
 
 | ID | Case | Behaviour | Test |
 | --- | --- | --- | --- |
-| E1 | There is no `.vulnetix` directory, or it is a symlink | An absent directory leaves the project index empty; a symlinked or non-directory one is refused with an error and nothing is indexed | `TestSyncProjectNoDirAndSymlinkDir` |
-| E2 | The `.vulnetix` directory is deleted after it was indexed | Its passages leave the index at the next refresh | `TestSyncProjectDroppedDirectoryDropsChunks` |
+| E1 | There is no `.vulnesis` directory, or it is a symlink | An absent directory leaves the project index empty; a symlinked or non-directory one is refused with an error and nothing is indexed | `TestSyncProjectNoDirAndSymlinkDir` |
+| E2 | The `.vulnesis` directory is deleted after it was indexed | Its passages leave the index at the next refresh | `TestSyncProjectDroppedDirectoryDropsChunks` |
 | E3 | The index file is corrupt | It is not used and not overwritten: the session starts with an empty index and a warning | `TestStoreCorruptIndexIsEmptyWarnedAndNotOverwritten` |
 | E4 | A passage appended to a `Read` quotes a read trailer (`[Read: lines 1–2 of 9; …]`) | The repeated-read bookkeeping looks only at the file's own text, so a whole-file read is still recorded as whole | `TestRecordReadIgnoresATrailerQuotedByAPassage` |
 | E5 | A `Grep` result is withheld by the guardrails | The knowledge rows beside it are left alone: they were admitted at ingestion | `TestWithholdGrepLeavesKnowledgeRowsAlone` |
@@ -566,7 +566,7 @@ test files is not named here, so this table and the code move together.
 | E8 | A listed path is missing | It is skipped; the rest are indexed | `TestSyncProfileRefusesSymlinkRootAndSkipsMissing` |
 | E9 | A profile or file name has spaces, `..` or control characters | The address is normalised to plain text (`../a/./b\x01c.md` under `my profile:x` becomes `kb+my-profile-x/a/b_c.md`), and an ordinary path is never mistaken for an address | `TestAddressIsPlain` |
 | E10 | A profile is swapped mid-session | The store follows the engaged agent at the next turn | `TestSetFollowsASwappedProfile` |
-| E11 | A profile lists `.vulnetix` and the project index holds the same artifacts | A search and a glob show each passage and each document once | `TestAPassageInTheProfileAndTheProjectIsShownOnce` |
+| E11 | A profile lists `.vulnesis` and the project index holds the same artifacts | A search and a glob show each passage and each document once | `TestAPassageInTheProfileAndTheProjectIsShownOnce` |
 | E12 | The decision backend answers nothing for a document | The pattern topics stand and the document is offered again at a later refresh while the budget lasts | `TestTaggerFallsBackToPatternsWhenTheBackendFails` |
 | E13 | A project or agent has no index file yet | The screen lists it as empty rather than failing, and writes nothing | `TestCatalogMissingIndexIsEmptyNotAnError` |
 | E14 | The repository root is the filesystem root, the home directory, a credential store or Belai's state | The source index refuses it and indexes nothing | `TestSyncSourceCapAndBlockedRoot` |

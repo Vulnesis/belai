@@ -27,7 +27,7 @@ const (
 // able to choose which local files get indexed.
 type KnowledgeSpec struct {
 	// Paths are absolute, start with "~/", or are relative to the project's
-	// trusted repository root (for example ".vulnetix"). A relative path may
+	// trusted repository root (for example ".vulnesis"). A relative path may
 	// not leave the repository.
 	Paths []string `json:"paths"`
 }

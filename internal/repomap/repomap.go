@@ -32,7 +32,7 @@ const (
 
 var skipDirs = map[string]bool{
 	".git": true, "node_modules": true, "vendor": true, "target": true,
-	"dist": true, ".vulnetix": true, ".idea": true, ".vscode": true,
+	"dist": true, ".vulnesis": true, ".idea": true, ".vscode": true,
 }
 
 // Map is the harness-computed repository map for one commit.

@@ -23,7 +23,7 @@ import (
 // It also points BELAI_HOME and HOME at a scratch directory, as internal/rc
 // does: the rc and connect tests start daemon code that writes rc.json and
 // the node files, which must never land in the developer's
-// ~/.vulnetix/belai (rc.recordPath panics in a test binary that resolves it).
+// ~/.vulnesis/belai (rc.recordPath panics in a test binary that resolves it).
 func TestMain(m *testing.M) {
 	// The binary is also the Landlock helper for the commands its tests sandbox.
 	sandbox.HelperMain()

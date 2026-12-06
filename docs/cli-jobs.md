@@ -32,35 +32,35 @@ repository cannot add either key. The built-in profiles are:
 ## The job table
 
 Each row is one entry of `internal/clijobs`. The argument list is fixed words and
-fixed paths under `.vulnetix`; the harness adds `--no-banner`, `--no-progress`
+fixed paths under `.vulnesis`; the harness adds `--no-banner`, `--no-progress`
 and `--no-analytics`. No card text, model argument or setting reaches an
 argument. A test pins the ids and the read-only versus mutating split to this
 page, and checks every subcommand and flag against the CLI's own command
 manifest when the CLI checkout is next to this one.
 
-A read-only job changes nothing outside `.vulnetix`. A mutating job changes a
+A read-only job changes nothing outside `.vulnesis`. A mutating job changes a
 file in the repository, the forge or a Vulnetix organisation.
 
 | Job | Kind | Fixed argv (after `vulnesis`) | Artifacts read |
 | --- | --- | --- | --- |
-| `ai-firewall-apply` | mutating | `vulnesis ai-firewall apply --file .vulnetix/ai-firewall.yaml` | none |
+| `ai-firewall-apply` | mutating | `vulnesis ai-firewall apply --file .vulnesis/ai-firewall.yaml` | none |
 | `ai-firewall-status` | read-only | `vulnesis ai-firewall status` | none |
 | `aibom` | read-only | `vulnesis aibom --disable-memory --no-upload` | `ai-bom.cdx.json` |
-| `analyze` | read-only | `vulnesis analyze --no-upload --output-file .vulnetix/analyze.report.json` | `analyze.report.json` |
+| `analyze` | read-only | `vulnesis analyze --no-upload --output-file .vulnesis/analyze.report.json` | `analyze.report.json` |
 | `api-discover` | read-only | `vulnetix api discover --no-upload` | none |
 | `api-upload` | mutating | `vulnetix api upload` | none |
-| `attest-verify` | read-only | `vulnetix attest verify .vulnetix/inventory.cdx.json --envelope .vulnetix/attestation.json` | none |
-| `bom-diff` | read-only | `vulnetix bom diff .vulnetix/baseline.cdx.json .vulnetix/inventory.cdx.json` | none |
-| `bom-enrich` | mutating | `vulnetix bom enrich .vulnetix/inventory.cdx.json` | none |
-| `bom-merge` | mutating | `vulnetix bom merge --out .vulnetix/merged.cdx.json .vulnetix/sbom.cdx.json .vulnetix/inventory.cdx.json` | `merged.cdx.json` |
-| `bom-skew` | read-only | `vulnetix bom skew --from .vulnetix` | none |
-| `bom-validate` | read-only | `vulnetix bom validate .vulnetix/inventory.cdx.json` | none |
+| `attest-verify` | read-only | `vulnetix attest verify .vulnesis/inventory.cdx.json --envelope .vulnesis/attestation.json` | none |
+| `bom-diff` | read-only | `vulnetix bom diff .vulnesis/baseline.cdx.json .vulnesis/inventory.cdx.json` | none |
+| `bom-enrich` | mutating | `vulnetix bom enrich .vulnesis/inventory.cdx.json` | none |
+| `bom-merge` | mutating | `vulnetix bom merge --out .vulnesis/merged.cdx.json .vulnesis/sbom.cdx.json .vulnesis/inventory.cdx.json` | `merged.cdx.json` |
+| `bom-skew` | read-only | `vulnetix bom skew --from .vulnesis` | none |
+| `bom-validate` | read-only | `vulnetix bom validate .vulnesis/inventory.cdx.json` | none |
 | `cbom` | read-only | `vulnesis cbom --disable-memory --no-upload` | `cbom.cdx.json` |
-| `config-apply` | mutating | `vulnetix config apply --file .vulnetix/config.yaml --auto-approve` | none |
-| `config-plan` | read-only | `vulnetix config plan --file .vulnetix/config.yaml` | none |
-| `containers` | read-only | `vulnesis containers --disable-memory -o .vulnetix/containers.cdx.json` | `containers.sarif`, `containers.cdx.json` |
+| `config-apply` | mutating | `vulnetix config apply --file .vulnesis/config.yaml --auto-approve` | none |
+| `config-plan` | read-only | `vulnetix config plan --file .vulnesis/config.yaml` | none |
+| `containers` | read-only | `vulnesis containers --disable-memory -o .vulnesis/containers.cdx.json` | `containers.sarif`, `containers.cdx.json` |
 | `fix` | mutating | `vulnesis fix --yes` | none |
-| `gha-audit` | read-only | `vulnesis gha audit --offline --format sarif --output .vulnetix/gha-audit.sarif` | `gha-audit.sarif` |
+| `gha-audit` | read-only | `vulnesis gha audit --offline --format sarif --output .vulnesis/gha-audit.sarif` | `gha-audit.sarif` |
 | `gha-advisories` | mutating | `vulnesis gha publish advisories` | none |
 | `gha-code-scanning` | mutating | `vulnesis gha publish code-scanning` | none |
 | `gha-dep-graph` | mutating | `vulnesis gha publish dependency-graph` | none |
@@ -68,22 +68,22 @@ file in the repository, the forge or a Vulnetix organisation.
 | `gha-setup` | mutating | `vulnesis gha setup --all` | none |
 | `iac` | read-only | `vulnesis iac --disable-memory` | `iac.sarif` |
 | `ignore-sync` | mutating | `vulnetix ignore sync` | none |
-| `image` | read-only | `vulnetix image .vulnetix/image.tar --disable-memory --no-upload --output .vulnetix/image.cdx.json` | `image.cdx.json` |
+| `image` | read-only | `vulnetix image .vulnesis/image.tar --disable-memory --no-upload --output .vulnesis/image.cdx.json` | `image.cdx.json` |
 | `jail` | read-only | `vulnetix jail` | `jail.sarif`, `jail.vex.json` |
 | `jail-explain` | read-only | `vulnetix jail explain` | none |
 | `license` | read-only | `vulnesis license` | `license.sarif` |
 | `malscan` | read-only | `vulnesis malscan --disable-memory --no-upload` | `malscan.sarif` |
 | `report` | read-only | `vulnetix report` | none |
 | `sast` | read-only | `vulnesis sast --disable-memory` | `sast.sarif` |
-| `sbom` | read-only | `vulnesis sbom --output-file .vulnetix/inventory.cdx.json` | `inventory.cdx.json` |
+| `sbom` | read-only | `vulnesis sbom --output-file .vulnesis/inventory.cdx.json` | `inventory.cdx.json` |
 | `sca` | read-only | `vulnesis sca` | `memory.yaml`, `sbom.cdx.json` |
 | `scan` | read-only | `vulnesis scan` | `memory.yaml`, `sast.sarif`, `secrets.sarif`, `iac.sarif`, `malscan.sarif`, `sbom.cdx.json` |
-| `scout` | read-only | `vulnesis agent capabilities`; `vulnesis scan --dry-run --show-detected`; `vulnesis analyze --no-upload --output-file .vulnetix/analyze.report.json` | `capabilities.yaml`, `analyze.report.json` |
+| `scout` | read-only | `vulnesis agent capabilities`; `vulnesis scan --dry-run --show-detected`; `vulnesis analyze --no-upload --output-file .vulnesis/analyze.report.json` | `capabilities.yaml`, `analyze.report.json` |
 | `secrets` | read-only | `vulnesis secrets --disable-memory --ignore-git` | `secrets.sarif` |
 | `surface-liveness` | read-only | `vulnetix surface liveness` | none |
 | `tea-release` | mutating | `vulnesis tea release --auto-version` | none |
-| `triage` | read-only | `vulnesis triage --format json --vex-format json --vex-output .vulnetix/triage.json` | `triage.json` |
-| `vex-apply` | mutating | `vulnetix vex apply --bom .vulnetix/sbom.cdx.json --vex .vulnetix/vex --out .vulnetix/sbom.effective.cdx.json` | `sbom.effective.cdx.json` |
+| `triage` | read-only | `vulnesis triage --format json --vex-format json --vex-output .vulnesis/triage.json` | `triage.json` |
+| `vex-apply` | mutating | `vulnetix vex apply --bom .vulnesis/sbom.cdx.json --vex .vulnesis/vex --out .vulnesis/sbom.effective.cdx.json` | `sbom.effective.cdx.json` |
 
 `scout` is a composite: it runs the three steps in order and emits `signals`
 from a fixed detector (see [Signals](#signals)).
@@ -116,7 +116,7 @@ harness-composed note; an error or timeout counts as a failed attempt.
    another route and fails the check is blocked with a note naming the rule.
 3. A mutating job also needs `kanban.cli.write` and a card whose acceptance gates
    are all met (at least one gate). Otherwise the card is blocked. It then
-   runs in the item's worktree. The untracked scan output under `.vulnetix` is
+   runs in the item's worktree. The untracked scan output under `.vulnesis` is
    removed, except the files the job lists as its own change (`ignore-sync`'s
    `memory.yaml`, `vex-apply`'s and `bom-merge`'s output), and tracked files are
    never touched. The harness commits what changed on the item's branch. A
@@ -243,7 +243,7 @@ form.
 `scout` emits `signals` for the deep signals only: `crypto`, `ai-sdk`,
 `agent-config`, `installed-deps` and `release-artifacts`. The detector matches
 fixed lower-case tokens against three views: the true keys of the `repo` map in
-`.vulnetix/capabilities.yaml`, the lines of the `scan --show-detected` listing,
+`.vulnesis/capabilities.yaml`, the lines of the `scan --show-detected` listing,
 and the metric ids of the analyze report. It emits a signal name when a token
 matches and keeps no text. A token it does not know is dropped, and so is any
 signal outside the closed set of seventeen that the Software Factory profile
@@ -258,10 +258,10 @@ defines.
 - A job without a reader (the `none` rows above) records the exit code and the
   artifacts present, with no findings.
 - `image` needs an image archive (`docker save` or `podman save`) at
-  `.vulnetix/image.tar`, put there by an earlier stage. The CLI takes an image
+  `.vulnesis/image.tar`, put there by an earlier stage. The CLI takes an image
   reference or archive as an argument and the table cannot carry one from a card,
   so an archive at a fixed path is the only input; with none the result is exit 3.
-- `triage` runs the CLI's own triage over the open findings in `.vulnetix`
+- `triage` runs the CLI's own triage over the open findings in `.vulnesis`
   memory and writes the JSON summary with `--vex-format json`, which is not
   uploaded. The reader keeps the advisory id, the severity word and the VEX status
   of each finding that is not `not_affected` or `fixed`; the package, version,

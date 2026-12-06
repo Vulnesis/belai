@@ -165,7 +165,7 @@ func TestVerifierRoutesEachVerdictAndWritesTheVEX(t *testing.T) {
 		if got.List != c.list || string(got.Verdict) != fmtVerdict(c.args) || got.Attempts != 0 || slices.Contains(got.Labels, kanban.LabelNeedsVerify) {
 			t.Fatalf("%s: card %+v", name, got)
 		}
-		if got.VEX != ".vulnetix/vex/GHSA-aaaa-bbbb-cccc.openvex.json" {
+		if got.VEX != ".vulnesis/vex/GHSA-aaaa-bbbb-cccc.openvex.json" {
 			t.Fatalf("%s: VEX path %q", name, got.VEX)
 		}
 		if s := vexStatus(t, w.Repo, got.VEX); s != c.status {
@@ -193,7 +193,7 @@ func TestVerifierRejectionSendsTheCardBackAsAFailedAttempt(t *testing.T) {
 	if got.VEX != "" {
 		t.Fatal("a rejection wrote a VEX")
 	}
-	if _, err := os.Stat(filepath.Join(w.Repo, ".vulnetix", "vex")); !os.IsNotExist(err) {
+	if _, err := os.Stat(filepath.Join(w.Repo, ".vulnesis", "vex")); !os.IsNotExist(err) {
 		t.Fatalf("a VEX directory exists after a rejection: %v", err)
 	}
 }

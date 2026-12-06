@@ -278,19 +278,19 @@ func TestMissingStateYieldsZero(t *testing.T) {
 func TestProjectPaths(t *testing.T) {
 	workdir := "/tmp/work"
 
-	if got := ProjectSettingsPath(workdir); got != "/tmp/work/.vulnetix/settings.json" {
+	if got := ProjectSettingsPath(workdir); got != "/tmp/work/.vulnesis/settings.json" {
 		t.Fatalf("ProjectSettingsPath = %q", got)
 	}
-	if got := ProjectPlansDir(workdir); got != "/tmp/work/.vulnetix/plans" {
+	if got := ProjectPlansDir(workdir); got != "/tmp/work/.vulnesis/plans" {
 		t.Fatalf("ProjectPlansDir = %q", got)
 	}
-	if got := ProjectGoalsDir(workdir); got != "/tmp/work/.vulnetix/goals" {
+	if got := ProjectGoalsDir(workdir); got != "/tmp/work/.vulnesis/goals" {
 		t.Fatalf("ProjectGoalsDir = %q", got)
 	}
-	if got := ProjectBelaiDir(workdir); got != "/tmp/work/.vulnetix/belai" {
+	if got := ProjectBelaiDir(workdir); got != "/tmp/work/.vulnesis/belai" {
 		t.Fatalf("ProjectBelaiDir = %q", got)
 	}
-	if got := ProjectCredentialsPath(workdir); got != "/tmp/work/.vulnetix/belai/credentials.json" {
+	if got := ProjectCredentialsPath(workdir); got != "/tmp/work/.vulnesis/belai/credentials.json" {
 		t.Fatalf("ProjectCredentialsPath = %q", got)
 	}
 }
@@ -326,7 +326,7 @@ func TestMigrateMovesLegacyDir(t *testing.T) {
 		t.Fatalf("expected migration")
 	}
 
-	newDir := filepath.Join(tmp, ".vulnetix", "belai")
+	newDir := filepath.Join(tmp, ".vulnesis", "belai")
 	if _, err := os.Stat(newDir); err != nil {
 		t.Fatalf("new dir missing: %v", err)
 	}
@@ -347,7 +347,7 @@ func TestMigrateSkipsWhenTargetExists(t *testing.T) {
 	if err := os.MkdirAll(legacy, 0o755); err != nil {
 		t.Fatalf("mkdir legacy: %v", err)
 	}
-	newDir := filepath.Join(tmp, ".vulnetix", "belai")
+	newDir := filepath.Join(tmp, ".vulnesis", "belai")
 	if err := os.MkdirAll(newDir, 0o700); err != nil {
 		t.Fatalf("mkdir new: %v", err)
 	}

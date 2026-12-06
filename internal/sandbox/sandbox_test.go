@@ -16,7 +16,7 @@ import (
 )
 
 func TestFromSettingsDefaults(t *testing.T) {
-	t.Setenv("BELAI_HOME", "/home/x/.vulnetix/belai")
+	t.Setenv("BELAI_HOME", "/home/x/.vulnesis/belai")
 	p := FromSettings(nil, []string{"/work"}, posture.Defaults())
 	if p.Mode != ModeAuto || p.DenyNetwork {
 		t.Fatalf("policy = %+v", p)
@@ -24,7 +24,7 @@ func TestFromSettingsDefaults(t *testing.T) {
 	if p.Writable[0] != "/work" || len(p.Writable) < 5 {
 		t.Fatalf("writable = %v", p.Writable)
 	}
-	if len(p.Hidden) != 1 || p.Hidden[0] != "/home/x/.vulnetix/belai" {
+	if len(p.Hidden) != 1 || p.Hidden[0] != "/home/x/.vulnesis/belai" {
 		t.Fatalf("hidden = %v", p.Hidden)
 	}
 }
@@ -262,7 +262,7 @@ func TestTheGoCacheDirectoriesExistBeforeTheyAreBound(t *testing.T) {
 // Stored code reviews (docs/review.md) are in the state directory the policy
 // hides from every command, so a model's shell cannot read or edit them.
 func TestReviewStoreIsInsideTheHiddenStateDirectory(t *testing.T) {
-	t.Setenv("BELAI_HOME", "/home/x/.vulnetix/belai")
+	t.Setenv("BELAI_HOME", "/home/x/.vulnesis/belai")
 	p := FromSettings(nil, []string{"/work"}, posture.Defaults())
 	dir, err := config.ReviewsDir()
 	if err != nil {
@@ -283,7 +283,7 @@ func TestReviewStoreIsInsideTheHiddenStateDirectory(t *testing.T) {
 // policy hides from every command, so a model's shell cannot read the copies of
 // the user's files kept there.
 func TestCheckpointStoreIsInsideTheHiddenStateDirectory(t *testing.T) {
-	t.Setenv("BELAI_HOME", "/home/x/.vulnetix/belai")
+	t.Setenv("BELAI_HOME", "/home/x/.vulnesis/belai")
 	p := FromSettings(nil, []string{"/work"}, posture.Defaults())
 	store, err := config.CheckpointsDir("/work", "s1")
 	if err != nil {

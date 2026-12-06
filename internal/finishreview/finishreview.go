@@ -241,7 +241,7 @@ func analyse(snap workdiff.Snapshot, o Options) Report {
 // harnessPath reports whether p is Belai's or git's own state, which is neither
 // the goal's work nor reviewable.
 func harnessPath(p string) bool {
-	return p == ".git" || p == ".vulnetix" || strings.HasPrefix(p, ".git/") || strings.HasPrefix(p, ".vulnetix/")
+	return p == ".git" || p == ".vulnesis" || strings.HasPrefix(p, ".git/") || strings.HasPrefix(p, ".vulnesis/")
 }
 
 // matchesAny reports whether p matches a pattern. A pattern with no slash is

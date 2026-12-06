@@ -84,7 +84,7 @@ each time and never allows the desktop. A deny rule such as
 
 ## Files
 
-Each capture is written as a PNG under `~/.vulnetix/belai/screenshots`
+Each capture is written as a PNG under `~/.vulnesis/belai/screenshots`
 (`shot-*.png`, the newest 20 are kept). The path is in the result, so you can
 open it. The model is not given a way to read it back: the image it saw is the
 one in the conversation, and it is never re-read from disk.

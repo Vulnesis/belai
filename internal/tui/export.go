@@ -18,7 +18,7 @@ type exportDoneMsg struct {
 	err  error
 }
 
-// exportSessionCmd exports a session to <workdir>/.vulnetix/exports/<id>.md.
+// exportSessionCmd exports a session to <workdir>/.vulnesis/exports/<id>.md.
 // The current session is flushed first so an export always reflects everything
 // persisted so far. The disk work runs off the UI loop as a tea.Cmd.
 func (a *App) exportSessionCmd(arg string) tea.Cmd {

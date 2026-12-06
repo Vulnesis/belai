@@ -148,7 +148,7 @@ website, and `factorylink.SyncBackend` maps the same calls onto the
 - **Host details:**
   - The host's name, reduced to identifier characters.
   - Its OS and the Belai version.
-  - A random host id kept in `~/.vulnetix/belai/sync/host-id`.
+  - A random host id kept in `~/.vulnesis/belai/sync/host-id`.
 - **Repository state:** for a session in a git repository, the branch, whether it
   is a linked worktree, the short HEAD and its subject, `owner/repo`, how far
   the branch is from its upstream and from origin's default branch, whether

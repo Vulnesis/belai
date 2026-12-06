@@ -26,8 +26,8 @@
     "max_attempts": 3,
     "lease": "30m"
   },
-  "workspace": {"isolation": "worktree", "read_only": true, "sync": [{"path": ".vulnetix/crews/delivery.md", "access": "write"}]},
+  "workspace": {"isolation": "worktree", "read_only": true, "sync": [{"path": ".vulnesis/crews/delivery.md", "access": "write"}]},
   "budget": {"max_cost_usd_per_item": 8, "finalize_at": 0.85, "max_passes_per_item": 20, "max_wall_per_item": "2h"},
   "memory": {"enabled": true},
-  "knowledge": {"paths": [".vulnetix/crews/delivery.md"]}
+  "knowledge": {"paths": [".vulnesis/crews/delivery.md"]}
 }

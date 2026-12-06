@@ -167,7 +167,7 @@ func TestChangedDocumentIsTaggedAgain(t *testing.T) {
 
 func TestScannerArtefactTagsCarryTheKind(t *testing.T) {
 	ix := NewIndex("project")
-	in := doc("kb+project/.vulnetix/sast.sarif", "VNX-GO-SQLI error db/query.go")
+	in := doc("kb+project/.vulnesis/sast.sarif", "VNX-GO-SQLI error db/query.go")
 	in.Artifact, in.Tool, in.Records = "sarif", "semgrep", true
 	if _, err := ix.Ingest(context.Background(), in, nil, 0); err != nil {
 		t.Fatal(err)
@@ -206,7 +206,7 @@ func TestDocumentJoinsChunksWithoutTheOverlap(t *testing.T) {
 
 func TestDocumentOfRecordsKeepsEachRecord(t *testing.T) {
 	ix := NewIndex("project")
-	in := Input{Address: "kb+project/.vulnetix/a.sarif", Source: "/x", Size: 10, ModTime: time.Unix(1, 0), SHA: "s",
+	in := Input{Address: "kb+project/.vulnesis/a.sarif", Source: "/x", Size: 10, ModTime: time.Unix(1, 0), SHA: "s",
 		Chunks: []RawChunk{{Start: 1, End: 1, Text: "rule one"}, {Start: 2, End: 2, Text: "rule two"}, {Start: 3, End: 3, Text: "rule three"}}}
 	if _, err := ix.Ingest(context.Background(), in, nil, 0); err != nil {
 		t.Fatal(err)

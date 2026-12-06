@@ -21,10 +21,10 @@ func AgentsDir() (string, error) {
 }
 
 // WorktreesDir returns where fleet workers create their git worktrees:
-// $BELAI_WORKTREES_DIR, else ~/.vulnetix/worktrees.
+// $BELAI_WORKTREES_DIR, else ~/.vulnesis/worktrees.
 //
 // It is never inside a repository (a worktree there would sit inside the
-// main session's root and its .vulnetix project directory), and never under
+// main session's root and its .vulnesis project directory), and never under
 // the global state directory, which the OS sandbox hides from every command
 // — a worker's Bash could not see its own worktree.
 func WorktreesDir() (string, error) {
@@ -34,7 +34,7 @@ func WorktreesDir() (string, error) {
 		if err != nil {
 			return "", fmt.Errorf("locate home dir: %w", err)
 		}
-		dir = filepath.Join(home, ".vulnetix", "worktrees")
+		dir = filepath.Join(home, ".vulnesis", "worktrees")
 	}
 	abs, err := filepath.Abs(dir)
 	if err != nil {
@@ -214,7 +214,7 @@ func ProjectKnowledgeDir(root string) (string, error) {
 
 // ProjectSourceDir is the directory of one project's source-tree index
 // (docs/knowledge.md, "Source index"), keyed like ProjectKnowledgeDir so the
-// path names no directory. It sits beside the project's .vulnetix index, never
+// path names no directory. It sits beside the project's .vulnesis index, never
 // inside the repository, and the OS sandbox hides it with the rest of the state
 // directory. root is the trusted repository root, never a worktree.
 func ProjectSourceDir(root string) (string, error) {

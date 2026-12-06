@@ -82,7 +82,7 @@ model-written, sanitised, capped, and **classified on receipt** as
 
 There is no socket IPC between Belai processes, so the bus follows the file
 patterns already in use (fleet's registry, crewlog, `config.AcquireFileLock`),
-under `~/.vulnetix/belai/a2a/`:
+under `~/.vulnesis/belai/a2a/`:
 
 - `cards/<session>.json`: each live session's Agent Card and last broadcast. A
   card whose process is gone or whose beat is two minutes stale is removed by
@@ -208,7 +208,7 @@ tags?}`** appends one note of at most 1 KB.
 - **Scope.** The repository key the envelope uses: the origin's `owner/name`,
   or the root path's hash, or outside a repository the trusted project root's
   hash. No argument names a path or another repository.
-- **Store.** `~/.vulnetix/belai/memory/repos/<key>.jsonl`, outside every
+- **Store.** `~/.vulnesis/belai/memory/repos/<key>.jsonl`, outside every
   repository, appended under a lockfile so the sessions on a host share it, at
   most 500 live notes per key (the server's cap), oldest pruned. Each note has
   a stable `noteId` (a ULID) and harness-stamped facts: time, host, Agent Card

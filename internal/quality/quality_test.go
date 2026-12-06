@@ -156,10 +156,10 @@ func TestRecordIsTiedToItsCommit(t *testing.T) {
 func TestWriteRecordRefusesSymlinksAndKeepsTheLastFew(t *testing.T) {
 	root := t.TempDir()
 	outside := t.TempDir()
-	if err := os.Symlink(outside, filepath.Join(root, ".vulnetix")); err == nil {
+	if err := os.Symlink(outside, filepath.Join(root, ".vulnesis")); err == nil {
 		rec := Build(commitA, time.Unix(0, 0), nil, nil, root)
 		if err := WriteRecord(root, rec); err == nil {
-			t.Fatal("wrote through a symlinked .vulnetix")
+			t.Fatal("wrote through a symlinked .vulnesis")
 		}
 		if e, _ := os.ReadDir(outside); len(e) != 0 {
 			t.Fatalf("wrote outside the root: %v", e)

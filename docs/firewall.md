@@ -82,7 +82,7 @@ consulted for a firewall key.
 ## Rules that keep it safe
 
 - **A repository cannot opt you in.** The project layer
-  (`.vulnetix/settings.json`) may set `firewall.enabled: false` and nothing
+  (`.vulnesis/settings.json`) may set `firewall.enabled: false` and nothing
   else. Its `instances` and `active` are dropped with a note, the same way
   `mcp` is. It may also set `firewall.permission_offers` or
   `firewall.permission_auto_apply` to `false`, never to `true`.

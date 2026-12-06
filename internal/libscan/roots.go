@@ -239,7 +239,7 @@ type Resolved struct {
 }
 
 // SplitPath separates the file from the item a settings path names
-// ("/home/me/.vulnetix/belai/settings.json#my-repo").
+// ("/home/me/.vulnesis/belai/settings.json#my-repo").
 func SplitPath(p string) (file, name string) {
 	if i := strings.LastIndexByte(p, '#'); i >= 0 {
 		return p[:i], p[i+1:]

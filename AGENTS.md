@@ -214,7 +214,7 @@ See [docs/development.md](docs/development.md) for the full local and QA workflo
     read, is not launched. The generator also refuses a `grant_env` name
     that tools.json does not record for that harness or a provider service.
   - **Config is isolated.** belai writes only its per-session MCP and hook
-    files under `~/.vulnetix/belai/harness/<sid>/` (0700, removed at the
+    files under `~/.vulnesis/belai/harness/<sid>/` (0700, removed at the
     end), never edits the harness's user or project config, and reads native
     transcripts `O_RDONLY` without following a symlink out of their root.
   - **No sandbox, disclosed.** The harness runs with the user's rights, like
@@ -226,7 +226,7 @@ See [docs/development.md](docs/development.md) for the full local and QA workflo
     (`hash`), never its text, with its origin and the classifier verdict.
 - **Knowledge is classified once, at ingestion, and a search calls no model.**
   `internal/knowledge` indexes an agent profile's listed documents, the
-  project's `.vulnetix` output and a session's `@` files for `Grep`, `Glob` and
+  project's `.vulnesis` output and a session's `@` files for `Grep`, `Glob` and
   `Read`. The session installs a `tools.Knowledge` in its registry's
   `KnowledgeHub`, and a tool consults it only on a model's own call
   (`tools.WithKnowledge`, set in `runTool`'s caller): the harness's `Read` of an
@@ -247,9 +247,9 @@ See [docs/development.md](docs/development.md) for the full local and QA workflo
     `~/`, or relative to the trusted repository root and never allowed to leave
     it, enumerated by the `internal/locate` eligibility rules (no symlink, hidden,
     binary, oversized or credential-bearing file) and refused outright under
-    `knowledge.BlockedAbsolute` and for `.git`. A listed `.vulnetix` is read as
+    `knowledge.BlockedAbsolute` and for `.git`. A listed `.vulnesis` is read as
     scanner output, through the scanner gate. A web draft never offers the block.
-  - **`.vulnetix` is read by the harness.** It walks `scanartifacts.Enumerate` at
+  - **`.vulnesis` is read by the harness.** It walks `scanartifacts.Enumerate` at
     the trusted repository root (a worker's repository, never its worktree), with
     no path from a model and no symlink followed. SARIF, CycloneDX and OpenVEX
     become one chunk per record composed from identifier fields only
@@ -940,7 +940,7 @@ See [docs/development.md](docs/development.md) for the full local and QA workflo
   the transcript keeps a marker and no bytes. Nothing but protocol
   messages is written to stdout.
 - **Kanban text is other sessions' and the web's text.** The global board
-  (`internal/kanban`, `~/.vulnetix/belai/kanban`) holds items written by
+  (`internal/kanban`, `~/.vulnesis/belai/kanban`) holds items written by
   other sessions' models and by users on the Vulnesis website, so
   `KindKanban` is in `tools.classifierKinds` unconditionally. The writers'
   confirmations (`KindKanbanWrite`) are harness-composed. The per-turn board
@@ -977,7 +977,7 @@ See [docs/development.md](docs/development.md) for the full local and QA workflo
   model runs a suite or judges whether one ran, and suite output never reaches
   a card, a record or a model: `internal/quality` keeps only test and package
   identifiers (cleaned, capped), coverage percentages, exit codes and marker-file
-  presence. The record `.vulnetix/belai/quality/<commit>.json` is written by
+  presence. The record `.vulnesis/belai/quality/<commit>.json` is written by
   the harness alone, refuses a symlinked directory, is read back only for the
   commit it names, and is written only when a suite actually ran, so a denied
   or unstartable run is retried at the next launch. Its existence for HEAD is
@@ -997,7 +997,7 @@ See [docs/development.md](docs/development.md) for the full local and QA workflo
   fixed by the table. A worker with `kanban.lint.sweep` runs them once for each
   HEAD through the same `testrun` runner (no shell, permission rules, OS
   sandbox, scrubbed environment) and writes
-  `.vulnetix/belai/lint/<commit>.json` (`quality.LintRecord`) only when a linter
+  `.vulnesis/belai/lint/<commit>.json` (`quality.LintRecord`) only when a linter
   actually ran. Linter output is raw process text: only a finding count read
   from the tool's own summary or location lines is kept, and no path, rule name
   or message reaches a card, a record or a model. Seed cards (`lint`,
@@ -1021,7 +1021,7 @@ See [docs/development.md](docs/development.md) for the full local and QA workflo
   classifier error leaves a harness-composed count and no linter text; a timeout,
   a missing tool, an exit that is not the tool's findings code, a clean run and
   anything unsupported leave an empty block, and the loop never claims a file is
-  clean. The only thing persisted (`.vulnetix/belai/lint_loop.json`) is counts,
+  clean. The only thing persisted (`.vulnesis/belai/lint_loop.json`) is counts,
   a tool name, an exit code and a duration.
 - **The symbol index serves the repository's names only through classified tools.**
   `internal/symindex` (docs/symbol-map.md) parses the declarations of the files
@@ -1069,7 +1069,7 @@ See [docs/development.md](docs/development.md) for the full local and QA workflo
   (deny or ask rule, no binary, no sandbox) blocks the card for a person and is
   not a failed attempt. Only harness facts reach a card, a note or a model: gate
   ids, suite names, cleaned test identifiers, exit codes and commits, never test
-  output text. The verification record under `.vulnetix/belai/quality/verify`
+  output text. The verification record under `.vulnesis/belai/quality/verify`
   is written by the harness alone with the quality record's symlink refusal,
   and an abandoned gate is never success. A project layer cannot add a profile,
   so it cannot turn verification on.
@@ -1111,7 +1111,7 @@ See [docs/development.md](docs/development.md) for the full local and QA workflo
   `Verdict` and `VEX` on a card are harness-set and never taken from a model
   argument. They sync with the card, but a pulled copy is only ever offered to an
   empty field: `Merge` validates each value against the shape the harness gives
-  it (`CleanFinding`, `CleanRef`, `Verdict.Valid`, a `.vulnetix/vex/*.openvex.json`
+  it (`CleanFinding`, `CleanRef`, `Verdict.Valid`, a `.vulnesis/vex/*.openvex.json`
   path) and never replaces or clears a value this host holds, and the website
   cannot set them. `KanbanVerdict` is bound to the claim: it takes no item id,
   writes only the claimed item's verdict and note, and moves no list; the
@@ -1129,13 +1129,13 @@ See [docs/development.md](docs/development.md) for the full local and QA workflo
   fields (`Finding`, `SeenRef`, list, labels, claim), never from item text.
   Feedback rounds (`kanban.security.rounds`) scan the worktree with the fixed
   `sca` argv, read only identifiers, versions and counts from the artefacts, put
-  a harness-composed account on the next turn, delete the `.vulnetix` directory
+  a harness-composed account on the next turn, delete the `.vulnesis` directory
   the scan created (never following a link) so scan output is never committed,
   and fail the attempt when the scanner still reports the finding after the last
   round, whatever the model said. No scanner text reaches a model.
 - **CLI jobs are a closed table the harness runs, and the card holds ids only.**
   `internal/clijobs` (docs/cli-jobs.md) names every Vulnesis CLI job a card can
-  ask for as a fixed argv of plain words and fixed `.vulnetix` paths; no card,
+  ask for as a fixed argv of plain words and fixed `.vulnesis` paths; no card,
   model or setting text reaches an argument, and `TestArgvIsFixedWords` pins it.
   A worker with `kanban.cli.jobs` claims a card labelled `cli-job:<id>` (a prefix
   claim), takes only an id its profile lists (else the card is blocked with
@@ -1231,7 +1231,7 @@ See [docs/development.md](docs/development.md) for the full local and QA workflo
     never given the repository path and has no mount of it. The documents in
     `knowledge.paths` are copied read-only (`knowledge.EnumerateProfile` and
     `CopyDocs`: a relative path in place, an outside path under
-    `.vulnetix/knowledge/<label>/`, never over a file the harness did not place).
+    `.vulnesis/knowledge/<label>/`, never over a file the harness did not place).
     `workspace.sync` entries are copied in before each turn and, for `write`,
     merged back after it under a lock (`config.AcquireFileLock`, the lockfile in
     the state directory): the worker's version when nobody else changed the file,
@@ -1245,9 +1245,9 @@ See [docs/development.md](docs/development.md) for the full local and QA workflo
     (the filesystem root, the home directory itself, credential stores, the
     kernel's pseudo filesystems, the system files that hold secrets, Belai's
     state), credential files by name, and no write-back over a
-    file Git tracks outside `.vulnetix`. The harness's commit leaves placed paths
+    file Git tracks outside `.vulnesis`. The harness's commit leaves placed paths
     out (`Workspace.changedPaths`) and a branch that commits one fails the
-    attempt. A worker's `Write(*.vulnetix/*)` and `Edit(*.vulnetix/*)` denies are
+    attempt. A worker's `Write(*.vulnesis/*)` and `Edit(*.vulnesis/*)` denies are
     `permissions.Settings.Harness` rules, and a `write` entry adds a `Permit` rule
     for exactly its path (`fleet.SyncPermits`); `Permit` exempts a call from
     `Harness` rules only, never from the user's `Deny` or `Block`, never a shell
@@ -1922,7 +1922,7 @@ See [docs/development.md](docs/development.md) for the full local and QA workflo
     - **What may leave the origin** is decided by the origin host
       (`internal/teleport/changes`): a credential-bearing file (the locate
       eligibility names), a binary, a file over 256 KiB, a symbolic link, a path
-      outside `[A-Za-z0-9._@+/-]`, anything inside `.git` or `.vulnetix` and
+      outside `[A-Za-z0-9._@+/-]`, anything inside `.git` or `.vulnesis` and
       anything git ignores never travel; the final state is built in a throwaway
       index, so the checkout, its index and its refs are never changed. A patch
       over 512 KiB or 200 files is not sent.
@@ -1937,7 +1937,7 @@ See [docs/development.md](docs/development.md) for the full local and QA workflo
     - **A replay is untrusted from the first byte.** The patch is parsed against
       a closed grammar (`changes.ParsePatch`: no rename, copy, binary patch, symlink
       or submodule mode, no mode but 100644 and 100755, no path outside the
-      repository or inside `.git` or `.vulnetix`, hunk counts exact) and applied
+      repository or inside `.git` or `.vulnesis`, hunk counts exact) and applied
       by git file by file in a worktree the teleport made, never the user's
       checkout, which refuses a path through a symlink. Do not add a second patch
       parser or apply a patch another way.
@@ -2265,3 +2265,7 @@ Comment non-obvious decisions, workarounds, and invariants. Link the bug, spec, 
 Review comments: about the code, never the person. Explain why the change is needed and, where useful, suggest a concrete alternative. Label weight: "Nit:" for polish, "Optional:" or "Consider:" for suggestions, "FYI:" for information; unlabeled means it must be addressed. Acknowledge good choices briefly and specifically.
 Vulnerability reports and advisories: factual and calm, no hype or alarm words. Include affected product, component and versions, fixed versions, vulnerability class (CWE), impact in concrete terms, preconditions, reproduction steps or PoC, remediation or workaround, identifiers (CVE, GHSA), CVSS vector if scored, credit, and timeline.
 Never overstate severity or exploitability beyond the evidence. Include only the minimum sensitive data needed to prove the issue. Respect coordinated disclosure and embargo dates.
+
+## State directory names
+
+Only `~/.vulnesis`, a project's `.vulnesis` and `<user cache>/vulnesis` are read or written. `internal/dirmigrate` is the one place that still names `.vulnetix`: it moves the old directories on startup, once per host, never overwriting a newer file (the older copy goes to `.migration-conflicts/<timestamp>/`), and records each run by key under `migrations` in the global config. Do not add a fallback that reads `.vulnetix`. The cli and belai copies of the package are kept identical apart from the import path and the package comment; change both together. See `docs/state-directories.md`.

@@ -120,14 +120,14 @@ var (
 
 // SafePath reports whether p can be a path in a teleported patch: relative, plain
 // characters, no empty or dot component, and nothing inside .git or Belai's own
-// .vulnetix directory. The check is the same on both hosts.
+// .vulnesis directory. The check is the same on both hosts.
 func SafePath(p string) bool {
 	if !pathShape.MatchString(p) || strings.HasPrefix(p, "/") || strings.HasSuffix(p, "/") {
 		return false
 	}
 	for _, part := range strings.Split(p, "/") {
 		switch strings.ToLower(part) {
-		case "", ".", "..", ".git", ".vulnetix":
+		case "", ".", "..", ".git", ".vulnesis":
 			return false
 		}
 		if len(part) > 255 {

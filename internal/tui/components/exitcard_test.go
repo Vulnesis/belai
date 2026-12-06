@@ -17,7 +17,7 @@ func TestExitCardRendersFactsAndResume(t *testing.T) {
 		Tokens:    "~34.2k tokens",
 		Model:     "claude-opus-4",
 		Provider:  "anthropic",
-		Path:      "~/.vulnetix/belai/sessions/x/d4f1a9c2.jsonl",
+		Path:      "~/.vulnesis/belai/sessions/x/d4f1a9c2.jsonl",
 	}
 	v := c.View()
 	for _, want := range []string{"session ended", "refactor-the-parser", "d4f1a9c2", "12 turns", "8m 41s", "~34.2k tokens", "anthropic/claude-opus-4", "belai --resume", "d4f1a9c2.jsonl"} {

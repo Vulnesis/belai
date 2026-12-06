@@ -72,7 +72,7 @@ configuration, so it is refused unless the request says replace, and Belai's own
   three, and the allowance must be a positive whole number of tokens. An
   invalid budget fails settings resolution, like an invalid provider profile.
 - **R2. Budgets are global.** They live only in the global settings file. A
-  `token_budgets` key in a project's `.vulnetix/settings.json` is ignored with a
+  `token_budgets` key in a project's `.vulnesis/settings.json` is ignored with a
   note — a repository must not raise or remove the limits a user set for their
   own spend. The budgets screen always writes the global file, whatever scope
   `/settings` is on.

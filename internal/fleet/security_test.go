@@ -44,7 +44,7 @@ func reconciler() agentprofile.AgentProfile {
 // writeReview leaves a memory.yaml for commit with the given open findings.
 func writeReview(t *testing.T, repo, commit string, ids ...string) {
 	t.Helper()
-	dir := filepath.Join(repo, ".vulnetix")
+	dir := filepath.Join(repo, ".vulnesis")
 	if err := os.MkdirAll(dir, 0o700); err != nil {
 		t.Fatal(err)
 	}

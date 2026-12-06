@@ -20,7 +20,7 @@ text.
 ## Configuring servers
 
 Servers are declared in your global `settings.json`
-(`~/.vulnetix/belai/settings.json`):
+(`~/.vulnesis/belai/settings.json`):
 
 ```json
 {
@@ -67,7 +67,7 @@ no tools; the session carries on without it. A one-shot `-prompt` run waits for 
 fail before its turn.
 
 The `mcp` key is read from your global settings only. A repository's
-`.vulnetix/settings.json` cannot add, change or start a server.
+`.vulnesis/settings.json` cannot add, change or start a server.
 
 ## How tools appear
 

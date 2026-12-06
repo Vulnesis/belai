@@ -41,7 +41,7 @@ func TestWorktreeAndCheckoutFieldsRoundTrip(t *testing.T) {
 
 	info := RCInfo{Features: []string{FeatureWorktree, FeatureCheckout}, Dirs: []RCDir{{
 		Path: "/w", Name: "w", Source: "trusted",
-		Worktrees: []RCWorktree{{Path: "/home/u/.vulnetix/worktrees/acme/app/feat-x", Branch: "feat/x", Workspace: "acme/app/feat-x"}},
+		Worktrees: []RCWorktree{{Path: "/home/u/.vulnesis/worktrees/acme/app/feat-x", Branch: "feat/x", Workspace: "acme/app/feat-x"}},
 	}}}
 	b, err = json.Marshal(info)
 	if err != nil {
@@ -57,7 +57,7 @@ func TestWorktreeAndCheckoutFieldsRoundTrip(t *testing.T) {
 		t.Fatal(err)
 	}
 	if !reflect.DeepEqual(raw.Features, []string{"worktree", "checkout"}) || len(raw.Dirs) != 1 ||
-		!reflect.DeepEqual(raw.Dirs[0].Worktrees, []map[string]string{{"path": "/home/u/.vulnetix/worktrees/acme/app/feat-x", "branch": "feat/x", "workspace": "acme/app/feat-x"}}) {
+		!reflect.DeepEqual(raw.Dirs[0].Worktrees, []map[string]string{{"path": "/home/u/.vulnesis/worktrees/acme/app/feat-x", "branch": "feat/x", "workspace": "acme/app/feat-x"}}) {
 		t.Fatalf("rc info = %s", b)
 	}
 

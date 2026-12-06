@@ -44,7 +44,7 @@ prompt and turn end do not fire `user_prompt_submit` or `stop`; its end fires
 
 ## Hook files
 
-Each hook is one JSON file in `~/.vulnetix/belai/hooks/` (or
+Each hook is one JSON file in `~/.vulnesis/belai/hooks/` (or
 `$BELAI_HOME/hooks/`). Enabled [plugins](plugins.md) add theirs, named
 `plugin:name`. There is no project-level hooks directory: a repository never
 supplies a command Belai will run.
@@ -76,7 +76,7 @@ widen a hook to every tool. An invalid file is skipped under the
 A bundle is the form the Claude Code hooks dialect arrives in, the one Codex and
 the Vulnetix CLI's `agent install` also write: a definition and the script
 files its commands run, in one directory,
-`~/.vulnetix/belai/hooks/<name>/`. The library's `hook` items install as
+`~/.vulnesis/belai/hooks/<name>/`. The library's `hook` items install as
 bundles ([library items](library-items.md)), and you can write one by hand.
 
 ```json

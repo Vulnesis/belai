@@ -23,7 +23,7 @@ import (
 // again.
 
 // LintDir is where lint records live, relative to the repository root.
-const LintDir = ".vulnetix/belai/lint"
+const LintDir = ".vulnesis/belai/lint"
 
 // LintRecordVersion is the lint record format.
 const LintRecordVersion = 1
@@ -191,7 +191,7 @@ func WriteLintRecord(root string, rec LintRecord) error {
 		return fmt.Errorf("quality: %q is not a commit id", rec.Commit)
 	}
 	dir := filepath.Join(root, filepath.FromSlash(LintDir))
-	for _, d := range []string{filepath.Join(root, ".vulnetix"), filepath.Join(root, ".vulnetix", "belai"), dir} {
+	for _, d := range []string{filepath.Join(root, ".vulnesis"), filepath.Join(root, ".vulnesis", "belai"), dir} {
 		if fi, err := os.Lstat(d); err == nil && fi.Mode()&os.ModeSymlink != 0 {
 			return fmt.Errorf("quality: %s is a symlink", d)
 		}

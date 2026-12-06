@@ -38,7 +38,7 @@ func Check(workdir string) (Status, error) {
 	if err != nil {
 		return Status{}, err
 	}
-	st := Status{Workdir: abs, ProposalPath: filepath.Join(abs, ".vulnetix", "settings.json")}
+	st := Status{Workdir: abs, ProposalPath: filepath.Join(abs, ".vulnesis", "settings.json")}
 
 	trusted, accepted, declined, err := projectregistry.TrustOf(abs)
 	if err != nil {

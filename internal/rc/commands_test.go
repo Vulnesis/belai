@@ -102,7 +102,7 @@ func TestWebCommandProjectLayerWinsAndIsReadAtInvocation(t *testing.T) {
 	home(t)
 	installCommand(t, "triage", "global")
 	wd := t.TempDir()
-	dir := filepath.Join(wd, ".vulnetix", "belai", "commands")
+	dir := filepath.Join(wd, ".vulnesis", "belai", "commands")
 	if err := os.MkdirAll(dir, 0o700); err != nil {
 		t.Fatal(err)
 	}

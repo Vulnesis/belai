@@ -309,7 +309,7 @@ func TestResolveProjectPrefsGatesDirection(t *testing.T) {
 		t.Fatalf("ask_permission origin = %q, want project_prefs", eff.Origin["ask_permission"])
 	}
 
-	// The identical keys in .vulnetix/settings.json are ignored: a cloned repo
+	// The identical keys in .vulnesis/settings.json are ignored: a cloned repo
 	// must not be able to disable the gates.
 	projDir := t.TempDir()
 	if err := SaveProject(projDir, Settings{Guardrails: &off, AskPermission: &off}); err != nil {

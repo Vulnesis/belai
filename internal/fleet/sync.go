@@ -27,7 +27,7 @@ import (
 //   - the documents in the profile's knowledge.paths, copied read-only, so the
 //     agent can open with the ordinary file tools what the index also finds by
 //     meaning (a relative path keeps its place; one outside the project goes
-//     under .vulnetix/knowledge/<label>/);
+//     under .vulnesis/knowledge/<label>/);
 //   - the files and directories in workspace.sync, which a crew shares: copied
 //     in before each turn and, with write access, merged back into the
 //     repository after it, under a lock.
@@ -38,7 +38,7 @@ import (
 // ProtectedWrite); no symlink on either side of a copy; regular text files of
 // bounded size and number; the text sanitised before it reaches the repository;
 // a merge that never drops a teammate's lines and never overwrites a file Git
-// tracks outside .vulnetix; and nothing placed is committed or published.
+// tracks outside .vulnesis; and nothing placed is committed or published.
 
 // Sync bounds.
 const (
@@ -182,7 +182,7 @@ func (s *SyncState) merge(ctx context.Context, rel string, base, mine []byte) (b
 	if agentprofile.ProtectedWrite(rel) {
 		return false, errors.New("never written back")
 	}
-	if !strings.HasPrefix(rel, ".vulnetix/") {
+	if !strings.HasPrefix(rel, ".vulnesis/") {
 		// A file Git tracks is changed on a branch, not under the user's
 		// checkout: the write-back is for notes and scratch files. If git
 		// cannot say, the file is not written.

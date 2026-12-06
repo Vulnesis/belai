@@ -49,7 +49,7 @@ extras:
       - sca/yarn
       - sbom
     with:
-      files: ".vulnetix/sbom.cdx.json\n.vulnetix/sbom.yarn.cdx.json"
+      files: ".vulnesis/sbom.cdx.json\n.vulnetix/sbom.yarn.cdx.json"
   - action: attest
     prior:
       - setup
@@ -58,4 +58,4 @@ extras:
     permissions:
       id-token: write
     with:
-      subject: .vulnetix/sbom.cdx.json
+      subject: .vulnesis/sbom.cdx.json

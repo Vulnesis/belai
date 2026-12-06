@@ -4,20 +4,20 @@ import "testing"
 
 func TestHarnessDenyBlocksUnlessPermitted(t *testing.T) {
 	s := From(nil, nil, nil).WithHarness(
-		[]string{"Write(*.vulnetix/*)", "Edit(*.vulnetix/*)", "Bash(*git push*)"},
-		[]string{"Write(.vulnetix/crews/delivery.md)", "Edit(.vulnetix/crews/delivery.md)"},
+		[]string{"Write(*.vulnesis/*)", "Edit(*.vulnesis/*)", "Bash(*git push*)"},
+		[]string{"Write(.vulnesis/crews/delivery.md)", "Edit(.vulnesis/crews/delivery.md)"},
 	)
 	cases := []struct {
 		tool, subject string
 		want          Decision
 	}{
-		{"Write", ".vulnetix/settings.json", DecisionBlock},
-		{"Edit", ".vulnetix/memory.yaml", DecisionBlock},
-		{"Write", ".vulnetix/crews/other.md", DecisionBlock},
-		{"Write", ".vulnetix/crews/delivery.md", DecisionAllow},
-		{"Edit", ".vulnetix/crews/delivery.md", DecisionAllow},
+		{"Write", ".vulnesis/settings.json", DecisionBlock},
+		{"Edit", ".vulnesis/memory.yaml", DecisionBlock},
+		{"Write", ".vulnesis/crews/other.md", DecisionBlock},
+		{"Write", ".vulnesis/crews/delivery.md", DecisionAllow},
+		{"Edit", ".vulnesis/crews/delivery.md", DecisionAllow},
 		{"Write", "src/main.go", DecisionAllow},
-		{"Read", ".vulnetix/crews/delivery.md", DecisionAllow},
+		{"Read", ".vulnesis/crews/delivery.md", DecisionAllow},
 	}
 	for _, c := range cases {
 		if got := s.Evaluate(c.tool, c.subject); got != c.want {
@@ -29,15 +29,15 @@ func TestHarnessDenyBlocksUnlessPermitted(t *testing.T) {
 // A permit is the harness's exemption from its own rules. A rule the user
 // wrote, in Deny or Block, still wins.
 func TestPermitNeverOverridesAUsersDeny(t *testing.T) {
-	s := From(nil, nil, []string{"Write(.vulnetix/crews/*)"}).WithHarness(
-		[]string{"Write(*.vulnetix/*)"},
-		[]string{"Write(.vulnetix/crews/delivery.md)"},
+	s := From(nil, nil, []string{"Write(.vulnesis/crews/*)"}).WithHarness(
+		[]string{"Write(*.vulnesis/*)"},
+		[]string{"Write(.vulnesis/crews/delivery.md)"},
 	)
-	if got := s.Evaluate("Write", ".vulnetix/crews/delivery.md"); got != DecisionBlock {
+	if got := s.Evaluate("Write", ".vulnesis/crews/delivery.md"); got != DecisionBlock {
 		t.Fatalf("the user's deny must win, got %s", got)
 	}
-	b := Settings{Block: []string{"Write(.vulnetix/crews/*)"}}.WithHarness(nil, []string{"Write(.vulnetix/crews/delivery.md)"})
-	if got := b.Evaluate("Write", ".vulnetix/crews/delivery.md"); got != DecisionBlock {
+	b := Settings{Block: []string{"Write(.vulnesis/crews/*)"}}.WithHarness(nil, []string{"Write(.vulnesis/crews/delivery.md)"})
+	if got := b.Evaluate("Write", ".vulnesis/crews/delivery.md"); got != DecisionBlock {
 		t.Fatalf("the user's block must win, got %s", got)
 	}
 }
