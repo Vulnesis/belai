@@ -373,6 +373,19 @@ that does not list them. None of them is read from a website request.
   the profile as `agentprofile.Ephemeral` does for the command line. The
   audit holds the prompt's hash and the tool names, never the prompt.
 
+### Questions on the forge
+
+`AskUserQuestion` takes an optional `issue_url`. A model that works in a
+repository on a forge and needs its owners to decide can file an issue
+there first (with `gh issue create`, or name the pull request it opened)
+and pass the link. The session sends it with the question
+(`PendingAsk.forge_url`). belai keeps only a plain `https://` link of at most
+300 bytes. Keleustes links the question's checkpoint to it only when it is
+an issue or pull request in the session's own repository, and a comment
+there by a member of the repository answers the question (Keleustes
+`docs/checkpoints.md`). A link that is not https makes the tool call an
+error, so the model can fix it.
+
 ### Attachments
 
 A Keleustes prompt (`Prompt.attachments`) and a `session` dispatch's first

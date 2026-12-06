@@ -58,6 +58,13 @@ func (AskUserQuestion) Definition() Definition {
 					Required: []string{"question", "options"},
 				},
 			},
+			"issue_url": {
+				Type: "string",
+				Description: "Optional. When the session works in a repository on a forge and the questions need the people " +
+					"who own it, file an issue there first (for example with gh issue create), stating the questions and " +
+					"options, or use the pull request you opened, and give its https URL here. Keleustes links the " +
+					"question to it, and an answer posted there by a member of the repository reaches you.",
+			},
 		},
 		Required: []string{"questions"},
 	}
@@ -111,6 +118,12 @@ func QuestionnaireFromArgs(args map[string]any) (clarify.Questionnaire, error) {
 			g.Options = append(g.Options, clarify.Option{Label: strings.TrimSpace(label), Description: strings.TrimSpace(desc)})
 		}
 		q.Groups = append(q.Groups, g)
+	}
+	if u, ok := args["issue_url"].(string); ok && strings.TrimSpace(u) != "" {
+		if clarify.CleanForgeURL(u) == "" {
+			return clarify.Questionnaire{}, fmt.Errorf("issue_url must be an https link to an issue or pull request")
+		}
+		q.ForgeURL = u
 	}
 	q = q.Sanitized()
 	if err := q.Validate(); err != nil {
