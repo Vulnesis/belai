@@ -317,8 +317,10 @@ func classifierModelApplies(providerName, model string) bool {
 		return providerName == "openrouter"
 	}
 	// A custom provider can serve any model id, so a namespaced id cannot be
-	// attributed to a foreign built-in provider.
-	if !provider.Builtin(providerName) {
+	// attributed to a foreign built-in provider. OpenRouter names every model
+	// vendor/model ("anthropic/claude-haiku-5.5", "deepseek/..."), so on it a
+	// vendor that is also a built-in provider is still one of its models.
+	if !provider.Builtin(providerName) || strings.EqualFold(strings.TrimSpace(providerName), "openrouter") {
 		return true
 	}
 	head := model
