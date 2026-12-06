@@ -4,6 +4,7 @@ import (
 	"context"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 )
 
@@ -58,5 +59,57 @@ func TestMissingSourcesReadAsUnknown(t *testing.T) {
 	total, free := parseMeminfo("MemTotal: 1000 kB\nMemFree: 100 kB\nBuffers: 50 kB\nCached: 25 kB\n")
 	if total != 1000*1024 || free != 175*1024 {
 		t.Fatalf("fallback free %d %d", total, free)
+	}
+}
+
+func TestAMDGPUsFromFakeSysfs(t *testing.T) {
+	drm := t.TempDir()
+	write := func(card, file, v string) {
+		dir := filepath.Join(drm, card, "device")
+		if err := os.MkdirAll(dir, 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(dir, file), []byte(v+"\n"), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	// An AMD APU without a product name.
+	write("card1", "vendor", "0x1002")
+	write("card1", "mem_info_vram_total", "4294967296")
+	write("card1", "mem_info_vram_used", "1073741824")
+	write("card1", "gpu_busy_percent", "12")
+	write("card1", "uevent", "DRIVER=amdgpu\nPCI_ID=1002:15BF\n")
+	// A discrete card with a name.
+	write("card2", "vendor", "0x1002")
+	write("card2", "mem_info_vram_total", "17179869184")
+	write("card2", "mem_info_vram_used", "0")
+	write("card2", "gpu_busy_percent", "250")
+	write("card2", "product_name", "Radeon RX 7800 XT")
+	// A connector, an Intel card, and an AMD card without VRAM files.
+	write("card1-DP-1", "vendor", "0x1002")
+	write("card0", "vendor", "0x8086")
+	write("card3", "vendor", "0x1002")
+
+	g := amdGPUs(drm)
+	if len(g) != 2 {
+		t.Fatalf("want 2 AMD GPUs, got %+v", g)
+	}
+	if g[0].Name != "AMD GPU 1002:15BF" || g[0].VRAMTotal != 4<<30 || g[0].VRAMFree != 3<<30 || g[0].UtilPct != 12 {
+		t.Fatalf("apu %+v", g[0])
+	}
+	if g[1].Name != "Radeon RX 7800 XT" || g[1].VRAMFree != 16<<30 || g[1].UtilPct != 100 {
+		t.Fatalf("discrete %+v", g[1])
+	}
+	if amdGPUs(filepath.Join(drm, "missing")) != nil {
+		t.Fatal("a missing drm directory reads as no GPUs")
+	}
+
+	// Alongside NVIDIA, the total stays capped.
+	smi := func(context.Context) string {
+		return strings.Repeat("NVIDIA A100, 81920, 1024, 40\n", maxGPUs)
+	}
+	s := readStats(context.Background(), statsSources{gpus: smi, drm: drm})
+	if len(s.GPUs) != maxGPUs {
+		t.Fatalf("want %d GPUs at most, got %d", maxGPUs, len(s.GPUs))
 	}
 }

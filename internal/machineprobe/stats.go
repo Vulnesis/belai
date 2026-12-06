@@ -4,6 +4,7 @@ import (
 	"context"
 	"os"
 	"os/exec"
+	"path/filepath"
 	"runtime"
 	"strconv"
 	"strings"
@@ -64,6 +65,7 @@ func CurrentStats(ctx context.Context) Stats {
 		meminfo: "/proc/meminfo",
 		diskDir: home,
 		gpus:    nvidiaSMI,
+		drm:     "/sys/class/drm",
 	})
 	statsAt = time.Now()
 	return statsLast
@@ -75,6 +77,8 @@ type statsSources struct {
 	meminfo string
 	diskDir string
 	gpus    func(ctx context.Context) string
+	// drm is the DRM class directory amdgpu cards are read from ("" skips).
+	drm string
 }
 
 func readStats(ctx context.Context, src statsSources) Stats {
@@ -88,6 +92,13 @@ func readStats(ctx context.Context, src statsSources) Stats {
 	s.DiskFree = diskFreeBytes(src.diskDir)
 	if src.gpus != nil {
 		s.GPUs = parseNvidiaSMI(src.gpus(ctx))
+	}
+	if src.drm != "" {
+		for _, g := range amdGPUs(src.drm) {
+			if len(s.GPUs) < maxGPUs {
+				s.GPUs = append(s.GPUs, g)
+			}
+		}
 	}
 	return s
 }
@@ -169,4 +180,71 @@ func parseNvidiaSMI(out string) []GPUUse {
 		})
 	}
 	return gpus
+}
+
+// amdVendor is AMD's PCI vendor id, as sysfs writes it.
+const amdVendor = "0x1002"
+
+// amdGPUs reads each amdgpu card's memory (bytes) and busy percentage from
+// sysfs (drm/cardN/device): no tool to run, and nothing when there is no
+// AMD GPU. An APU reports its shared memory carve-out as VRAM.
+func amdGPUs(drm string) []GPUUse {
+	entries, err := os.ReadDir(drm)
+	if err != nil {
+		return nil
+	}
+	var gpus []GPUUse
+	for _, e := range entries {
+		name := e.Name()
+		// cardN only: cardN-DP-1 and the like are its connectors.
+		if !strings.HasPrefix(name, "card") || strings.Contains(name, "-") || len(gpus) >= maxGPUs {
+			continue
+		}
+		dev := filepath.Join(drm, name, "device")
+		if readTrim(filepath.Join(dev, "vendor")) != amdVendor {
+			continue
+		}
+		total, err := strconv.ParseUint(readTrim(filepath.Join(dev, "mem_info_vram_total")), 10, 64)
+		if err != nil || total == 0 {
+			continue
+		}
+		used, err := strconv.ParseUint(readTrim(filepath.Join(dev, "mem_info_vram_used")), 10, 64)
+		if err != nil || used > total {
+			used = total
+		}
+		util, err := strconv.ParseUint(readTrim(filepath.Join(dev, "gpu_busy_percent")), 10, 32)
+		if err != nil {
+			util = 0
+		}
+		label := readTrim(filepath.Join(dev, "product_name"))
+		if label == "" {
+			label = "AMD GPU " + pciID(readTrim(filepath.Join(dev, "uevent")))
+		}
+		gpus = append(gpus, GPUUse{
+			Name:      strings.TrimSpace(label),
+			VRAMTotal: total,
+			VRAMFree:  total - used,
+			UtilPct:   uint32(min(util, 100)),
+		})
+	}
+	return gpus
+}
+
+// pciID is the PCI_ID line of a device's uevent ("1002:15BF"), or "".
+func pciID(uevent string) string {
+	for _, line := range strings.Split(uevent, "\n") {
+		if v, ok := strings.CutPrefix(line, "PCI_ID="); ok {
+			return v
+		}
+	}
+	return ""
+}
+
+// readTrim reads a small sysfs file, trimmed; "" when it cannot be read.
+func readTrim(path string) string {
+	data, err := os.ReadFile(path)
+	if err != nil || len(data) > 4096 {
+		return ""
+	}
+	return strings.TrimSpace(string(data))
 }
