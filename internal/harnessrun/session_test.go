@@ -282,6 +282,25 @@ func TestNoControlsRefusesKeys(t *testing.T) {
 	}
 }
 
+func TestNoControlsStillTakesTheOwnersStop(t *testing.T) {
+	e := setup(t, func(c *Config) { c.Controls = false })
+	e.waitFor("answer", func() bool { return e.mirror.has("assistant", "done list") })
+	e.mirror.inbox <- sessionsync.Inbox{Commands: []sessionsync.RemoteCommand{
+		{ID: "i", Signal: sessionsync.SignalInterrupt},
+		{ID: "c", Signal: sessionsync.SignalStop},
+	}}
+	_ = e.finish()
+	if e.mirror.ended == nil || e.mirror.ended.Reason != "stopped by the owner" {
+		t.Fatalf("end: %+v", e.mirror.ended)
+	}
+	if got := e.mirror.ackOf("c"); !strings.HasPrefix(got, "accepted") {
+		t.Fatalf("stop ack: %s", got)
+	}
+	if got := e.mirror.ackOf("i"); !strings.Contains(got, "--web-controls") {
+		t.Fatalf("interrupt without controls: %s", got)
+	}
+}
+
 func alive(pid int) bool { return syscall.Kill(pid, 0) == nil }
 
 func TestKillSwitchEndsHarness(t *testing.T) {

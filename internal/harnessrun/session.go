@@ -1004,18 +1004,23 @@ func (s *Session) command(ctx context.Context, c sessionsync.RemoteCommand) {
 		_ = s.c.Mirror.AckCommand(ctx, c.ID, sessionsync.AckRefused, why, nil)
 		s.audit("command_refused", why, map[string]string{"id": c.ID})
 	}
-	if !s.c.Controls {
-		refuse("this host runs without --web-controls")
-		return
-	}
 	accept := func(what string) {
 		_ = s.c.Mirror.AckCommand(ctx, c.ID, sessionsync.AckAccepted, "", nil)
 		s.own("system", "harness_control", what, map[string]any{"commandId": c.ID})
 	}
-	switch {
-	case c.Signal == sessionsync.SignalStop:
+	// The owner's stop is always taken: it only ever ends the session, the
+	// safe direction, and a host that runs without --web-controls (the rc
+	// Keleustes starts) must still let the owner end a harness it launched.
+	if c.Signal == sessionsync.SignalStop {
 		accept("stop")
 		s.stop("stopped by the owner")
+		return
+	}
+	if !s.c.Controls {
+		refuse("this host runs without --web-controls")
+		return
+	}
+	switch {
 	case c.Signal == sessionsync.SignalInterrupt:
 		if err := s.r.Interrupt(); err != nil {
 			refuse(err.Error())

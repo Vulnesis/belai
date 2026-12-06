@@ -105,8 +105,10 @@ shape and the node must advertise the harness with resume.
 
 ### Controls
 
-With `belai rc --web-controls`, `stop` types the exit sequence, then sends
-SIGTERM and SIGKILL to the process group; `interrupt` sends the profile's
+The owner's `stop` is always taken, with or without `--web-controls` (the rc
+Keleustes starts runs without it): it types the exit sequence, then sends
+SIGTERM and SIGKILL to the process group. With `belai rc --web-controls`,
+`interrupt` sends the profile's
 interrupt key; `key <name>` sends only a key the profile allows. Answers,
 shell lines, checkouts and slash commands are refused. When Keleustes stops
 the factory every harness session is stopped and new prompts, keys, key
