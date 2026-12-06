@@ -301,7 +301,9 @@ Keleustes offers nothing a host does not list.
 
 Each host status also carries the machine (`machine`): CPU count with the
 1-minute load, available memory, free disk in the home folder, and each
-NVIDIA GPU's name, memory and use (from `nvidia-smi`, at most 8, given 5 s).
+GPU's name, memory and use, at most 8: NVIDIA from `nvidia-smi` (given 5 s),
+AMD from the amdgpu driver's sysfs files (an APU reports its shared memory
+as VRAM).
 It is read at most every 30 s. Keleustes routes work away from a host that
 is overloaded or short of memory. Where `/proc/loadavg` is missing (macOS,
 Windows) neither the CPU count nor the load is sent, so Keleustes reads the
