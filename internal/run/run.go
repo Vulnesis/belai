@@ -98,13 +98,16 @@ type Config struct {
 // security classifier. The classifier emits a single sentinel token, so its
 // effort defaults to "none" (reasoning off) and its completion is capped.
 type ClassifierConfig struct {
-	Provider  string
-	BaseURL   string
-	APIKey    string
-	Model     string
-	Effort    string
-	API       wire.Surface
-	Auth      provider.Auth
+	Provider string
+	BaseURL  string
+	APIKey   string
+	Model    string
+	Effort   string
+	API      wire.Surface
+	Auth     provider.Auth
+	// Kind is the provider profile's kind. A keleustes-broker relay provider
+	// is rebuilt from it, so a copy that drops it cannot reach the model.
+	Kind      string
 	MaxTokens int
 	Chunk     ChunkConfig
 	// Tier is classifier.tier; Explicit is true when classifier.provider or
@@ -180,6 +183,7 @@ func (c ClassifierConfig) config() Config {
 		Effort:    c.Effort,
 		API:       c.API,
 		Auth:      c.Auth,
+		Kind:      c.Kind,
 		MaxTokens: c.MaxTokens,
 		Firewall:  c.Firewall,
 	}
@@ -199,6 +203,7 @@ func ResolveClassifier(main Config, cls *config.ClassifierSettings, src Credenti
 		Effort:    "none",
 		API:       main.API,
 		Auth:      main.Auth,
+		Kind:      main.Kind,
 		MaxTokens: ClassifierMaxTokens,
 		Firewall:  main.Firewall,
 		Chunk:     ChunkConfig{MaxBytes: 1 << 20, Concurrency: 4},
@@ -276,6 +281,7 @@ func ResolveClassifier(main Config, cls *config.ClassifierSettings, src Credenti
 		out.APIKey = cfg.APIKey
 		out.API = cfg.API
 		out.Auth = cfg.Auth
+		out.Kind = cfg.Kind
 		out.Firewall = cfg.Firewall
 		if cls.Model == "" {
 			out.Model = cfg.Model
@@ -1786,7 +1792,7 @@ func GuardConfig(cfg Config) Config {
 	if cc.Tier == config.ClassifierTierFast && !cc.Explicit && cfg.Routing.Fast != nil {
 		f := *cfg.Routing.Fast
 		out.Provider, out.BaseURL, out.APIKey = f.Provider, f.BaseURL, f.APIKey
-		out.Model, out.API, out.Auth = f.Model, f.API, f.Auth
+		out.Model, out.API, out.Auth, out.Kind = f.Model, f.API, f.Auth, f.Kind
 	}
 	return out
 }
