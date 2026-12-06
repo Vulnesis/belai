@@ -1725,8 +1725,7 @@
       "tier": "pty",
       "conf": "L",
       "bins": [
-        "dcode",
-        "deepagents"
+        "dcode"
       ],
       "argv": [
         "{bin}"
@@ -1747,7 +1746,7 @@
         "--yolo",
         "-S"
       ],
-      "source": "docs.langchain.com/oss/python/deepagents/code/cli-reference (deepagents-cli is deprecated for deepagents-code, binary dcode; unverified)"
+      "source": "docs.langchain.com/oss/python/deepagents/code/cli-reference (dcode only: checked 2026-12-06, the deepagents binary of deepagents-cli 0.0.x is interactive with no --mcp-config and 0.1+ is deployment tooling with no chat; unverified for dcode)"
     }
   },
   {
