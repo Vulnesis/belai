@@ -467,3 +467,36 @@ func TestOpenAIPromptCacheKey(t *testing.T) {
 		t.Fatalf("only openai gets the key: %s", body)
 	}
 }
+
+func TestToolChoiceRidesOnlyWithTools(t *testing.T) {
+	hi := []Turn{{Role: "user", Content: "hi"}}
+	oa := []wire.OpenAITool{{Type: "function", Function: wire.OpenAIFunctionDef{Name: "Read", Parameters: map[string]any{"type": "object"}}}}
+	an := []wire.AnthropicToolDef{{Name: "Read", InputSchema: map[string]any{}}}
+	body := func(cfg Config, oa []wire.OpenAITool, an []wire.AnthropicToolDef) map[string]any {
+		t.Helper()
+		req, _, err := buildRequest(context.Background(), cfg, "sys", hi, false, oa, an)
+		if err != nil {
+			t.Fatalf("buildRequest: %v", err)
+		}
+		b, _ := io.ReadAll(req.Body)
+		var m map[string]any
+		if err := json.Unmarshal(b, &m); err != nil {
+			t.Fatalf("decode body: %v\n%s", err, b)
+		}
+		return m
+	}
+	cfgs := map[string]Config{
+		"openai":    {Provider: "openai", BaseURL: "https://api.openai.com/v1", APIKey: "sk", Model: "gpt-5"},
+		"anthropic": anthropicCfg("claude-opus-5-5", ""),
+	}
+	for name, cfg := range cfgs {
+		t.Run(name, func(t *testing.T) {
+			if m := body(cfg, nil, nil); m["tool_choice"] != nil {
+				t.Fatalf("a request with no tools names tool_choice %v", m["tool_choice"])
+			}
+			if m := body(cfg, oa, an); m["tool_choice"] == nil {
+				t.Fatalf("a request with tools lost tool_choice: %v", m)
+			}
+		})
+	}
+}
