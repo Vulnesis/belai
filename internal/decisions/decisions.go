@@ -76,13 +76,35 @@ func IsSystemOneKind(kind string) bool {
 	return kind == SystemOneKind || kind == LegacySystemOneKind
 }
 
+// openRouterDecisionPrefixes name the decision models OpenRouter serves on
+// its Decisions API (output modality "decisions"): they return calibrated
+// probabilities for fixed answers and never chat.
+var openRouterDecisionPrefixes = []string{
+	"typesafe/jev",
+	"microsoft/microsoft-decision",
+	"liquid/d1",
+}
+
+// IsOpenRouterDecisionModel reports whether an OpenRouter model id names a
+// decision model: TypeSafe Jev, Microsoft-Decision, Liquid d1, or a Strands
+// Decider checkpoint OpenRouter lists.
+func IsOpenRouterDecisionModel(model string) bool {
+	m := strings.ToLower(strings.TrimSpace(model))
+	for _, p := range openRouterDecisionPrefixes {
+		if strings.HasPrefix(m, p) {
+			return true
+		}
+	}
+	return IsDeciderID(m)
+}
+
 // BackendOf reports which decision backend a provider/model pair names, if
 // any. kind is the provider profile's kind for a custom provider ("" for a
 // built-in). It is the one predicate that keeps decision models away from
 // chat/completions.
 func BackendOf(provider, kind, model string) (Backend, bool) {
 	switch {
-	case provider == "openrouter" && (strings.HasPrefix(model, "typesafe/jev") || IsDeciderID(model)):
+	case provider == "openrouter" && IsOpenRouterDecisionModel(model):
 		return BackendOpenRouter, true
 	case provider == LocalProvider:
 		return BackendLocal, true

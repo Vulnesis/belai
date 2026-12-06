@@ -36,6 +36,13 @@ type Settings struct {
 	Provider string `json:"provider,omitempty"`
 	// Model is the default model ID (e.g. "gpt-5", "claude-opus-4-5").
 	Model string `json:"model,omitempty"`
+	// FallbackModels are tried in order when the main model is rate limited,
+	// unavailable, slower than fallback.latency_seconds, or refuses the
+	// request. An entry with no provider uses the main provider.
+	// docs/settings.md "Model fallbacks".
+	FallbackModels []RoutingTarget `json:"fallback_models,omitempty"`
+	// Fallback tunes when a model hands over to the next one.
+	Fallback *FallbackSettings `json:"fallback,omitempty"`
 	// Effort is the default effort/thinking level (e.g. "low", "medium", "high").
 	Effort string `json:"effort,omitempty"`
 	// Caveman, when non-nil, toggles the caveman voice rewrite.
@@ -1178,6 +1185,10 @@ type ClassifierSettings struct {
 	// Model is the classifier's model; empty means the main model. On the
 	// models path it is phase 3's model.
 	Model string `json:"model,omitempty"`
+	// Fallbacks are tried in order after the classifier model fails over:
+	// further decision models for a decision classifier, chat models for an
+	// llm one. An entry with no provider uses the classifier's.
+	Fallbacks []RoutingTarget `json:"fallbacks,omitempty"`
 	// Effort is the classifier's reasoning effort; empty means "none".
 	Effort string `json:"effort,omitempty"`
 	// Tier picks which model answers the security guard when Provider and
@@ -1266,6 +1277,9 @@ func (c *ClassifierSettings) merge(from *ClassifierSettings) {
 	if from.Effort != "" {
 		c.Effort = from.Effort
 	}
+	if from.Fallbacks != nil {
+		c.Fallbacks = from.Fallbacks
+	}
 	if from.Tier != "" {
 		c.Tier = from.Tier
 	}
@@ -1319,7 +1333,8 @@ func (c *ClassifierSettings) IsZero() bool {
 		c.Caveman == nil &&
 		c.Chunk.MaxBytes == 0 && c.Chunk.Concurrency == 0 &&
 		c.Phase1.IsZero() && c.Phase2.IsZero() &&
-		c.Decision.TimeoutMS == 0 && c.Decision.MaxStateBytes == 0 && c.Decision.Batch == nil && c.CodeScan == ""
+		c.Decision.TimeoutMS == 0 && c.Decision.MaxStateBytes == 0 && c.Decision.Batch == nil && c.CodeScan == "" &&
+		len(c.Fallbacks) == 0
 }
 
 // IsZero reports whether the phase settings carry no overrides.
@@ -1608,6 +1623,25 @@ const (
 type RoutingTarget struct {
 	Provider string `json:"provider,omitempty"`
 	Model    string `json:"model,omitempty"`
+	// Fallbacks are tried in order after this target fails over (read on
+	// routing.fast_model). An entry with no provider uses this one's.
+	Fallbacks []RoutingTarget `json:"fallbacks,omitempty"`
+}
+
+// FallbackSettings tunes model failover. docs/settings.md "Model fallbacks".
+type FallbackSettings struct {
+	// LatencySeconds is how long a model with a fallback after it may take
+	// to answer before the next one is asked: its response headers when
+	// streaming, its whole reply otherwise. 0 means the default (300).
+	LatencySeconds int `json:"latency_seconds,omitempty"`
+}
+
+// Latency is the configured latency threshold, or 0 for the default.
+func (f *FallbackSettings) Latency() time.Duration {
+	if f == nil || f.LatencySeconds <= 0 {
+		return 0
+	}
+	return time.Duration(f.LatencySeconds) * time.Second
 }
 
 // RoutingSettings configures how the global provider/model serves the main
@@ -2135,6 +2169,12 @@ func (s Settings) Override(proj Settings) Settings {
 	}
 	if proj.Provider != "" {
 		out.Provider = proj.Provider
+	}
+	if proj.FallbackModels != nil {
+		out.FallbackModels = proj.FallbackModels
+	}
+	if proj.Fallback != nil {
+		out.Fallback = proj.Fallback
 	}
 	if proj.Effort != "" {
 		out.Effort = proj.Effort

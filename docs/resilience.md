@@ -259,6 +259,39 @@ the global one in either direction. `plan_explore` and `goal_explore` are
 switches, and the later layer wins. A negative `max_clarify_rounds` in any layer
 disables clarification, because disabling is an explicit opt-out.
 
+## Model fallbacks
+
+A tier (the main model, the fast tier, the classifier) is an ordered list: its model, then
+its fallbacks (`fallback_models`, `routing.fast_model.fallbacks`, `classifier.fallbacks`;
+[settings](settings.md#model-fallbacks)). Every chat call goes through `run.withFallbacks`,
+and the decision classifier walks its decision models the same way. What a failure means is
+decided once, in `internal/modelhealth`:
+
+| Failure | Action |
+| --- | --- |
+| 429, 408, 5xx, transport error, timeout, a model slower than `fallback.latency_seconds` | Next model. This one cools for its `Retry-After`, else 2 minutes, and is asked again after that. |
+| Any other refusal (a 400 over a parameter one model rejects) | Next model, forgiven the same way. |
+| 401, 403, or a refused-key message | This model is disabled until belai restarts. |
+| 404, 410, or a message that the model does not exist, was deprecated, or has no endpoints | This model is disabled until belai restarts. |
+| 402, or a credit, balance or billing message | Every model call stops with "out of credit" until belai restarts: another model on the same account would fail the same way. |
+| Context too long | Returned as it was: compaction answers it, not another model. |
+| The caller's own cancellation | Returned. |
+
+A model with a fallback after it gives up sooner than a lone one: it retries a dropped
+connection once and does not wait out a rate limit, because the next model can answer now.
+The last model asked keeps the full retry budget above. Only a model with a fallback after
+it is timed against `fallback.latency_seconds` (default 300 seconds: the response headers
+of a stream, the whole reply of a blocking call); once a stream has started, the idle
+watchdog guards it as before. Cooling models are asked last rather than skipped, so a list
+whose every model is cooling still answers. A list whose every model is disabled fails with
+a message naming the fix. Each state change is one line on stderr (`falling back from …`,
+`model disabled until restart: …`, `model calls stopped: …`).
+
+Decision classifiers on OpenRouter recognise TypeSafe Jev, Microsoft-Decision
+(`microsoft/microsoft-decision-1`) and Liquid d1 (`liquid/d1.3-ultra`). When every decision
+model fails or is disabled, the check goes to the chat guard, as it did when the Decisions
+endpoint was down; out of credit fails closed.
+
 ## Overflow surfacing
 
 `context length` / `token limit` failures are classified `ClassOverflow` and

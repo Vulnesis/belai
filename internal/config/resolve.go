@@ -871,6 +871,15 @@ func (e *Effective) apply(s Settings, src Source) {
 		e.Settings.Routing.merge(s.Routing)
 		e.Origin["routing"] = src
 	}
+	if s.FallbackModels != nil {
+		// Replace, not append: the list is an order, the whole set.
+		e.Settings.FallbackModels = s.FallbackModels
+		e.Origin["fallback_models"] = src
+	}
+	if s.Fallback != nil {
+		e.Settings.Fallback = s.Fallback
+		e.Origin["fallback"] = src
+	}
 	if s.TokenBudgets != nil {
 		// Replace, not append: the global list is the whole set.
 		e.Settings.TokenBudgets = s.TokenBudgets

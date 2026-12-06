@@ -23,6 +23,7 @@ import (
 
 	"github.com/vulnesis/belai/internal/config"
 	"github.com/vulnesis/belai/internal/decisions"
+	"github.com/vulnesis/belai/internal/modelhealth"
 	"github.com/vulnesis/belai/internal/rolemanager"
 )
 
@@ -84,7 +85,7 @@ var DefaultServerURL = decisionsServerURL
 // single predicate that routes Jev traffic to the Decisions API and keeps Jev
 // away from chat/completions.
 func IsDecisionsModel(provider, model string) bool {
-	return provider == "openrouter" && (strings.HasPrefix(model, "typesafe/jev") || decisions.IsDeciderID(model))
+	return provider == "openrouter" && decisions.IsOpenRouterDecisionModel(model)
 }
 
 // BuildPayload constructs the gate request for one tool call. Tools, Skills,
@@ -495,9 +496,12 @@ func truncate(s string, n int) string {
 // is the agent model answering the unchanged chat payload. A transport or
 // non-2xx error is returned as an error so the pipeline fails closed.
 type Security struct {
-	client   *http.Client
-	token    func() (string, error)
-	model    string
+	client *http.Client
+	token  func() (string, error)
+	model  string
+	// models is the configured decision model and its fallbacks, in order
+	// (WithModels); empty means model alone.
+	models   []string
 	endpoint string
 	fallback rolemanager.Classifier
 	// backend, when set, replaces the OpenRouter Decisions call.
@@ -596,6 +600,81 @@ func NewSecurity(token func() (string, error), fallback rolemanager.Classifier) 
 // SetEndpoint overrides the Decisions server URL (test seam).
 func (s *Security) SetEndpoint(endpoint string) { s.endpoint = endpoint }
 
+// WithModels sets the OpenRouter decision models asked, in order: the
+// configured classifier model, then classifier.fallbacks. Empty entries are
+// dropped; with none left the client keeps DefaultModel.
+func (s *Security) WithModels(models ...string) *Security {
+	var out []string
+	for _, m := range models {
+		if m = strings.TrimSpace(m); m != "" {
+			out = append(out, m)
+		}
+	}
+	if len(out) > 0 {
+		s.model, s.models = out[0], out
+	}
+	return s
+}
+
+// decideChain asks the decision models in order under internal/modelhealth's
+// rules: a rate limit, outage or timeout moves to the next model, a refused
+// key or a missing model disables that model until restart, and an account
+// out of credit stops every call. With every model disabled it reports the
+// endpoint unavailable, so the check goes to the chat guard.
+func (s *Security) decideChain(ctx context.Context, req decisions.Request) (map[string]decisions.Answer, error) {
+	if err := modelhealth.Default.Halted(); err != nil {
+		return nil, err
+	}
+	models := s.models
+	if len(models) == 0 {
+		models = []string{s.model}
+	}
+	keys := make([]string, len(models))
+	byKey := make(map[string]string, len(models))
+	for i, m := range models {
+		keys[i] = modelhealth.Key("openrouter", m)
+		byKey[keys[i]] = m
+	}
+	order := modelhealth.Default.Order(keys)
+	if len(order) == 0 {
+		return nil, &DecisionsError{Status: 0, err: modelhealth.ErrAllDisabled}
+	}
+	sdk := s.decisionsSDK()
+	var lastErr error
+	for _, k := range order {
+		answers, err := openRouterDecide(ctx, sdk, byKey[k], s.endpoint, req)
+		if err == nil {
+			if len(order) > 1 {
+				modelhealth.Default.Clear(k)
+			}
+			return answers, nil
+		}
+		lastErr = err
+		act := modelhealth.Classify(statusOf(err), err.Error(), ctx.Err() != nil)
+		switch act {
+		case modelhealth.Return:
+			return nil, err
+		case modelhealth.Halt:
+			modelhealth.Default.Record(k, act, 0, err.Error())
+			return nil, modelhealth.Default.Halted()
+		case modelhealth.Disable:
+			modelhealth.Default.Record(k, act, 0, err.Error())
+		case modelhealth.Next:
+			if len(order) > 1 {
+				modelhealth.Default.Record(k, act, decisions.RetryAfterOf(err), err.Error())
+			}
+		}
+	}
+	if !endpointUnavailable(lastErr) {
+		// The last model refused rather than failed: let the chat guard
+		// answer instead of failing closed on a model that is now disabled.
+		if _, off := modelhealth.Default.Disabled(order[len(order)-1]); off {
+			return nil, &DecisionsError{Status: 0, err: lastErr}
+		}
+	}
+	return nil, lastErr
+}
+
 // decisionsSDK builds an OpenRouter SDK client for one Decisions call.
 func (s *Security) decisionsSDK() *openrouter.OpenRouter {
 	return openrouter.New(
@@ -625,7 +704,7 @@ func (s *Security) Classify(ctx context.Context, p rolemanager.ClassifierPayload
 	} else if s.backend != nil {
 		answers, err = s.decideRateLimited(ctx, req)
 	} else {
-		answers, err = openRouterDecide(ctx, s.decisionsSDK(), s.model, s.endpoint, req)
+		answers, err = s.decideChain(ctx, req)
 	}
 	if err != nil {
 		// The turn itself was cancelled, or the request was refused for a

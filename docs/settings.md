@@ -400,6 +400,32 @@ and `prompt_cache.keepalive_every_s` (60 to 3500). Only your own layers read it,
 longer write and every keep-alive ping spend your tokens; a project file cannot set it.
 `/cache` shows and changes it. See [Prompt cache](prompt-cache.md).
 
+## Model fallbacks
+
+Each model tier can name fallbacks, tried in order: `fallback_models` for the main model,
+`routing.fast_model.fallbacks` for the fast tier, and `classifier.fallbacks` for the
+classifier (decision models for a decision classifier, chat models for an `llm` one). An
+entry is `{"provider": "...", "model": "..."}`; with no provider it uses the provider of
+the model it backs. `fallback.latency_seconds` (default 300) is how long a model with a
+fallback after it may take to answer before the next is asked. A rate limit, an outage, a
+timeout or a refused request moves to the next model; a refused key or a model that is gone
+leaves that model out until belai restarts; an account out of credit stops every model call
+until belai restarts. See [Model fallbacks](resilience.md#model-fallbacks).
+
+```json
+{
+  "provider": "openrouter",
+  "model": "qwen/qwen3.8-27b:free",
+  "fallback_models": [{"model": "openrouter/free"}, {"model": "openai/gpt-oss-120b"}],
+  "routing": {"fast_model": {"model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+                             "fallbacks": [{"model": "deepseek/deepseek-v4.1-flash-1017"}]}},
+  "classifier": {"kind": "openrouter-decisions", "provider": "openrouter",
+                 "model": "microsoft/microsoft-decision-1",
+                 "fallbacks": [{"model": "liquid/d1.3-ultra"}]},
+  "fallback": {"latency_seconds": 300}
+}
+```
+
 ## Permissions
 
 Rules are grouped **Deny**, **Allow**, **Ask** in that order (the order the list is
