@@ -144,20 +144,25 @@ func readSidecars(data []byte, id, slug string) ([]sidecar, error) {
 			return nil, errSidecars
 		}
 		seen[h.Name] = true
-		var dst string
+		var dir string
 		switch kind {
 		case "session":
-			dst = filepath.Join(slug, id, filepath.FromSlash(rest))
-		case "session-env", "uploads":
-			dst = filepath.Join(root, kind, id, filepath.FromSlash(rest))
+			dir = filepath.Join(slug, id)
+		case "session-env":
+			dir = filepath.Join(root, "session-env", id)
+		case "uploads":
+			dir = filepath.Join(root, "uploads", id)
 		case "plans":
 			if strings.Contains(rest, "/") || !strings.HasSuffix(rest, ".md") || !strings.Contains(rest, id) {
 				return nil, errSidecars
 			}
-			dst = filepath.Join(root, kind, rest)
+			dir = filepath.Join(root, "plans")
 		default:
 			return nil, errSidecars
 		}
+		// Cleaned as an absolute path, a name cannot climb out of dir even if
+		// the checks above missed one.
+		dst := filepath.Join(dir, filepath.Clean("/"+rest))
 		// The archive's own length bounds what is read: a tar is not compressed.
 		b, err := io.ReadAll(r)
 		if err != nil {
