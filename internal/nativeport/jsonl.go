@@ -142,6 +142,11 @@ func ClaudeDir(home, cwd string) string {
 }
 
 func (claudeDialect) Import(_ context.Context, p Payload, t Target, _ Options) (Result, error) {
+	var extra []byte
+	if len(p.Files) == 2 && p.Files[1].Name == SidecarsName {
+		extra = p.Files[1].Data
+		p.Files = p.Files[:1]
+	}
 	f, err := onlyFile(p)
 	if err != nil {
 		return Result{}, err
@@ -149,9 +154,25 @@ func (claudeDialect) Import(_ context.Context, p Payload, t Target, _ Options) (
 	if f.Name != p.NativeID+".jsonl" {
 		return Result{}, errors.New("the Claude Code transcript is not named after its session")
 	}
-	data := rewriteLines(f.Data, func(obj map[string]jsonRaw) bool { return rebaseField(obj, "cwd", p.SrcCwd, t.Cwd) })
-	path := filepath.Join(ClaudeDir(t.Home, t.Cwd), f.Name)
-	if err := writeNew(path, data); err != nil {
+	slug := ClaudeDir(t.Home, t.Cwd)
+	path := filepath.Join(slug, f.Name)
+	moved := func(data []byte) []byte {
+		return rewriteLines(data, func(obj map[string]jsonRaw) bool { return rebaseField(obj, "cwd", p.SrcCwd, t.Cwd) })
+	}
+	var files []sidecar
+	if extra != nil {
+		if files, err = readSidecars(extra, p.NativeID, slug); err != nil {
+			return Result{}, err
+		}
+		for i, s := range files {
+			// Subagent transcripts record the directory too.
+			if strings.HasPrefix(s.path, filepath.Join(slug, p.NativeID)+string(filepath.Separator)) && strings.HasSuffix(s.path, ".jsonl") {
+				files[i].data = moved(s.data)
+			}
+		}
+	}
+	// The transcript is last: the session is listed once it is whole.
+	if err := writeAll(append(files, sidecar{path, moved(f.Data)})); err != nil {
 		return Result{}, err
 	}
 	return Result{NativeID: p.NativeID, Path: path}, nil

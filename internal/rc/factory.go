@@ -217,7 +217,7 @@ func (d *Daemon) factoryAdvert() factorylink.HostOptions {
 	o.Harnesses, o.HarnessesProbedAt, o.HarnessSessions = harnessAdvert()
 	o.A2AAnnounce = a2aAnnounce(o.TrustedDirs)
 	if o.NativeSessions = d.nativeOn(); o.NativeSessions {
-		o.DispatchFeatures = append(slices.Clone(o.DispatchFeatures), "native_adopt", featureNativeMigrate)
+		o.DispatchFeatures = append(slices.Clone(o.DispatchFeatures), "native_adopt", featureNativeMigrate, featureNativeSidecars)
 	}
 	o.Inventory = libraryInventory(inv)
 	return o

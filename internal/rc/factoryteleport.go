@@ -48,7 +48,14 @@ type teleportJob struct {
 	// session reported as possibly running has ended (Keleustes sends it
 	// only after the owner confirmed in the adopt dialog).
 	NativeConfirm string `json:"nativeConfirm,omitempty"`
+	// Sidecars asks for the files a session keeps beside its transcript too
+	// (nativeport.SidecarsName). Keleustes sets it when the target advertises
+	// native_sidecars; an older one refuses a bundle that carries them.
+	Sidecars bool `json:"sidecars,omitempty"`
 }
+
+// featureNativeSidecars is advertised by a host that sends and takes them.
+const featureNativeSidecars = "native_sidecars"
 
 // parseTeleportJob reads a teleport job's payload and checks every field's
 // shape. It returns the refusal reason when one does not fit.
@@ -237,12 +244,25 @@ func (d *Daemon) teleportNative(ctx context.Context, req teleportJob, e nativeEn
 	if err != nil {
 		return d.teleportRefused(req, "a third-party harness session cannot be teleported: "+sanitize.Line(err.Error(), 160))
 	}
-	p, err := dialect.Export(ctx, nativeport.Source{Harness: e.pb.GetHarness(), NativeID: e.pb.GetNativeId(), Path: e.path,
-		Cwd: e.pb.GetCwd(), Title: e.pb.GetTitle()}, nativeport.Options{SQLite: sqlite3Bin()})
+	src := nativeport.Source{Harness: e.pb.GetHarness(), NativeID: e.pb.GetNativeId(), Path: e.path,
+		Cwd: e.pb.GetCwd(), Title: e.pb.GetTitle()}
+	p, err := dialect.Export(ctx, src, nativeport.Options{SQLite: sqlite3Bin()})
 	if err != nil {
 		return d.teleportRefused(req, sanitize.Line(err.Error(), 200))
 	}
+	bare := p
+	if req.Sidecars {
+		if p, err = nativeport.AddSidecars(p, src); err != nil {
+			return d.teleportRefused(req, sanitize.Line(err.Error(), 200))
+		}
+	}
 	data, err := teleport.EncodeBundle(teleport.NewNativeBundle(p))
+	if err == nil && len(data) > factorylink.TeleportMaxBytes && len(p.Files) > len(bare.Files) {
+		// The conversation alone may still fit. The header shows what is
+		// missing, and Keleustes then keeps the original.
+		p = bare
+		data, err = teleport.EncodeBundle(teleport.NewNativeBundle(p))
+	}
 	if err != nil {
 		return nil, "", err
 	}

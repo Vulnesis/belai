@@ -291,6 +291,24 @@ func TestNativeTeleportOrigin(t *testing.T) {
 		t.Fatalf("header files = %+v, bundle parts = %+v", m.GetFiles(), b.Native.Parts())
 	}
 
+	// Asked for, the files beside the transcript go too, and the header says so.
+	job, why := parseTeleportJob(`{"task":"teleport_upload","teleportId":"` + nsTid + `","nativeKey":"` + idle.pb.GetKey() + `","toNode":"node-2","sidecars":true}`)
+	if why != "" || !job.Sidecars {
+		t.Fatalf("sidecars job: %q %+v", why, job)
+	}
+	if _, why, err := d.teleportUpload(t.Context(), job); why != "" || err != nil {
+		t.Fatalf("sidecars: %q %v", why, err)
+	}
+	ff.mu.Lock()
+	files := ff.uploads[len(ff.uploads)-1].u.Native.GetFiles()
+	ff.mu.Unlock()
+	if len(files) != 2 || files[1].GetName() != nativeport.SidecarsName {
+		t.Errorf("sidecars header = %+v", files)
+	}
+	if !slices.Contains(d.factoryAdvert().DispatchFeatures, featureNativeSidecars) {
+		t.Error("sidecars are not advertised")
+	}
+
 	if _, why, _ := d.teleportUpload(t.Context(), teleportJob{TeleportID: nsTid, ToNode: "node-2", NativeKey: running.pb.GetKey()}); why != NativeRunningRefusal {
 		t.Errorf("running native = %q", why)
 	}

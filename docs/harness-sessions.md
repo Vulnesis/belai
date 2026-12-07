@@ -265,6 +265,14 @@ clash remapped, one transaction with foreign keys on; opencode share
 secrets are never carried). A session its harness is still running is
 refused.
 
+With `sidecars` in the job, a Claude Code session also brings the files it keeps
+beside its transcript (those listed under [Deleting a session](#deleting-a-session))
+as `sidecars.tar`. The archive is there even when it is empty, so a bundle without
+one is known to be partial; they are left out when the bundle would be too large.
+The target checks every entry (a regular file, a relative name, a place Claude Code
+keeps for that session) before it writes any, and an import that fails is taken
+back. Hosts that send and take them advertise `native_sidecars`.
+
 opencode 2 keeps its sessions in new tables of the same database
 (`session_v2`, `session_message`, `session_part`). belai lists, follows,
 teleports and deletes those when the database has them, and reads the older
