@@ -217,7 +217,7 @@ func (d *Daemon) factoryAdvert() factorylink.HostOptions {
 	o.Harnesses, o.HarnessesProbedAt, o.HarnessSessions = harnessAdvert()
 	o.A2AAnnounce = a2aAnnounce(o.TrustedDirs)
 	if o.NativeSessions = d.nativeOn(); o.NativeSessions {
-		o.DispatchFeatures = append(slices.Clone(o.DispatchFeatures), "native_adopt")
+		o.DispatchFeatures = append(slices.Clone(o.DispatchFeatures), "native_adopt", featureNativeMigrate)
 	}
 	o.Inventory = libraryInventory(inv)
 	return o
@@ -233,7 +233,7 @@ func (d *Daemon) nativeOn() bool {
 // same start request a website dispatch is, checked by the same start.
 func (d *Daemon) handleFactory(ctx context.Context, fd *nodev1.Dispatch) {
 	if fd.GetClone() != nil || fd.GetKind() == "library_scan" || fd.GetKind() == "library_import" || fd.GetKind() == "knowledge_reindex" ||
-		fd.GetNativeAdopt() == "teleport_in" {
+		fd.GetNativeAdopt() == "teleport_in" || fd.GetNativeAdopt() == "migrate" {
 		// A clone or a library scan can take minutes: it runs beside the link, and the
 		// outcome is reported when it is done.
 		d.wg.Add(1)

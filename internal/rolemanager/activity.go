@@ -69,6 +69,7 @@ const (
 	EventAgentPick                 Event = "agent_pick"
 	EventTeleportDistill           Event = "teleport_distill"
 	EventTeleportVerify            Event = "teleport_verify"
+	EventSessionHandoff            Event = "session_handoff"
 	EventFirewallPermission        Event = "firewall_permission"
 	EventDocsWarmed                Event = "docs_warmed"
 	EventHazardAsk                 Event = "hazard_ask"
@@ -396,6 +397,8 @@ func Describe(a Activity) (Description, bool) {
 		return teleportDistillDescription(a), true
 	case EventTeleportVerify:
 		return teleportVerifyDescription(a), true
+	case EventSessionHandoff:
+		return sessionHandoffDescription(a), true
 	case EventFirewallPermission:
 		return firewallPermissionDescription(a), true
 	case EventDocsWarmed:

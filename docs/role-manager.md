@@ -901,6 +901,19 @@ that is still malformed fails closed to `TELEPORT_INCOMPLETE` with
 `ErrMalformedTeleportVerify`, so a replay is never called verified by accident. The
 harness never accepts a verified rating for a file the checkout lacks.
 
+### Session hand-over role
+
+**`session_handoff`** summarises another harness's session when it is
+[migrated](harness-sessions.md#migrating-to-another-harness) as a summary. It runs
+on the main model, because the summary is all the new session knows.
+`rolemanager.BuildSessionHandoffPayload` shows it the session's first request and
+latest messages (sanitised, at most 120,000 runes), described as data, with no
+tools. The reply needs the headings `## Goal` and `## Next`, is sanitised and is
+capped at 12,000 runes. `rolemanager.SummariseSession` returns nothing when there is
+no model, it cannot be reached or the reply is unusable, and the first and latest
+messages are handed over instead. Recorded as a `session_handoff` event (`drafted`
+or `fallback`) with no session text.
+
 ### Classifier payload invariants
 
 Every classifier payload builder keeps the classifier turn tool-less, skill-less,

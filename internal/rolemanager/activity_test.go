@@ -47,7 +47,7 @@ var allEvents = []Event{
 	EventExploreLocate,
 	EventVoiceCommand,
 	EventRequestScale,
-	EventAgentPick, EventTeleportDistill, EventTeleportVerify,
+	EventAgentPick, EventTeleportDistill, EventTeleportVerify, EventSessionHandoff,
 	EventKnowledgeTopics,
 	EventGoalJudge,
 	EventGateDraft,

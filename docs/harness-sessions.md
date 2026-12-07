@@ -255,6 +255,8 @@ A dispatch adopts a row by key with `native_adopt`:
 - `teleport_in` downloads the teleport named by `teleport_id`, checks its
   key, header and payload, imports it into this host's store under the
   dispatch's offered directory (`internal/nativeport`) and resumes it.
+- `migrate` converts it and continues it in another harness (see
+  [Migrating to another harness](#migrating-to-another-harness)).
 
 A teleport job naming a `nativeKey` (or a stopped harness session) exports
 the store natively: JSONL for Claude Code, Codex and pi, and the session's
@@ -270,6 +272,41 @@ tables otherwise. Files attached to an opencode 2 message are stored apart from
 it and are not teleported.
 
 The `native_rescan` host action (`read`) rebuilds the list at once.
+
+## Migrating to another harness
+
+`native_adopt=migrate` continues a stopped session in another harness, on the
+same host and in the same directory. `harness` names the target and
+`options.migrate_mode` what is carried over. A host that takes it advertises
+`native_migrate`. The source is only read; the new session has its own id.
+
+| `migrate_mode` | What the new session starts from | Targets |
+|---|---|---|
+| `history` | the messages, as if the conversation had been held there | Claude Code, Codex, pi, goose, opencode, belai |
+| `summary` | a fresh session whose first prompt is a hand-over | any harness this host starts, and belai |
+
+Sources are Claude Code, Codex, pi, goose and opencode
+(`internal/nativeconv`). belai reads what the source itself would replay: the
+active branch, from its latest compaction.
+
+- Tool calls and results become labelled text in the assistant's messages. One
+  result keeps at most 8 KiB and one call 4 KiB, with a note where it was cut.
+- Hidden reasoning, system prompts, account records and subagent transcripts are
+  left out. An image or a file is replaced by a note.
+- A Codex compaction only its provider can read is passed over, and the messages
+  before it are carried instead.
+- A history takes at most 480 KiB of text. Over that, the oldest tool results are
+  left out first; if the messages alone are too long, the migration is refused
+  and a summary suggested.
+
+Claude Code, Codex and pi get a new session file. goose and opencode import the
+session with their own commands, so belai does not write their databases. If the
+target does not start, the new copy is removed.
+
+The summary is written by this host's main model (the
+[`session_handoff` role](role-manager.md#session-hand-over-role)) from the first
+request and the latest messages. Without a usable model those messages are handed
+over as they are. Either way the target's model provider receives the text.
 
 ## Deleting a session
 
