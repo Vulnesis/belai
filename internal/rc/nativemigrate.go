@@ -68,6 +68,10 @@ func (d *Daemon) migrateNative(ctx context.Context, fd *nodev1.Dispatch, r sessi
 	if why != "" {
 		return "", why, false
 	}
+	// The adoption's own options are not the new session's: it refuses them.
+	for _, k := range nativeAdoptKeys {
+		delete(r.Options, k)
+	}
 	home := d.nativeRoots().Home
 	opts := nativeport.Options{SQLite: sqlite3Bin()}
 	dialect, err := nativeport.For(string(e.format))

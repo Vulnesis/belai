@@ -107,8 +107,14 @@ func TestNativeMigrate(t *testing.T) {
 		t.Errorf("summary: %q %q, asked %q, %d copies", sid, why, asked, len(copies()))
 	}
 
+	// The session refuses options it does not know, so the migration's own stay here.
+	spawn, child := d.o.Start, Child{}
+	d.o.Start = func(c Child) (int, func() error, error) { child = c; return spawn(c) }
 	if sid, why := start(targetBelai, "history", ""); why != "" || sid == "" || len(stored()) != 1 {
 		t.Errorf("belai: %q %q, %d stored", sid, why, len(stored()))
+	}
+	if child.Resume == "" || len(child.Options) != 0 {
+		t.Errorf("belai: resumes %q with options %v", child.Resume, child.Options)
 	}
 
 	// At the session cap nothing starts, and the copies are taken back.
