@@ -144,7 +144,11 @@ func planRowsDelete(ctx context.Context, format string, s Source, o Options) (De
 	}
 	table := "sessions"
 	remove := func(ctx context.Context) error {
-		_, err := run(ctx, o.SQLite, gooseDelete(s.NativeID), s.Path)
+		have, err := tables(ctx, o.SQLite, s.Path)
+		if err != nil {
+			return err
+		}
+		_, err = run(ctx, o.SQLite, gooseDelete(s.NativeID, have["threads"] && have["thread_messages"]), s.Path)
 		return err
 	}
 	if format == "sqlite-opencode" {
@@ -203,10 +207,17 @@ func planRowsDelete(ctx context.Context, format string, s Source, o Options) (De
 }
 
 // gooseDelete deletes a goose session's rows, and its thread when no other
-// session is on it. Foreign keys are on: a row elsewhere that still needs the
-// session fails the whole transaction rather than being orphaned.
-func gooseDelete(id string) string {
+// session is on it (newer goose versions have no threads). Foreign keys are
+// on: what goose ties to the session goes with it, and a row elsewhere that
+// still needs it fails the whole transaction rather than being orphaned.
+func gooseDelete(id string, threads bool) string {
 	sid := lit(id)
+	if !threads {
+		return strings.Join([]string{".bail on", "PRAGMA foreign_keys = ON;", "BEGIN IMMEDIATE;",
+			"DELETE FROM messages WHERE session_id = " + sid + ";",
+			"DELETE FROM sessions WHERE id = " + sid + ";",
+			"COMMIT;", ""}, "\n")
+	}
 	return strings.Join([]string{".bail on", "PRAGMA foreign_keys = ON;", "BEGIN IMMEDIATE;",
 		"CREATE TEMP TABLE gone AS SELECT thread_id AS id FROM sessions s WHERE s.id = " + sid +
 			" AND thread_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM sessions x WHERE x.thread_id = s.thread_id AND x.id <> s.id);",

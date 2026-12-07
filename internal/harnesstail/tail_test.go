@@ -216,6 +216,46 @@ func TestFollowSQLiteOpenCode(t *testing.T) {
 	}
 }
 
+// goose keeps its times as text. A resumed session is found once goose writes
+// to it, and its new messages are followed.
+func TestFollowSQLiteGoose(t *testing.T) {
+	sqlite, err := exec.LookPath("sqlite3")
+	if err != nil {
+		t.Skip("sqlite3 not on PATH")
+	}
+	db := filepath.Join(t.TempDir(), "sessions.db")
+	run := func(q string) {
+		t.Helper()
+		if out, err := exec.Command(sqlite, db, q).CombinedOutput(); err != nil {
+			t.Fatalf("%v: %s", err, out)
+		}
+	}
+	run(`CREATE TABLE sessions(id TEXT, working_dir TEXT, updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+	CREATE TABLE messages(id INTEGER PRIMARY KEY, session_id TEXT, role TEXT, content_json TEXT, created_timestamp INTEGER);
+	INSERT INTO sessions VALUES('20261207_1','/w','2026-01-01 00:00:00');
+	INSERT INTO messages VALUES(1,'20261207_1','user','[{"type":"text","text":"earlier"}]',1);`)
+	spec := Spec{Transcript: harness.Transcript{Dialect: "sqlite-goose", Path: db, Locate: "sqlite-row"},
+		Cwd: "/w", NativeID: "20261207_1", Since: time.Now(), SQLite: sqlite, Poll: 20 * time.Millisecond}
+	short, stop := context.WithTimeout(context.Background(), 200*time.Millisecond)
+	defer stop()
+	if src, err := Locate(short, spec); err == nil {
+		t.Fatalf("an untouched session was taken as the running one: %+v", src)
+	}
+	run(`INSERT INTO messages VALUES(2,'20261207_1','user','[{"type":"text","text":"now"}]',2);
+	UPDATE sessions SET updated_at = datetime('now');`)
+	src, err := Locate(context.Background(), spec)
+	if err != nil || src.SessionID != "20261207_1" {
+		t.Fatalf("%+v %v", src, err)
+	}
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	s := &sink{}
+	go func() { _ = Follow(ctx, src, 0, sqlite, time.Millisecond, s.emit) }()
+	if ev := s.wait(t, 2); ev[1].Role != "user" || ev[1].Text != "now" {
+		t.Fatalf("%+v", ev)
+	}
+}
+
 func TestExpandFollowsConfigDirsAndRealPath(t *testing.T) {
 	real := t.TempDir()
 	link := filepath.Join(t.TempDir(), "link")
