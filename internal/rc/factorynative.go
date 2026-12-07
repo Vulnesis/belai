@@ -257,9 +257,9 @@ func clampUint32(v int) uint32 {
 	return uint32(v)
 }
 
-// watchNative keeps the native list current: at start, every two minutes
-// and on SIGHUP, calling changed after a scan that changed it.
-func (d *Daemon) watchNative(ctx context.Context, changed func()) {
+// watchNative keeps the native list current: at start, every two minutes, on
+// SIGHUP and on kick.
+func (d *Daemon) watchNative(ctx context.Context, kick <-chan struct{}) {
 	sig := make(chan os.Signal, 1)
 	signal.Notify(sig, syscall.SIGHUP)
 	defer signal.Stop(sig)
@@ -270,13 +270,12 @@ func (d *Daemon) watchNative(ctx context.Context, changed func()) {
 		if ctx.Err() != nil {
 			return
 		}
-		if d.natives().replace(entries, time.Now().UnixMilli()) && changed != nil {
-			changed()
-		}
+		d.natives().replace(entries, time.Now().UnixMilli())
 		select {
 		case <-ctx.Done():
 			return
 		case <-t.C:
+		case <-kick:
 		case <-sig:
 		}
 	}

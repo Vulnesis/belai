@@ -68,6 +68,39 @@ func withCatalog(t *testing.T, hs ...harnessdetect.Harness) {
 	t.Cleanup(func() { harnessdetect.Default.Set(prev) })
 }
 
+// Sessions listed before the harnesses were detected say theirs does not work
+// here; the detection has them listed again rather than leaving it at that.
+func TestNativeListedAgainOnDetection(t *testing.T) {
+	proj, _ := Normalize(t.TempDir())
+	home := t.TempDir()
+	t.Setenv("CLAUDE_CONFIG_DIR", "")
+	old := time.Now().Add(-24 * time.Hour)
+	if err := os.Chtimes(claudeStore(t, home, proj), old, old); err != nil {
+		t.Fatal(err)
+	}
+	d := nativeDaemon(t, nil, proj, home)
+	withCatalog(t)
+	ctx, cancel := context.WithCancel(t.Context())
+	kick, done := make(chan struct{}, 1), make(chan struct{})
+	go func() { defer close(done); d.watchNative(ctx, kick) }()
+	defer func() { cancel(); <-done }()
+	waitResumable := func(want bool) {
+		t.Helper()
+		for end := time.Now().Add(20 * time.Second); ; time.Sleep(10 * time.Millisecond) {
+			if e, ok := d.natives().find("claude-code", nsClaudeID); ok && e.pb.GetResumable() == want {
+				return
+			}
+			if time.Now().After(end) {
+				t.Fatalf("never listed with resumable = %v", want)
+			}
+		}
+	}
+	waitResumable(false)
+	harnessdetect.Default.Set([]harnessdetect.Harness{{ID: "claude-code", Name: "Claude Code", State: harnessdetect.StateLaunch, Resume: true}})
+	kick <- struct{}{}
+	waitResumable(true)
+}
+
 // A row says what may be done with a session and why not: a live one is
 // followed, an uncertain one needs the owner, one outside the offered
 // directories or in a store belai does not read is not resumed, and one in a

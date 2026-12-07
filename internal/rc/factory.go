@@ -107,11 +107,16 @@ func (d *Daemon) runFactory(ctx context.Context) error {
 		d.wg.Add(1)
 		go d.factoryReconcileLoop(ctx, rec)
 	}
+	// A listed session says whether its harness works here, so a detection
+	// also has the sessions listed again.
+	detected := make(chan struct{}, 1)
 	if d.o.HarnessDetect {
 		go d.watchHarnesses(ctx, func() {
-			select {
-			case readvert <- struct{}{}:
-			default:
+			for _, ch := range []chan struct{}{readvert, detected} {
+				select {
+				case ch <- struct{}{}:
+				default:
+				}
 			}
 		})
 	}
@@ -122,7 +127,7 @@ func (d *Daemon) runFactory(ctx context.Context) error {
 	if d.nativeOn() {
 		idx := d.natives()
 		nativeFrame, nativeChanged = idx.frame, idx.changed
-		go d.watchNative(ctx, nil)
+		go d.watchNative(ctx, detected)
 	}
 	if d.o.HostManage != nil {
 		go d.o.HostManage(ctx, d.hostHooks())
