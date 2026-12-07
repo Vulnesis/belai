@@ -536,13 +536,20 @@ func dbTime(raw json.RawMessage, def time.Time) time.Time {
 	if n := jsonInt(raw); n > 0 {
 		return numberTime(n)
 	}
-	s := jsonString(raw)
-	for _, layout := range []string{"2006-01-02 15:04:05", time.RFC3339Nano, "2006-01-02 15:04:05.999999999"} {
-		if t, err := time.Parse(layout, s); err == nil {
-			return t
-		}
+	if t, ok := textTime(jsonString(raw)); ok {
+		return t
 	}
 	return def
+}
+
+// textTime reads a time SQLite stored as text (UTC when it names no zone).
+func textTime(s string) (time.Time, bool) {
+	for _, layout := range []string{"2006-01-02 15:04:05", time.RFC3339Nano, "2006-01-02 15:04:05.999999999"} {
+		if t, err := time.Parse(layout, s); err == nil {
+			return t, true
+		}
+	}
+	return time.Time{}, false
 }
 
 // codexThreadNames reads Codex's session index (~/.codex/session_index.jsonl):

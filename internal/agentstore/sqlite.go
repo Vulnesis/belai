@@ -58,7 +58,10 @@ func parseSQLiteSessions(out, agent string, format Format, path string, defMtime
 		}
 		id, dir, mtimeStr := parts[0], parts[1], parts[2]
 		mtime := defMtime
-		if n, err := parseInt64(mtimeStr); err == nil {
+		// Text first: goose's "2026-12-07 13:12:13" also starts with a number.
+		if t, ok := textTime(strings.TrimSpace(mtimeStr)); ok {
+			mtime = t
+		} else if n, err := parseInt64(mtimeStr); err == nil {
 			mtime = numberTime(n)
 		}
 		srcs = append(srcs, Source{

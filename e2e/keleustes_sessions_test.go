@@ -158,9 +158,16 @@ func TestKeleustesSessionManagement(t *testing.T) {
 		t.Fatalf("a running session was deleted: %s", out)
 	}
 	k.stopSession(sid)
-	eventually(t, 90*time.Second, "B's session idle or ended", func() bool { return find(b.label).Live != "live" })
-	if out := k.kel("sessions", "delete", sid, "--confirm-uncertain"); !strings.Contains(out, id+".jsonl") || gone(srcB) {
-		t.Fatalf("preview: %s", out)
+	// No scan here: B need not have listed the session since it arrived.
+	eventually(t, 90*time.Second, "the preview of an ended session", func() bool {
+		out, err := k.try("sessions", "delete", sid, "--confirm-uncertain")
+		if err == nil && !strings.Contains(out, id+".jsonl") {
+			t.Fatalf("the preview leaves out the harness's own files: %s", out)
+		}
+		return err == nil
+	})
+	if gone(srcB) {
+		t.Fatal("the preview deleted the session")
 	}
 	k.kel("sessions", "delete", sid, "--confirm-uncertain", "--yes")
 	if !gone(srcB) || !gone(sideB) {

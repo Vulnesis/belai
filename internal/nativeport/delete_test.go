@@ -101,6 +101,35 @@ func TestGooseDelete(t *testing.T) {
 	}
 }
 
+// goose 1.62 has no threads, and keeps a session's usage and tags in tables
+// of their own.
+func TestGooseDeleteWithoutThreads(t *testing.T) {
+	bin := sqlite3(t)
+	db := filepath.Join(t.TempDir(), "goose/sessions/sessions.db")
+	buildDB(t, bin, "goose.sql", db, `DROP TABLE thread_messages; DROP TABLE threads; ALTER TABLE sessions DROP COLUMN thread_id;
+		CREATE TABLE usage_ledger (id INTEGER PRIMARY KEY, session_id TEXT NOT NULL REFERENCES sessions(id) ON DELETE CASCADE);
+		CREATE TABLE session_tags (session_id TEXT NOT NULL REFERENCES sessions(id) ON DELETE CASCADE, key TEXT NOT NULL);
+		INSERT INTO usage_ledger (session_id) VALUES ('20260905_1'), ('20260905_2');
+		INSERT INTO session_tags VALUES ('20260905_1', 'a'), ('20260905_2', 'b');`)
+	d, err := PlanDelete(context.Background(), "sqlite-goose", Source{NativeID: "20260905_1", Path: db}, Options{SQLite: bin})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := d.Run(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	for q, want := range map[string]string{
+		"SELECT group_concat(id) FROM sessions;":             "20260905_2",
+		"SELECT group_concat(message_id) FROM messages;":     "m3",
+		"SELECT group_concat(session_id) FROM usage_ledger;": "20260905_2",
+		"SELECT group_concat(key) FROM session_tags;":        "b",
+	} {
+		if got := query(t, bin, db, q); got != want {
+			t.Errorf("%s = %q, want %q", q, got, want)
+		}
+	}
+}
+
 func TestRowsDeleteRefusesAChangedSession(t *testing.T) {
 	bin := sqlite3(t)
 	db := filepath.Join(t.TempDir(), "goose/sessions/sessions.db")
