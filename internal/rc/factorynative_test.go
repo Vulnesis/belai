@@ -70,8 +70,8 @@ func withCatalog(t *testing.T, hs ...harnessdetect.Harness) {
 
 // A row says what may be done with a session and why not: a live one is
 // followed, an uncertain one needs the owner, one outside the offered
-// directories or in a store belai does not read is not resumed, and only an
-// idle one in a teleportable format teleports.
+// directories or in a store belai does not read is not resumed, and one in a
+// teleportable format teleports unless it is running.
 func TestNativeSessionRow(t *testing.T) {
 	dir, _ := Normalize(t.TempDir())
 	dirs := []Dir{{Path: dir}}
@@ -91,7 +91,7 @@ func TestNativeSessionRow(t *testing.T) {
 	if live.GetTeleportable() || live.GetLivePid() != 9 || !strings.Contains(live.GetRefusal(), "follow") {
 		t.Fatalf("live = %+v", live)
 	}
-	if u := nativeSessionPB(src, nativelive.State{Live: nativelive.Uncertain}, dirs, cat); u.GetTeleportable() || !strings.Contains(u.GetRefusal(), "confirmation") {
+	if u := nativeSessionPB(src, nativelive.State{Live: nativelive.Uncertain}, dirs, cat); !u.GetTeleportable() || !strings.Contains(u.GetRefusal(), "confirmation") {
 		t.Fatalf("uncertain = %+v", u)
 	}
 	other := src

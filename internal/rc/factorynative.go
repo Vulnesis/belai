@@ -212,7 +212,7 @@ func nativeSessionPB(s agentstore.Source, st nativelive.State, dirs []Dir, cat *
 		}
 	}
 	teleportable, teleWhy := nativeport.Teleportable(string(s.Format))
-	if st.Live != nativelive.Idle {
+	if st.Live == nativelive.Live { // an uncertain one moves with the owner's confirmation
 		teleportable = false
 	}
 	refusal := ""
