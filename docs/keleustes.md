@@ -852,6 +852,12 @@ With the gate at `read` or above, `belai rc` also reports readiness on
 `Host.Readiness` (`internal/hostmgmt/readiness.go`; see the Keleustes
 readiness guide). This report covers the machine's git repositories, the
 tools their CI names, forge CLI sign-in, and git identity and signing.
+It also covers what each repository is built with (languages, manifests,
+infrastructure files, test suites, linters, scanner config, git hooks), and
+the firewall, cloud and coding harness wiring in the home folder. Keleustes
+uses these to recommend hooks and agents. Files are read for names and
+markers only. The tables in `internal/hostmgmt/readiness_tables.go` are
+Keleustes' own, so both scanners agree.
 
 belai is the lowest-priority reporter for a machine:
 
