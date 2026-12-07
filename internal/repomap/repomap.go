@@ -582,3 +582,8 @@ func redactRemote(raw string) string {
 	u.User = nil
 	return u.String()
 }
+
+// TestSuites are root's test suites, without the rest of a Scan.
+func TestSuites(root string) []testdetect.Suite {
+	return testdetect.Detect(root, commands(root, justRecipes(root)).Test, nil)
+}

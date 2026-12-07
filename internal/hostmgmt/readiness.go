@@ -347,6 +347,7 @@ func (m *Manager) readinessScan(ctx context.Context, st *readinessState, only []
 	}
 	rep.Tools = probeTools(cfg.GetTools())
 	rep.Keys = m.sshKeys()
+	rep.MachineContext = machineContext(m.o.UserHome)
 	rep.ForgeClis = forgeCLIs(ctx, rep.Repos, cfg.GetForgeHosts())
 	rep.Scope = &nodev1.ReadinessScope{
 		Roots:      roots,
@@ -377,6 +378,7 @@ func readinessDigest(r *nodev1.ReadinessReport) string {
 		h.Write([]byte(x.String()))
 	}
 	h.Write([]byte(r.GetGitGlobal().String()))
+	h.Write([]byte(r.GetMachineContext().String()))
 	return hex.EncodeToString(h.Sum(nil))
 }
 
@@ -500,6 +502,8 @@ func (m *Manager) readRepo(ctx context.Context, git, dir string, window int) *no
 		}
 	}
 	r.Ci = readCI(dir)
+	hooksDir, hooksPath := hooksLocation(ctx, git, dir)
+	r.Context = repoContext(dir, hooksDir, hooksPath)
 	return r
 }
 
