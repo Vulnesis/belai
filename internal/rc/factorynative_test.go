@@ -68,10 +68,43 @@ func withCatalog(t *testing.T, hs ...harnessdetect.Harness) {
 	t.Cleanup(func() { harnessdetect.Default.Set(prev) })
 }
 
+// Sessions listed before the harnesses were detected say theirs does not work
+// here; the detection has them listed again rather than leaving it at that.
+func TestNativeListedAgainOnDetection(t *testing.T) {
+	proj, _ := Normalize(t.TempDir())
+	home := t.TempDir()
+	t.Setenv("CLAUDE_CONFIG_DIR", "")
+	old := time.Now().Add(-24 * time.Hour)
+	if err := os.Chtimes(claudeStore(t, home, proj), old, old); err != nil {
+		t.Fatal(err)
+	}
+	d := nativeDaemon(t, nil, proj, home)
+	withCatalog(t)
+	ctx, cancel := context.WithCancel(t.Context())
+	kick, done := make(chan struct{}, 1), make(chan struct{})
+	go func() { defer close(done); d.watchNative(ctx, kick) }()
+	defer func() { cancel(); <-done }()
+	waitResumable := func(want bool) {
+		t.Helper()
+		for end := time.Now().Add(20 * time.Second); ; time.Sleep(10 * time.Millisecond) {
+			if e, ok := d.natives().find("claude-code", nsClaudeID); ok && e.pb.GetResumable() == want {
+				return
+			}
+			if time.Now().After(end) {
+				t.Fatalf("never listed with resumable = %v", want)
+			}
+		}
+	}
+	waitResumable(false)
+	harnessdetect.Default.Set([]harnessdetect.Harness{{ID: "claude-code", Name: "Claude Code", State: harnessdetect.StateLaunch, Resume: true}})
+	kick <- struct{}{}
+	waitResumable(true)
+}
+
 // A row says what may be done with a session and why not: a live one is
 // followed, an uncertain one needs the owner, one outside the offered
-// directories or in a store belai does not read is not resumed, and only an
-// idle one in a teleportable format teleports.
+// directories or in a store belai does not read is not resumed, and one in a
+// teleportable format teleports unless it is running.
 func TestNativeSessionRow(t *testing.T) {
 	dir, _ := Normalize(t.TempDir())
 	dirs := []Dir{{Path: dir}}
@@ -91,7 +124,7 @@ func TestNativeSessionRow(t *testing.T) {
 	if live.GetTeleportable() || live.GetLivePid() != 9 || !strings.Contains(live.GetRefusal(), "follow") {
 		t.Fatalf("live = %+v", live)
 	}
-	if u := nativeSessionPB(src, nativelive.State{Live: nativelive.Uncertain}, dirs, cat); u.GetTeleportable() || !strings.Contains(u.GetRefusal(), "confirmation") {
+	if u := nativeSessionPB(src, nativelive.State{Live: nativelive.Uncertain}, dirs, cat); !u.GetTeleportable() || !strings.Contains(u.GetRefusal(), "confirmation") {
 		t.Fatalf("uncertain = %+v", u)
 	}
 	other := src
@@ -289,6 +322,24 @@ func TestNativeTeleportOrigin(t *testing.T) {
 	// The header names every file the bundle carries, with its sum and size.
 	if !sameParts(m.GetFiles(), b.Native.Parts()) || len(m.GetFiles()) != 1 || m.GetFiles()[0].GetSize() == 0 {
 		t.Fatalf("header files = %+v, bundle parts = %+v", m.GetFiles(), b.Native.Parts())
+	}
+
+	// Asked for, the files beside the transcript go too, and the header says so.
+	job, why := parseTeleportJob(`{"task":"teleport_upload","teleportId":"` + nsTid + `","nativeKey":"` + idle.pb.GetKey() + `","toNode":"node-2","sidecars":true}`)
+	if why != "" || !job.Sidecars {
+		t.Fatalf("sidecars job: %q %+v", why, job)
+	}
+	if _, why, err := d.teleportUpload(t.Context(), job); why != "" || err != nil {
+		t.Fatalf("sidecars: %q %v", why, err)
+	}
+	ff.mu.Lock()
+	files := ff.uploads[len(ff.uploads)-1].u.Native.GetFiles()
+	ff.mu.Unlock()
+	if len(files) != 2 || files[1].GetName() != nativeport.SidecarsName {
+		t.Errorf("sidecars header = %+v", files)
+	}
+	if !slices.Contains(d.factoryAdvert().DispatchFeatures, featureNativeSidecars) {
+		t.Error("sidecars are not advertised")
 	}
 
 	if _, why, _ := d.teleportUpload(t.Context(), teleportJob{TeleportID: nsTid, ToNode: "node-2", NativeKey: running.pb.GetKey()}); why != NativeRunningRefusal {

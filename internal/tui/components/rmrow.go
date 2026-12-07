@@ -55,7 +55,7 @@ var rmGlyphs = map[string]string{
 	"mode": "◐", "intent": "◎", "pin": "⊙", "limit": "⊤", "goal": "◉", "goal_repair": "↻",
 	"plan": "≡", "agent": "◍", "agentpick": "◈", "draft": "✎",
 	"compact": "⊟", "relay": "⇥", "prune": "⊠", "cachedrift": "⊝", "page": "▤", "deps": "⊡", "tests": "⊨", "voice": "◖", "voicecmd": "◗",
-	"gatedraft": "⊏", "delivery": "⊐", "topics": "⊩", "teleport": "⇉", "teleportverify": "⇶",
+	"gatedraft": "⊏", "delivery": "⊐", "topics": "⊩", "teleport": "⇉", "teleportverify": "⇶", "sessionhandoff": "↦",
 	"clarity": "◔", "align": "⊜", "cover": "⊚",
 	"scale": "⚖", "goaljudge": "⚑", "swap": "⇄", "replan": "⇆", "search": "⊛", "select": "⊞",
 	"server": "⌘", "diagnose": "⌥", "server_down": "⊗", "triage": "▣", "locate": "⌖",

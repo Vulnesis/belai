@@ -7,6 +7,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"runtime"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -184,15 +185,16 @@ func (d *Daemon) spawnHarness(r sessionsync.Dispatch, cwd, what string, args fun
 // Native adoption (Dispatch.native_adopt): a session a third-party harness
 // keeps on this host, listed by key (factorynative.go), is continued in a new
 // harness session ("resume"), followed read-only while its own process runs
-// ("follow"), or first imported from a teleport and then continued
-// ("teleport_in"). Every refusal is audited with the reason; nothing of the
+// ("follow"), first imported from a teleport and then continued
+// ("teleport_in"), or converted and continued in another harness ("migrate",
+// nativemigrate.go). Every refusal is audited with the reason; nothing of the
 // store's path leaves the host.
 
 // nativeAdoptKeys are the Dispatch.options a native adoption takes:
 // native_confirm "uncertain" is the owner's confirmation that a session that
 // may still be running is to be continued anyway; teleport_id names the
-// teleport a teleport_in imports.
-var nativeAdoptKeys = []string{"native_confirm", "teleport_id"}
+// teleport a teleport_in imports; migrate_mode says what a migrate carries.
+var nativeAdoptKeys = []string{"native_confirm", "teleport_id", "migrate_mode"}
 
 // checkNativeAdopt refuses native adoption fields that do not fit together,
 // before anything is looked up.
@@ -202,7 +204,7 @@ func checkNativeAdopt(fd *nodev1.Dispatch, kind string) string {
 		return "native adoption applies to a session dispatch"
 	case fd.GetNativeAdopt() == "":
 		return "a native session key comes with native_adopt"
-	case fd.GetNativeAdopt() != "resume" && fd.GetNativeAdopt() != "follow" && fd.GetNativeAdopt() != "teleport_in":
+	case !slices.Contains([]string{"resume", "follow", "teleport_in", "migrate"}, fd.GetNativeAdopt()):
 		return fmt.Sprintf("unknown native adoption %q", sanitize.Ident(fd.GetNativeAdopt(), 32))
 	case !factorylink.ValidNativeKey(fd.GetNativeKey()):
 		return "a native adoption names the native session's key"
@@ -213,6 +215,15 @@ func checkNativeAdopt(fd *nodev1.Dispatch, kind string) string {
 	}
 	if c := fd.GetOptions()["native_confirm"]; c != "" && c != "uncertain" {
 		return "native_confirm takes only \"uncertain\""
+	}
+	mode := fd.GetOptions()["migrate_mode"]
+	switch {
+	case fd.GetNativeAdopt() != "migrate" && mode != "":
+		return "migrate_mode applies to a migration"
+	case fd.GetNativeAdopt() == "migrate" && mode != "history" && mode != "summary":
+		return "a migration's migrate_mode is history or summary"
+	case fd.GetNativeAdopt() == "migrate" && fd.GetHarness() == "":
+		return "a migration names the harness to continue in"
 	}
 	return ""
 }
@@ -239,12 +250,19 @@ func (d *Daemon) adoptNative(ctx context.Context, fd *nodev1.Dispatch, r session
 	if action == "teleport_in" {
 		return d.teleportIn(ctx, fd, r, grant)
 	}
+	if action == "migrate" {
+		// The whole session is copied: list again, so one that started running
+		// since the last scan is seen.
+		if _, err := d.rescanNative(ctx); err != nil {
+			return "", sanitize.Line(err.Error(), 200), true
+		}
+	}
 	e, ok := d.natives().lookup(fd.GetNativeKey())
 	if !ok {
 		return "", "that native session is not listed on this host (the list is refreshed every two minutes)", false
 	}
 	harnessID = e.pb.GetHarness()
-	if h := fd.GetHarness(); h != "" && h != harnessID {
+	if h := fd.GetHarness(); h != "" && h != harnessID && action != "migrate" {
 		return "", "the dispatch names another harness than the native session's", false
 	}
 	cwd, ok := Allowed(d.dirs(), e.pb.GetCwd())
@@ -273,6 +291,9 @@ func (d *Daemon) adoptNative(ctx context.Context, fd *nodev1.Dispatch, r session
 		}
 		audit.Emit(audit.Fact{Kind: audit.HostDispatch, ActorKind: audit.ActorHuman, Actor: harnessID, Outcome: "confirmed",
 			Data: map[string]string{"dispatch": "native_adopt", "action": action, "kind": harnessID, "decision": "uncertain_confirmed", "digest": e.pb.GetKey()}})
+	}
+	if action == "migrate" {
+		return d.migrateNative(ctx, fd, r, e, grant)
 	}
 	if !e.pb.GetResumable() {
 		why := e.pb.GetRefusal()

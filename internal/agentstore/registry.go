@@ -107,9 +107,10 @@ var knownAgents = []Agent{
 		Format:   FormatSQLiteOpenCode,
 	},
 	{
-		Name:     "copilot-vscode",
-		Sessions: []string{"~/.config/Code*/User/workspaceStorage/*/chatSessions/*.json", "~/.config/Code*/User/globalStorage/emptyWindowChatSessions/*.json"},
-		Format:   FormatJSONVSCode,
+		Name: "copilot-vscode",
+		Sessions: []string{"~/.config/Code*/User/workspaceStorage/*/chatSessions/*.json", "~/.config/Code*/User/workspaceStorage/*/chatSessions/*.jsonl",
+			"~/.config/Code*/User/globalStorage/emptyWindowChatSessions/*.json", "~/.config/Code*/User/globalStorage/emptyWindowChatSessions/*.jsonl"},
+		Format: FormatJSONVSCode,
 	},
 	{
 		Name:     "copilot-cli",

@@ -1,6 +1,7 @@
 package agentstore
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"os"
@@ -41,6 +42,17 @@ func (vscodeAdapter) Sources(path string) ([]Source, error) {
 	var doc struct {
 		SessionID string `json:"sessionId"`
 	}
+	if strings.HasSuffix(path, ".jsonl") {
+		// Newer VS Code writes a snapshot of the document, then its edits.
+		var first struct {
+			V json.RawMessage `json:"v"`
+		}
+		line, _, _ := bytes.Cut(data, []byte("\n"))
+		if json.Unmarshal(line, &first) != nil {
+			return nil, nil
+		}
+		data = first.V
+	}
 	if json.Unmarshal(data, &doc) == nil {
 		src.SessionID = doc.SessionID
 	}
@@ -48,6 +60,9 @@ func (vscodeAdapter) Sources(path string) ([]Source, error) {
 }
 
 func (vscodeAdapter) Turns(src Source, from, to int) ([]Turn, error) {
+	if strings.HasSuffix(src.Path, ".jsonl") {
+		return nil, nil // listed only: belai does not replay the edits
+	}
 	data, err := os.ReadFile(src.Path)
 	if err != nil {
 		return nil, err

@@ -95,6 +95,9 @@ type Target struct {
 type Options struct {
 	// SQLite is the sqlite3 binary (the SQLite dialects).
 	SQLite string
+	// LookPath finds a harness's own program, for a delete it does itself
+	// (exec.LookPath when nil).
+	LookPath func(string) (string, error)
 }
 
 // Result is an imported session.

@@ -56,6 +56,8 @@ type kind struct {
 	// blackout reports whether the action is refused while the A2A blackout
 	// is on.
 	blackout func(c *call) bool
+	// preview: the action runs only on a confirmed preview, whatever its class.
+	preview bool
 }
 
 // param is one parameter's validator: it returns the canonical value or the
@@ -74,6 +76,7 @@ func init() {
 		"product_probe":     {class: ClassRead, params: ps("product!", pProduct), run: runProductProbe},
 		"preflight":         {class: ClassRead, run: runPreflight},
 		"config_get":        {class: ClassRead, params: ps("scope", pEnum("global", "project"), "path", pOfferedDir), run: runConfigGet},
+		"native_rescan":     {class: ClassRead, run: runNativeRescan},
 		"log_tail":          {class: ClassRead, params: ps("lines", pInt(1, maxLogLines)), run: runLogTail},
 
 		"config_set": {class: ClassConfig, params: ps("key!", pKey, "value!", pValue), plan: planConfigSet, run: runConfigSet,
@@ -86,6 +89,8 @@ func init() {
 		"repo_untrust":  {class: ClassConfig, params: ps("path!", pAnyDir), plan: planRepoUntrust, run: runRepoUntrust},
 		"worktree_drop": {class: ClassConfig, params: ps("path!", pWorktreePath), plan: planWorktreeDrop, run: runWorktreeDrop},
 		"session_prune": {class: ClassConfig, plan: planSessionPrune, run: runSessionPrune},
+		"session_delete": {class: ClassConfig, params: ps("native_key", pNativeKey, "session_id", pUUID, "confirm", pEnum("uncertain")),
+			plan: planSessionDelete, run: runSessionDelete, preview: true},
 
 		"product_install": {class: ClassProvision, params: ps("product!", pProduct, "method", pEnum("brew", "scoop", "direct"),
 			"version", pVersion, "profile", pUUID), plan: planProductInstall, run: runSteps},
@@ -164,6 +169,8 @@ type Plan struct {
 	Changes []Change          `json:"changes,omitempty"`
 	Handoff *Handoff          `json:"handoff,omitempty"`
 	Notes   []string          `json:"notes,omitempty"`
+	// remove carries out a session_delete as planned; it returns the bytes freed.
+	remove func(ctx context.Context) (int64, error)
 }
 
 // Step is one fixed program run, download or file removal.
@@ -197,6 +204,9 @@ type Download struct {
 type FileState struct {
 	Path   string `json:"path"`
 	SHA256 string `json:"sha256"`
+	// Size in bytes and, for a directory, how many files it holds (session_delete).
+	Size  int64 `json:"size,omitempty"`
+	Files int   `json:"files,omitempty"`
 }
 
 // Change is one settings or preference change.
@@ -239,7 +249,8 @@ func (pl *Plan) preview(home string) (string, string) {
 	}
 	d.Files = make([]FileState, len(pl.Files))
 	for i, f := range pl.Files {
-		d.Files[i] = FileState{Path: rel(f.Path), SHA256: f.SHA256}
+		f.Path = rel(f.Path)
+		d.Files[i] = f
 	}
 	if pl.Handoff != nil {
 		h := *pl.Handoff
@@ -346,7 +357,7 @@ func (m *Manager) process(ctx context.Context, a *nodev1.HostAction) {
 			m.update(ctx, c, &nodev1.HostActionUpdate{State: stateDone, PreviewJson: preview, PreviewSha256: sha}, "")
 			return
 		}
-		if (k.class == ClassProvision || k.class == ClassShell) && a.GetPreviewSha256() == "" {
+		if (k.preview || k.class == ClassProvision || k.class == ClassShell) && a.GetPreviewSha256() == "" {
 			m.refuse(ctx, c, "this action needs a preview: run it as a dry run and confirm that preview", "")
 			return
 		}

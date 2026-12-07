@@ -302,7 +302,7 @@ func startTime(root string, pid int) (string, bool) {
 // started at another time than it recorded, is stale and ignored.
 func claudeLive(r Roots, hasProc bool) map[string]int {
 	out := map[string]int{}
-	dir := filepath.Join(r.Home, ".claude", "sessions")
+	dir := harness.ExpandHarness(r.Home, "~/.claude/sessions", os.Getenv)
 	ents, err := os.ReadDir(dir)
 	if err != nil {
 		return out
@@ -340,7 +340,7 @@ func claudeLive(r Roots, hasProc bool) map[string]int {
 // updated within RecentWindow.
 func codexRecent(r Roots) map[string]bool {
 	out := map[string]bool{}
-	path := filepath.Join(r.Home, ".codex", "session_index.jsonl")
+	path := harness.ExpandHarness(r.Home, "~/.codex/session_index.jsonl", os.Getenv)
 	fi, err := os.Stat(path)
 	if err != nil || fi.Size() > 32<<20 || r.Now().Sub(fi.ModTime()) > RecentWindow {
 		return out

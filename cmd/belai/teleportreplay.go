@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"time"
 
 	"github.com/vulnesis/belai/internal/config"
 	"github.com/vulnesis/belai/internal/fleet"
@@ -100,26 +101,44 @@ func replaySession(ctx context.Context, dir, providerFlag, modelFlag string) (re
 // fallback, never an error: a teleport never waits on a model that is not there.
 func rcDistill(wd string) func(context.Context, []rolemanager.TeleportFile, []string, string) rolemanager.Distilled {
 	return func(ctx context.Context, files []rolemanager.TeleportFile, skipped []string, patch string) rolemanager.Distilled {
-		fallback := func() rolemanager.Distilled { return rolemanager.DistillTeleport(ctx, nil, files, skipped, patch) }
-		repo := repoRoot(wd)
-		settings, _, err := repoPolicy(repo)
-		if err != nil {
-			return fallback()
-		}
-		resolver, err := newResolver(repo)
-		if err != nil {
-			return fallback()
-		}
-		wantProvider, wantModel := workerModel("", "", settings, config.LoadState)
-		cfg, err := run.ResolveWithSource(wantModel, wantProvider, os.Getenv, resolver)
-		if err != nil {
-			return fallback()
-		}
-		if cfg, err = withClassifier(cfg, settings, resolver); err != nil {
-			return fallback()
-		}
-		return rolemanager.DistillTeleport(ctx, run.NewRoleClassifier(cfg, httpclient.Default(), nil), files, skipped, patch)
+		return rolemanager.DistillTeleport(ctx, rcRoles(wd), files, skipped, patch)
 	}
+}
+
+// summariseTimeout bounds the summary of a migrated session.
+const summariseTimeout = 3 * time.Minute
+
+// rcSummarise writes the summary a migrated session starts from with this
+// host's model (the session_handoff role); "" without one.
+func rcSummarise(wd string) func(context.Context, string) string {
+	return func(ctx context.Context, excerpt string) string {
+		ctx, cancel := context.WithTimeout(ctx, summariseTimeout)
+		defer cancel()
+		return rolemanager.SummariseSession(ctx, rcRoles(wd), excerpt)
+	}
+}
+
+// rcRoles is the host's role classifier as its settings and logins are now;
+// nil when no model can be resolved.
+func rcRoles(wd string) rolemanager.Classifier {
+	repo := repoRoot(wd)
+	settings, _, err := repoPolicy(repo)
+	if err != nil {
+		return nil
+	}
+	resolver, err := newResolver(repo)
+	if err != nil {
+		return nil
+	}
+	wantProvider, wantModel := workerModel("", "", settings, config.LoadState)
+	cfg, err := run.ResolveWithSource(wantModel, wantProvider, os.Getenv, resolver)
+	if err != nil {
+		return nil
+	}
+	if cfg, err = withClassifier(cfg, settings, resolver); err != nil {
+		return nil
+	}
+	return run.NewRoleClassifier(cfg, httpclient.Default(), nil)
 }
 
 // teleportPushPolicy reads this host's teleport.push from its own settings each

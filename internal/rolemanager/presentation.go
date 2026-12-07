@@ -187,6 +187,7 @@ var presentations = map[Event]presentation{
 	EventGateDraft:                 {CategoryContext, "gatedraft"},
 	EventTeleportDistill:           {CategoryContext, "teleport"},
 	EventTeleportVerify:            {CategoryCode, "teleportverify"},
+	EventSessionHandoff:            {CategoryContext, "sessionhandoff"},
 	EventDeliveryReport:            {CategoryContext, "delivery"},
 	EventHandoffClarity:            {CategoryCode, "clarity"},
 	EventGateAlignment:             {CategoryCode, "align"},

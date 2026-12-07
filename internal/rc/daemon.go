@@ -172,6 +172,10 @@ type Options struct {
 	// (the teleport_distill role). nil, or a model that gives nothing usable, is the
 	// harness's file list.
 	Distill func(ctx context.Context, files []rolemanager.TeleportFile, skipped []string, patch string) rolemanager.Distilled
+	// Summarise writes the hand-over of another harness's session from an
+	// excerpt of it, with this host's model (the session_handoff role). nil or ""
+	// hands over the excerpt itself.
+	Summarise func(ctx context.Context, excerpt string) string
 	// GH runs one `gh` invocation for a Keleustes github job (runGH unless a
 	// test replaces it). The arguments are already checked (checkGHArgs).
 	GH func(ctx context.Context, args []string, stdin string) (GHResult, error)

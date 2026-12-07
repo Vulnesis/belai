@@ -172,7 +172,8 @@ func (g gooseAdapter) Scan(ctx context.Context, src Source, re *regexp.Regexp, c
 }
 
 // opencodeAdapter reads the opencode SQLite database. Text lives in part.data
-// (opaque JSON), joined via message to session(directory).
+// (opaque JSON), joined via message to session(directory); opencode 2's tables
+// are read in opencode2.go.
 type opencodeAdapter struct{ sqlite string }
 
 func (o opencodeAdapter) Sources(path string) ([]Source, error) {
@@ -182,7 +183,13 @@ func (o opencodeAdapter) Sources(path string) ([]Source, error) {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
-	out, err := sqliteQuery(ctx, o.sqlite, path, "SELECT id, directory, time_created FROM session ORDER BY time_created DESC LIMIT 5000;")
+	q := "SELECT id, directory, time_created FROM session ORDER BY time_created DESC LIMIT 5000;"
+	if v2, err := OpenCode2(ctx, o.sqlite, path); err != nil {
+		return nil, err
+	} else if v2 {
+		q = opencode2Sources
+	}
+	out, err := sqliteQuery(ctx, o.sqlite, path, q)
 	if err != nil {
 		return nil, err
 	}
@@ -211,12 +218,23 @@ func (o opencodeAdapter) Sources(path string) ([]Source, error) {
 func (o opencodeAdapter) Turns(src Source, from, to int) ([]Turn, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
-	out, err := sqliteQuery(ctx, o.sqlite, src.Path,
-		"SELECT m.data, p.data FROM part p JOIN message m ON m.id = p.message_id WHERE p.session_id = '"+sqlQuote(src.SessionID)+"' ORDER BY m.time_created, p.time_created;")
+	v2, err := OpenCode2(ctx, o.sqlite, src.Path)
 	if err != nil {
 		return nil, err
 	}
-	turns := opencodeTurns(out)
+	var turns []Turn
+	if v2 {
+		if turns, err = opencode2Turns(ctx, o.sqlite, src.Path, src.SessionID); err != nil {
+			return nil, err
+		}
+	} else {
+		out, err := sqliteQuery(ctx, o.sqlite, src.Path,
+			"SELECT m.data, p.data FROM part p JOIN message m ON m.id = p.message_id WHERE p.session_id = '"+sqlQuote(src.SessionID)+"' ORDER BY m.time_created, p.time_created;")
+		if err != nil {
+			return nil, err
+		}
+		turns = opencodeTurns(out)
+	}
 	if from > 0 {
 		if from > len(turns) {
 			from = len(turns)

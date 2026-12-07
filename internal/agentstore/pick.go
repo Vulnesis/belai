@@ -131,6 +131,8 @@ type claudeLine struct {
 	Timestamp   string          `json:"timestamp"`
 	IsSidechain json.RawMessage `json:"isSidechain"`
 	Summary     string          `json:"summary"`
+	CustomTitle string          `json:"customTitle"`
+	AITitle     string          `json:"aiTitle"`
 	Message     struct {
 		ID         string          `json:"id"`
 		Model      string          `json:"model"`
@@ -183,6 +185,10 @@ func PickClaude(line []byte) (Record, bool) {
 		r.Model, r.MessageID, r.Provider = t.Message.Model, t.Message.ID, "anthropic"
 	case "summary":
 		r.Text = t.Summary
+	case "custom-title":
+		r.Text = t.CustomTitle
+	case "ai-title":
+		r.Text = t.AITitle
 	}
 	return r, true
 }

@@ -87,6 +87,9 @@ const (
 	// stays on the main model, as compaction does: the note is the next
 	// session's whole memory of this one.
 	UseCaseHandoffDraft = "handoff_draft"
+	// UseCaseSessionHandoff summarises another harness's session for the one
+	// that continues it. It stays on the main model for the same reason.
+	UseCaseSessionHandoff = "session_handoff"
 	// UseCaseCommitDraft drafts the words of a commit message from the changed
 	// paths and their line counts (docs/commit-workflow.md). It stays on the
 	// main model.

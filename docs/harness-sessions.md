@@ -255,6 +255,8 @@ A dispatch adopts a row by key with `native_adopt`:
 - `teleport_in` downloads the teleport named by `teleport_id`, checks its
   key, header and payload, imports it into this host's store under the
   dispatch's offered directory (`internal/nativeport`) and resumes it.
+- `migrate` converts it and continues it in another harness (see
+  [Migrating to another harness](#migrating-to-another-harness)).
 
 A teleport job naming a `nativeKey` (or a stopped harness session) exports
 the store natively: JSONL for Claude Code, Codex and pi, and the session's
@@ -262,3 +264,77 @@ rows for goose and opencode (same schema version on both hosts, ids that
 clash remapped, one transaction with foreign keys on; opencode share
 secrets are never carried). A session its harness is still running is
 refused.
+
+With `sidecars` in the job, a Claude Code session also brings the files it keeps
+beside its transcript (those listed under [Deleting a session](#deleting-a-session))
+as `sidecars.tar`. The archive is there even when it is empty, so a bundle without
+one is known to be partial; they are left out when the bundle would be too large.
+The target checks every entry (a regular file, a relative name, a place Claude Code
+keeps for that session) before it writes any, and an import that fails is taken
+back. Hosts that send and take them advertise `native_sidecars`.
+
+opencode 2 keeps its sessions in new tables of the same database
+(`session_v2`, `session_message`, `session_part`). belai lists, follows,
+teleports and deletes those when the database has them, and reads the older
+tables otherwise. Files attached to an opencode 2 message are stored apart from
+it and are not teleported.
+
+The `native_rescan` host action (`read`) rebuilds the list at once.
+
+## Migrating to another harness
+
+`native_adopt=migrate` continues a stopped session in another harness, on the
+same host and in the same directory. `harness` names the target and
+`options.migrate_mode` what is carried over. A host that takes it advertises
+`native_migrate`. The source is only read; the new session has its own id.
+
+| `migrate_mode` | What the new session starts from | Targets |
+|---|---|---|
+| `history` | the messages, as if the conversation had been held there | Claude Code, Codex, pi, goose, opencode, belai |
+| `summary` | a fresh session whose first prompt is a hand-over | any harness this host starts, and belai |
+
+Sources are Claude Code, Codex, pi, goose and opencode
+(`internal/nativeconv`). belai reads what the source itself would replay: the
+active branch, from its latest compaction.
+
+- Tool calls and results become labelled text in the assistant's messages. One
+  result keeps at most 8 KiB and one call 4 KiB, with a note where it was cut.
+- Hidden reasoning, system prompts, account records and subagent transcripts are
+  left out. An image or a file is replaced by a note.
+- A Codex compaction only its provider can read is passed over, and the messages
+  before it are carried instead.
+- A history takes at most 480 KiB of text. Over that, the oldest tool results are
+  left out first; if the messages alone are too long, the migration is refused
+  and a summary suggested.
+
+Claude Code, Codex and pi get a new session file. goose and opencode import the
+session with their own commands, so belai does not write their databases. If the
+target does not start, the new copy is removed.
+
+The summary is written by this host's main model (the
+[`session_handoff` role](role-manager.md#session-hand-over-role)) from the first
+request and the latest messages. Without a usable model those messages are handed
+over as they are. Either way the target's model provider receives the text.
+
+## Deleting a session
+
+The `session_delete` host action removes one session from the host for good.
+It needs `--keleustes-manage=config` and a preview the owner confirmed.
+Keleustes names the session by `native_key`, belai's own record of it by
+`session_id`, or both; it never sends a path. belai scans again for the
+preview and once more when the action runs. A running session is refused, one
+that may still run needs `confirm=uncertain`, and a session that changed since
+the preview is refused as stale.
+
+| Harness | What is deleted | How |
+|---|---|---|
+| Claude Code | the transcript, its `<id>/` directory (subagents, tool results), `session-env/<id>`, `uploads/<id>` and plan files named with the id | as files |
+| pi | the session file | as a file |
+| Codex | the rollout and Codex's own index of it | `codex delete --force <id>` |
+| opencode | the session and the child sessions it started | `opencode session delete --standalone <id>` |
+| goose | the session's rows, and its thread when no other session is on it | one transaction through `sqlite3` |
+| belai | the transcript, the harness ledger and the session log | as files |
+
+A symbolic link in the store is refused, never followed. Prompt histories that
+every session shares (`history.jsonl`) are left as they are, and the preview
+says so. Gemini CLI, aider and VS Code sessions are listed but not deleted.

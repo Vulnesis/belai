@@ -45,7 +45,7 @@ working directory.
 | `pi` | `~/.pi/agent/sessions/*/*.jsonl` | — | `~/.pi/agent/plans/*/*.md` |
 | `goose` | `~/.local/share/goose/sessions/sessions.db` | — | `~/.config/goose/**/*.md` |
 | `opencode` | `~/.local/share/opencode/opencode.db`, `~/.opencode/opencode.db` | — | `~/.config/opencode/AGENTS.md` |
-| `copilot-vscode` | `~/.config/Code*/User/workspaceStorage/*/chatSessions/*.json`, `~/.config/Code*/User/globalStorage/emptyWindowChatSessions/*.json` | — | — |
+| `copilot-vscode` | `~/.config/Code*/User/workspaceStorage/*/chatSessions/*.json`, `~/.config/Code*/User/workspaceStorage/*/chatSessions/*.jsonl` (listed only), `~/.config/Code*/User/globalStorage/emptyWindowChatSessions/*.json`, `~/.config/Code*/User/globalStorage/emptyWindowChatSessions/*.jsonl` (listed only) | — | — |
 | `copilot-cli` | `~/.copilot/session-state/*.json` | — | — |
 | `gemini` | `~/.gemini/tmp/*/chats/session-*.json` | — | — |
 | `aider` | workspace-root `.aider.chat.history.md` | — | — |

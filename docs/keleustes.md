@@ -821,7 +821,7 @@ them:
 
 | Flag | Default | What Keleustes may do |
 |---|---|---|
-| `--keleustes-manage=off\|read\|config\|provision` | `read` | `off`: nothing. `read`: inventory, probes, preflight, `config_get`, `log_tail`. `config`: also settings keys in `config.RemoteKeys`, project preferences (with `--web-project-settings`), trust, per-repo agents, worktree and session pruning. `provision`: also product installs and sign-in, `belai_upgrade`, `rc_restart`, `repo_clone` |
+| `--keleustes-manage=off\|read\|config\|provision` | `read` | `off`: nothing. `read`: inventory, probes, preflight, `config_get`, `log_tail`, `native_rescan`. `config`: also settings keys in `config.RemoteKeys`, project preferences (with `--web-project-settings`), trust, per-repo agents, worktree and session pruning, `session_delete`. `provision`: also product installs and sign-in, `belai_upgrade`, `rc_restart`, `repo_clone` |
 | `--keleustes-shell` | off | with `provision`, run a confirmed argv (no shell, 60 s, 64 KiB of output) |
 
 The kinds are a closed table and each has its class; an unknown kind, a
@@ -831,7 +831,9 @@ stopped every config, provision and shell action is refused, and so is a
 read nobody clicked for. During the A2A blackout `config_set` of `a2a.*` and
 `sync.remote_*` is refused. A provision or shell action runs only after a
 dry run whose preview the person confirmed (`preview_sha256`); a plan that
-changed since is refused as stale. Every state change is a `host.action.*`
+changed since is refused as stale. `session_delete` needs a confirmed preview
+too ([Deleting a session](harness-sessions.md#deleting-a-session)). Every state
+change is a `host.action.*`
 audit event with the action's origin. Actions run one at a time, and the
 queue in `rc/hostactions/` means a replayed action is answered again and
 never run twice. `product_auth` passes `VULNETIX_API_KEY` and

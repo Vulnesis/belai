@@ -350,3 +350,31 @@ func TestSQLiteImportRefusals(t *testing.T) {
 		t.Errorf("a refused import wrote rows: %s -> %s", before, got)
 	}
 }
+
+// An import goes where the harness on this host looks: its moved directory.
+func TestImportFollowsMovedConfigDirs(t *testing.T) {
+	src, home, claude, codex := t.TempDir(), t.TempDir(), t.TempDir(), t.TempDir()
+	t.Setenv("CLAUDE_CONFIG_DIR", claude)
+	t.Setenv("CODEX_HOME", codex)
+	rollout := "rollout-2026-09-08T10-00-00-bbbb1111-2222-3333-4444-555566667777.jsonl"
+	for _, c := range []struct {
+		format, root string
+		s            Source
+	}{
+		{"jsonl-claude", claude, Source{Harness: "claude-code", NativeID: sideID, Cwd: srcCwd,
+			Path: put(t, filepath.Join(src, "projects/x", sideID+".jsonl"), fixture(t, "claude.jsonl"))}},
+		{"jsonl-codex", codex, Source{Harness: "codex", NativeID: "bbbb1111-2222-3333-4444-555566667777", Cwd: srcCwd,
+			Path: put(t, filepath.Join(src, "sessions/2026/09/08", rollout), fixture(t, "codex.jsonl"))}},
+	} {
+		_, res, err := roundTrip(t, c.s, c.format, Target{Home: home, Cwd: t.TempDir()}, Options{})
+		if err != nil {
+			t.Fatalf("%s: %v", c.format, err)
+		}
+		if rel, err := filepath.Rel(c.root, res.Path); err != nil || !filepath.IsLocal(rel) {
+			t.Errorf("%s went to %s, not under %s", c.format, res.Path, c.root)
+		}
+	}
+	if left := contents(t, home); len(left) > 0 {
+		t.Errorf("the default home got %v", left)
+	}
+}

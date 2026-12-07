@@ -162,6 +162,34 @@ func TestListSessionsSQLiteDialects(t *testing.T) {
 	}
 }
 
+// A Claude Code session is titled by the name the person gave it, then by the
+// generated one, whichever was written last; then by its first prompt.
+func TestListSessionsClaudeTitles(t *testing.T) {
+	const prompt = `{"type":"user","sessionId":"s","cwd":"/w","message":{"role":"user","content":"first prompt"}}` + "\n"
+	const ai = `{"type":"ai-title","aiTitle":"Generated","sessionId":"s"}` + "\n"
+	const custom = `{"type":"custom-title","customTitle":"Mine","sessionId":"s"}` + "\n"
+	for want, body := range map[string]string{"first prompt": prompt, "Generated": prompt + ai, "Mine": prompt + custom + ai} {
+		home := t.TempDir()
+		writeFixture(t, filepath.Join(home, ".claude/projects/-w/s.jsonl"), body)
+		got, err := newTestRegistry(home, home).ListSessions(context.Background(), ListQuery{})
+		if err != nil || len(got) != 1 || got[0].Title != want {
+			t.Errorf("want %q, got %+v, %v", want, got, err)
+		}
+	}
+}
+
+// Newer VS Code chat files are a snapshot line, then edits: the session is
+// listed by the snapshot's id.
+func TestListSessionsVSCodeEditLog(t *testing.T) {
+	home := t.TempDir()
+	path := filepath.Join(home, ".config/Code/User/workspaceStorage/w/chatSessions/file.jsonl")
+	writeFixture(t, path, `{"kind":0,"v":{"sessionId":"vs-1","requests":[]}}`+"\n"+`{"kind":1,"k":["x"],"v":true}`+"\n")
+	got, err := newTestRegistry(home, home).ListSessions(context.Background(), ListQuery{})
+	if err != nil || len(got) != 1 || got[0].SessionID != "vs-1" {
+		t.Fatalf("got %+v, %v", got, err)
+	}
+}
+
 // Since drops old sessions and Limit keeps the newest.
 func TestListSessionsSinceAndLimit(t *testing.T) {
 	home := t.TempDir()
