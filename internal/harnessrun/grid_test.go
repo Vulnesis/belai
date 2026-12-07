@@ -81,3 +81,54 @@ func TestGridDrainsTerminalQueries(t *testing.T) {
 		t.Fatal(g.text())
 	}
 }
+
+// codex-trust.raw and codex-ready.raw are Codex 0.174.0 starting in a folder
+// it does not know and in a trusted one, with nothing typed.
+func TestCodexTrustScreenIsADialog(t *testing.T) {
+	screen := replay(t, "testdata/codex-trust.raw")
+	var hits []string
+	for _, d := range dialogsOf(t, "codex") {
+		if dialogOn(d, screen) {
+			hits = append(hits, d.ID)
+			if q := questionLine(screen, d.Match[0]); !strings.HasPrefix(strings.TrimSpace(q), "Trust this folder?") {
+				t.Fatalf("question line %q", q)
+			}
+		}
+	}
+	if len(hits) != 1 || hits[0] != "trust_folder" {
+		t.Fatalf("dialogs %v on:\n%s", hits, screen)
+	}
+	for _, d := range dialogsOf(t, "codex") {
+		if d.ID == "trust_folder" && dialogOn(d, replay(t, "testdata/codex-approval.raw")) {
+			t.Fatal("the trust dialog matched an approval screen")
+		}
+	}
+}
+
+func TestCodexLoadingScreenIsNotReady(t *testing.T) {
+	h, _ := harness.ByID("codex")
+	b, err := os.ReadFile("testdata/codex-ready.raw")
+	if err != nil {
+		t.Fatal(err)
+	}
+	g := newGrid(120, 40)
+	// The loading screen is drawn first, with paste mode already on.
+	splash := strings.Index(string(b), "for shortcuts")
+	if splash < 0 {
+		t.Fatal("no loading screen in the recording")
+	}
+	_, _ = g.Write(b[:splash])
+	if !strings.Contains(string(b[:splash]), "\x1b[?2004h") || !startingOn(h.Launch.Starting, g.text()) {
+		t.Fatalf("not seen as loading:\n%s", g.text())
+	}
+	_, _ = g.Write(b[splash:])
+	if startingOn(h.Launch.Starting, g.text()) {
+		t.Fatalf("still seen as loading:\n%s", g.text())
+	}
+	if startingOn(h.Launch.Starting, "~/src/loading") {
+		t.Fatal("a folder name was seen as loading")
+	}
+	if startingOn(h.Launch.Starting, replay(t, "testdata/codex-trust.raw")) {
+		t.Fatal("the trust screen was seen as loading")
+	}
+}

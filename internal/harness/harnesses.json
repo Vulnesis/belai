@@ -1236,6 +1236,30 @@
       "quiet_ms": 1500,
       "dialogs": [
         {
+          "id": "trust_folder",
+          "title": "Codex asks whether you trust this folder",
+          "match": [
+            "Trust this folder?",
+            "1. Trust and continue"
+          ],
+          "options": [
+            {
+              "id": "trust",
+              "label": "Trust",
+              "keys": [
+                "enter"
+              ]
+            },
+            {
+              "id": "dont_trust",
+              "label": "Don't trust",
+              "keys": [
+                "ctrl-c"
+              ]
+            }
+          ]
+        },
+        {
           "id": "approval",
           "title": "Codex asks for approval",
           "match": [
@@ -1268,6 +1292,9 @@
           ]
         }
       ],
+      "starting": [
+        "loading"
+      ],
       "continuity": [
         "session-id-match"
       ],
@@ -1275,6 +1302,10 @@
         {
           "code": "posix_only",
           "note": "Stop and kill signal the process group; harness sessions run on Linux and macOS only"
+        },
+        {
+          "code": "trust_dialog_first_run",
+          "note": "A new folder is asked about before the first prompt; the owner answers it as an ask"
         },
         {
           "code": "no_preset_session_id",

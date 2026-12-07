@@ -573,6 +573,38 @@ func TestTrustDialogIsAskedNeverAutoAccepted(t *testing.T) {
 	}
 }
 
+func TestNothingIsTypedIntoTheLoadingScreen(t *testing.T) {
+	e := setup(t, func(c *Config) {
+		l := *c.Harness.Launch
+		l.Starting = []string{"loading"}
+		c.Harness.Launch = &l
+		c.BaseEnv = append(c.BaseEnv, "FAKE_SPLASH=2s")
+	})
+	e.waitFor("first output", func() bool { return e.facts.has("first_output") })
+	time.Sleep(time.Second)
+	if e.facts.has("prompt_typed") {
+		t.Fatal("the prompt was typed into the loading screen")
+	}
+	e.waitFor("prompt after loading", func() bool { return e.mirror.has("assistant", "done list the crates please") })
+}
+
+// A dialog that comes up while the classifier runs must not get the prompt:
+// its Enter would answer the dialog.
+func TestDialogDuringClassificationHoldsThePrompt(t *testing.T) {
+	e := setup(t, func(c *Config) {
+		c.BaseEnv = append(c.BaseEnv, "FAKE_SPLASH=1s", "FAKE_TRUST=1")
+		c.Admit = func(context.Context, string) (string, error) {
+			time.Sleep(1500 * time.Millisecond)
+			return "SAFE", nil
+		}
+	})
+	e.waitFor("the dialog ask", func() bool { return e.mirror.has("ask", "trust this folder") })
+	time.Sleep(1500 * time.Millisecond)
+	if e.facts.has("prompt_typed") {
+		t.Fatal("the prompt was typed into the dialog")
+	}
+}
+
 func TestUsageLinesOncePerMessage(t *testing.T) {
 	e := setup(t, nil)
 	e.waitFor("answer", func() bool { return e.mirror.has("assistant", "done list") })

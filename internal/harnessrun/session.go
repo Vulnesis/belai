@@ -790,8 +790,9 @@ func (s *Session) waitIdle(ctx context.Context) error {
 	}
 	for {
 		s.scanDialogs()
-		if s.dialogs.open() != nil || s.settling() {
-			// A first-run screen waits on the owner; nothing is typed into it.
+		if s.dialogs.open() != nil || s.settling() || s.starting() {
+			// A first-run screen waits on the owner, and a loading one drops keys;
+			// nothing is typed into either.
 		} else if !s.busy.Load() {
 			if s.r.Quiet() >= 300*time.Millisecond {
 				return nil
@@ -857,6 +858,11 @@ func (s *Session) typeOne(ctx context.Context, q queued) {
 	text := strings.TrimSpace(Neutralise(q.text))
 	verdict, ok := s.admit(ctx, q, text)
 	if !ok {
+		return
+	}
+	// The classifier takes a while, and a first-run screen may have come up
+	// meanwhile: the prompt's Enter would answer it.
+	if err := s.waitIdle(ctx); err != nil {
 		return
 	}
 	s.typedAt.Store(time.Now().UnixMilli())
