@@ -249,6 +249,25 @@ func (s *Session) settling() bool {
 	return !at.IsZero() && (time.Since(at) < 2*time.Second || s.r.Quiet() < s.c.Timings.ReadyQuiet)
 }
 
+// starting reports whether the harness still shows its loading screen. Only
+// the time before the first prompt counts, and ReadyMax at most: later the
+// same words may be part of the conversation.
+func (s *Session) starting() bool {
+	return s.typedAt.Load() == 0 && time.Since(s.started) < s.r.t.ReadyMax && startingOn(s.l.Starting, s.r.screen.text())
+}
+
+// startingOn reports whether a whole screen line is one of lines.
+func startingOn(lines []string, screen string) bool {
+	for _, l := range strings.Split(screen, "\n") {
+		for _, m := range lines {
+			if squash(l) == squash(m) {
+				return true
+			}
+		}
+	}
+	return false
+}
+
 // dialogDecision reads an answer for askID in any of the shapes Keleustes
 // sends: {"decision": "..."}, a plain JSON string (one question), or
 // {"answers": {"<ask id>": "..."}} (several questions in one go; only the

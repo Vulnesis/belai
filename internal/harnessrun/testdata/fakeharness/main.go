@@ -64,6 +64,11 @@ func main() {
 	}
 	raw, _ := os.OpenFile(os.Getenv("FAKE_RAW"), os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0o600)
 	rd := bufio.NewReader(os.Stdin)
+	if d, err := time.ParseDuration(os.Getenv("FAKE_SPLASH")); err == nil {
+		fmt.Print("\x1b[?2004hFake Agent (v1)\r\n  loading\r\n> ")
+		time.Sleep(d)
+		fmt.Print("\x1b[2J\x1b[H")
+	}
 	if os.Getenv("FAKE_TRUST") != "" {
 		fmt.Print("Quick safety check: do you trust this folder?\r\n\x1b[1C❯ No, exit\r\n   Yes, I trust this folder\r\n")
 		line, err := rd.ReadString('\n')

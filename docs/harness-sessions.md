@@ -72,12 +72,21 @@ you want to ..." (1, 2, esc) and Codex's "Would you like to run the following
 command?" (y, p, esc) become asks with allow once, allow always and deny.
 
 A profile lists the screens its harness puts up before it takes a prompt
-(Claude Code's "Is this a project you created or one you trust?"). When one
+(Claude Code's "Is this a project you created or one you trust?",
+Codex's "Trust this folder?"). When one
 is on the screen the session posts an ask with the profile's options (Trust,
 Don't trust), Keleustes shows it like any other ask, and no prompt is typed
 until it is answered. Only the owner's answer sends keys, and only the fixed
 keys the profile names for that option; belai never answers a dialog itself.
 Every dialog and answer is audited.
+
+Codex draws its input box, with paste mode on, while it is still loading, and
+loses what is typed then. A profile's `starting` lines name that screen: while
+one of them is a whole line on it, the first prompt waits, for the 20 second
+startup limit at most. The screen is checked again
+after the security classifier has run, so a dialog that came up meanwhile does
+not get the prompt's Enter. Don't trust quits Codex (ctrl-c), because esc there
+opens its Agent Command Center instead.
 
 ### Questions
 
@@ -180,7 +189,7 @@ transcript under `$HOME`. Its switches are environment variables the tests
 set: `FAKE_RAW` (a file that records every line typed), `FAKE_NOPASTE` (no
 bracketed paste), `FAKE_IGNORE_EXIT` (ignore the exit line and SIGTERM, to
 test escalation), `FAKE_ENV_FILE` (write the variable names it got) and
-`FAKE_ECHO` (print one variable's value, to test the scrubber), `FAKE_TRUST` (put up a folder trust dialog first) and
+`FAKE_ECHO` (print one variable's value, to test the scrubber), `FAKE_SPLASH` (show a loading screen for that long), `FAKE_TRUST` (put up a folder trust dialog first) and
 `FAKE_KEY_ENV` (answer the prompt "show key" with whether that variable is
 set, never its value), `FAKE_NO_REPLY` (record the prompt and never answer) and
 `FAKE_FORK` (resume into a different session id, to test continuity). A prompt `a2a peers`, `a2a inbox` or

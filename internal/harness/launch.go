@@ -70,6 +70,10 @@ type Launch struct {
 	// prompt (a folder trust question). Each is shown to the owner as an ask;
 	// belai never answers one itself.
 	Dialogs []Dialog `json:"dialogs,omitempty"`
+	// Starting are whole screen lines that mean the harness is still loading:
+	// it draws its input box early and loses what is typed into it. Checked
+	// only before the first prompt, for ReadyMax at most.
+	Starting []string `json:"starting,omitempty"`
 	// NameFlag names the native session ({thread_name}) where the harness takes
 	// a name, so it is findable in the harness's own session list.
 	NameFlag []string `json:"name_flag,omitempty"`
