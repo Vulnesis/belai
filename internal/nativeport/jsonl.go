@@ -138,7 +138,7 @@ func (claudeDialect) Export(_ context.Context, s Source, _ Options) (Payload, er
 // ClaudeDir is where Claude Code keeps a directory's transcripts: the slug of
 // its real path under ~/.claude/projects (the path harnesstail follows).
 func ClaudeDir(home, cwd string) string {
-	return filepath.Join(home, ".claude", "projects", harness.CwdSlug(realDir(cwd)))
+	return filepath.Join(harness.ExpandHarness(home, "~/.claude/projects", os.Getenv), harness.CwdSlug(realDir(cwd)))
 }
 
 func (claudeDialect) Import(_ context.Context, p Payload, t Target, _ Options) (Result, error) {
@@ -211,7 +211,7 @@ func (codexDialect) Import(_ context.Context, p Payload, t Target, _ Options) (R
 		obj["payload"] = b
 		return true
 	})
-	path := filepath.Join(t.Home, ".codex", "sessions", m[1], m[2], m[3], f.Name)
+	path := filepath.Join(harness.ExpandHarness(t.Home, "~/.codex/sessions", os.Getenv), m[1], m[2], m[3], f.Name)
 	if err := writeNew(path, data); err != nil {
 		return Result{}, err
 	}
@@ -222,7 +222,7 @@ func (codexDialect) Import(_ context.Context, p Payload, t Target, _ Options) (R
 	}
 	line, err := marshal(map[string]string{"id": p.NativeID, "thread_name": title, "updated_at": codexNow().UTC().Format(time.RFC3339Nano)})
 	if err == nil {
-		idx := filepath.Join(t.Home, ".codex", "session_index.jsonl")
+		idx := harness.ExpandHarness(t.Home, "~/.codex/session_index.jsonl", os.Getenv)
 		if fh, err := os.OpenFile(idx, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o600); err == nil {
 			_, _ = fh.Write(append(line, '\n'))
 			fh.Close()

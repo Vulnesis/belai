@@ -83,6 +83,11 @@ func rcHostManager(o rcHostOptions) rc.HostManager {
 				Drain:   h.Drain,
 				Undrain: h.Undrain,
 				Reexec:  h.Reexec,
+				PlanSessionDelete: func(ctx context.Context, r hostmgmt.SessionRef) (hostmgmt.SessionDeletion, string) {
+					ds, why := h.DeletePlan(ctx, r.NativeKey, r.SessionID, r.ConfirmUncertain)
+					return hostmgmt.SessionDeletion{Parts: ds}, why
+				},
+				RescanNative: h.Rescan,
 			},
 		})
 		if err != nil {

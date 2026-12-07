@@ -262,3 +262,28 @@ rows for goose and opencode (same schema version on both hosts, ids that
 clash remapped, one transaction with foreign keys on; opencode share
 secrets are never carried). A session its harness is still running is
 refused.
+
+The `native_rescan` host action (`read`) rebuilds the list at once.
+
+## Deleting a session
+
+The `session_delete` host action removes one session from the host for good.
+It needs `--keleustes-manage=config` and a preview the owner confirmed.
+Keleustes names the session by `native_key`, belai's own record of it by
+`session_id`, or both; it never sends a path. belai scans again for the
+preview and once more when the action runs. A running session is refused, one
+that may still run needs `confirm=uncertain`, and a session that changed since
+the preview is refused as stale.
+
+| Harness | What is deleted | How |
+|---|---|---|
+| Claude Code | the transcript, its `<id>/` directory (subagents, tool results), `session-env/<id>`, `uploads/<id>` and plan files named with the id | as files |
+| pi | the session file | as a file |
+| Codex | the rollout and Codex's own index of it | `codex delete --force <id>` |
+| opencode | the session and the child sessions it started | `opencode session delete <id>` |
+| goose | the session's rows, and its thread when no other session is on it | one transaction through `sqlite3` |
+| belai | the transcript, the harness ledger and the session log | as files |
+
+A symbolic link in the store is refused, never followed. Prompt histories that
+every session shares (`history.jsonl`) are left as they are, and the preview
+says so. Gemini CLI, aider and VS Code sessions are listed but not deleted.

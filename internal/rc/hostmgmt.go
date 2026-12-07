@@ -9,6 +9,7 @@ import (
 
 	"github.com/vulnesis/belai/internal/config"
 	"github.com/vulnesis/belai/internal/forge"
+	"github.com/vulnesis/belai/internal/nativeport"
 	"github.com/vulnesis/belai/internal/sessionsync"
 )
 
@@ -35,7 +36,10 @@ type HostHooks struct {
 	Clone           func(ctx context.Context, forgeHost, owner, name, parent, dir string, depth int) (string, string)
 	Drain           func(ctx context.Context, forceAfter time.Duration) bool
 	Undrain         func()
-	Reexec          func() error
+	// DeletePlan and Rescan back session_delete and native_rescan (nativedelete.go).
+	DeletePlan func(ctx context.Context, nativeKey, sessionID string, confirmed bool) ([]nativeport.Deletion, string)
+	Rescan     func(ctx context.Context) (int, error)
+	Reexec     func() error
 }
 
 // restartingReason is the refusal while the daemon drains for a restart.
@@ -59,7 +63,9 @@ func (d *Daemon) hostHooks() HostHooks {
 		Undrain: func() {
 			d.draining.Store(false)
 		},
-		Reexec: reexec,
+		Reexec:     reexec,
+		DeletePlan: d.planDelete,
+		Rescan:     d.rescanNative,
 	}
 }
 

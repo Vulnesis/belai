@@ -566,6 +566,7 @@ func TestKeleustesHostManagement(t *testing.T) {
 			"repo_untrust":      {"path=~/code/web"},
 			"worktree_drop":     {"path=~/x"},
 			"session_prune":     nil,
+			"session_delete":    {"session_id=aaaa1111-2222-4333-8444-555566667777"},
 			"product_install":   {"product=cli", "method=direct", "version=v1.0.0"},
 			"product_upgrade":   {"product=cli"},
 			"product_uninstall": {"product=cli"},

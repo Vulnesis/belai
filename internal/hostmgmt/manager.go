@@ -130,6 +130,12 @@ type Hooks struct {
 	// Reexec replaces the daemon with a fresh copy of itself. It returns only
 	// on failure.
 	Reexec func() error
+	// PlanSessionDelete finds what one session keeps on this host, from a scan
+	// made now. It returns the refusal reason when it cannot be deleted.
+	PlanSessionDelete func(ctx context.Context, r SessionRef) (SessionDeletion, string)
+	// RescanNative lists the host's native sessions now and returns how many
+	// there are.
+	RescanNative func(ctx context.Context) (int, error)
 	// Undrain lets the daemon take work again after a failed restart.
 	Undrain func()
 }

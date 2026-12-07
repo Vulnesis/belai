@@ -17,6 +17,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/vulnesis/belai/internal/harness"
 	"github.com/vulnesis/belai/internal/proc"
 	"github.com/vulnesis/belai/internal/sanitize"
 )
@@ -101,6 +102,7 @@ type listCache struct {
 	srcs    []Source
 	firstOK bool
 	named   bool
+	custom  bool
 }
 
 // ListSessions lists the sessions of the registry's agents.
@@ -268,8 +270,16 @@ func (r *Registry) listJSONL(a Agent, path string) (Source, bool) {
 		if c.src.Project == "" && rec.Cwd != "" {
 			c.src.Project = rec.Cwd
 		}
-		if format == FormatJSONLClaude && rec.NativeType == "summary" && strings.TrimSpace(rec.Text) != "" {
-			c.src.Title, c.named = sanitize.Line(rec.Text, MaxTitle), true
+		if format == FormatJSONLClaude && strings.TrimSpace(rec.Text) != "" {
+			// A name the person gave stays over one Claude Code generated.
+			switch rec.NativeType {
+			case "custom-title":
+				c.src.Title, c.named, c.custom = sanitize.Line(rec.Text, MaxTitle), true, true
+			case "ai-title", "summary":
+				if !c.custom {
+					c.src.Title, c.named = sanitize.Line(rec.Text, MaxTitle), true
+				}
+			}
 		}
 		t, ok := rec.Turn()
 		if !ok || (t.Role != "user" && t.Role != "assistant") || strings.TrimSpace(t.Text) == "" {
@@ -534,7 +544,7 @@ func dbTime(raw json.RawMessage, def time.Time) time.Time {
 // each session's latest thread name, the harness's own title.
 func codexThreadNames(home string) map[string]string {
 	out := map[string]string{}
-	path := filepath.Join(home, ".codex", "session_index.jsonl")
+	path := harness.ExpandHarness(home, "~/.codex/session_index.jsonl", os.Getenv)
 	fi, err := os.Stat(path)
 	if err != nil || fi.Size() > maxDocBytes {
 		return out
