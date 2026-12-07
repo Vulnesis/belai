@@ -435,6 +435,8 @@ func (r *Registry) listDB(ctx context.Context, a Agent, path string) []Source {
 	if fresh {
 		return c.srcs
 	}
+	cctx, cancel := context.WithTimeout(ctx, 10*time.Second)
+	defer cancel()
 	var q string
 	switch a.Format {
 	case FormatSQLiteGoose:
@@ -448,11 +450,14 @@ func (r *Registry) listDB(ctx context.Context, a Agent, path string) []Source {
 			"(SELECT count(*) FROM message m WHERE m.session_id = s.id) AS turns, " +
 			"(SELECT coalesce(sum(length(p.data)), 0) FROM part p WHERE p.session_id = s.id) AS size " +
 			"FROM session s WHERE s.parent_id IS NULL ORDER BY s.time_updated DESC LIMIT 5000;"
+		if v2, err := OpenCode2(cctx, r.sqlite3Path(), path); err != nil {
+			return nil
+		} else if v2 {
+			q = opencode2List
+		}
 	default:
 		return nil
 	}
-	cctx, cancel := context.WithTimeout(ctx, 10*time.Second)
-	defer cancel()
 	rows, err := SQLiteJSON(cctx, r.sqlite3Path(), path, q)
 	if err != nil {
 		return nil

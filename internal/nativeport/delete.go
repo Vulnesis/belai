@@ -142,6 +142,7 @@ func planRowsDelete(ctx context.Context, format string, s Source, o Options) (De
 	if err != nil {
 		return Deletion{}, err
 	}
+	table := "sessions"
 	remove := func(ctx context.Context) error {
 		_, err := run(ctx, o.SQLite, gooseDelete(s.NativeID), s.Path)
 		return err
@@ -157,14 +158,22 @@ func planRowsDelete(ctx context.Context, format string, s Source, o Options) (De
 		if err != nil {
 			return Deletion{}, errors.New("opencode is not on PATH on this host, and only it can delete its sessions")
 		}
-		kids, err := agentstore.SQLiteJSON(ctx, o.SQLite, s.Path, "SELECT id FROM session WHERE parent_id = "+lit(s.NativeID)+";")
+		table = "session"
+		if v2, err := agentstore.OpenCode2(ctx, o.SQLite, s.Path); err != nil {
+			return Deletion{}, err
+		} else if v2 {
+			table = "session_v2"
+		}
+		kids, err := agentstore.SQLiteJSON(ctx, o.SQLite, s.Path, "SELECT id FROM "+ident(table)+" WHERE parent_id = "+lit(s.NativeID)+";")
 		if err != nil {
 			return Deletion{}, err
 		}
 		if len(kids) > 0 {
 			d.Notes = append(d.Notes, fmt.Sprintf("opencode also deletes the %d child sessions it started", len(kids)))
 		}
-		d.Argv = []string{bin, "session", "delete", s.NativeID}
+		// --standalone: without it opencode starts a background service and
+		// leaves it running.
+		d.Argv = []string{bin, "session", "delete", "--standalone", s.NativeID}
 		remove = func(ctx context.Context) error {
 			return runOwn(ctx, d.Argv, dir, "XDG_DATA_HOME="+filepath.Dir(dir))
 		}
@@ -181,7 +190,7 @@ func planRowsDelete(ctx context.Context, format string, s Source, o Options) (De
 			return 0, err
 		}
 		left, err := agentstore.SQLiteJSON(ctx, o.SQLite, s.Path,
-			"SELECT id FROM "+ident(map[string]string{"sqlite-goose": "sessions", "sqlite-opencode": "session"}[format])+" WHERE id = "+lit(s.NativeID)+";")
+			"SELECT id FROM "+ident(table)+" WHERE id = "+lit(s.NativeID)+";")
 		if err != nil {
 			return 0, err
 		}

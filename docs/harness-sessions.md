@@ -263,6 +263,12 @@ clash remapped, one transaction with foreign keys on; opencode share
 secrets are never carried). A session its harness is still running is
 refused.
 
+opencode 2 keeps its sessions in new tables of the same database
+(`session_v2`, `session_message`, `session_part`). belai lists, follows,
+teleports and deletes those when the database has them, and reads the older
+tables otherwise. Files attached to an opencode 2 message are stored apart from
+it and are not teleported.
+
 The `native_rescan` host action (`read`) rebuilds the list at once.
 
 ## Deleting a session
@@ -280,7 +286,7 @@ the preview is refused as stale.
 | Claude Code | the transcript, its `<id>/` directory (subagents, tool results), `session-env/<id>`, `uploads/<id>` and plan files named with the id | as files |
 | pi | the session file | as a file |
 | Codex | the rollout and Codex's own index of it | `codex delete --force <id>` |
-| opencode | the session and the child sessions it started | `opencode session delete <id>` |
+| opencode | the session and the child sessions it started | `opencode session delete --standalone <id>` |
 | goose | the session's rows, and its thread when no other session is on it | one transaction through `sqlite3` |
 | belai | the transcript, the harness ledger and the session log | as files |
 

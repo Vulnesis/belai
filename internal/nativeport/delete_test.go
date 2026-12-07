@@ -137,7 +137,7 @@ func TestOpenCodeDeleteUsesItsOwnCommand(t *testing.T) {
 	if _, err := d.Run(context.Background()); err != nil {
 		t.Fatal(err)
 	}
-	if b, _ := os.ReadFile(log); strings.TrimSpace(string(b)) != "session delete ses_1 "+data {
+	if b, _ := os.ReadFile(log); strings.TrimSpace(string(b)) != "session delete --standalone ses_1 "+data {
 		t.Fatalf("ran %q", b)
 	}
 	old := filepath.Join(t.TempDir(), ".opencode/opencode.db")

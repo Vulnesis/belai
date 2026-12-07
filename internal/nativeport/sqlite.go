@@ -56,6 +56,23 @@ type sqliteDialect struct {
 	stores  []string
 	version string
 	tables  []tableSpec
+	// v2 are the tables of a store opencode 2 keeps (nil: there is one kind).
+	v2 []tableSpec
+}
+
+// at is the dialect with the tables db itself has.
+func (d sqliteDialect) at(ctx context.Context, sqlite, db string) (sqliteDialect, error) {
+	if d.v2 == nil {
+		return d, nil
+	}
+	v2, err := agentstore.OpenCode2(ctx, sqlite, db)
+	if err != nil {
+		return d, errors.New("the harness's store could not be read")
+	}
+	if v2 {
+		d.tables = d.v2
+	}
+	return d, nil
 }
 
 func init() {
@@ -83,6 +100,16 @@ func init() {
 			{name: "part", where: "session_id = :sid", pk: "id", refs: map[string]string{"message_id": "message", "session_id": "session"}, jsonCols: []string{"data"}},
 			{name: "todo", where: "session_id = :sid", refs: map[string]string{"session_id": "session"}, optional: true},
 			{name: "session_message", where: "session_id = :sid", pk: "id", refs: map[string]string{"session_id": "session"}, jsonCols: []string{"data"}, optional: true},
+		},
+		v2: []tableSpec{
+			{name: "project", where: "id = (SELECT project_id FROM session_v2 WHERE id = :sid)", pk: "id", keep: true, cwd: []string{"worktree"}},
+			{name: "session_v2", where: "id = :sid", pk: "id", refs: map[string]string{"project_id": "project"}, cwd: []string{"directory"},
+				null: []string{"parent_id", "share_url", "workspace_id", "fork_session_id", "fork_boundary"}},
+			// The session's counter: without it the next message would reuse a
+			// seq the session already holds.
+			{name: "event_sequence", where: "aggregate_id = :sid", refs: map[string]string{"aggregate_id": "session_v2"}, null: []string{"owner_id"}},
+			{name: "session_message", where: "session_id = :sid", pk: "id", refs: map[string]string{"session_id": "session_v2"}, jsonCols: []string{"data"}},
+			{name: "session_part", where: "session_id = :sid", refs: map[string]string{"message_id": "session_message", "session_id": "session_v2"}, jsonCols: []string{"data"}},
 		},
 	})
 }
@@ -164,6 +191,10 @@ func (d sqliteDialect) Export(ctx context.Context, s Source, o Options) (Payload
 	}
 	ctx, cancel := context.WithTimeout(ctx, time.Minute)
 	defer cancel()
+	d, err := d.at(ctx, o.SQLite, s.Path)
+	if err != nil {
+		return Payload{}, err
+	}
 	ver, err := d.schemaVersion(ctx, o.SQLite, s.Path)
 	if err != nil {
 		return Payload{}, err
@@ -273,6 +304,9 @@ func (d sqliteDialect) Import(ctx context.Context, p Payload, t Target, o Option
 	}
 	ctx, cancel := context.WithTimeout(ctx, 2*time.Minute)
 	defer cancel()
+	if d, err = d.at(ctx, o.SQLite, db); err != nil {
+		return Result{}, err
+	}
 	ver, err := d.schemaVersion(ctx, o.SQLite, db)
 	if err != nil {
 		return Result{}, err
