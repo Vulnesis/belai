@@ -1,39 +1,39 @@
 version: 1
-runner: vulnetix-local
+runner: vulnesis-cf
 rules:
   secrets:
-    - Vulnetix/community-rules
-    - Vulnetix/opa-fugue-regula
-    - Vulnetix/opa-checkmarx-kics
-    - Vulnetix/opa-cds-aws-tf
-    - Vulnetix/opa-cigna-tf
-    - Vulnetix/opa-aquasecurity-trivy
+    - Vulnesis/community-rules
+    - Vulnesis/opa-fugue-regula
+    - Vulnesis/opa-checkmarx-kics
+    - Vulnesis/opa-cds-aws-tf
+    - Vulnesis/opa-cigna-tf
+    - Vulnesis/opa-aquasecurity-trivy
   sast:
-    - Vulnetix/community-rules
-    - Vulnetix/opa-fugue-regula
-    - Vulnetix/opa-checkmarx-kics
-    - Vulnetix/opa-cds-aws-tf
-    - Vulnetix/opa-cigna-tf
-    - Vulnetix/opa-aquasecurity-trivy
+    - Vulnesis/community-rules
+    - Vulnesis/opa-fugue-regula
+    - Vulnesis/opa-checkmarx-kics
+    - Vulnesis/opa-cds-aws-tf
+    - Vulnesis/opa-cigna-tf
+    - Vulnesis/opa-aquasecurity-trivy
   iac:
-    - Vulnetix/community-rules
-    - Vulnetix/opa-fugue-regula
-    - Vulnetix/opa-checkmarx-kics
-    - Vulnetix/opa-cds-aws-tf
-    - Vulnetix/opa-cigna-tf
-    - Vulnetix/opa-aquasecurity-trivy
-    - Vulnetix/opa-snyk-labs-iac
+    - Vulnesis/community-rules
+    - Vulnesis/opa-fugue-regula
+    - Vulnesis/opa-checkmarx-kics
+    - Vulnesis/opa-cds-aws-tf
+    - Vulnesis/opa-cigna-tf
+    - Vulnesis/opa-aquasecurity-trivy
+    - Vulnesis/opa-snyk-labs-iac
   containers:
-    - Vulnetix/community-rules
-    - Vulnetix/opa-fugue-regula
-    - Vulnetix/opa-checkmarx-kics
-    - Vulnetix/opa-cds-aws-tf
-    - Vulnetix/opa-cigna-tf
-    - Vulnetix/opa-aquasecurity-trivy
+    - Vulnesis/community-rules
+    - Vulnesis/opa-fugue-regula
+    - Vulnesis/opa-checkmarx-kics
+    - Vulnesis/opa-cds-aws-tf
+    - Vulnesis/opa-cigna-tf
+    - Vulnesis/opa-aquasecurity-trivy
   "sast/go":
-    - Vulnetix/opa-gosec
+    - Vulnesis/opa-gosec
   "sast/python":
-    - Vulnetix/opa-py-ruff
+    - Vulnesis/opa-py-ruff
 license: true
 cbom: true
 aibom: true
@@ -49,12 +49,12 @@ extras:
       - sca/yarn
       - sbom
     with:
-      files: ".vulnesis/sbom.cdx.json\n.vulnetix/sbom.yarn.cdx.json"
+      files: ".vulnesis/sbom.cdx.json\n.vulnesis/sbom.yarn.cdx.json"
   - action: attest
     prior:
       - setup
     run:
-      - "vulnetix cdx --sign --no-banner"
+      - "vulnesis cdx --sign --no-banner"
     permissions:
       id-token: write
     with:

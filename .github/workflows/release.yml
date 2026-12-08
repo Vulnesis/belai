@@ -287,7 +287,7 @@ jobs:
       VULNETIX_API_KEY: ${{ secrets.VULNETIX_API_KEY }}
       # Pinned, not latest: a CLI regression must not stop belai releases
       # publishing with no way to roll back short of a CLI release.
-      CLI_VERSION: v0.0.1
+      CLI_VERSION: v0.1.0
     steps:
       # Without these the CLI falls back to the shared community organisation,
       # which persists nothing, so a missing secret must stop the job instead
