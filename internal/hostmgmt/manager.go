@@ -10,6 +10,9 @@
 //     provision) and --keleustes-shell come from the rc command line, are
 //     recorded in rc.json, and no setting or action changes them. Keleustes's
 //     own policy only adds to them.
+//   - The update right (update.go) is separate: --keleustes-updates, on by
+//     default, lets Keleustes move belai and the Vulnesis CLI to newer signed
+//     releases and nothing else. --keleustes-manage=off still refuses it.
 //   - Kinds are a closed table (actions.go). Each kind has the class this
 //     host derives for it; an action whose class Keleustes stated differently
 //     is refused, as is an unknown kind, an unknown parameter or a value that
@@ -53,6 +56,7 @@ import (
 	"github.com/vulnesis/belai/internal/factorylink"
 	"github.com/vulnesis/belai/internal/factorylink/nodev1"
 	"github.com/vulnesis/belai/internal/products"
+	"github.com/vulnesis/belai/internal/updater"
 	"github.com/vulnesis/belai/internal/version"
 )
 
@@ -127,6 +131,11 @@ type Hooks struct {
 	// Drain stops the daemon taking new work and waits until its sessions and
 	// workers end or forceAfter passes. It reports whether it gave up waiting.
 	Drain func(ctx context.Context, forceAfter time.Duration) (forced bool)
+	// DrainOwn stops the daemon taking new work and waits until what a restart
+	// would cut off has ended: its sessions, jobs and dispatches in hand, not
+	// fleet workers, which are processes of their own. It reports whether they
+	// ended within wait.
+	DrainOwn func(ctx context.Context, wait time.Duration) bool
 	// Reexec replaces the daemon with a fresh copy of itself. It returns only
 	// on failure.
 	Reexec func() error
@@ -183,9 +192,15 @@ type Options struct {
 	Home, UserHome string
 	Level          Level
 	Shell          bool
-	Gates          Gates
-	Hooks          Hooks
-	Prober         *products.Prober
+	// UpdatesOff is why Keleustes may not update programs here
+	// (--keleustes-updates=false); empty when it may.
+	UpdatesOff string
+	// ReleaseKey signs the releases component_update installs
+	// (updater.ReleaseKey unless a test replaces it).
+	ReleaseKey string
+	Gates      Gates
+	Hooks      Hooks
+	Prober     *products.Prober
 	// Exe is this belai binary; Args the rc daemon's argv after the program.
 	Exe  string
 	Args []string
@@ -231,6 +246,10 @@ type Manager struct {
 	det      map[string]detCache
 	tools    []*nodev1.ToolFact
 	toolsAt  time.Time
+
+	up     *updater.Updater
+	compMu sync.Mutex
+	comps  map[updater.Component]seen
 }
 
 // New builds a Manager. It fills defaults and opens the queue, settling an
@@ -269,6 +288,9 @@ func New(o Options) (*Manager, error) {
 	if o.KeleustesReleases == "" {
 		o.KeleustesReleases = loopbackOverride(os.Getenv("KELEUSTES_E2E_RELEASES"), "https://github.com/Vulnesis/keleustes/releases/download")
 	}
+	if o.ReleaseKey == "" {
+		o.ReleaseKey = updater.ReleaseKey
+	}
 	if o.GOOS == "" {
 		o.GOOS, o.GOARCH = runtime.GOOS, runtime.GOARCH
 	}
@@ -299,7 +321,10 @@ func New(o Options) (*Manager, error) {
 	if err != nil {
 		return nil, err
 	}
-	m := &Manager{o: o, q: q, wake: make(chan struct{}, 1), changed: make(chan struct{}, 1), det: map[string]detCache{}}
+	m := &Manager{o: o, q: q, wake: make(chan struct{}, 1), changed: make(chan struct{}, 1), det: map[string]detCache{},
+		comps: map[updater.Component]seen{},
+		up: &updater.Updater{GOOS: o.GOOS, GOARCH: o.GOARCH, HTTP: o.HTTP, Key: o.ReleaseKey,
+			Releases: map[updater.Component]string{updater.Belai: o.BelaiReleases, updater.CLI: o.CLIReleases}}}
 	q.prune(o.Now().Add(-30 * 24 * time.Hour))
 	m.recover()
 	return m, nil

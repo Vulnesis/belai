@@ -1565,7 +1565,7 @@ tool touched a path beneath it, through the same gate (see
 Alongside the repo map and the Vulnetix CLI probe, startup runs one read-only
 release check (`internal/selfupdate`): a `GET` of
 `/repos/Vulnetix/belai/releases/latest` compared against the `-ldflags`
-version stamp. It never downloads or executes anything — a newer release adds
+version stamp. The check never downloads or executes anything — a newer release adds
 an amber note to the banner's version row and one belai-panel notice naming
 both versions, the upgrade command, and the release page.
 
@@ -1587,6 +1587,11 @@ set, so no request leaves the machine.
 
 The release payload never reaches the model: it is harness chrome, rendered
 in the TUI only, like the banner itself.
+
+Installing a release is separate, and happens only in `belai rc` on a host
+joined to Keleustes: see [Updates](keleustes.md#updates) for what Keleustes may
+ask for, what is verified and how to turn it off. Turning the release check off
+turns that off too.
 - Investigation in plan mode goes through `Read`, `Grep`, `Glob`, `Cd`, and
   the native read-only catalogue (`Cat`, `LS`, `Find`, `Git`, `JQ`, …).
 - Toggle via `/mode plan`, `shift+tab`, `f5`, or `--plan`; `/todos` shows

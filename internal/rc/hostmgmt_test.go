@@ -80,3 +80,23 @@ func TestHostDrainRefusesDispatches(t *testing.T) {
 		t.Fatalf("refused after undrain: %s", why)
 	}
 }
+
+// A relaunch waits for the dispatches and jobs in hand, which a re-exec would
+// cut off, and gives up without stopping them.
+func TestDrainOwnWaitsForWorkInHand(t *testing.T) {
+	defer func(p time.Duration) { drainPoll = p }(drainPoll)
+	drainPoll = 5 * time.Millisecond
+	d, _ := hostTestDaemon(t, new([]WorkerStart))
+	h := d.hostHooks()
+	d.inHand.Add(1)
+	if h.DrainOwn(context.Background(), 30*time.Millisecond) {
+		t.Fatal("drained with work in hand")
+	}
+	if !h.Drain(context.Background(), 0) {
+		t.Fatal("rc_restart's drain did not see the work in hand")
+	}
+	time.AfterFunc(20*time.Millisecond, func() { d.inHand.Add(-1) })
+	if !h.DrainOwn(context.Background(), 5*time.Second) {
+		t.Fatal("did not drain once the work ended")
+	}
+}

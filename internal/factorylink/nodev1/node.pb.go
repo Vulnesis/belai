@@ -2768,7 +2768,10 @@ type Capabilities struct {
 	// "answers" (answers_json), "gates" (the gate keys in options), "adhoc"
 	// (adhoc), "plan_upload" (a plan-mode session returns its plan file),
 	// "session_actions" (the console session actions in Command.name),
-	// "attachments" (Dispatch.attachments and Prompt.attachments, row 53). An
+	// "attachments" (Dispatch.attachments and Prompt.attachments, row 53),
+	// "native_adopt" (native_adopt), "native_migrate" (its "migrate"),
+	// "native_sidecars" (a native bundle may carry the files a session keeps
+	// beside its transcript, as NativeBundleMeta file "sidecars.tar"). An
 	// older host sends none; Keleustes then sends none of those fields.
 	DispatchFeatures []string `protobuf:"bytes,12,rep,name=dispatch_features,json=dispatchFeatures,proto3" json:"dispatch_features,omitempty"`
 	// The host takes A2A announces (kind "announce") and answers them with
@@ -3315,9 +3318,12 @@ type Dispatch struct {
 	Attachments []*Attachment `protobuf:"bytes,58,rep,name=attachments,proto3" json:"attachments,omitempty"`
 	// Native adoption (kind "session"): "resume" (continue the native
 	// session in a new harness session), "follow" (read-only mirror of a
-	// live one) or "teleport_in" (import a teleported native bundle, then
-	// resume). native_key is NativeSession.key on this host, or for
-	// teleport_in the key of the source session (the bundle names it).
+	// live one), "teleport_in" (import a teleported native bundle, then
+	// resume) or "migrate" (convert a copy and continue it in another
+	// harness: harness names the target, "belai" included, and
+	// options["migrate_mode"] is "history" or "summary"). native_key is
+	// NativeSession.key on this host, or for teleport_in the key of the source
+	// session (the bundle names it).
 	NativeAdopt string `protobuf:"bytes,59,opt,name=native_adopt,json=nativeAdopt,proto3" json:"native_adopt,omitempty"`
 	NativeKey   string `protobuf:"bytes,60,opt,name=native_key,json=nativeKey,proto3" json:"native_key,omitempty"`
 	// Session title (dispatch feature "title"): one line, at most 64 of

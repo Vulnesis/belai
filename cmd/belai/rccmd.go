@@ -74,6 +74,7 @@ const rcUsage = `usage: belai rc [--dir PATH]... [--max N] [--max-workers N] [--
                 [--idle DURATION] [--detach]
                 [--web-controls [--web-allow-guardrails-off]] [--web-project-settings]
                 [--web-shell] [--allow-private-cidr CIDR]... [--no-clone]
+                [--keleustes-manage LEVEL [--keleustes-shell]] [--keleustes-updates=false]
        belai rc --status
        belai rc --stop
 
@@ -91,6 +92,9 @@ preferences on this host.
 runs out of band under the same permission rules and OS sandbox as the TUI's
 !cmd, and lands in the session's transcript. The composer's !cmd attaches its
 classified output to the model's next turn; the console drawer's never does.
+
+On a host joined to Keleustes, Keleustes keeps Belai and the Vulnesis CLI on
+their latest signed release. --keleustes-updates=false turns that off.
 
 --allow-private-cidr names one private range that WebFetch may reach, for a host
 whose own network answers with addresses there (the Pix Sandbox's egress
@@ -134,6 +138,7 @@ func runRCCLI(ctx context.Context, args []string, stdout, stderr io.Writer) int 
 	noClone := fs.Bool("no-clone", false, "never clone a repository a Software Factory request names and this machine does not offer, whatever agents.clone says")
 	keleustesManage := fs.String("keleustes-manage", "read", "what a Keleustes console may do on this host: off, read, config or provision (no setting changes it)")
 	keleustesShell := fs.Bool("keleustes-shell", false, "with --keleustes-manage=provision, let a Keleustes console run a confirmed argv on this host")
+	keleustesUpdates := fs.Bool("keleustes-updates", true, "let a Keleustes console keep Belai and the Vulnesis CLI on this host on their latest signed release, unless --keleustes-manage=off; Belai restarts into a new version only when a person clicks Relaunch")
 	var allowCIDRs cidrList
 	fs.Var(&allowCIDRs, "allow-private-cidr", "let WebFetch reach this private-use range (repeatable); loopback and link-local are never allowed, and every other private address stays refused")
 	if err := fs.Parse(args); err != nil {
@@ -355,6 +360,7 @@ func runRCCLI(ctx context.Context, args []string, stdout, stderr io.Writer) int 
 			defer sr.Close()
 		}
 	}
+	updatesOff := rcUpdatesOff(*keleustesUpdates, settings.UpdateCheckEnabled())
 	d, err := rc.New(rc.Options{
 		Exe: exe, Client: client, Factory: factory, HostID: hostID, Host: host, Dirs: offered,
 		HarnessDetect: true, NativeSessions: true,
@@ -366,9 +372,9 @@ func runRCCLI(ctx context.Context, args []string, stdout, stderr io.Writer) int 
 		Controls:  *webControls, GuardrailsOff: *webGuardrailsOff, ProjectSettings: *webProjectSettings,
 		Shell: *webShell, NoClone: *noClone,
 		RedeemLogin: rcRedeemLogin, CredentialExpiry: rcCredentialExpiry(wd),
-		Manage: manageLevel.String(), ManageShell: *keleustesShell,
+		Manage: manageLevel.String(), ManageShell: *keleustesShell, ManageUpdates: updatesOff == "" && manageLevel != hostmgmt.LevelOff,
 		HostManage: rcHostManager(rcHostOptions{home: home, profile: kp, pre: pre, exe: exe, args: args, level: manageLevel,
-			shell: *keleustesShell, log: stderr, gates: hostmgmt.Gates{WebControls: *webControls, WebShell: *webShell,
+			shell: *keleustesShell, updatesOff: updatesOff, log: stderr, gates: hostmgmt.Gates{WebControls: *webControls, WebShell: *webShell,
 				WebProjectSettings: *webProjectSettings, AllowGuardrailsOff: *webGuardrailsOff, NoClone: *noClone, AllowPrivateCIDR: len(allowCIDRs) > 0}}),
 	})
 	if err != nil {

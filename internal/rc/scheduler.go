@@ -137,6 +137,9 @@ func (d *Daemon) noteScheduleSync(ctx context.Context, what string, err error) {
 // fireDue checks every enabled schedule that is new, changed or due, and
 // fires the ones that are due.
 func (d *Daemon) fireDue(ctx context.Context, now time.Time) {
+	// A start under way holds a restart; the workers it starts do not.
+	d.inHand.Add(1)
+	defer d.inHand.Add(-1)
 	st := d.o.Schedules
 	// A stopped Keleustes factory fires nothing; the next tick after a resume
 	// fires what came due (a run missed while stopped is skipped as usual).

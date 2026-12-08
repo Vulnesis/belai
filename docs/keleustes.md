@@ -815,7 +815,7 @@ grant is refused there. A worker dispatch with a grant is refused there too.
 
 `belai rc` on a joined host reports what is installed and configured on it
 (`Host.Report`) and runs the host actions the Keleustes Host view sends
-(`Host.Actions`, `Host.Progress`; `internal/hostmgmt`). Two flags set the
+(`Host.Actions`, `Host.Progress`; `internal/hostmgmt`). Three flags set the
 host's gate, are recorded in `rc/rc.json`, and no setting or action changes
 them:
 
@@ -823,11 +823,12 @@ them:
 |---|---|---|
 | `--keleustes-manage=off\|read\|config\|provision` | `read` | `off`: nothing. `read`: inventory, probes, preflight, `config_get`, `log_tail`, `native_rescan`. `config`: also settings keys in `config.RemoteKeys`, project preferences (with `--web-project-settings`), trust, per-repo agents, worktree and session pruning, `session_delete`. `provision`: also product installs and sign-in, `belai_upgrade`, `rc_restart`, `repo_clone` |
 | `--keleustes-shell` | off | with `provision`, run a confirmed argv (no shell, 60 s, 64 KiB of output) |
+| `--keleustes-updates` | on | unless the gate is `off`, move Belai and the Vulnesis CLI to a newer signed release ([Updates](#updates)) |
 
 The kinds are a closed table and each has its class; an unknown kind, a
 class Keleustes stated differently, an unknown parameter or a path outside
 the allowed roots (symlinks resolved) is refused. While the factory is
-stopped every config, provision and shell action is refused, and so is a
+stopped every update, config, provision and shell action is refused, and so is a
 read nobody clicked for. During the A2A blackout `config_set` of `a2a.*` and
 `sync.remote_*` is refused. A provision or shell action runs only after a
 dry run whose preview the person confirmed (`preview_sha256`); a plan that
@@ -847,6 +848,46 @@ never argv, a file or the queue) and `kls-broker service install`, which runs
 the broker as this user's systemd unit or launchd agent. A preview carries no
 token, and no other action's grant is read. Steps that need root are handed to
 a person with the exact command; belai never runs `sudo`.
+
+### Updates
+
+Keleustes keeps Belai and the Vulnesis CLI on a joined host up to date
+(`internal/hostmgmt/update.go`, `internal/updater`). This right is **on by
+default** and separate from `--keleustes-manage`. Turn it off with
+`belai rc --keleustes-updates=false`. It is also off with
+`--keleustes-manage=off`, and on a host whose release check is off
+(`update_check: false` or `BELAI_NO_UPDATE_CHECK=1`).
+
+| Action | Who may ask | What it does |
+|---|---|---|
+| `component_update` | Keleustes's updater, or a person's click on Fleet | replaces the program on disk; the running `belai rc` keeps its version |
+| `component_relaunch` | only a person's click on Fleet | restarts `belai rc` into the installed version |
+
+Plans, workflows, runs and agents can ask for neither.
+
+An update goes through the channel the binary itself came from:
+
+- **Homebrew** (`vulnesis/tap`) and **Scoop** (`vulnesis` bucket): the package
+  manager upgrades it and decides which version there is. A pinned or held
+  package is left alone and reported with the command that releases it.
+- **A GitHub release binary** is replaced in place, and the old one is kept as
+  `belai.prev`. The installed file must be an unchanged release asset, and the
+  new one is the same build variant. The new release's `checksums.txt` must be
+  signed by the release key built into Belai, the download must match it, and
+  the new binary must report the version asked for.
+- **Anything else** (`go install`, Nix, a development build, a folder this user
+  cannot write) is never replaced. Keleustes shows the version and the command.
+
+Only newer stable releases are installed, and nothing runs `sudo`. One per-user
+lock, shared with Keleustes and `kls-broker`, keeps two updates apart:
+`~/.cache/vulnesis/update.lock`, or `Vulnesis\update.lock` under
+`%LOCALAPPDATA%` on Windows.
+
+A relaunch refuses new work and waits up to 60 seconds for sessions, jobs and
+dispatches in hand. If they are still running, the daemon takes work again and
+reports that it is busy: nothing is stopped. Otherwise it re-execs with the
+same arguments. Fleet workers are processes of their own and keep running. On
+Windows Belai cannot restart itself, so a person restarts `belai rc`.
 
 ### Readiness
 

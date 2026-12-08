@@ -322,7 +322,7 @@ func (m *Manager) recover() {
 		case stateAccepted:
 			m.settleOffline(r.ID, stateFailed, "belai restarted before the action ran")
 		case stateRunning:
-			if r.Kind == "rc_restart" {
+			if r.Kind == "rc_restart" || r.Kind == kindRelaunch {
 				if !m.checkRestart(r.ID) {
 					m.settleOffline(r.ID, stateDone, "")
 				}
