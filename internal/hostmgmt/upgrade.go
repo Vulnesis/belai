@@ -27,7 +27,7 @@ func planBelaiUpgrade(_ context.Context, c *call) (*Plan, string) {
 	pl := &Plan{Params: map[string]string{"version": ver, "method": string(method)}}
 	switch method {
 	case vulnetixcli.InstallBrew:
-		pl.Steps = []Step{{Argv: []string{"brew", "upgrade", "belai"}}}
+		pl.Steps = []Step{{Argv: []string{"brew", "upgrade", "--formula", "vulnesis/tap/belai"}}}
 	case vulnetixcli.InstallScoop:
 		pl.Steps = []Step{{Argv: []string{"scoop", "update", "belai"}}}
 	case vulnetixcli.InstallGo:

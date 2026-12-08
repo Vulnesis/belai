@@ -63,7 +63,7 @@ func (d *Daemon) hostHooks() HostHooks {
 		Undrain: func() {
 			d.draining.Store(false)
 		},
-		Reexec:     reexec,
+		Reexec:     d.reexec,
 		DeletePlan: d.planDelete,
 		Rescan:     d.rescanNative,
 	}
@@ -132,13 +132,14 @@ func (d *Daemon) drain(ctx context.Context, forceAfter time.Duration) bool {
 // drainPoll is how often drain looks.
 var drainPoll = time.Second
 
-// reexec replaces this process with a fresh copy of itself (reexec_*.go).
-var reexec = func() error {
-	exe, err := os.Executable()
-	if err != nil {
-		return err
+// reexec replaces this process with a fresh copy of itself (reexec_*.go). It
+// runs Options.Exe, the path found at start: os.Executable names the version
+// this process runs, which a package manager may have replaced or removed.
+func (d *Daemon) reexec() error {
+	if d.o.Exe == "" {
+		return errors.New("this daemon does not know its own binary")
 	}
-	return execSelf(exe, os.Args, os.Environ())
+	return execSelf(d.o.Exe, os.Args, os.Environ())
 }
 
 var errNoReexec = errors.New("this platform cannot re-exec")

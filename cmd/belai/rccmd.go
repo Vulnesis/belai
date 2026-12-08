@@ -315,6 +315,8 @@ func runRCCLI(ctx context.Context, args []string, stdout, stderr io.Writer) int 
 		fmt.Fprintln(stderr, "belai rc: locate belai:", err)
 		return 1
 	}
+	// Sessions and a restart keep working after `brew upgrade` moves the binary.
+	exe = vulnetixcli.StableExe(exe)
 	logPath := ""
 	if os.Getenv("BELAI_RC_DETACHED") == "1" {
 		logPath = rcLogPath()
