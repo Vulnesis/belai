@@ -365,8 +365,8 @@ func TestA2ABlackoutStopsRelayNotTheLocalAudit(t *testing.T) {
 				time.Sleep(4 * time.Second)
 				return "", nil, "done"
 			})
-			cmd, out := startBelai(t, home, dir, srv.URL, []string{"VULNETIX_WEB_URL=" + site.URL, "VULNETIX_API_KEY=test-key",
-				"VULNETIX_ORG_ID=11111111-2222-4333-8444-555555555555", "VULNETIX_API_TOKEN=", "HOME=" + t.TempDir()}, "add widget.go")
+			cmd, out := startBelai(t, home, dir, srv.URL, []string{"VULNESIS_WEB_URL=" + site.URL, "VULNESIS_API_KEY=test-key",
+				"VULNESIS_ORG_ID=11111111-2222-4333-8444-555555555555", "VULNESIS_API_TOKEN=", "HOME=" + t.TempDir()}, "add widget.go")
 			if err := cmd.Wait(); err != nil {
 				t.Fatalf("run: %v\n%s", err, out)
 			}

@@ -61,7 +61,7 @@ var notEnvWired = map[string]bool{
 }
 
 // TestEveryBelaiOrVulnetixVariableTheDocsNameExists is the reverse check: a
-// BELAI_ or VULNETIX_ variable a page names must appear somewhere in the code,
+// BELAI_ or VULNESIS_ variable a page names must appear somewhere in the code,
 // scripts or workflows, so a page cannot keep describing a variable that was
 // removed. The two the development page says are not yet wired are the only
 // exemptions.
@@ -69,7 +69,7 @@ func TestEveryBelaiOrVulnetixVariableTheDocsNameExists(t *testing.T) {
 	root := docparity.Root(t)
 	docs := docparity.ReadDir(t, "docs") + docparity.Read(t, "README.md") + docparity.Read(t, "AGENTS.md")
 	names := map[string]bool{}
-	for _, m := range regexp.MustCompile(`\b(?:BELAI|VULNETIX)_[A-Z0-9_]+`).FindAllString(docs, -1) {
+	for _, m := range regexp.MustCompile(`\b(?:BELAI|VULNE(?:SIS|TIX))_[A-Z0-9_]+`).FindAllString(docs, -1) {
 		names[m] = true
 	}
 	if len(names) < 30 {

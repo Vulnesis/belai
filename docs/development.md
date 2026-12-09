@@ -152,7 +152,7 @@ air-gapped and CI runs; the `update_check` setting is the durable opt-out) are
 described where they apply, and the variables that tell Belai where local model
 files already are (`BELAI_MODELS_DIR`, `HF_HUB_CACHE`, `HF_HOME`, `LLAMA_CACHE`)
 are in [Local inference](architecture.md#local-inference).
-`BELAI_E2E_RELEASES`, `VULNETIX_E2E_RELEASES` and `KELEUSTES_E2E_RELEASES`
+`BELAI_E2E_RELEASES`, `VULNESIS_E2E_RELEASES` and `KELEUSTES_E2E_RELEASES`
 point a `belai rc` with Keleustes host management at a local release fixture
 for `belai_upgrade`, the CLI's direct install and the model broker's install
 (`just e2e-host`); each is used only when it is an

@@ -261,7 +261,7 @@ func New(o Options) (*Manager, error) {
 		o.HTTP = &http.Client{Timeout: 10 * time.Minute}
 	}
 	if o.CLIReleases == "" {
-		o.CLIReleases = loopbackOverride(os.Getenv("VULNETIX_E2E_RELEASES"), "https://github.com/Vulnesis/cli/releases/download")
+		o.CLIReleases = loopbackOverride(os.Getenv("VULNESIS_E2E_RELEASES"), "https://github.com/Vulnesis/cli/releases/download")
 	}
 	if o.BelaiReleases == "" {
 		o.BelaiReleases = loopbackOverride(os.Getenv("BELAI_E2E_RELEASES"), "https://github.com/Vulnesis/belai/releases/download")

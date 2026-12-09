@@ -68,7 +68,7 @@ rules behind it.
 - **AI Firewall is fail-closed.** The firewall routes LLM traffic only when
   four conditions are true: (1) the user toggled it on via `/vulnetix firewall`,
   the `F10` key, or `BELAI_FIREWALL=1`; (2) valid Vulnetix gateway credentials
-  are present (`VULNETIX_API_KEY` + `VULNETIX_ORG_ID`, `VVD_ORG` + `VVD_SECRET`,
+  are present (`VULNESIS_API_KEY` + `VULNESIS_ORG_ID`, `VVD_ORG` + `VVD_SECRET`,
   or the logged-in Vulnetix CLI credential); (3) the provider maps to a
   gateway slug; and (4) resolving the credential succeeded without error. If any
   condition is missing, the toggle is stored but the run falls back to the
@@ -104,23 +104,28 @@ rules behind it.
 | `/vulnetix help` | Show the available subcommands |
 
 The capability screen and `/vulnetix status` report the CLI's version, whether
-a newer one exists, and whether the API is reachable at `$VULNETIX_API_URL`
+a newer one exists, and whether the API is reachable at `$VULNESIS_API_URL`
 (default `https://api.vdb.vulnetix.com/v1`), and whether the credential is
 accepted when the CLI is logged in. Every call to the CLI runs with a filtered
 environment. Variables starting `OPENAI_`, `ANTHROPIC_`, `CLOUDFLARE_` or
 `BELAI_`, and any ending `_API_KEY`, `_TOKEN` or `_SECRET`, are removed, except
-the Vulnetix variables (`VULNETIX_API_TOKEN`, `VULNETIX_API_KEY`,
-`VULNETIX_ORG_ID`, `VULNETIX_API_URL`, `VULNETIX_WEB_URL`, `VVD_ORG` and
-`VVD_SECRET`), which are kept. Everything else passes through, and `NO_COLOR=1`,
+the Vulnetix variables (`VULNESIS_API_TOKEN`, `VULNESIS_API_KEY`,
+`VULNESIS_ORG_ID`, `VULNESIS_API_URL`, `VULNESIS_WEB_URL`,
+`VULNESIS_CREDENTIALS_DIR`, `VULNESIS_BRAND`, `VVD_ORG` and `VVD_SECRET`), which
+are kept. Everything else passes through, and `NO_COLOR=1`,
 `TERM=dumb` and `HOMEBREW_NO_AUTO_UPDATE=1` are set.
 
-`VULNETIX_BRAND` (alias `VULNESIS_BRAND`) selects the brand Belai speaks for:
-`vulnetix` (the default) or `vulnesis`, in any case; any other value is
-`vulnetix`. Under `vulnesis` every default endpoint and link on `vulnetix.com`
-moves to `vulnes.is` (`www.vulnetix.com` to `www.vulnes.is`,
-`api.vdb.vulnetix.com` to `api-vdb.vulnes.is`), and the Vulnetix credential may
-also be sent to `https://*.vulnes.is`. Explicit settings such as
-`$VULNETIX_API_URL`, `$VULNETIX_WEB_URL` or a configured gateway URL still win.
+Belai reads only `VULNESIS_*` variables. The names from before v0.6.0, which
+started `VULNETIX_`, are ignored without a message, so rename them wherever they
+are set. Until CLI v0.2.0 is the oldest CLI Belai runs, Belai repeats each
+`VULNESIS_*` variable under its old name for the commands it starts, because
+CLI v0.1.0 reads only those. Keys stay out of the agent's shell under both names.
+
+`VULNESIS_BRAND` selects the hosts Belai talks to: `vulnesis` (the default,
+`vulnes.is`) or the retired `vulnetix` (`vulnetix.com`, which only redirects), in
+any case; any other value is `vulnesis`. Under `vulnesis` the Vulnesis credential
+may also be sent to `https://*.vulnes.is`. Explicit settings such as
+`$VULNESIS_API_URL`, `$VULNESIS_WEB_URL` or a configured gateway URL still win.
 The variable passes through to the CLI, which honours it the same way.
 
 ## Review settings
@@ -472,9 +477,9 @@ The tool takes the arguments after `vulnesis` and builds the argv itself:
 - `--path` and `-o` must stay inside the working tree.
 - An engaged profile's `vulnetix_org_id`, `vulnetix_project`,
   `vulnetix_namespace` and `vulnetix_environment` facts
-  ([Facts](agent-profiles.md#facts)) set `VULNETIX_ORG_ID`, `VULNETIX_PROJECT`,
-  `VULNETIX_NAMESPACE` and `VULNETIX_ENVIRONMENT` for the call, after the
-  environment scrub. `VULNETIX_API_URL` and the key are never set from a fact.
+  ([Facts](agent-profiles.md#facts)) set `VULNESIS_ORG_ID`, `VULNESIS_PROJECT`,
+  `VULNESIS_NAMESPACE` and `VULNESIS_ENVIRONMENT` for the call, after the
+  environment scrub. `VULNESIS_API_URL` and the key are never set from a fact.
 - Scans run one at a time, because they write the same `.vulnesis/`
   artifacts, under a 15-minute limit.
 - Output is stripped of ANSI codes, progress bars and spinner redraws, then

@@ -119,7 +119,7 @@ func TestVulnetixInCommand(t *testing.T) {
 		"vulnesis sca":                                   true,
 		"/home/u/.local/bin/vulnesis fix --yes":          true,
 		"cd site && vulnesis sca --path .":               true,
-		"VULNETIX_ORG_ID=x vulnesis sca 2>&1 | tail -60": true,
+		"VULNESIS_ORG_ID=x vulnesis sca 2>&1 | tail -60": true,
 		"timeout 60 vulnesis sca":                        true,
 		"grep -r vulnetix internal":                      false,
 		"ls ~/GitHub/Vulnetix/cli":                       false,

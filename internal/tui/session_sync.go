@@ -82,7 +82,7 @@ func (a *App) startSessionSync() {
 		a.syncNote = "off (" + err.Error() + ")"
 		return
 	}
-	client, err := sessionsync.NewClient(sessionsync.BaseURL(os.Getenv("VULNETIX_WEB_URL")), cachedAuth(workdir), httpclient.Default())
+	client, err := sessionsync.NewClient(sessionsync.BaseURL(os.Getenv("VULNESIS_WEB_URL")), cachedAuth(workdir), httpclient.Default())
 	if err != nil {
 		a.syncNote = "off (" + err.Error() + ")"
 		return

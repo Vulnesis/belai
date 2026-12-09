@@ -28,13 +28,13 @@ import (
 //
 // The host runs under a temporary HOME, so the Vulnetix CLI, the package and
 // AI firewall files, the git config and the clone land there and never in the
-// developer's own home. The real `vulnetix` (VULNETIX_BIN, else the one on
+// developer's own home. The real `vulnetix` (VULNESIS_BIN, else the one on
 // PATH) is linked into that HOME's ~/.local/bin. Steps that need a Vulnetix
-// organisation credential (VULNETIX_E2E_ORG_ID with VULNETIX_E2E_ORG_KEY for an
-// ApiKey, or VULNETIX_E2E_ORG_SECRET for a SigV4 secret) assert the
+// organisation credential (VULNESIS_E2E_ORG_ID with VULNESIS_E2E_ORG_KEY for an
+// ApiKey, or VULNESIS_E2E_ORG_SECRET for a SigV4 secret) assert the
 // unauthenticated path without them, and the sensor step (5) runs only as
 // root in a systemd container with KELEUSTES_E2E_SENSOR=1 and a sensor
-// profile id in VULNETIX_E2E_SENSOR_PROFILE.
+// profile id in VULNESIS_E2E_SENSOR_PROFILE.
 
 // hostCLI skips the test unless keleustes has the host subcommands.
 func hostCLI(t *testing.T, k *keleustes) {
@@ -312,7 +312,7 @@ func TestKeleustesHostManagement(t *testing.T) {
 	// (needs_browser), with one it signs in.
 	t.Run("2 cli", func(t *testing.T) {
 		if cli == "" {
-			t.Skip("no vulnetix CLI (set VULNETIX_BIN)")
+			t.Skip("no vulnetix CLI (set VULNESIS_BIN)")
 		}
 		if u := k.act(t, node, "product_probe", "--param", "product=cli"); u.State != "done" {
 			t.Fatalf("probe = %+v", u)
@@ -328,12 +328,12 @@ func TestKeleustesHostManagement(t *testing.T) {
 			}
 			return
 		}
-		if key := os.Getenv("VULNETIX_E2E_ORG_KEY"); key != "" {
-			k.vaultKey(t, "VULNETIX_API_KEY", key)
-			k.vaultKey(t, "VULNETIX_ORG_ID", os.Getenv("VULNETIX_E2E_ORG_ID"))
+		if key := os.Getenv("VULNESIS_E2E_ORG_KEY"); key != "" {
+			k.vaultKey(t, "VULNESIS_API_KEY", key)
+			k.vaultKey(t, "VULNESIS_ORG_ID", os.Getenv("VULNESIS_E2E_ORG_ID"))
 		} else {
-			k.vaultKey(t, "VVD_SECRET", os.Getenv("VULNETIX_E2E_ORG_SECRET"))
-			k.vaultKey(t, "VVD_ORG", os.Getenv("VULNETIX_E2E_ORG_ID"))
+			k.vaultKey(t, "VVD_SECRET", os.Getenv("VULNESIS_E2E_ORG_SECRET"))
+			k.vaultKey(t, "VVD_ORG", os.Getenv("VULNESIS_E2E_ORG_ID"))
 		}
 		if _, run := k.provision(t, node, "product_auth", "product=cli"); run.State != "done" {
 			t.Fatalf("product_auth = %+v", run)
@@ -348,7 +348,7 @@ func TestKeleustesHostManagement(t *testing.T) {
 	// refuses and nothing is written.
 	t.Run("3 package firewall", func(t *testing.T) {
 		if cli == "" {
-			t.Skip("no vulnetix CLI (set VULNETIX_BIN)")
+			t.Skip("no vulnetix CLI (set VULNESIS_BIN)")
 		}
 		npmrc, pip := filepath.Join(user, ".npmrc"), filepath.Join(user, ".config", "pip", "pip.conf")
 		dry, run := k.provision(t, node, "product_configure", "product=package_firewall", "on=npm,pypi")
@@ -364,7 +364,7 @@ func TestKeleustesHostManagement(t *testing.T) {
 					t.Errorf("%s written while signed out", f)
 				}
 			}
-			t.Log("signed out: the CLI refused (set VULNETIX_E2E_ORG_ID with VULNETIX_E2E_ORG_KEY or VULNETIX_E2E_ORG_SECRET for the configured path)")
+			t.Log("signed out: the CLI refused (set VULNESIS_E2E_ORG_ID with VULNESIS_E2E_ORG_KEY or VULNESIS_E2E_ORG_SECRET for the configured path)")
 			return
 		}
 		if run.State != "done" {
@@ -386,7 +386,7 @@ func TestKeleustesHostManagement(t *testing.T) {
 	// 4. AI firewall: client claude-code (user scope) in the temp HOME.
 	t.Run("4 ai firewall", func(t *testing.T) {
 		if cli == "" {
-			t.Skip("no vulnetix CLI (set VULNETIX_BIN)")
+			t.Skip("no vulnetix CLI (set VULNESIS_BIN)")
 		}
 		dry, run := k.provision(t, node, "product_configure", "product=ai_firewall", "on=claude-code", "scope=user")
 		if dry.State != "done" || !strings.Contains(dry.PreviewJSON, "ai-firewall") {
@@ -400,7 +400,7 @@ func TestKeleustesHostManagement(t *testing.T) {
 			if _, err := os.Stat(settingsJSON); err == nil {
 				t.Errorf("%s written while signed out", settingsJSON)
 			}
-			t.Log("signed out: the CLI refused (set VULNETIX_E2E_ORG_ID with VULNETIX_E2E_ORG_KEY or VULNETIX_E2E_ORG_SECRET for the configured path)")
+			t.Log("signed out: the CLI refused (set VULNESIS_E2E_ORG_ID with VULNESIS_E2E_ORG_KEY or VULNESIS_E2E_ORG_SECRET for the configured path)")
 			return
 		}
 		if run.State != "done" {
@@ -424,11 +424,11 @@ func TestKeleustesHostManagement(t *testing.T) {
 		}
 		// Enrolling needs a signed-in CLI (step 2) and a sensor profile of
 		// that organisation, by id. The sensor ships in the CLI's releases.
-		profile := os.Getenv("VULNETIX_E2E_SENSOR_PROFILE")
+		profile := os.Getenv("VULNESIS_E2E_SENSOR_PROFILE")
 		if !signedIn || profile == "" {
-			t.Skip("the sensor step needs an organisation credential and VULNETIX_E2E_SENSOR_PROFILE (a sensor profile id)")
+			t.Skip("the sensor step needs an organisation credential and VULNESIS_E2E_SENSOR_PROFILE (a sensor profile id)")
 		}
-		_, run := k.provision(t, node, "product_install", "product=sensor", "profile="+profile, "version="+envOr("VULNETIX_E2E_SENSOR_VERSION", "v4.24.35"))
+		_, run := k.provision(t, node, "product_install", "product=sensor", "profile="+profile, "version="+envOr("VULNESIS_E2E_SENSOR_VERSION", "v4.24.35"))
 		if run.State != "needs_human" || run.HandoffReason != "needs_root" {
 			t.Fatalf("install = %+v, want the needs_root hand-off", run)
 		}
@@ -438,11 +438,11 @@ func TestKeleustesHostManagement(t *testing.T) {
 		// A locked profile needs a one-time code the console makes for this
 		// device. Without one, the refusal is the result to check.
 		uninstall := []string{"product=sensor"}
-		code := os.Getenv("VULNETIX_E2E_SENSOR_UNINSTALL_CODE")
+		code := os.Getenv("VULNESIS_E2E_SENSOR_UNINSTALL_CODE")
 		// The code is for this run's device, which only exists now (a
 		// re-enroll clears any earlier code). With a code file named, the step
 		// names the device and waits for a person to write its code there.
-		if file := os.Getenv("VULNETIX_E2E_SENSOR_UNINSTALL_CODE_FILE"); code == "" && file != "" && sensorLocked(k.inventory(t, node)) {
+		if file := os.Getenv("VULNESIS_E2E_SENSOR_UNINSTALL_CODE_FILE"); code == "" && file != "" && sensorLocked(k.inventory(t, node)) {
 			code = waitForCode(t, file, sensorDeviceID(t), 30*time.Minute)
 		}
 		if code != "" {
@@ -459,7 +459,7 @@ func TestKeleustesHostManagement(t *testing.T) {
 			if err == nil || !strings.Contains(string(out), "locked") {
 				t.Fatalf("a locked sensor uninstalled without a code: %v %s", err, out)
 			}
-			t.Skip("the profile is locked: set VULNETIX_E2E_SENSOR_UNINSTALL_CODE (console, this device) to finish the uninstall")
+			t.Skip("the profile is locked: set VULNESIS_E2E_SENSOR_UNINSTALL_CODE (console, this device) to finish the uninstall")
 		}
 		rootRun(t, user, run.HandoffCommand)
 		k.act(t, node, "product_probe", "--param", "product=sensor")
@@ -613,7 +613,7 @@ func TestKeleustesHostManagement(t *testing.T) {
 func refused(u hostUpdate) bool { return u.State == "refused" || u.Code != "" }
 
 func vulnetixBin() string {
-	if p := os.Getenv("VULNETIX_BIN"); p != "" {
+	if p := os.Getenv("VULNESIS_BIN"); p != "" {
 		return p
 	}
 	if p, err := exec.LookPath("vulnetix"); err == nil {
@@ -746,9 +746,9 @@ func releaseFixture(t *testing.T) release {
 }
 
 // e2eOrgCreds reports whether a Vulnetix organisation credential was given:
-// VULNETIX_E2E_ORG_ID with an ApiKey (VULNETIX_E2E_ORG_KEY) or a SigV4 secret
-// (VULNETIX_E2E_ORG_SECRET).
+// VULNESIS_E2E_ORG_ID with an ApiKey (VULNESIS_E2E_ORG_KEY) or a SigV4 secret
+// (VULNESIS_E2E_ORG_SECRET).
 func e2eOrgCreds() bool {
-	return os.Getenv("VULNETIX_E2E_ORG_ID") != "" &&
-		(os.Getenv("VULNETIX_E2E_ORG_KEY") != "" || os.Getenv("VULNETIX_E2E_ORG_SECRET") != "")
+	return os.Getenv("VULNESIS_E2E_ORG_ID") != "" &&
+		(os.Getenv("VULNESIS_E2E_ORG_KEY") != "" || os.Getenv("VULNESIS_E2E_ORG_SECRET") != "")
 }

@@ -1,7 +1,9 @@
 package proc
 
 import (
+	"maps"
 	"os"
+	"slices"
 	"strings"
 )
 
@@ -31,7 +33,7 @@ func ScrubEnvKeeping(env []string, keep []string) []string {
 		}
 		out = append(out, e)
 	}
-	return out
+	return WithRetiredNames(out)
 }
 
 func sensitiveName(key string) bool {
@@ -89,4 +91,42 @@ func UnsetGitEnv() {
 			os.Unsetenv(key)
 		}
 	}
+}
+
+const (
+	envPrefix        = "VULNESIS_"
+	retiredEnvPrefix = "VULNETIX_"
+)
+
+// WithRetiredNames repeats each VULNESIS_ variable in env under its VULNETIX_
+// name, replacing any value that name already had. Belai reads only VULNESIS_,
+// but a child may be a Vulnesis CLI older than v0.2.0, which reads only the
+// retired names. It goes when v0.2.0 is the oldest CLI Belai runs. Call it
+// after scrubbing: it copies whatever is in env.
+func WithRetiredNames(env []string) []string {
+	mirrored := map[string]string{}
+	for _, e := range env {
+		if rest, ok := strings.CutPrefix(e, envPrefix); ok {
+			if name, value, ok := strings.Cut(rest, "="); ok {
+				mirrored[name] = value // the last assignment wins, as in exec
+			}
+		}
+	}
+	if len(mirrored) == 0 {
+		return env
+	}
+	out := make([]string, 0, len(env)+len(mirrored))
+	for _, e := range env {
+		if rest, ok := strings.CutPrefix(e, retiredEnvPrefix); ok {
+			name, _, _ := strings.Cut(rest, "=")
+			if _, ok := mirrored[name]; ok {
+				continue
+			}
+		}
+		out = append(out, e)
+	}
+	for _, name := range slices.Sorted(maps.Keys(mirrored)) {
+		out = append(out, retiredEnvPrefix+name+"="+mirrored[name])
+	}
+	return out
 }

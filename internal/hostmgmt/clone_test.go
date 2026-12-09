@@ -104,7 +104,7 @@ func TestLoopbackOverride(t *testing.T) {
 		}
 	}
 	t.Setenv("BELAI_E2E_RELEASES", "https://evil.example/r")
-	t.Setenv("VULNETIX_E2E_RELEASES", "http://127.0.0.1:1/cli")
+	t.Setenv("VULNESIS_E2E_RELEASES", "http://127.0.0.1:1/cli")
 	e := newEnv(t, LevelRead)
 	if e.m.o.BelaiReleases != def || e.m.o.CLIReleases != "http://127.0.0.1:1/cli" {
 		t.Fatalf("releases %q %q", e.m.o.BelaiReleases, e.m.o.CLIReleases)

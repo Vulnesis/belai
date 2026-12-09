@@ -225,19 +225,24 @@ func exitCode(err error) int {
 // and the Vulnetix credential variables preserved.
 func probeEnv() []string {
 	keep := map[string]bool{
-		"VULNETIX_API_TOKEN": true,
-		"VULNETIX_API_KEY":   true,
-		"VULNETIX_ORG_ID":    true,
-		"VULNETIX_API_URL":   true,
-		"VULNETIX_WEB_URL":   true,
-		"VVD_ORG":            true,
-		"VVD_SECRET":         true,
+		"VULNESIS_API_TOKEN":       true,
+		"VULNESIS_API_KEY":         true,
+		"VULNESIS_ORG_ID":          true,
+		"VULNESIS_API_URL":         true,
+		"VULNESIS_WEB_URL":         true,
+		"VULNESIS_CREDENTIALS_DIR": true,
+		"VULNESIS_BRAND":           true,
+		"VVD_ORG":                  true,
+		"VVD_SECRET":               true,
 	}
 
 	var out []string
 	for _, e := range os.Environ() {
 		key, _, _ := strings.Cut(e, "=")
 		upper := strings.ToUpper(key)
+		if strings.HasPrefix(upper, "VULNETIX_") {
+			continue // retired names are not read, so they do not reach the CLI either
+		}
 		if keep[upper] {
 			out = append(out, e)
 			continue
@@ -259,7 +264,7 @@ func probeEnv() []string {
 		"NO_COLOR=1",
 		"TERM=dumb",
 	)
-	return out
+	return proc.WithRetiredNames(out)
 }
 
 // stripANSI removes ANSI escape sequences from CLI output before parsing.

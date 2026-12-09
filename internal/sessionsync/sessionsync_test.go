@@ -547,7 +547,7 @@ func TestLargeBatchesAreGzipped(t *testing.T) {
 }
 
 // A test binary never gets a client for a real origin, whatever the
-// environment says, so a test that forgot to isolate VULNETIX_WEB_URL
+// environment says, so a test that forgot to isolate VULNESIS_WEB_URL
 // cannot push its fixtures to the developer's board. Loopback still works
 // for tests that run a local server.
 func TestNewClientRefusesRealOriginUnderTest(t *testing.T) {

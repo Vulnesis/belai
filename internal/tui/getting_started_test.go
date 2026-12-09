@@ -25,7 +25,7 @@ import (
 func isolate(t *testing.T) (home, workdir string) {
 	t.Helper()
 	e := testenv.Isolate(t)
-	for _, k := range []string{"VULNETIX_API_KEY", "VULNETIX_ORG_ID", "VULNETIX_API_TOKEN", "VVD_ORG", "VVD_SECRET", "VULNETIX_CREDENTIALS_DIR"} {
+	for _, k := range []string{"VULNESIS_API_KEY", "VULNESIS_ORG_ID", "VULNESIS_API_TOKEN", "VVD_ORG", "VVD_SECRET", "VULNESIS_CREDENTIALS_DIR"} {
 		t.Setenv(k, "")
 	}
 	return e.Home, e.WorkDir

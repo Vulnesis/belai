@@ -52,17 +52,17 @@ type diskCredential struct {
 
 // Load resolves the gateway credential using the CLI's precedence:
 //
-//  1. VULNETIX_API_KEY + VULNETIX_ORG_ID env.
+//  1. VULNESIS_API_KEY + VULNESIS_ORG_ID env.
 //  2. VVD_ORG + VVD_SECRET env (APIKey = HMAC-SHA256(secret, org)).
 //  3. .vulnesis/credentials.json in the workdir.
-//  4. $VULNETIX_CREDENTIALS_DIR, else ~/.vulnesis/credentials.json.
+//  4. $VULNESIS_CREDENTIALS_DIR, else ~/.vulnesis/credentials.json.
 //
 // The keychain seam lets tests inject a fake; production callers pass the
 // vulnetix-scoped keyring from credentials.NewKeyringBackend.
 func Load(getenv func(string) string, home string, workdir string, kc Keychain) (Credential, error) {
-	if key := getenv("VULNETIX_API_KEY"); key != "" {
-		if org := getenv("VULNETIX_ORG_ID"); org != "" {
-			return Credential{OrgUUID: org, APIKey: key, Source: "$VULNETIX_API_KEY"}, nil
+	if key := getenv("VULNESIS_API_KEY"); key != "" {
+		if org := getenv("VULNESIS_ORG_ID"); org != "" {
+			return Credential{OrgUUID: org, APIKey: key, Source: "$VULNESIS_API_KEY"}, nil
 		}
 	}
 	if org := getenv("VVD_ORG"); org != "" {
@@ -76,7 +76,7 @@ func Load(getenv func(string) string, home string, workdir string, kc Keychain) 
 		}
 	}
 	path := filepath.Join(home, ".vulnesis", "credentials.json")
-	if dir := getenv("VULNETIX_CREDENTIALS_DIR"); dir != "" {
+	if dir := getenv("VULNESIS_CREDENTIALS_DIR"); dir != "" {
 		path = filepath.Join(dir, "credentials.json")
 	}
 	if c, ok, err := loadFile(path, kc); err != nil || ok {
@@ -91,7 +91,7 @@ func Load(getenv func(string) string, home string, workdir string, kc Keychain) 
 // credential, because the Vulnetix API (and its MCP server) takes either.
 // It never falls back to the CLI's shared Community credential.
 func AuthHeader(getenv func(string) string, home, workdir string, kc Keychain) (string, error) {
-	if tok := strings.TrimSpace(getenv("VULNETIX_API_TOKEN")); tok != "" {
+	if tok := strings.TrimSpace(getenv("VULNESIS_API_TOKEN")); tok != "" {
 		return "Bearer " + tok, nil
 	}
 	c, err := Load(getenv, home, workdir, kc)
@@ -119,7 +119,7 @@ func credentialPaths(getenv func(string) string, home, workdir string) []string 
 		out = append(out, filepath.Join(workdir, ".vulnesis", "credentials.json"))
 	}
 	path := filepath.Join(home, ".vulnesis", "credentials.json")
-	if dir := getenv("VULNETIX_CREDENTIALS_DIR"); dir != "" {
+	if dir := getenv("VULNESIS_CREDENTIALS_DIR"); dir != "" {
 		path = filepath.Join(dir, "credentials.json")
 	}
 	return append(out, path)

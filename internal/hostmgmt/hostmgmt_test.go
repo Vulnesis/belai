@@ -478,11 +478,11 @@ func TestSecretCanaryNeverLeaves(t *testing.T) {
 func TestProductAuthGrantOnlyInTheChild(t *testing.T) {
 	e := newEnv(t, LevelProvision)
 	envFile := filepath.Join(t.TempDir(), "env")
-	e.stub("vulnesis", `"auth login --noninteractive --store keyring") env > `+envFile+`; echo "logged in with $VULNETIX_API_KEY";;`)
+	e.stub("vulnesis", `"auth login --noninteractive --store keyring") env > `+envFile+`; echo "logged in with $VULNESIS_API_KEY";;`)
 	key := "vk-CANARY-abcdefghijklmnopqrstuvwxyz"
 	org := "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11"
 	vault := &nodev1.VaultGrant{GrantId: "g1", ExpiresAtMs: time.Now().Add(time.Minute).UnixMilli(), Secrets: []*nodev1.VaultSecret{
-		{Provider: "vulnetix", Env: "VULNETIX_API_KEY", Value: key}, {Provider: "vulnetix", Env: "VULNETIX_ORG_ID", Value: org}}}
+		{Provider: "vulnetix", Env: "VULNESIS_API_KEY", Value: key}, {Provider: "vulnetix", Env: "VULNESIS_ORG_ID", Value: org}}}
 	dry := last(e.act(&nodev1.HostAction{Kind: "product_auth", DryRun: true, Params: map[string]string{"product": "cli"}}))
 	if dry.GetState() != stateDone || strings.Contains(dry.GetPreviewJson(), "CANARY") {
 		t.Fatalf("dry run = %s %s", dry.GetState(), dry.GetPreviewJson())
@@ -492,10 +492,14 @@ func TestProductAuthGrantOnlyInTheChild(t *testing.T) {
 		t.Fatalf("product_auth = %s %s", u.GetState(), u.GetError())
 	}
 	child, _ := os.ReadFile(envFile)
-	if !strings.Contains(string(child), "VULNETIX_API_KEY="+key) || !strings.Contains(string(child), "VULNETIX_ORG_ID="+org) {
+	if !strings.Contains(string(child), "VULNESIS_API_KEY="+key) || !strings.Contains(string(child), "VULNESIS_ORG_ID="+org) {
 		t.Fatal("the child did not get the grant")
 	}
-	if os.Getenv("VULNETIX_API_KEY") != "" {
+	// CLI v0.1.0 reads only the retired names.
+	if !strings.Contains(string(child), "VULNETIX_API_KEY="+key) || !strings.Contains(string(child), "VULNETIX_ORG_ID="+org) {
+		t.Fatal("an older CLI would not get the grant")
+	}
+	if os.Getenv("VULNESIS_API_KEY") != "" {
 		t.Fatal("the grant reached this process's environment")
 	}
 	for _, u := range us {
@@ -807,7 +811,7 @@ func TestProductAuthSigV4Grant(t *testing.T) {
 	}
 	half := run("auth-half", grant("g0",
 		&nodev1.VaultSecret{Provider: "vulnetix", Env: "VVD_SECRET", Value: secret},
-		&nodev1.VaultSecret{Provider: "vulnetix", Env: "VULNETIX_ORG_ID", Value: org}))
+		&nodev1.VaultSecret{Provider: "vulnetix", Env: "VULNESIS_ORG_ID", Value: org}))
 	if half.GetState() != stateNeedsHuman {
 		t.Fatalf("a mixed half pair = %s, want a hand-off", half.GetState())
 	}

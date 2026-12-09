@@ -127,7 +127,7 @@ func TestSaveLoginKeepsKeyOutOfArgv(t *testing.T) {
 	}
 	dir := t.TempDir()
 	out := filepath.Join(dir, "out")
-	script := "#!/bin/sh\necho \"ARGV $*\" > " + out + "\necho \"KEY $VULNETIX_API_KEY ORG $VULNETIX_ORG_ID\" >> " + out + "\n"
+	script := "#!/bin/sh\necho \"ARGV $*\" > " + out + "\necho \"KEY $VULNESIS_API_KEY ORG $VULNESIS_ORG_ID\" >> " + out + "\n"
 	bin := filepath.Join(dir, "vulnesis")
 	if err := os.WriteFile(bin, []byte(script), 0o755); err != nil {
 		t.Fatal(err)

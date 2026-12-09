@@ -26,7 +26,7 @@ each failure with the one thing to do about it:
 | Check | Needs |
 | --- | --- |
 | Vulnetix CLI | `vulnesis` on your PATH. It is how you log in; a credential from the environment works without it, so a missing CLI is only a warning then. |
-| Vulnetix login | A browser login: `vulnesis auth login`. An API-token login (`--token`, `VULNETIX_API_TOKEN`) is refused, because the website does not accept it for session sync. |
+| Vulnetix login | A browser login: `vulnesis auth login`. An API-token login (`--token`, `VULNESIS_API_TOKEN`) is refused, because the website does not accept it for session sync. |
 | Session sync | `sync.enabled` on (the default). With `sync.remote_prompts` off, sessions still start from the website but take no follow-up prompts. |
 | Guardrails | On. Remote control never runs a session nobody is watching without them. |
 | Directories | At least one directory to offer. |
@@ -91,7 +91,7 @@ heartbeat.
   reports the request approved, the daemon redeems the code once and stores the
   login through `vulnesis auth login --noninteractive --store home`. It picks the
   new login up within five minutes. If the old login came from
-  `VULNETIX_API_TOKEN`, that variable still wins, so unset it.
+  `VULNESIS_API_TOKEN`, that variable still wins, so unset it.
 - **Which logins it can serve.** Only one the website still accepts. A host whose
   login is already rejected cannot be told apart from anyone else, so the website
   does not take its request; the daemon logs `run vulnesis auth login on this

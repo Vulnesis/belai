@@ -127,10 +127,10 @@ facts:
 | `netlify_site_id` | a site id | Sets NETLIFY_SITE_ID. | no |
 | `doctl_context` | a doctl context name | Sets DIGITALOCEAN_CONTEXT. A --context flag is refused. | yes |
 | `onepassword_account` | an account sign-in address or id | Sets OP_ACCOUNT. An --account flag is refused. | yes |
-| `vulnetix_org_id` | an organization id | Sets VULNETIX_ORG_ID for the Vulnetix tool. | no |
-| `vulnetix_project` | a project name | Sets VULNETIX_PROJECT. | no |
-| `vulnetix_namespace` | a namespace | Sets VULNETIX_NAMESPACE. | no |
-| `vulnetix_environment` | an environment name | Sets VULNETIX_ENVIRONMENT. | no |
+| `vulnetix_org_id` | an organization id | Sets VULNESIS_ORG_ID for the Vulnetix tool. | no |
+| `vulnetix_project` | a project name | Sets VULNESIS_PROJECT. | no |
+| `vulnetix_namespace` | a namespace | Sets VULNESIS_NAMESPACE. | no |
+| `vulnetix_environment` | an environment name | Sets VULNESIS_ENVIRONMENT. | no |
 <!-- facts-table:end -->
 
 Keys that carry context for the model and that nothing reads are listed so profiles use the same names: `aws_log_groups`, `aws_account_alias`, `terraform_backend`, `terraform_version`, `fly_org`, `stripe_account`, `environment`, `service`, `team`, `owner` and `runbook`. They never draw a warning.

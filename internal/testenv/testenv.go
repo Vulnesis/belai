@@ -25,10 +25,10 @@ type Env struct {
 	WorkDir string
 }
 
-// Offline points VULNETIX_WEB_URL at OfflineWebURL for the rest of the test.
+// Offline points VULNESIS_WEB_URL at OfflineWebURL for the rest of the test.
 func Offline(t testing.TB) {
 	t.Helper()
-	t.Setenv("VULNETIX_WEB_URL", OfflineWebURL)
+	t.Setenv("VULNESIS_WEB_URL", OfflineWebURL)
 }
 
 // Isolate gives BELAI_HOME, BELAI_MODELS_DIR and HOME their own fresh temp

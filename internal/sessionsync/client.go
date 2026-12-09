@@ -38,7 +38,7 @@ import (
 	"github.com/vulnesis/belai/internal/sessionmeasure"
 )
 
-// DefaultWebURL is the Vulnetix console origin; $VULNETIX_WEB_URL overrides it
+// DefaultWebURL is the Vulnetix console origin; $VULNESIS_WEB_URL overrides it
 // exactly as it does for the CLI device login.
 const DefaultWebURL = "https://www.vulnetix.com"
 
@@ -98,9 +98,9 @@ func loopback(u *url.URL) bool {
 
 // errTestOrigin refuses a real origin from a test binary. A developer's
 // machine holds a real Vulnetix CLI credential and sync is on by default,
-// so a test that forgot to isolate VULNETIX_WEB_URL pushed its fixture
+// so a test that forgot to isolate VULNESIS_WEB_URL pushed its fixture
 // items ("Survey tests") to the developer's own board on every go test run.
-var errTestOrigin = errors.New("sessionsync: a test binary never syncs to a non-loopback origin; set VULNETIX_WEB_URL to a loopback server")
+var errTestOrigin = errors.New("sessionsync: a test binary never syncs to a non-loopback origin; set VULNESIS_WEB_URL to a loopback server")
 
 // Client is the thin HTTP client for /v1/belai. AuthHeader is read on every
 // request so a re-login takes effect without a restart.

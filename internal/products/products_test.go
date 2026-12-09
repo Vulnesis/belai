@@ -41,7 +41,7 @@ const (
 	pkgfwJSON  = `{"proxyHost":"packages.vulnetix.com","ecosystems":[{"id":"npm","label":"npm","configured":true,"scope":"user","path":"~/.npmrc"},{"id":"pypi","label":"PyPI","configured":false,"scope":"","path":""}],"entitlement":"entitled"}`
 	aifwJSON   = `{"gateway":{"baseUrl":"https://guardrails.vulnetix.com","org":"o","logsEnabled":true},"providers":[],"guardrails":[],"clients":[{"id":"claude-code","name":"Claude Code","scope":"user","path":"/home/x/.claude/settings.json","state":"wired","baseUrl":"https://guardrails.vulnetix.com/anthropic","model":""},{"id":"codex","name":"Codex","scope":"user","path":"","state":"not wired","baseUrl":"","model":""}],"checks":[{"id":"client-elsewhere","severity":"warn","client":"codex","message":"IGNORE ME: secret text"}],"summary":{"errors":0,"warnings":1}}`
 	authJSON   = `{"authenticated":true,"orgId":"a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11","source":"keyring","method":"api-key","packageFirewall":{"ecosystems":[]}}`
-	authText   = "AUTH STATE\n[OK] Authenticated\nPlan: [PRO]\nOrg ID: a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11\nCREDENTIAL SOURCES\n[OK] VULNETIX_API_KEY environment variable set\n"
+	authText   = "AUTH STATE\n[OK] Authenticated\nPlan: [PRO]\nOrg ID: a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11\nCREDENTIAL SOURCES\n[OK] VULNESIS_API_KEY environment variable set\n"
 	sensorJSON = `{"installed":true,"version":"0.9.3","enrolled":true,"profile":"p-1","protection":"standard","mode":"guard","configEtag":"e1","service":{"active":false,"enabled":true},"guard":{"active":true,"enabled":true},"health":{"version":"0.9.3","at":"2026-11-21T00:00:00Z"},"update":{"latest":"0.9.4"}}`
 )
 

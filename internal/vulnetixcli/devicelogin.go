@@ -19,6 +19,7 @@ import (
 
 	"github.com/vulnesis/belai/internal/brand"
 	"github.com/vulnesis/belai/internal/desktop"
+	"github.com/vulnesis/belai/internal/proc"
 )
 
 // The RFC 8628 device authorization grant the Vulnetix CLI uses for
@@ -62,7 +63,7 @@ func (g DeviceGrant) BrowseURL() string {
 
 // DeviceLogin runs the device grant against BaseURL (the Vulnetix console).
 type DeviceLogin struct {
-	// BaseURL is the console origin. Empty means $VULNETIX_WEB_URL, else
+	// BaseURL is the console origin. Empty means $VULNESIS_WEB_URL, else
 	// https://www.vulnetix.com, as for the CLI.
 	BaseURL string
 	// Client makes the requests. Nil means a client with a short timeout.
@@ -75,7 +76,7 @@ func (d DeviceLogin) base() string {
 	if d.BaseURL != "" {
 		return strings.TrimRight(d.BaseURL, "/")
 	}
-	if u := strings.TrimSpace(os.Getenv("VULNETIX_WEB_URL")); u != "" {
+	if u := strings.TrimSpace(os.Getenv("VULNESIS_WEB_URL")); u != "" {
 		return strings.TrimRight(u, "/")
 	}
 	return brand.URL(defaultWebURL)
@@ -254,14 +255,17 @@ var ErrLoginNotAccepted = errors.New("the browser approved the login, but the Vu
 // wrapping ErrLoginNotAccepted if the key is still refused. Any other failure
 // is returned at once.
 func (c CLI) SaveLogin(ctx context.Context, orgID, apiKey string, onRetry ...func()) error {
-	env := []string{"VULNETIX_ORG_ID=" + orgID, "VULNETIX_API_KEY=" + apiKey}
+	env := []string{"VULNESIS_ORG_ID=" + orgID, "VULNESIS_API_KEY=" + apiKey}
 	for _, e := range probeEnv() {
 		k, _, _ := strings.Cut(e, "=")
-		if k != "VULNETIX_ORG_ID" && k != "VULNETIX_API_KEY" && k != "VULNETIX_API_TOKEN" {
+		switch k {
+		case "VULNESIS_ORG_ID", "VULNESIS_API_KEY", "VULNESIS_API_TOKEN",
+			"VULNETIX_ORG_ID", "VULNETIX_API_KEY", "VULNETIX_API_TOKEN":
+		default:
 			env = append(env, e)
 		}
 	}
-	c.Env = env
+	c.Env = proc.WithRetiredNames(env)
 	if c.Timeout == 0 {
 		c.Timeout = saveLoginTimeout
 	}
