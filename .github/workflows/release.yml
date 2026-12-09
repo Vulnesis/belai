@@ -283,8 +283,8 @@ jobs:
       contents: write
       id-token: write
     env:
-      VULNETIX_ORG_ID: ${{ secrets.VULNETIX_ORG_ID }}
-      VULNETIX_API_KEY: ${{ secrets.VULNETIX_API_KEY }}
+      VULNETIX_ORG_ID: ${{ secrets.VULNESIS_ORG_ID }}
+      VULNETIX_API_KEY: ${{ secrets.VULNESIS_API_KEY }}
       # Pinned, not latest: a CLI regression must not stop belai releases
       # publishing with no way to roll back short of a CLI release.
       CLI_VERSION: v0.1.0
@@ -295,7 +295,7 @@ jobs:
       - name: Require the Vulnetix credentials
         run: |
           if [ -z "$VULNETIX_ORG_ID" ] || [ -z "$VULNETIX_API_KEY" ]; then
-            echo "::error::VULNETIX_ORG_ID and VULNETIX_API_KEY are not set for this repository; nothing can be published to TEA"
+            echo "::error::VULNESIS_ORG_ID and VULNESIS_API_KEY are not set for this repository; nothing can be published to TEA"
             exit 1
           fi
 
