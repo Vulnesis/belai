@@ -35,6 +35,7 @@ type HostHooks struct {
 	SetProjectPrefs func(dir string, set map[string]any, unset []string) (string, string)
 	Clone           func(ctx context.Context, forgeHost, owner, name, parent, dir string, depth int) (string, string)
 	Drain           func(ctx context.Context, forceAfter time.Duration) bool
+	DrainOwn        func(ctx context.Context, wait time.Duration) bool
 	Undrain         func()
 	// DeletePlan and Rescan back session_delete and native_rescan (nativedelete.go).
 	DeletePlan func(ctx context.Context, nativeKey, sessionID string, confirmed bool) ([]nativeport.Deletion, string)
@@ -58,12 +59,13 @@ func (d *Daemon) hostHooks() HostHooks {
 		SetProjectPrefs: func(dir string, set map[string]any, unset []string) (string, string) {
 			return d.setProjectPrefs(sessionsync.Dispatch{Cwd: dir, PrefsSet: set, PrefsUnset: unset})
 		},
-		Clone: d.hostClone,
-		Drain: d.drain,
+		Clone:    d.hostClone,
+		Drain:    d.drain,
+		DrainOwn: d.drainOwn,
 		Undrain: func() {
 			d.draining.Store(false)
 		},
-		Reexec:     reexec,
+		Reexec:     d.reexec,
 		DeletePlan: d.planDelete,
 		Rescan:     d.rescanNative,
 	}
@@ -109,21 +111,36 @@ func (d *Daemon) hostClone(ctx context.Context, forgeHost, owner, name, parent, 
 	return d.cloneInto(ctx, c, parent, dir, depth)
 }
 
-// drain stops the daemon taking new dispatches and waits until its sessions
-// and workers end or forceAfter passes; it reports whether it gave up.
+// drain stops the daemon taking new work and waits until its own work and
+// the fleet workers end or forceAfter passes; it reports whether it gave up.
 func (d *Daemon) drain(ctx context.Context, forceAfter time.Duration) bool {
+	return !d.drainUntil(ctx, forceAfter, func() bool { return d.ownIdle() && d.liveWorkers(d.o.Inventory()) == 0 })
+}
+
+// drainOwn is drain without the workers, which a re-exec leaves running; it
+// reports whether the daemon's own work ended in time.
+func (d *Daemon) drainOwn(ctx context.Context, wait time.Duration) bool {
+	return d.drainUntil(ctx, wait, d.ownIdle)
+}
+
+// ownIdle reports whether a re-exec would cut nothing off: no session, and no
+// job or dispatch being worked on or reported (inHand).
+func (d *Daemon) ownIdle() bool { return d.inHand.Load() == 0 && d.running() == 0 }
+
+// drainUntil refuses new work until idle holds; false when wait passed first.
+func (d *Daemon) drainUntil(ctx context.Context, wait time.Duration, idle func() bool) bool {
 	d.draining.Store(true)
-	deadline := time.Now().Add(forceAfter)
+	deadline := time.Now().Add(wait)
 	for {
-		if d.running() == 0 && d.liveWorkers(d.o.Inventory()) == 0 {
-			return false
+		if idle() {
+			return true
 		}
 		if !time.Now().Before(deadline) {
-			return true
+			return false
 		}
 		select {
 		case <-ctx.Done():
-			return true
+			return false
 		case <-time.After(drainPoll):
 		}
 	}
@@ -132,13 +149,14 @@ func (d *Daemon) drain(ctx context.Context, forceAfter time.Duration) bool {
 // drainPoll is how often drain looks.
 var drainPoll = time.Second
 
-// reexec replaces this process with a fresh copy of itself (reexec_*.go).
-var reexec = func() error {
-	exe, err := os.Executable()
-	if err != nil {
-		return err
+// reexec replaces this process with a fresh copy of itself (reexec_*.go). It
+// runs Options.Exe, the path found at start: os.Executable names the version
+// this process runs, which a package manager may have replaced or removed.
+func (d *Daemon) reexec() error {
+	if d.o.Exe == "" {
+		return errors.New("this daemon does not know its own binary")
 	}
-	return execSelf(exe, os.Args, os.Environ())
+	return execSelf(d.o.Exe, os.Args, os.Environ())
 }
 
 var errNoReexec = errors.New("this platform cannot re-exec")

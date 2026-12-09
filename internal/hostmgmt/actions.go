@@ -17,6 +17,7 @@ import (
 	"github.com/vulnesis/belai/internal/factorylink/nodev1"
 	"github.com/vulnesis/belai/internal/products"
 	"github.com/vulnesis/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/updater"
 	"github.com/vulnesis/belai/internal/vaultenv"
 )
 
@@ -26,6 +27,7 @@ type Class string
 // The classes.
 const (
 	ClassRead      Class = "read"
+	ClassUpdate    Class = "update"
 	ClassConfig    Class = "config"
 	ClassProvision Class = "provision"
 	ClassShell     Class = "shell"
@@ -34,7 +36,8 @@ const (
 // need is the host gate a class needs.
 func (c Class) need() Level {
 	switch c {
-	case ClassRead:
+	// The update right is its own flag (update.go); the gate only has to be on.
+	case ClassRead, ClassUpdate:
 		return LevelRead
 	case ClassConfig:
 		return LevelConfig
@@ -78,6 +81,10 @@ func init() {
 		"config_get":        {class: ClassRead, params: ps("scope", pEnum("global", "project"), "path", pOfferedDir), run: runConfigGet},
 		"native_rescan":     {class: ClassRead, run: runNativeRescan},
 		"log_tail":          {class: ClassRead, params: ps("lines", pInt(1, maxLogLines)), run: runLogTail},
+
+		kindUpdate: {class: ClassUpdate, params: ps("component!", pEnum(string(updater.Belai), string(updater.CLI)), "version!", pVersion),
+			plan: planComponentUpdate, run: runComponentUpdate},
+		kindRelaunch: {class: ClassUpdate, params: ps("component!", pEnum(string(updater.Belai))), plan: planComponentRelaunch, run: runComponentRelaunch},
 
 		"config_set": {class: ClassConfig, params: ps("key!", pKey, "value!", pValue), plan: planConfigSet, run: runConfigSet,
 			blackout: func(c *call) bool { return blackoutKey(c.p["key"]) }},
@@ -286,6 +293,11 @@ func (m *Manager) gate(c *call) (kind, string, string) {
 	}
 	if m.o.Level < k.class.need() {
 		return k, fmt.Sprintf("the host gate is %s; %s needs %s (belai rc --keleustes-manage)", m.o.Level, a.GetKind(), k.class.need()), ""
+	}
+	if k.class == ClassUpdate {
+		if why := m.updateGate(a); why != "" {
+			return k, why, ""
+		}
 	}
 	if k.class == ClassShell && !m.o.Shell {
 		return k, "shell actions are off on this host (belai rc --keleustes-shell)", ""

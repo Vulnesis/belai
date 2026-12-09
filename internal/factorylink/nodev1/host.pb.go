@@ -110,7 +110,10 @@ type HostInventory struct {
 	// Global agents.enabled.
 	AgentsEnabled bool `protobuf:"varint,18,opt,name=agents_enabled,json=agentsEnabled,proto3" json:"agents_enabled,omitempty"`
 	// Worktrees under the fleet paths.
-	Worktrees     []*WorktreeFact `protobuf:"bytes,19,rep,name=worktrees,proto3" json:"worktrees,omitempty"`
+	Worktrees []*WorktreeFact `protobuf:"bytes,19,rep,name=worktrees,proto3" json:"worktrees,omitempty"`
+	// The Vulnesis programs this node can update (docs/updates.md): belai
+	// reports itself and the CLI, kls-broker reports itself.
+	Components    []*ComponentFact `protobuf:"bytes,20,rep,name=components,proto3" json:"components,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -278,6 +281,104 @@ func (x *HostInventory) GetWorktrees() []*WorktreeFact {
 	return nil
 }
 
+func (x *HostInventory) GetComponents() []*ComponentFact {
+	if x != nil {
+		return x.Components
+	}
+	return nil
+}
+
+// One program component_update and component_relaunch act on.
+type ComponentFact struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// "belai", "cli", "broker".
+	Component string `protobuf:"bytes,1,opt,name=component,proto3" json:"component,omitempty"`
+	// The version of the running process; empty for a program with no daemon.
+	Running string `protobuf:"bytes,2,opt,name=running,proto3" json:"running,omitempty"`
+	// The version of the binary on disk, which a relaunch would start.
+	Installed string `protobuf:"bytes,3,opt,name=installed,proto3" json:"installed,omitempty"`
+	// How it was installed: "brew", "scoop", "nix", "release", "other".
+	Channel string `protobuf:"bytes,4,opt,name=channel,proto3" json:"channel,omitempty"`
+	// Why this node does not update it by itself; empty when it does.
+	Blocked string `protobuf:"bytes,5,opt,name=blocked,proto3" json:"blocked,omitempty"`
+	// What a person runs on the host instead, when blocked.
+	Command       string `protobuf:"bytes,6,opt,name=command,proto3" json:"command,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ComponentFact) Reset() {
+	*x = ComponentFact{}
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ComponentFact) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ComponentFact) ProtoMessage() {}
+
+func (x *ComponentFact) ProtoReflect() protoreflect.Message {
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ComponentFact.ProtoReflect.Descriptor instead.
+func (*ComponentFact) Descriptor() ([]byte, []int) {
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *ComponentFact) GetComponent() string {
+	if x != nil {
+		return x.Component
+	}
+	return ""
+}
+
+func (x *ComponentFact) GetRunning() string {
+	if x != nil {
+		return x.Running
+	}
+	return ""
+}
+
+func (x *ComponentFact) GetInstalled() string {
+	if x != nil {
+		return x.Installed
+	}
+	return ""
+}
+
+func (x *ComponentFact) GetChannel() string {
+	if x != nil {
+		return x.Channel
+	}
+	return ""
+}
+
+func (x *ComponentFact) GetBlocked() string {
+	if x != nil {
+		return x.Blocked
+	}
+	return ""
+}
+
+func (x *ComponentFact) GetCommand() string {
+	if x != nil {
+		return x.Command
+	}
+	return ""
+}
+
 type HostManage struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// HostAction kinds this belai executes (closed list).
@@ -293,7 +394,7 @@ type HostManage struct {
 
 func (x *HostManage) Reset() {
 	*x = HostManage{}
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[2]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -305,7 +406,7 @@ func (x *HostManage) String() string {
 func (*HostManage) ProtoMessage() {}
 
 func (x *HostManage) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[2]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -318,7 +419,7 @@ func (x *HostManage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HostManage.ProtoReflect.Descriptor instead.
 func (*HostManage) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{2}
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *HostManage) GetHostActions() []string {
@@ -358,7 +459,7 @@ type BelaiFacts struct {
 
 func (x *BelaiFacts) Reset() {
 	*x = BelaiFacts{}
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[3]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -370,7 +471,7 @@ func (x *BelaiFacts) String() string {
 func (*BelaiFacts) ProtoMessage() {}
 
 func (x *BelaiFacts) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[3]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -383,7 +484,7 @@ func (x *BelaiFacts) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BelaiFacts.ProtoReflect.Descriptor instead.
 func (*BelaiFacts) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{3}
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *BelaiFacts) GetVersion() string {
@@ -461,7 +562,7 @@ type ProductStatus struct {
 
 func (x *ProductStatus) Reset() {
 	*x = ProductStatus{}
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[4]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -473,7 +574,7 @@ func (x *ProductStatus) String() string {
 func (*ProductStatus) ProtoMessage() {}
 
 func (x *ProductStatus) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[4]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -486,7 +587,7 @@ func (x *ProductStatus) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProductStatus.ProtoReflect.Descriptor instead.
 func (*ProductStatus) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{4}
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *ProductStatus) GetProduct() string {
@@ -634,7 +735,7 @@ type Toggle struct {
 
 func (x *Toggle) Reset() {
 	*x = Toggle{}
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[5]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -646,7 +747,7 @@ func (x *Toggle) String() string {
 func (*Toggle) ProtoMessage() {}
 
 func (x *Toggle) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[5]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -659,7 +760,7 @@ func (x *Toggle) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Toggle.ProtoReflect.Descriptor instead.
 func (*Toggle) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{5}
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *Toggle) GetId() string {
@@ -717,7 +818,7 @@ type Check struct {
 
 func (x *Check) Reset() {
 	*x = Check{}
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[6]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -729,7 +830,7 @@ func (x *Check) String() string {
 func (*Check) ProtoMessage() {}
 
 func (x *Check) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[6]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -742,7 +843,7 @@ func (x *Check) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Check.ProtoReflect.Descriptor instead.
 func (*Check) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{6}
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *Check) GetId() string {
@@ -791,7 +892,7 @@ type HostRepo struct {
 
 func (x *HostRepo) Reset() {
 	*x = HostRepo{}
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[7]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -803,7 +904,7 @@ func (x *HostRepo) String() string {
 func (*HostRepo) ProtoMessage() {}
 
 func (x *HostRepo) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[7]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -816,7 +917,7 @@ func (x *HostRepo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HostRepo.ProtoReflect.Descriptor instead.
 func (*HostRepo) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{7}
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *HostRepo) GetPath() string {
@@ -927,7 +1028,7 @@ type RepoDetections struct {
 
 func (x *RepoDetections) Reset() {
 	*x = RepoDetections{}
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[8]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -939,7 +1040,7 @@ func (x *RepoDetections) String() string {
 func (*RepoDetections) ProtoMessage() {}
 
 func (x *RepoDetections) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[8]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -952,7 +1053,7 @@ func (x *RepoDetections) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RepoDetections.ProtoReflect.Descriptor instead.
 func (*RepoDetections) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{8}
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *RepoDetections) GetBuild() []string {
@@ -1023,7 +1124,7 @@ type ToolFact struct {
 
 func (x *ToolFact) Reset() {
 	*x = ToolFact{}
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[9]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1035,7 +1136,7 @@ func (x *ToolFact) String() string {
 func (*ToolFact) ProtoMessage() {}
 
 func (x *ToolFact) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[9]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1048,7 +1149,7 @@ func (x *ToolFact) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ToolFact.ProtoReflect.Descriptor instead.
 func (*ToolFact) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{9}
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *ToolFact) GetName() string {
@@ -1096,7 +1197,7 @@ type HostLimits struct {
 
 func (x *HostLimits) Reset() {
 	*x = HostLimits{}
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[10]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1108,7 +1209,7 @@ func (x *HostLimits) String() string {
 func (*HostLimits) ProtoMessage() {}
 
 func (x *HostLimits) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[10]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1121,7 +1222,7 @@ func (x *HostLimits) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HostLimits.ProtoReflect.Descriptor instead.
 func (*HostLimits) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{10}
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *HostLimits) GetMaxSessions() uint32 {
@@ -1194,7 +1295,7 @@ type RcGates struct {
 
 func (x *RcGates) Reset() {
 	*x = RcGates{}
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[11]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1206,7 +1307,7 @@ func (x *RcGates) String() string {
 func (*RcGates) ProtoMessage() {}
 
 func (x *RcGates) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[11]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1219,7 +1320,7 @@ func (x *RcGates) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RcGates.ProtoReflect.Descriptor instead.
 func (*RcGates) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{11}
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *RcGates) GetWebControls() bool {
@@ -1276,7 +1377,7 @@ type DiskUsage struct {
 
 func (x *DiskUsage) Reset() {
 	*x = DiskUsage{}
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[12]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1288,7 +1389,7 @@ func (x *DiskUsage) String() string {
 func (*DiskUsage) ProtoMessage() {}
 
 func (x *DiskUsage) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[12]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1301,7 +1402,7 @@ func (x *DiskUsage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DiskUsage.ProtoReflect.Descriptor instead.
 func (*DiskUsage) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{12}
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *DiskUsage) GetSessions() int64 {
@@ -1344,7 +1445,7 @@ type McpServerFact struct {
 
 func (x *McpServerFact) Reset() {
 	*x = McpServerFact{}
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[13]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1356,7 +1457,7 @@ func (x *McpServerFact) String() string {
 func (*McpServerFact) ProtoMessage() {}
 
 func (x *McpServerFact) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[13]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1369,7 +1470,7 @@ func (x *McpServerFact) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use McpServerFact.ProtoReflect.Descriptor instead.
 func (*McpServerFact) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{13}
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *McpServerFact) GetName() string {
@@ -1411,7 +1512,7 @@ type ProviderFact struct {
 
 func (x *ProviderFact) Reset() {
 	*x = ProviderFact{}
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[14]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1423,7 +1524,7 @@ func (x *ProviderFact) String() string {
 func (*ProviderFact) ProtoMessage() {}
 
 func (x *ProviderFact) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[14]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1436,7 +1537,7 @@ func (x *ProviderFact) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProviderFact.ProtoReflect.Descriptor instead.
 func (*ProviderFact) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{14}
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *ProviderFact) GetProvider() string {
@@ -1471,7 +1572,7 @@ type SandboxFact struct {
 
 func (x *SandboxFact) Reset() {
 	*x = SandboxFact{}
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[15]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1483,7 +1584,7 @@ func (x *SandboxFact) String() string {
 func (*SandboxFact) ProtoMessage() {}
 
 func (x *SandboxFact) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[15]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1496,7 +1597,7 @@ func (x *SandboxFact) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SandboxFact.ProtoReflect.Descriptor instead.
 func (*SandboxFact) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{15}
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *SandboxFact) GetMode() string {
@@ -1539,7 +1640,7 @@ type HostSchedule struct {
 
 func (x *HostSchedule) Reset() {
 	*x = HostSchedule{}
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[16]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1551,7 +1652,7 @@ func (x *HostSchedule) String() string {
 func (*HostSchedule) ProtoMessage() {}
 
 func (x *HostSchedule) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[16]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1564,7 +1665,7 @@ func (x *HostSchedule) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HostSchedule.ProtoReflect.Descriptor instead.
 func (*HostSchedule) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{16}
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *HostSchedule) GetId() string {
@@ -1637,7 +1738,7 @@ type WorktreeFact struct {
 
 func (x *WorktreeFact) Reset() {
 	*x = WorktreeFact{}
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[17]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1649,7 +1750,7 @@ func (x *WorktreeFact) String() string {
 func (*WorktreeFact) ProtoMessage() {}
 
 func (x *WorktreeFact) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[17]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1662,7 +1763,7 @@ func (x *WorktreeFact) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorktreeFact.ProtoReflect.Descriptor instead.
 func (*WorktreeFact) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{17}
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *WorktreeFact) GetPath() string {
@@ -1722,8 +1823,8 @@ type HostAction struct {
 	// A plan run groups steps; belai runs one action at a time per host.
 	PlanRunId string `protobuf:"bytes,10,opt,name=plan_run_id,json=planRunId,proto3" json:"plan_run_id,omitempty"`
 	Step      uint32 `protobuf:"varint,11,opt,name=step,proto3" json:"step,omitempty"`
-	// The action class Keleustes assigned ("read", "config", "provision",
-	// "shell"). belai derives its own from the kind and refuses a mismatch.
+	// The action class Keleustes assigned ("read", "update", "config",
+	// "provision", "shell"). belai derives its own from the kind and refuses a mismatch.
 	Class         string `protobuf:"bytes,12,opt,name=class,proto3" json:"class,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -1731,7 +1832,7 @@ type HostAction struct {
 
 func (x *HostAction) Reset() {
 	*x = HostAction{}
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[18]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1743,7 +1844,7 @@ func (x *HostAction) String() string {
 func (*HostAction) ProtoMessage() {}
 
 func (x *HostAction) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[18]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1756,7 +1857,7 @@ func (x *HostAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HostAction.ProtoReflect.Descriptor instead.
 func (*HostAction) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{18}
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *HostAction) GetId() string {
@@ -1847,7 +1948,7 @@ type HostOrigin struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// "owner" (desktop owner); later person ids.
 	Actor string `protobuf:"bytes,1,opt,name=actor,proto3" json:"actor,omitempty"`
-	// "fleet.host/products", "plan:<id>", "workflow:<id>".
+	// "fleet.host/products", "plan:<id>", "workflow:<id>", "updates.auto".
 	Surface    string `protobuf:"bytes,2,opt,name=surface,proto3" json:"surface,omitempty"`
 	RunId      string `protobuf:"bytes,3,opt,name=run_id,json=runId,proto3" json:"run_id,omitempty"`
 	WorkflowId string `protobuf:"bytes,4,opt,name=workflow_id,json=workflowId,proto3" json:"workflow_id,omitempty"`
@@ -1860,7 +1961,7 @@ type HostOrigin struct {
 
 func (x *HostOrigin) Reset() {
 	*x = HostOrigin{}
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[19]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1872,7 +1973,7 @@ func (x *HostOrigin) String() string {
 func (*HostOrigin) ProtoMessage() {}
 
 func (x *HostOrigin) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[19]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1885,7 +1986,7 @@ func (x *HostOrigin) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HostOrigin.ProtoReflect.Descriptor instead.
 func (*HostOrigin) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{19}
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *HostOrigin) GetActor() string {
@@ -1957,7 +2058,7 @@ type HostActionUpdate struct {
 
 func (x *HostActionUpdate) Reset() {
 	*x = HostActionUpdate{}
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[20]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1969,7 +2070,7 @@ func (x *HostActionUpdate) String() string {
 func (*HostActionUpdate) ProtoMessage() {}
 
 func (x *HostActionUpdate) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[20]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1982,7 +2083,7 @@ func (x *HostActionUpdate) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HostActionUpdate.ProtoReflect.Descriptor instead.
 func (*HostActionUpdate) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{20}
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *HostActionUpdate) GetActionId() string {
@@ -2087,7 +2188,7 @@ type ReadinessReport struct {
 
 func (x *ReadinessReport) Reset() {
 	*x = ReadinessReport{}
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[21]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2099,7 +2200,7 @@ func (x *ReadinessReport) String() string {
 func (*ReadinessReport) ProtoMessage() {}
 
 func (x *ReadinessReport) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[21]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2112,7 +2213,7 @@ func (x *ReadinessReport) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadinessReport.ProtoReflect.Descriptor instead.
 func (*ReadinessReport) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{21}
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *ReadinessReport) GetMachine() *ReadinessMachine {
@@ -2190,7 +2291,7 @@ type ReadinessMachine struct {
 
 func (x *ReadinessMachine) Reset() {
 	*x = ReadinessMachine{}
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[22]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2202,7 +2303,7 @@ func (x *ReadinessMachine) String() string {
 func (*ReadinessMachine) ProtoMessage() {}
 
 func (x *ReadinessMachine) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[22]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2215,7 +2316,7 @@ func (x *ReadinessMachine) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadinessMachine.ProtoReflect.Descriptor instead.
 func (*ReadinessMachine) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{22}
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *ReadinessMachine) GetKey() string {
@@ -2284,14 +2385,17 @@ type ReadinessScope struct {
 	// The rescan requests this report answers (ReadinessRescan.id).
 	Answers []string `protobuf:"bytes,10,rep,name=answers,proto3" json:"answers,omitempty"`
 	// The fixes run for those requests, before the rescan.
-	FixResults    []*ReadinessFixResult `protobuf:"bytes,11,rep,name=fix_results,json=fixResults,proto3" json:"fix_results,omitempty"`
+	FixResults []*ReadinessFixResult `protobuf:"bytes,11,rep,name=fix_results,json=fixResults,proto3" json:"fix_results,omitempty"`
+	// Programs looked for besides the tool catalogue, found or not, as main
+	// listed them in ReadinessConfig.tools ("name|program").
+	LookedFor     []string `protobuf:"bytes,12,rep,name=looked_for,json=lookedFor,proto3" json:"looked_for,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ReadinessScope) Reset() {
 	*x = ReadinessScope{}
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[23]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2303,7 +2407,7 @@ func (x *ReadinessScope) String() string {
 func (*ReadinessScope) ProtoMessage() {}
 
 func (x *ReadinessScope) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[23]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2316,7 +2420,7 @@ func (x *ReadinessScope) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadinessScope.ProtoReflect.Descriptor instead.
 func (*ReadinessScope) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{23}
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *ReadinessScope) GetRoots() []string {
@@ -2396,6 +2500,13 @@ func (x *ReadinessScope) GetFixResults() []*ReadinessFixResult {
 	return nil
 }
 
+func (x *ReadinessScope) GetLookedFor() []string {
+	if x != nil {
+		return x.LookedFor
+	}
+	return nil
+}
+
 type ReadinessRepo struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	Path  string                 `protobuf:"bytes,1,opt,name=path,proto3" json:"path,omitempty"`
@@ -2419,7 +2530,7 @@ type ReadinessRepo struct {
 
 func (x *ReadinessRepo) Reset() {
 	*x = ReadinessRepo{}
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[24]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2431,7 +2542,7 @@ func (x *ReadinessRepo) String() string {
 func (*ReadinessRepo) ProtoMessage() {}
 
 func (x *ReadinessRepo) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[24]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2444,7 +2555,7 @@ func (x *ReadinessRepo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadinessRepo.ProtoReflect.Descriptor instead.
 func (*ReadinessRepo) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{24}
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *ReadinessRepo) GetPath() string {
@@ -2544,7 +2655,7 @@ type ReadinessBranch struct {
 
 func (x *ReadinessBranch) Reset() {
 	*x = ReadinessBranch{}
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[25]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2556,7 +2667,7 @@ func (x *ReadinessBranch) String() string {
 func (*ReadinessBranch) ProtoMessage() {}
 
 func (x *ReadinessBranch) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[25]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2569,7 +2680,7 @@ func (x *ReadinessBranch) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadinessBranch.ProtoReflect.Descriptor instead.
 func (*ReadinessBranch) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{25}
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *ReadinessBranch) GetName() string {
@@ -2623,7 +2734,7 @@ type ReadinessRemote struct {
 
 func (x *ReadinessRemote) Reset() {
 	*x = ReadinessRemote{}
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[26]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2635,7 +2746,7 @@ func (x *ReadinessRemote) String() string {
 func (*ReadinessRemote) ProtoMessage() {}
 
 func (x *ReadinessRemote) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[26]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2648,7 +2759,7 @@ func (x *ReadinessRemote) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadinessRemote.ProtoReflect.Descriptor instead.
 func (*ReadinessRemote) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{26}
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *ReadinessRemote) GetName() string {
@@ -2714,7 +2825,7 @@ type ReadinessGitConfig struct {
 
 func (x *ReadinessGitConfig) Reset() {
 	*x = ReadinessGitConfig{}
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[27]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2726,7 +2837,7 @@ func (x *ReadinessGitConfig) String() string {
 func (*ReadinessGitConfig) ProtoMessage() {}
 
 func (x *ReadinessGitConfig) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[27]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2739,7 +2850,7 @@ func (x *ReadinessGitConfig) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadinessGitConfig.ProtoReflect.Descriptor instead.
 func (*ReadinessGitConfig) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{27}
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *ReadinessGitConfig) GetUserName() string {
@@ -2815,7 +2926,7 @@ type ReadinessCommit struct {
 
 func (x *ReadinessCommit) Reset() {
 	*x = ReadinessCommit{}
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[28]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2827,7 +2938,7 @@ func (x *ReadinessCommit) String() string {
 func (*ReadinessCommit) ProtoMessage() {}
 
 func (x *ReadinessCommit) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[28]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2840,7 +2951,7 @@ func (x *ReadinessCommit) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadinessCommit.ProtoReflect.Descriptor instead.
 func (*ReadinessCommit) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{28}
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *ReadinessCommit) GetSha() string {
@@ -2900,7 +3011,7 @@ type ReadinessCiFile struct {
 
 func (x *ReadinessCiFile) Reset() {
 	*x = ReadinessCiFile{}
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[29]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2912,7 +3023,7 @@ func (x *ReadinessCiFile) String() string {
 func (*ReadinessCiFile) ProtoMessage() {}
 
 func (x *ReadinessCiFile) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[29]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2925,7 +3036,7 @@ func (x *ReadinessCiFile) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadinessCiFile.ProtoReflect.Descriptor instead.
 func (*ReadinessCiFile) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{29}
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *ReadinessCiFile) GetPath() string {
@@ -2980,7 +3091,7 @@ type ReadinessRepoContext struct {
 
 func (x *ReadinessRepoContext) Reset() {
 	*x = ReadinessRepoContext{}
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[30]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2992,7 +3103,7 @@ func (x *ReadinessRepoContext) String() string {
 func (*ReadinessRepoContext) ProtoMessage() {}
 
 func (x *ReadinessRepoContext) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[30]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3005,7 +3116,7 @@ func (x *ReadinessRepoContext) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadinessRepoContext.ProtoReflect.Descriptor instead.
 func (*ReadinessRepoContext) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{30}
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *ReadinessRepoContext) GetLanguages() []*ReadinessLanguage {
@@ -3103,7 +3214,7 @@ type ReadinessLanguage struct {
 
 func (x *ReadinessLanguage) Reset() {
 	*x = ReadinessLanguage{}
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[31]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3115,7 +3226,7 @@ func (x *ReadinessLanguage) String() string {
 func (*ReadinessLanguage) ProtoMessage() {}
 
 func (x *ReadinessLanguage) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[31]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3128,7 +3239,7 @@ func (x *ReadinessLanguage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadinessLanguage.ProtoReflect.Descriptor instead.
 func (*ReadinessLanguage) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{31}
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *ReadinessLanguage) GetName() string {
@@ -3160,7 +3271,7 @@ type ReadinessManifest struct {
 
 func (x *ReadinessManifest) Reset() {
 	*x = ReadinessManifest{}
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[32]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3172,7 +3283,7 @@ func (x *ReadinessManifest) String() string {
 func (*ReadinessManifest) ProtoMessage() {}
 
 func (x *ReadinessManifest) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[32]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3185,7 +3296,7 @@ func (x *ReadinessManifest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadinessManifest.ProtoReflect.Descriptor instead.
 func (*ReadinessManifest) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{32}
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *ReadinessManifest) GetPath() string {
@@ -3229,7 +3340,7 @@ type ReadinessIacFile struct {
 
 func (x *ReadinessIacFile) Reset() {
 	*x = ReadinessIacFile{}
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[33]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3241,7 +3352,7 @@ func (x *ReadinessIacFile) String() string {
 func (*ReadinessIacFile) ProtoMessage() {}
 
 func (x *ReadinessIacFile) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[33]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3254,7 +3365,7 @@ func (x *ReadinessIacFile) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadinessIacFile.ProtoReflect.Descriptor instead.
 func (*ReadinessIacFile) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{33}
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *ReadinessIacFile) GetKind() string {
@@ -3284,7 +3395,7 @@ type ReadinessTestSuite struct {
 
 func (x *ReadinessTestSuite) Reset() {
 	*x = ReadinessTestSuite{}
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[34]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3296,7 +3407,7 @@ func (x *ReadinessTestSuite) String() string {
 func (*ReadinessTestSuite) ProtoMessage() {}
 
 func (x *ReadinessTestSuite) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[34]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3309,7 +3420,7 @@ func (x *ReadinessTestSuite) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadinessTestSuite.ProtoReflect.Descriptor instead.
 func (*ReadinessTestSuite) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{34}
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *ReadinessTestSuite) GetName() string {
@@ -3354,7 +3465,7 @@ type ReadinessLinter struct {
 
 func (x *ReadinessLinter) Reset() {
 	*x = ReadinessLinter{}
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[35]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3366,7 +3477,7 @@ func (x *ReadinessLinter) String() string {
 func (*ReadinessLinter) ProtoMessage() {}
 
 func (x *ReadinessLinter) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[35]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3379,7 +3490,7 @@ func (x *ReadinessLinter) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadinessLinter.ProtoReflect.Descriptor instead.
 func (*ReadinessLinter) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{35}
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *ReadinessLinter) GetName() string {
@@ -3428,7 +3539,7 @@ type ReadinessScannerConfig struct {
 
 func (x *ReadinessScannerConfig) Reset() {
 	*x = ReadinessScannerConfig{}
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[36]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3440,7 +3551,7 @@ func (x *ReadinessScannerConfig) String() string {
 func (*ReadinessScannerConfig) ProtoMessage() {}
 
 func (x *ReadinessScannerConfig) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[36]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3453,7 +3564,7 @@ func (x *ReadinessScannerConfig) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadinessScannerConfig.ProtoReflect.Descriptor instead.
 func (*ReadinessScannerConfig) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{36}
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *ReadinessScannerConfig) GetTool() string {
@@ -3484,7 +3595,7 @@ type ReadinessGitHooks struct {
 
 func (x *ReadinessGitHooks) Reset() {
 	*x = ReadinessGitHooks{}
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[37]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3496,7 +3607,7 @@ func (x *ReadinessGitHooks) String() string {
 func (*ReadinessGitHooks) ProtoMessage() {}
 
 func (x *ReadinessGitHooks) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[37]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3509,7 +3620,7 @@ func (x *ReadinessGitHooks) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadinessGitHooks.ProtoReflect.Descriptor instead.
 func (*ReadinessGitHooks) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{37}
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *ReadinessGitHooks) GetHooksPath() string {
@@ -3548,7 +3659,7 @@ type ReadinessHook struct {
 
 func (x *ReadinessHook) Reset() {
 	*x = ReadinessHook{}
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[38]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3560,7 +3671,7 @@ func (x *ReadinessHook) String() string {
 func (*ReadinessHook) ProtoMessage() {}
 
 func (x *ReadinessHook) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[38]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3573,7 +3684,7 @@ func (x *ReadinessHook) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadinessHook.ProtoReflect.Descriptor instead.
 func (*ReadinessHook) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{38}
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *ReadinessHook) GetEvent() string {
@@ -3617,7 +3728,7 @@ type ReadinessMachineContext struct {
 
 func (x *ReadinessMachineContext) Reset() {
 	*x = ReadinessMachineContext{}
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[39]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3629,7 +3740,7 @@ func (x *ReadinessMachineContext) String() string {
 func (*ReadinessMachineContext) ProtoMessage() {}
 
 func (x *ReadinessMachineContext) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[39]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3642,7 +3753,7 @@ func (x *ReadinessMachineContext) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadinessMachineContext.ProtoReflect.Descriptor instead.
 func (*ReadinessMachineContext) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{39}
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *ReadinessMachineContext) GetPackageFirewall() []string {
@@ -3686,7 +3797,7 @@ type ReadinessHarness struct {
 
 func (x *ReadinessHarness) Reset() {
 	*x = ReadinessHarness{}
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[40]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3698,7 +3809,7 @@ func (x *ReadinessHarness) String() string {
 func (*ReadinessHarness) ProtoMessage() {}
 
 func (x *ReadinessHarness) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[40]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3711,7 +3822,7 @@ func (x *ReadinessHarness) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadinessHarness.ProtoReflect.Descriptor instead.
 func (*ReadinessHarness) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{40}
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *ReadinessHarness) GetId() string {
@@ -3747,7 +3858,7 @@ type ReadinessTool struct {
 
 func (x *ReadinessTool) Reset() {
 	*x = ReadinessTool{}
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[41]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3759,7 +3870,7 @@ func (x *ReadinessTool) String() string {
 func (*ReadinessTool) ProtoMessage() {}
 
 func (x *ReadinessTool) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[41]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3772,7 +3883,7 @@ func (x *ReadinessTool) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadinessTool.ProtoReflect.Descriptor instead.
 func (*ReadinessTool) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{41}
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *ReadinessTool) GetName() string {
@@ -3813,7 +3924,7 @@ type ReadinessForgeCli struct {
 
 func (x *ReadinessForgeCli) Reset() {
 	*x = ReadinessForgeCli{}
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[42]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3825,7 +3936,7 @@ func (x *ReadinessForgeCli) String() string {
 func (*ReadinessForgeCli) ProtoMessage() {}
 
 func (x *ReadinessForgeCli) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[42]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3838,7 +3949,7 @@ func (x *ReadinessForgeCli) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadinessForgeCli.ProtoReflect.Descriptor instead.
 func (*ReadinessForgeCli) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{42}
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *ReadinessForgeCli) GetCli() string {
@@ -3900,7 +4011,7 @@ type ReadinessKey struct {
 
 func (x *ReadinessKey) Reset() {
 	*x = ReadinessKey{}
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[43]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3912,7 +4023,7 @@ func (x *ReadinessKey) String() string {
 func (*ReadinessKey) ProtoMessage() {}
 
 func (x *ReadinessKey) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[43]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3925,7 +4036,7 @@ func (x *ReadinessKey) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadinessKey.ProtoReflect.Descriptor instead.
 func (*ReadinessKey) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{43}
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *ReadinessKey) GetKind() string {
@@ -3985,7 +4096,7 @@ type ReadinessAck struct {
 
 func (x *ReadinessAck) Reset() {
 	*x = ReadinessAck{}
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[44]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3997,7 +4108,7 @@ func (x *ReadinessAck) String() string {
 func (*ReadinessAck) ProtoMessage() {}
 
 func (x *ReadinessAck) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[44]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4010,7 +4121,7 @@ func (x *ReadinessAck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadinessAck.ProtoReflect.Descriptor instead.
 func (*ReadinessAck) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{44}
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *ReadinessAck) GetAcceptedGeneration() uint64 {
@@ -4073,8 +4184,9 @@ type ReadinessConfig struct {
 	// Forge hosts the machine's known repositories use, so a partial scan
 	// still probes every forge CLI: "forge|host".
 	ForgeHosts []string `protobuf:"bytes,6,rep,name=forge_hosts,json=forgeHosts,proto3" json:"forge_hosts,omitempty"`
-	// Programs to look for, as "name|program": a reporter without the tool
-	// catalogue (belai) reports each one it finds under that name.
+	// Programs to look for on PATH, as "name|program": a reporter reports
+	// each one it finds under that name. One that is not in the reporter's own
+	// tool catalogue is never run.
 	Tools         []string `protobuf:"bytes,7,rep,name=tools,proto3" json:"tools,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -4082,7 +4194,7 @@ type ReadinessConfig struct {
 
 func (x *ReadinessConfig) Reset() {
 	*x = ReadinessConfig{}
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[45]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4094,7 +4206,7 @@ func (x *ReadinessConfig) String() string {
 func (*ReadinessConfig) ProtoMessage() {}
 
 func (x *ReadinessConfig) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[45]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4107,7 +4219,7 @@ func (x *ReadinessConfig) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadinessConfig.ProtoReflect.Descriptor instead.
 func (*ReadinessConfig) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{45}
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *ReadinessConfig) GetRoots() []string {
@@ -4176,7 +4288,7 @@ type ReadinessRescan struct {
 
 func (x *ReadinessRescan) Reset() {
 	*x = ReadinessRescan{}
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[46]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4188,7 +4300,7 @@ func (x *ReadinessRescan) String() string {
 func (*ReadinessRescan) ProtoMessage() {}
 
 func (x *ReadinessRescan) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[46]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4201,7 +4313,7 @@ func (x *ReadinessRescan) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadinessRescan.ProtoReflect.Descriptor instead.
 func (*ReadinessRescan) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{46}
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *ReadinessRescan) GetId() string {
@@ -4252,7 +4364,7 @@ type ReadinessFixResult struct {
 
 func (x *ReadinessFixResult) Reset() {
 	*x = ReadinessFixResult{}
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[47]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4264,7 +4376,7 @@ func (x *ReadinessFixResult) String() string {
 func (*ReadinessFixResult) ProtoMessage() {}
 
 func (x *ReadinessFixResult) ProtoReflect() protoreflect.Message {
-	mi := &file_keleustes_node_v1_host_proto_msgTypes[47]
+	mi := &file_keleustes_node_v1_host_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4277,7 +4389,7 @@ func (x *ReadinessFixResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadinessFixResult.ProtoReflect.Descriptor instead.
 func (*ReadinessFixResult) Descriptor() ([]byte, []int) {
-	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{47}
+	return file_keleustes_node_v1_host_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *ReadinessFixResult) GetId() string {
@@ -4307,7 +4419,7 @@ const file_keleustes_node_v1_host_proto_rawDesc = "" +
 	"\n" +
 	"\x1ckeleustes/node/v1/host.proto\x12\x11keleustes.node.v1\x1a\x1ckeleustes/node/v1/node.proto\"9\n" +
 	"\x12HostActionsRequest\x12#\n" +
-	"\rbelai_version\x18\x01 \x01(\tR\fbelaiVersion\"\xc3\a\n" +
+	"\rbelai_version\x18\x01 \x01(\tR\fbelaiVersion\"\x85\b\n" +
 	"\rHostInventory\x12\x13\n" +
 	"\x05at_ms\x18\x01 \x01(\x03R\x04atMs\x123\n" +
 	"\x05belai\x18\x02 \x01(\v2\x1d.keleustes.node.v1.BelaiFactsR\x05belai\x12<\n" +
@@ -4328,7 +4440,17 @@ const file_keleustes_node_v1_host_proto_rawDesc = "" +
 	"\tschedules\x18\x10 \x03(\v2\x1f.keleustes.node.v1.HostScheduleR\tschedules\x12%\n" +
 	"\x0ebuiltin_agents\x18\x11 \x03(\tR\rbuiltinAgents\x12%\n" +
 	"\x0eagents_enabled\x18\x12 \x01(\bR\ragentsEnabled\x12=\n" +
-	"\tworktrees\x18\x13 \x03(\v2\x1f.keleustes.node.v1.WorktreeFactR\tworktrees\"u\n" +
+	"\tworktrees\x18\x13 \x03(\v2\x1f.keleustes.node.v1.WorktreeFactR\tworktrees\x12@\n" +
+	"\n" +
+	"components\x18\x14 \x03(\v2 .keleustes.node.v1.ComponentFactR\n" +
+	"components\"\xb3\x01\n" +
+	"\rComponentFact\x12\x1c\n" +
+	"\tcomponent\x18\x01 \x01(\tR\tcomponent\x12\x18\n" +
+	"\arunning\x18\x02 \x01(\tR\arunning\x12\x1c\n" +
+	"\tinstalled\x18\x03 \x01(\tR\tinstalled\x12\x18\n" +
+	"\achannel\x18\x04 \x01(\tR\achannel\x12\x18\n" +
+	"\ablocked\x18\x05 \x01(\tR\ablocked\x12\x18\n" +
+	"\acommand\x18\x06 \x01(\tR\acommand\"u\n" +
 	"\n" +
 	"HostManage\x12!\n" +
 	"\fhost_actions\x18\x01 \x03(\tR\vhostActions\x12!\n" +
@@ -4528,7 +4650,7 @@ const file_keleustes_node_v1_host_proto_rawDesc = "" +
 	"\x02os\x18\x03 \x01(\tR\x02os\x12\x12\n" +
 	"\x04arch\x18\x04 \x01(\tR\x04arch\x12\x1a\n" +
 	"\breporter\x18\x05 \x01(\tR\breporter\x12)\n" +
-	"\x10reporter_version\x18\x06 \x01(\tR\x0freporterVersion\"\xf2\x02\n" +
+	"\x10reporter_version\x18\x06 \x01(\tR\x0freporterVersion\"\x91\x03\n" +
 	"\x0eReadinessScope\x12\x14\n" +
 	"\x05roots\x18\x01 \x03(\tR\x05roots\x12\x1a\n" +
 	"\bcomplete\x18\x02 \x01(\bR\bcomplete\x12\x1d\n" +
@@ -4548,7 +4670,9 @@ const file_keleustes_node_v1_host_proto_rawDesc = "" +
 	"\aanswers\x18\n" +
 	" \x03(\tR\aanswers\x12F\n" +
 	"\vfix_results\x18\v \x03(\v2%.keleustes.node.v1.ReadinessFixResultR\n" +
-	"fixResults\"\x89\x04\n" +
+	"fixResults\x12\x1d\n" +
+	"\n" +
+	"looked_for\x18\f \x03(\tR\tlookedFor\"\x89\x04\n" +
 	"\rReadinessRepo\x12\x12\n" +
 	"\x04path\x18\x01 \x01(\tR\x04path\x12\x1a\n" +
 	"\bworktree\x18\x02 \x01(\bR\bworktree\x12\x12\n" +
@@ -4724,125 +4848,127 @@ func file_keleustes_node_v1_host_proto_rawDescGZIP() []byte {
 	return file_keleustes_node_v1_host_proto_rawDescData
 }
 
-var file_keleustes_node_v1_host_proto_msgTypes = make([]protoimpl.MessageInfo, 50)
+var file_keleustes_node_v1_host_proto_msgTypes = make([]protoimpl.MessageInfo, 51)
 var file_keleustes_node_v1_host_proto_goTypes = []any{
 	(*HostActionsRequest)(nil),      // 0: keleustes.node.v1.HostActionsRequest
 	(*HostInventory)(nil),           // 1: keleustes.node.v1.HostInventory
-	(*HostManage)(nil),              // 2: keleustes.node.v1.HostManage
-	(*BelaiFacts)(nil),              // 3: keleustes.node.v1.BelaiFacts
-	(*ProductStatus)(nil),           // 4: keleustes.node.v1.ProductStatus
-	(*Toggle)(nil),                  // 5: keleustes.node.v1.Toggle
-	(*Check)(nil),                   // 6: keleustes.node.v1.Check
-	(*HostRepo)(nil),                // 7: keleustes.node.v1.HostRepo
-	(*RepoDetections)(nil),          // 8: keleustes.node.v1.RepoDetections
-	(*ToolFact)(nil),                // 9: keleustes.node.v1.ToolFact
-	(*HostLimits)(nil),              // 10: keleustes.node.v1.HostLimits
-	(*RcGates)(nil),                 // 11: keleustes.node.v1.RcGates
-	(*DiskUsage)(nil),               // 12: keleustes.node.v1.DiskUsage
-	(*McpServerFact)(nil),           // 13: keleustes.node.v1.McpServerFact
-	(*ProviderFact)(nil),            // 14: keleustes.node.v1.ProviderFact
-	(*SandboxFact)(nil),             // 15: keleustes.node.v1.SandboxFact
-	(*HostSchedule)(nil),            // 16: keleustes.node.v1.HostSchedule
-	(*WorktreeFact)(nil),            // 17: keleustes.node.v1.WorktreeFact
-	(*HostAction)(nil),              // 18: keleustes.node.v1.HostAction
-	(*HostOrigin)(nil),              // 19: keleustes.node.v1.HostOrigin
-	(*HostActionUpdate)(nil),        // 20: keleustes.node.v1.HostActionUpdate
-	(*ReadinessReport)(nil),         // 21: keleustes.node.v1.ReadinessReport
-	(*ReadinessMachine)(nil),        // 22: keleustes.node.v1.ReadinessMachine
-	(*ReadinessScope)(nil),          // 23: keleustes.node.v1.ReadinessScope
-	(*ReadinessRepo)(nil),           // 24: keleustes.node.v1.ReadinessRepo
-	(*ReadinessBranch)(nil),         // 25: keleustes.node.v1.ReadinessBranch
-	(*ReadinessRemote)(nil),         // 26: keleustes.node.v1.ReadinessRemote
-	(*ReadinessGitConfig)(nil),      // 27: keleustes.node.v1.ReadinessGitConfig
-	(*ReadinessCommit)(nil),         // 28: keleustes.node.v1.ReadinessCommit
-	(*ReadinessCiFile)(nil),         // 29: keleustes.node.v1.ReadinessCiFile
-	(*ReadinessRepoContext)(nil),    // 30: keleustes.node.v1.ReadinessRepoContext
-	(*ReadinessLanguage)(nil),       // 31: keleustes.node.v1.ReadinessLanguage
-	(*ReadinessManifest)(nil),       // 32: keleustes.node.v1.ReadinessManifest
-	(*ReadinessIacFile)(nil),        // 33: keleustes.node.v1.ReadinessIacFile
-	(*ReadinessTestSuite)(nil),      // 34: keleustes.node.v1.ReadinessTestSuite
-	(*ReadinessLinter)(nil),         // 35: keleustes.node.v1.ReadinessLinter
-	(*ReadinessScannerConfig)(nil),  // 36: keleustes.node.v1.ReadinessScannerConfig
-	(*ReadinessGitHooks)(nil),       // 37: keleustes.node.v1.ReadinessGitHooks
-	(*ReadinessHook)(nil),           // 38: keleustes.node.v1.ReadinessHook
-	(*ReadinessMachineContext)(nil), // 39: keleustes.node.v1.ReadinessMachineContext
-	(*ReadinessHarness)(nil),        // 40: keleustes.node.v1.ReadinessHarness
-	(*ReadinessTool)(nil),           // 41: keleustes.node.v1.ReadinessTool
-	(*ReadinessForgeCli)(nil),       // 42: keleustes.node.v1.ReadinessForgeCli
-	(*ReadinessKey)(nil),            // 43: keleustes.node.v1.ReadinessKey
-	(*ReadinessAck)(nil),            // 44: keleustes.node.v1.ReadinessAck
-	(*ReadinessConfig)(nil),         // 45: keleustes.node.v1.ReadinessConfig
-	(*ReadinessRescan)(nil),         // 46: keleustes.node.v1.ReadinessRescan
-	(*ReadinessFixResult)(nil),      // 47: keleustes.node.v1.ReadinessFixResult
-	nil,                             // 48: keleustes.node.v1.HostRepo.PrefsEntry
-	nil,                             // 49: keleustes.node.v1.HostAction.ParamsEntry
-	(*GitFacts)(nil),                // 50: keleustes.node.v1.GitFacts
-	(*VaultGrant)(nil),              // 51: keleustes.node.v1.VaultGrant
-	(*Ok)(nil),                      // 52: keleustes.node.v1.Ok
+	(*ComponentFact)(nil),           // 2: keleustes.node.v1.ComponentFact
+	(*HostManage)(nil),              // 3: keleustes.node.v1.HostManage
+	(*BelaiFacts)(nil),              // 4: keleustes.node.v1.BelaiFacts
+	(*ProductStatus)(nil),           // 5: keleustes.node.v1.ProductStatus
+	(*Toggle)(nil),                  // 6: keleustes.node.v1.Toggle
+	(*Check)(nil),                   // 7: keleustes.node.v1.Check
+	(*HostRepo)(nil),                // 8: keleustes.node.v1.HostRepo
+	(*RepoDetections)(nil),          // 9: keleustes.node.v1.RepoDetections
+	(*ToolFact)(nil),                // 10: keleustes.node.v1.ToolFact
+	(*HostLimits)(nil),              // 11: keleustes.node.v1.HostLimits
+	(*RcGates)(nil),                 // 12: keleustes.node.v1.RcGates
+	(*DiskUsage)(nil),               // 13: keleustes.node.v1.DiskUsage
+	(*McpServerFact)(nil),           // 14: keleustes.node.v1.McpServerFact
+	(*ProviderFact)(nil),            // 15: keleustes.node.v1.ProviderFact
+	(*SandboxFact)(nil),             // 16: keleustes.node.v1.SandboxFact
+	(*HostSchedule)(nil),            // 17: keleustes.node.v1.HostSchedule
+	(*WorktreeFact)(nil),            // 18: keleustes.node.v1.WorktreeFact
+	(*HostAction)(nil),              // 19: keleustes.node.v1.HostAction
+	(*HostOrigin)(nil),              // 20: keleustes.node.v1.HostOrigin
+	(*HostActionUpdate)(nil),        // 21: keleustes.node.v1.HostActionUpdate
+	(*ReadinessReport)(nil),         // 22: keleustes.node.v1.ReadinessReport
+	(*ReadinessMachine)(nil),        // 23: keleustes.node.v1.ReadinessMachine
+	(*ReadinessScope)(nil),          // 24: keleustes.node.v1.ReadinessScope
+	(*ReadinessRepo)(nil),           // 25: keleustes.node.v1.ReadinessRepo
+	(*ReadinessBranch)(nil),         // 26: keleustes.node.v1.ReadinessBranch
+	(*ReadinessRemote)(nil),         // 27: keleustes.node.v1.ReadinessRemote
+	(*ReadinessGitConfig)(nil),      // 28: keleustes.node.v1.ReadinessGitConfig
+	(*ReadinessCommit)(nil),         // 29: keleustes.node.v1.ReadinessCommit
+	(*ReadinessCiFile)(nil),         // 30: keleustes.node.v1.ReadinessCiFile
+	(*ReadinessRepoContext)(nil),    // 31: keleustes.node.v1.ReadinessRepoContext
+	(*ReadinessLanguage)(nil),       // 32: keleustes.node.v1.ReadinessLanguage
+	(*ReadinessManifest)(nil),       // 33: keleustes.node.v1.ReadinessManifest
+	(*ReadinessIacFile)(nil),        // 34: keleustes.node.v1.ReadinessIacFile
+	(*ReadinessTestSuite)(nil),      // 35: keleustes.node.v1.ReadinessTestSuite
+	(*ReadinessLinter)(nil),         // 36: keleustes.node.v1.ReadinessLinter
+	(*ReadinessScannerConfig)(nil),  // 37: keleustes.node.v1.ReadinessScannerConfig
+	(*ReadinessGitHooks)(nil),       // 38: keleustes.node.v1.ReadinessGitHooks
+	(*ReadinessHook)(nil),           // 39: keleustes.node.v1.ReadinessHook
+	(*ReadinessMachineContext)(nil), // 40: keleustes.node.v1.ReadinessMachineContext
+	(*ReadinessHarness)(nil),        // 41: keleustes.node.v1.ReadinessHarness
+	(*ReadinessTool)(nil),           // 42: keleustes.node.v1.ReadinessTool
+	(*ReadinessForgeCli)(nil),       // 43: keleustes.node.v1.ReadinessForgeCli
+	(*ReadinessKey)(nil),            // 44: keleustes.node.v1.ReadinessKey
+	(*ReadinessAck)(nil),            // 45: keleustes.node.v1.ReadinessAck
+	(*ReadinessConfig)(nil),         // 46: keleustes.node.v1.ReadinessConfig
+	(*ReadinessRescan)(nil),         // 47: keleustes.node.v1.ReadinessRescan
+	(*ReadinessFixResult)(nil),      // 48: keleustes.node.v1.ReadinessFixResult
+	nil,                             // 49: keleustes.node.v1.HostRepo.PrefsEntry
+	nil,                             // 50: keleustes.node.v1.HostAction.ParamsEntry
+	(*GitFacts)(nil),                // 51: keleustes.node.v1.GitFacts
+	(*VaultGrant)(nil),              // 52: keleustes.node.v1.VaultGrant
+	(*Ok)(nil),                      // 53: keleustes.node.v1.Ok
 }
 var file_keleustes_node_v1_host_proto_depIdxs = []int32{
-	3,  // 0: keleustes.node.v1.HostInventory.belai:type_name -> keleustes.node.v1.BelaiFacts
-	4,  // 1: keleustes.node.v1.HostInventory.products:type_name -> keleustes.node.v1.ProductStatus
-	7,  // 2: keleustes.node.v1.HostInventory.repos:type_name -> keleustes.node.v1.HostRepo
-	9,  // 3: keleustes.node.v1.HostInventory.tools:type_name -> keleustes.node.v1.ToolFact
-	6,  // 4: keleustes.node.v1.HostInventory.preflight:type_name -> keleustes.node.v1.Check
-	10, // 5: keleustes.node.v1.HostInventory.limits:type_name -> keleustes.node.v1.HostLimits
-	11, // 6: keleustes.node.v1.HostInventory.gates:type_name -> keleustes.node.v1.RcGates
-	12, // 7: keleustes.node.v1.HostInventory.disk:type_name -> keleustes.node.v1.DiskUsage
-	13, // 8: keleustes.node.v1.HostInventory.mcp:type_name -> keleustes.node.v1.McpServerFact
-	14, // 9: keleustes.node.v1.HostInventory.providers:type_name -> keleustes.node.v1.ProviderFact
-	15, // 10: keleustes.node.v1.HostInventory.sandbox:type_name -> keleustes.node.v1.SandboxFact
-	2,  // 11: keleustes.node.v1.HostInventory.manage:type_name -> keleustes.node.v1.HostManage
-	16, // 12: keleustes.node.v1.HostInventory.schedules:type_name -> keleustes.node.v1.HostSchedule
-	17, // 13: keleustes.node.v1.HostInventory.worktrees:type_name -> keleustes.node.v1.WorktreeFact
-	5,  // 14: keleustes.node.v1.ProductStatus.parts:type_name -> keleustes.node.v1.Toggle
-	6,  // 15: keleustes.node.v1.ProductStatus.checks:type_name -> keleustes.node.v1.Check
-	50, // 16: keleustes.node.v1.HostRepo.git:type_name -> keleustes.node.v1.GitFacts
-	8,  // 17: keleustes.node.v1.HostRepo.detections:type_name -> keleustes.node.v1.RepoDetections
-	5,  // 18: keleustes.node.v1.HostRepo.agents:type_name -> keleustes.node.v1.Toggle
-	48, // 19: keleustes.node.v1.HostRepo.prefs:type_name -> keleustes.node.v1.HostRepo.PrefsEntry
-	49, // 20: keleustes.node.v1.HostAction.params:type_name -> keleustes.node.v1.HostAction.ParamsEntry
-	51, // 21: keleustes.node.v1.HostAction.vault:type_name -> keleustes.node.v1.VaultGrant
-	19, // 22: keleustes.node.v1.HostAction.origin:type_name -> keleustes.node.v1.HostOrigin
-	22, // 23: keleustes.node.v1.ReadinessReport.machine:type_name -> keleustes.node.v1.ReadinessMachine
-	23, // 24: keleustes.node.v1.ReadinessReport.scope:type_name -> keleustes.node.v1.ReadinessScope
-	24, // 25: keleustes.node.v1.ReadinessReport.repos:type_name -> keleustes.node.v1.ReadinessRepo
-	41, // 26: keleustes.node.v1.ReadinessReport.tools:type_name -> keleustes.node.v1.ReadinessTool
-	42, // 27: keleustes.node.v1.ReadinessReport.forge_clis:type_name -> keleustes.node.v1.ReadinessForgeCli
-	43, // 28: keleustes.node.v1.ReadinessReport.keys:type_name -> keleustes.node.v1.ReadinessKey
-	27, // 29: keleustes.node.v1.ReadinessReport.git_global:type_name -> keleustes.node.v1.ReadinessGitConfig
-	39, // 30: keleustes.node.v1.ReadinessReport.machine_context:type_name -> keleustes.node.v1.ReadinessMachineContext
-	47, // 31: keleustes.node.v1.ReadinessScope.fix_results:type_name -> keleustes.node.v1.ReadinessFixResult
-	25, // 32: keleustes.node.v1.ReadinessRepo.branches:type_name -> keleustes.node.v1.ReadinessBranch
-	26, // 33: keleustes.node.v1.ReadinessRepo.remotes:type_name -> keleustes.node.v1.ReadinessRemote
-	27, // 34: keleustes.node.v1.ReadinessRepo.git:type_name -> keleustes.node.v1.ReadinessGitConfig
-	28, // 35: keleustes.node.v1.ReadinessRepo.commits:type_name -> keleustes.node.v1.ReadinessCommit
-	29, // 36: keleustes.node.v1.ReadinessRepo.ci:type_name -> keleustes.node.v1.ReadinessCiFile
-	30, // 37: keleustes.node.v1.ReadinessRepo.context:type_name -> keleustes.node.v1.ReadinessRepoContext
-	31, // 38: keleustes.node.v1.ReadinessRepoContext.languages:type_name -> keleustes.node.v1.ReadinessLanguage
-	32, // 39: keleustes.node.v1.ReadinessRepoContext.manifests:type_name -> keleustes.node.v1.ReadinessManifest
-	33, // 40: keleustes.node.v1.ReadinessRepoContext.iac:type_name -> keleustes.node.v1.ReadinessIacFile
-	34, // 41: keleustes.node.v1.ReadinessRepoContext.test_suites:type_name -> keleustes.node.v1.ReadinessTestSuite
-	35, // 42: keleustes.node.v1.ReadinessRepoContext.linters:type_name -> keleustes.node.v1.ReadinessLinter
-	36, // 43: keleustes.node.v1.ReadinessRepoContext.scanners:type_name -> keleustes.node.v1.ReadinessScannerConfig
-	37, // 44: keleustes.node.v1.ReadinessRepoContext.hooks:type_name -> keleustes.node.v1.ReadinessGitHooks
-	38, // 45: keleustes.node.v1.ReadinessGitHooks.hooks:type_name -> keleustes.node.v1.ReadinessHook
-	40, // 46: keleustes.node.v1.ReadinessMachineContext.harnesses:type_name -> keleustes.node.v1.ReadinessHarness
-	45, // 47: keleustes.node.v1.ReadinessAck.config:type_name -> keleustes.node.v1.ReadinessConfig
-	46, // 48: keleustes.node.v1.ReadinessAck.rescans:type_name -> keleustes.node.v1.ReadinessRescan
-	1,  // 49: keleustes.node.v1.Host.Report:input_type -> keleustes.node.v1.HostInventory
-	0,  // 50: keleustes.node.v1.Host.Actions:input_type -> keleustes.node.v1.HostActionsRequest
-	20, // 51: keleustes.node.v1.Host.Progress:input_type -> keleustes.node.v1.HostActionUpdate
-	21, // 52: keleustes.node.v1.Host.Readiness:input_type -> keleustes.node.v1.ReadinessReport
-	52, // 53: keleustes.node.v1.Host.Report:output_type -> keleustes.node.v1.Ok
-	18, // 54: keleustes.node.v1.Host.Actions:output_type -> keleustes.node.v1.HostAction
-	52, // 55: keleustes.node.v1.Host.Progress:output_type -> keleustes.node.v1.Ok
-	44, // 56: keleustes.node.v1.Host.Readiness:output_type -> keleustes.node.v1.ReadinessAck
-	53, // [53:57] is the sub-list for method output_type
-	49, // [49:53] is the sub-list for method input_type
-	49, // [49:49] is the sub-list for extension type_name
-	49, // [49:49] is the sub-list for extension extendee
-	0,  // [0:49] is the sub-list for field type_name
+	4,  // 0: keleustes.node.v1.HostInventory.belai:type_name -> keleustes.node.v1.BelaiFacts
+	5,  // 1: keleustes.node.v1.HostInventory.products:type_name -> keleustes.node.v1.ProductStatus
+	8,  // 2: keleustes.node.v1.HostInventory.repos:type_name -> keleustes.node.v1.HostRepo
+	10, // 3: keleustes.node.v1.HostInventory.tools:type_name -> keleustes.node.v1.ToolFact
+	7,  // 4: keleustes.node.v1.HostInventory.preflight:type_name -> keleustes.node.v1.Check
+	11, // 5: keleustes.node.v1.HostInventory.limits:type_name -> keleustes.node.v1.HostLimits
+	12, // 6: keleustes.node.v1.HostInventory.gates:type_name -> keleustes.node.v1.RcGates
+	13, // 7: keleustes.node.v1.HostInventory.disk:type_name -> keleustes.node.v1.DiskUsage
+	14, // 8: keleustes.node.v1.HostInventory.mcp:type_name -> keleustes.node.v1.McpServerFact
+	15, // 9: keleustes.node.v1.HostInventory.providers:type_name -> keleustes.node.v1.ProviderFact
+	16, // 10: keleustes.node.v1.HostInventory.sandbox:type_name -> keleustes.node.v1.SandboxFact
+	3,  // 11: keleustes.node.v1.HostInventory.manage:type_name -> keleustes.node.v1.HostManage
+	17, // 12: keleustes.node.v1.HostInventory.schedules:type_name -> keleustes.node.v1.HostSchedule
+	18, // 13: keleustes.node.v1.HostInventory.worktrees:type_name -> keleustes.node.v1.WorktreeFact
+	2,  // 14: keleustes.node.v1.HostInventory.components:type_name -> keleustes.node.v1.ComponentFact
+	6,  // 15: keleustes.node.v1.ProductStatus.parts:type_name -> keleustes.node.v1.Toggle
+	7,  // 16: keleustes.node.v1.ProductStatus.checks:type_name -> keleustes.node.v1.Check
+	51, // 17: keleustes.node.v1.HostRepo.git:type_name -> keleustes.node.v1.GitFacts
+	9,  // 18: keleustes.node.v1.HostRepo.detections:type_name -> keleustes.node.v1.RepoDetections
+	6,  // 19: keleustes.node.v1.HostRepo.agents:type_name -> keleustes.node.v1.Toggle
+	49, // 20: keleustes.node.v1.HostRepo.prefs:type_name -> keleustes.node.v1.HostRepo.PrefsEntry
+	50, // 21: keleustes.node.v1.HostAction.params:type_name -> keleustes.node.v1.HostAction.ParamsEntry
+	52, // 22: keleustes.node.v1.HostAction.vault:type_name -> keleustes.node.v1.VaultGrant
+	20, // 23: keleustes.node.v1.HostAction.origin:type_name -> keleustes.node.v1.HostOrigin
+	23, // 24: keleustes.node.v1.ReadinessReport.machine:type_name -> keleustes.node.v1.ReadinessMachine
+	24, // 25: keleustes.node.v1.ReadinessReport.scope:type_name -> keleustes.node.v1.ReadinessScope
+	25, // 26: keleustes.node.v1.ReadinessReport.repos:type_name -> keleustes.node.v1.ReadinessRepo
+	42, // 27: keleustes.node.v1.ReadinessReport.tools:type_name -> keleustes.node.v1.ReadinessTool
+	43, // 28: keleustes.node.v1.ReadinessReport.forge_clis:type_name -> keleustes.node.v1.ReadinessForgeCli
+	44, // 29: keleustes.node.v1.ReadinessReport.keys:type_name -> keleustes.node.v1.ReadinessKey
+	28, // 30: keleustes.node.v1.ReadinessReport.git_global:type_name -> keleustes.node.v1.ReadinessGitConfig
+	40, // 31: keleustes.node.v1.ReadinessReport.machine_context:type_name -> keleustes.node.v1.ReadinessMachineContext
+	48, // 32: keleustes.node.v1.ReadinessScope.fix_results:type_name -> keleustes.node.v1.ReadinessFixResult
+	26, // 33: keleustes.node.v1.ReadinessRepo.branches:type_name -> keleustes.node.v1.ReadinessBranch
+	27, // 34: keleustes.node.v1.ReadinessRepo.remotes:type_name -> keleustes.node.v1.ReadinessRemote
+	28, // 35: keleustes.node.v1.ReadinessRepo.git:type_name -> keleustes.node.v1.ReadinessGitConfig
+	29, // 36: keleustes.node.v1.ReadinessRepo.commits:type_name -> keleustes.node.v1.ReadinessCommit
+	30, // 37: keleustes.node.v1.ReadinessRepo.ci:type_name -> keleustes.node.v1.ReadinessCiFile
+	31, // 38: keleustes.node.v1.ReadinessRepo.context:type_name -> keleustes.node.v1.ReadinessRepoContext
+	32, // 39: keleustes.node.v1.ReadinessRepoContext.languages:type_name -> keleustes.node.v1.ReadinessLanguage
+	33, // 40: keleustes.node.v1.ReadinessRepoContext.manifests:type_name -> keleustes.node.v1.ReadinessManifest
+	34, // 41: keleustes.node.v1.ReadinessRepoContext.iac:type_name -> keleustes.node.v1.ReadinessIacFile
+	35, // 42: keleustes.node.v1.ReadinessRepoContext.test_suites:type_name -> keleustes.node.v1.ReadinessTestSuite
+	36, // 43: keleustes.node.v1.ReadinessRepoContext.linters:type_name -> keleustes.node.v1.ReadinessLinter
+	37, // 44: keleustes.node.v1.ReadinessRepoContext.scanners:type_name -> keleustes.node.v1.ReadinessScannerConfig
+	38, // 45: keleustes.node.v1.ReadinessRepoContext.hooks:type_name -> keleustes.node.v1.ReadinessGitHooks
+	39, // 46: keleustes.node.v1.ReadinessGitHooks.hooks:type_name -> keleustes.node.v1.ReadinessHook
+	41, // 47: keleustes.node.v1.ReadinessMachineContext.harnesses:type_name -> keleustes.node.v1.ReadinessHarness
+	46, // 48: keleustes.node.v1.ReadinessAck.config:type_name -> keleustes.node.v1.ReadinessConfig
+	47, // 49: keleustes.node.v1.ReadinessAck.rescans:type_name -> keleustes.node.v1.ReadinessRescan
+	1,  // 50: keleustes.node.v1.Host.Report:input_type -> keleustes.node.v1.HostInventory
+	0,  // 51: keleustes.node.v1.Host.Actions:input_type -> keleustes.node.v1.HostActionsRequest
+	21, // 52: keleustes.node.v1.Host.Progress:input_type -> keleustes.node.v1.HostActionUpdate
+	22, // 53: keleustes.node.v1.Host.Readiness:input_type -> keleustes.node.v1.ReadinessReport
+	53, // 54: keleustes.node.v1.Host.Report:output_type -> keleustes.node.v1.Ok
+	19, // 55: keleustes.node.v1.Host.Actions:output_type -> keleustes.node.v1.HostAction
+	53, // 56: keleustes.node.v1.Host.Progress:output_type -> keleustes.node.v1.Ok
+	45, // 57: keleustes.node.v1.Host.Readiness:output_type -> keleustes.node.v1.ReadinessAck
+	54, // [54:58] is the sub-list for method output_type
+	50, // [50:54] is the sub-list for method input_type
+	50, // [50:50] is the sub-list for extension type_name
+	50, // [50:50] is the sub-list for extension extendee
+	0,  // [0:50] is the sub-list for field type_name
 }
 
 func init() { file_keleustes_node_v1_host_proto_init() }
@@ -4857,7 +4983,7 @@ func file_keleustes_node_v1_host_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_keleustes_node_v1_host_proto_rawDesc), len(file_keleustes_node_v1_host_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   50,
+			NumMessages:   51,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

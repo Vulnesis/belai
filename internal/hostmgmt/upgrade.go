@@ -27,7 +27,7 @@ func planBelaiUpgrade(_ context.Context, c *call) (*Plan, string) {
 	pl := &Plan{Params: map[string]string{"version": ver, "method": string(method)}}
 	switch method {
 	case vulnetixcli.InstallBrew:
-		pl.Steps = []Step{{Argv: []string{"brew", "upgrade", "belai"}}}
+		pl.Steps = []Step{{Argv: []string{"brew", "upgrade", "--formula", "vulnesis/tap/belai"}}}
 	case vulnetixcli.InstallScoop:
 		pl.Steps = []Step{{Argv: []string{"scoop", "update", "belai"}}}
 	case vulnetixcli.InstallGo:
@@ -102,13 +102,22 @@ func runRCRestart(ctx context.Context, c *call, pl *Plan) result {
 	if forced {
 		c.line(ctx, "force_after_s passed with work still running")
 	}
-	c.line(ctx, "re-exec "+strings.Join(displayArgv(c.m.o.UserHome, pl.Steps[0].Argv), " "))
+	return c.m.reexec(ctx, c, pl.Params["expect_version"])
+}
+
+// reexec replaces this process with the binary on disk. It returns only when
+// that failed, with the daemon taking work again.
+func (m *Manager) reexec(ctx context.Context, c *call, expect string) result {
+	c.line(ctx, "re-exec "+strings.Join(displayArgv(m.o.UserHome, append([]string{m.o.Exe}, m.o.Args...)), " "))
 	c.m.update(ctx, c, &nodev1.HostActionUpdate{State: stateRunning, Step: "reexec", Pct: 90}, "")
-	mk := restartMarker{ActionID: c.a.GetId(), Expect: pl.Params["expect_version"], Exe: c.m.o.Exe}
+	mk := restartMarker{ActionID: c.a.GetId(), Expect: expect, Exe: c.m.o.Exe}
 	if prev := filepath.Join(filepath.Dir(c.m.o.Exe), "belai.prev"); fileExists(prev) {
 		mk.Prev = prev
 	}
 	if err := c.m.writeMarker(mk); err != nil {
+		if m.o.Hooks.Undrain != nil {
+			m.o.Hooks.Undrain()
+		}
 		return failed("the restart marker could not be written; not restarting")
 	}
 	err := c.m.o.Hooks.Reexec()

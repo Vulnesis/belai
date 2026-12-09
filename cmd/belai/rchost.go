@@ -13,10 +13,11 @@ import (
 	"github.com/vulnesis/belai/internal/hostmgmt"
 	"github.com/vulnesis/belai/internal/rc"
 	"github.com/vulnesis/belai/internal/sanitize"
+	"github.com/vulnesis/belai/internal/selfupdate"
 )
 
 // Keleustes host management for `belai rc` (internal/hostmgmt). The gate,
-// --keleustes-manage and --keleustes-shell, is the host's: only the command
+// --keleustes-manage, --keleustes-shell and --keleustes-updates, is the host's: only the command
 // line sets it.
 
 // connProvider is the node certificate's connection, when factorylink's
@@ -34,8 +35,10 @@ type rcHostOptions struct {
 	args    []string
 	level   hostmgmt.Level
 	shell   bool
-	gates   hostmgmt.Gates
-	log     io.Writer
+	// updatesOff is why Keleustes may not update programs here; empty when it may.
+	updatesOff string
+	gates      hostmgmt.Gates
+	log        io.Writer
 }
 
 // rcHostManager builds the daemon's HostManager, or nil when host management
@@ -65,7 +68,7 @@ func rcHostManager(o rcHostOptions) rc.HostManager {
 			return
 		}
 		m, err := hostmgmt.New(hostmgmt.Options{
-			Home: o.home, Level: o.level, Shell: o.shell, Gates: o.gates, Exe: o.exe, Args: o.args, Logf: logf,
+			Home: o.home, Level: o.level, Shell: o.shell, UpdatesOff: o.updatesOff, Gates: o.gates, Exe: o.exe, Args: o.args, Logf: logf,
 			Hooks: hostmgmt.Hooks{
 				Dirs: h.Dirs,
 				Limits: func() hostmgmt.Limits {
@@ -80,9 +83,10 @@ func rcHostManager(o rcHostOptions) rc.HostManager {
 				Clone: func(ctx context.Context, r hostmgmt.CloneRequest) (string, string) {
 					return h.Clone(ctx, r.ForgeHost, r.Owner, r.Name, r.Parent, r.Dir, r.Depth)
 				},
-				Drain:   h.Drain,
-				Undrain: h.Undrain,
-				Reexec:  h.Reexec,
+				Drain:    h.Drain,
+				DrainOwn: h.DrainOwn,
+				Undrain:  h.Undrain,
+				Reexec:   h.Reexec,
 				PlanSessionDelete: func(ctx context.Context, r hostmgmt.SessionRef) (hostmgmt.SessionDeletion, string) {
 					ds, why := h.DeletePlan(ctx, r.NativeKey, r.SessionID, r.ConfirmUncertain)
 					return hostmgmt.SessionDeletion{Parts: ds}, why
@@ -94,7 +98,7 @@ func rcHostManager(o rcHostOptions) rc.HostManager {
 			logf("keleustes host management: %v", err)
 			return
 		}
-		logf("keleustes host management on · gate %s · shell %v", o.level, o.shell)
+		logf("keleustes host management on · gate %s · shell %v · updates %v", o.level, o.shell, o.updatesOff == "")
 		_ = m.Run(ctx, hostmgmt.NewGRPC(conn))
 	}
 }
@@ -113,4 +117,16 @@ func preflightChecks(cs rc.Checks) []*nodev1.Check {
 		out = append(out, &nodev1.Check{Id: sanitize.Line(c.Name, 64), Status: st, Hint: sanitize.Line(c.Detail, 160)})
 	}
 	return out
+}
+
+// rcUpdatesOff is why Keleustes may not update programs on this host, or "".
+// A host whose owner turned the release check off is not updated either.
+func rcUpdatesOff(flag, check bool) string {
+	switch {
+	case !flag:
+		return "belai rc runs with --keleustes-updates=false"
+	case !selfupdate.Enabled(nil, check):
+		return "the release check is off on this host (update_check or BELAI_NO_UPDATE_CHECK)"
+	}
+	return ""
 }

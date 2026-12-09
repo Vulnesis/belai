@@ -64,6 +64,7 @@ func (m *Manager) Inventory(ctx context.Context, fresh bool) *nodev1.HostInvento
 		BuiltinAgents:  builtinAgents(),
 		AgentsEnabled:  s.AgentsEnabled(),
 		Worktrees:      m.worktrees(ctx),
+		Components:     m.components(ctx),
 	}
 	return inv
 }

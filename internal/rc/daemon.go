@@ -270,6 +270,8 @@ type Options struct {
 	NativeRoots    nativelive.Roots
 	Manage         string
 	ManageShell    bool
+	// ManageUpdates is whether Keleustes may update programs here.
+	ManageUpdates bool
 }
 
 // WorkerStart is one validated worker or crew start.
@@ -392,8 +394,13 @@ type Daemon struct {
 	jobSlot chan struct{}
 	// control is the Keleustes factory's control state as the link last said.
 	control factorylink.Control
-	// draining is set while a host rc_restart drains (hostmgmt.go).
+	// draining is set while a host rc_restart or component_relaunch drains
+	// (hostmgmt.go).
 	draining atomic.Bool
+	// inHand counts the Keleustes dispatches and jobs being worked on or
+	// reported, and scheduled starts under way. A dispatch or job is counted
+	// before it checks draining, so a drain either sees it or turns it away.
+	inHand atomic.Int32
 	// readvert asks the Keleustes link to advertise again (a reindex changed
 	// the knowledge catalogue); see readvertCh.
 	readvert chan struct{}
@@ -1286,7 +1293,7 @@ func (d *Daemon) writeRecord() {
 	r := Record{
 		PID: os.Getpid(), Started: d.started, Beat: time.Now(), HostID: d.o.HostID, URL: d.o.URL,
 		Max: d.o.Max, Dirs: d.dirs(), LogPath: d.o.LogPath, Online: d.online, Error: d.lastErr,
-		Manage: d.o.Manage, ManageShell: d.o.ManageShell,
+		Manage: d.o.Manage, ManageShell: d.o.ManageShell, ManageUpdates: d.o.ManageUpdates,
 	}
 	for _, c := range d.sessions {
 		r.Sessions = append(r.Sessions, c.RunningSession)

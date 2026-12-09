@@ -33,6 +33,8 @@ type Record struct {
 	// Manage and ManageShell are --keleustes-manage and --keleustes-shell.
 	Manage      string `json:"keleustes_manage,omitempty"`
 	ManageShell bool   `json:"keleustes_shell,omitempty"`
+	// ManageUpdates: Keleustes may update programs here (--keleustes-updates).
+	ManageUpdates bool `json:"keleustes_updates,omitempty"`
 }
 
 // RunningSession is one session the daemon started.

@@ -253,6 +253,8 @@ func (d *Daemon) handleFactory(ctx context.Context, fd *nodev1.Dispatch) {
 
 // applyFactory is handleFactory's body.
 func (d *Daemon) applyFactory(ctx context.Context, fd *nodev1.Dispatch) {
+	d.inHand.Add(1)
+	defer d.inHand.Add(-1)
 	res := &nodev1.JobResult{JobId: fd.GetId()}
 	grant := factorylink.GrantFrom(fd.GetVault(), time.Now())
 	if grant != nil {
@@ -282,8 +284,10 @@ func (d *Daemon) applyFactory(ctx context.Context, fd *nodev1.Dispatch) {
 		return // nothing to report against
 	}
 	d.wg.Add(1)
+	d.inHand.Add(1)
 	go func() {
 		defer d.wg.Done()
+		defer d.inHand.Add(-1)
 		d.complete(ctx, res)
 	}()
 }

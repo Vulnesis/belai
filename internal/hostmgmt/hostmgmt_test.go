@@ -87,6 +87,9 @@ type env struct {
 	prefs    []string
 	drained  time.Duration
 	reexec   int
+	drains   int
+	undrains int
+	busy     bool
 	rec      *audit.Recorder
 	n        int
 }
@@ -132,9 +135,10 @@ func newEnv(t *testing.T, level Level, mut ...func(*Options)) *env {
 	e.o = Options{
 		Home: e.home, UserHome: e.user, Level: level, Version: "1.2.3", Exe: filepath.Join(e.bin, "belai"),
 		LookPath: look, GOOS: "linux", GOARCH: "amd64",
-		Prober:   &products.Prober{Run: products.ExecRunner, LookPath: look, Home: e.user, GOOS: "linux", Getenv: func(string) string { return "" }, Now: time.Now},
-		Stopped:  func() (bool, string) { return e.stopped, "incident" },
-		Blackout: func() bool { return e.blackout },
+		UpdatesOff: "off in tests", // the update tests turn it on, with their own release server
+		Prober:     &products.Prober{Run: products.ExecRunner, LookPath: look, Home: e.user, GOOS: "linux", Getenv: func(string) string { return "" }, Now: time.Now},
+		Stopped:    func() (bool, string) { return e.stopped, "incident" },
+		Blackout:   func() bool { return e.blackout },
 		Providers: func() []*nodev1.ProviderFact {
 			return []*nodev1.ProviderFact{{Provider: "anthropic", KeyPresent: true}}
 		},
@@ -161,8 +165,10 @@ func newEnv(t *testing.T, level Level, mut ...func(*Options)) *env {
 				e.prefs = append(e.prefs, dir)
 				return "set", why
 			},
-			Drain:  func(_ context.Context, d time.Duration) bool { e.drained = d; return false },
-			Reexec: func() error { e.reexec++; return nil },
+			Drain:    func(_ context.Context, d time.Duration) bool { e.drained = d; return false },
+			DrainOwn: func(context.Context, time.Duration) bool { e.drains++; return !e.busy },
+			Undrain:  func() { e.undrains++ },
+			Reexec:   func() error { e.reexec++; return nil },
 		},
 	}
 	for _, f := range mut {

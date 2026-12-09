@@ -225,6 +225,37 @@ jobs:
           cd bin
           sha256sum * > checksums.txt
 
+      # As in the Keleustes and CLI releases: checksums.txt is signed with the
+      # Ed25519 key whose public half is the VULNETIX_RELEASE_PUBLIC_KEY
+      # variable (base64 of the raw 32 bytes). Keleustes and Belai's own
+      # updater pin the same public key and install nothing unattended from a
+      # release whose checksums.txt.sig is missing or does not verify, so a
+      # missing or different key fails here, before anything is published. The
+      # secret is the private key as PEM (openssl genpkey -algorithm ed25519).
+      - name: Sign checksums
+        env:
+          PINNED: Xo9QjUnzvYeW1ifTmxORoEjP+koOJc3NSd0gXGGk0W4=
+          RELEASE_PUBLIC_KEY: ${{ vars.VULNETIX_RELEASE_PUBLIC_KEY }}
+          RELEASE_SIGNING_KEY: ${{ secrets.VULNETIX_RELEASE_SIGNING_KEY }}
+        run: |
+          set -euo pipefail
+          if [ "$PINNED" != "$RELEASE_PUBLIC_KEY" ]; then
+            echo "::error::updaters pin $PINNED but vars.VULNETIX_RELEASE_PUBLIC_KEY is \"$RELEASE_PUBLIC_KEY\"; they would refuse this release" >&2
+            exit 1
+          fi
+          if [ -z "$RELEASE_SIGNING_KEY" ]; then
+            echo "::error::the VULNETIX_RELEASE_SIGNING_KEY secret is not set" >&2
+            exit 1
+          fi
+          umask 077
+          trap 'rm -f "$RUNNER_TEMP/release-key.pem"' EXIT
+          printf '%s\n' "$RELEASE_SIGNING_KEY" > "$RUNNER_TEMP/release-key.pem"
+          openssl pkeyutl -sign -inkey "$RUNNER_TEMP/release-key.pem" -rawin -in bin/checksums.txt | base64 -w0 > bin/checksums.txt.sig
+          # Verify against the pinned public key before anything is published.
+          { printf '\x30\x2a\x30\x05\x06\x03\x2b\x65\x70\x03\x21\x00'; printf '%s' "$PINNED" | base64 -d; } > "$RUNNER_TEMP/release-pub.der"
+          base64 -d bin/checksums.txt.sig > "$RUNNER_TEMP/checksums.sig.raw"
+          openssl pkeyutl -verify -pubin -keyform DER -inkey "$RUNNER_TEMP/release-pub.der" -rawin -in bin/checksums.txt -sigfile "$RUNNER_TEMP/checksums.sig.raw"
+
       # The subject list for the provenance job. Small on purpose: the 3.4 GB
       # binaries artifact is never downloaded a second time. The bytes are the
       # release asset's, so the signed statement names what a user downloads.

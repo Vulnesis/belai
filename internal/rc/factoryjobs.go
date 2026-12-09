@@ -209,9 +209,17 @@ func (d *Daemon) handleFactoryJob(ctx context.Context, j *nodev1.Job) {
 		refuse(fmt.Sprintf("this host is already running %d Keleustes jobs", maxFactoryJobs))
 		return
 	}
+	d.inHand.Add(1)
+	if d.draining.Load() {
+		d.inHand.Add(-1)
+		<-d.jobSlot
+		refuse(restartingReason)
+		return
+	}
 	d.wg.Add(1)
 	go func() {
 		defer d.wg.Done()
+		defer d.inHand.Add(-1)
 		defer func() { <-d.jobSlot }()
 		// The grant lives as long as this job and no longer.
 		defer grant.Drop()

@@ -100,8 +100,13 @@ At startup Belai compares its own version against the newest GitHub release.
 When a newer one exists the banner says so and the belai panel prints the
 upgrade command for how this binary was installed — the Homebrew tap, the
 Scoop bucket, `go install`, or the installer script plus the release asset for
-your OS and architecture. Nothing is downloaded or installed; you run the
-command yourself.
+your OS and architecture. The check downloads and installs nothing; you run
+the command yourself.
+
+A host joined to Keleustes is the exception: while `belai rc` runs there,
+Keleustes keeps Belai and the Vulnesis CLI on their latest signed release. Turn
+that off with `belai rc --keleustes-updates=false`. See
+[Updates](docs/keleustes.md#updates).
 
 The answer is cached for six hours, an unstamped source build never checks,
 and the check is off with `update_check: false` in settings or
