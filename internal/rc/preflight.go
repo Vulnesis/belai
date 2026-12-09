@@ -29,7 +29,7 @@ import (
 // SessionsURL is the website page that lists hosts and starts sessions on them.
 const SessionsURL = "https://www.vulnetix.com/resolve/belai-sessions"
 
-// ManageURL is SessionsURL on the configured origin ($VULNETIX_WEB_URL).
+// ManageURL is SessionsURL on the configured origin ($VULNESIS_WEB_URL).
 func ManageURL(webURL string) string {
 	if webURL == "" {
 		return brand.URL(SessionsURL)
@@ -152,7 +152,7 @@ func Preflight(ctx context.Context, o PreflightOptions) Checks {
 			detail = "the Vulnetix CLI is logged in with an API token, which the website does not accept for remote control"
 		}
 		out = append(out, Check{Name: CheckCredential, Level: Fail, Detail: detail,
-			Fix: "run `vulnesis auth login` and sign in through the browser (not --token), and unset VULNETIX_API_TOKEN"})
+			Fix: "run `vulnesis auth login` and sign in through the browser (not --token), and unset VULNESIS_API_TOKEN"})
 	default:
 		out = append(out, Check{Name: CheckCredential, Level: OK, Detail: credentialKind(header)})
 	}

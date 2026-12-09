@@ -87,7 +87,7 @@ type rcOption struct {
 }
 
 // rcURL is the Sessions page on the configured origin.
-func rcURL() string { return rc.ManageURL(os.Getenv("VULNETIX_WEB_URL")) }
+func rcURL() string { return rc.ManageURL(os.Getenv("VULNESIS_WEB_URL")) }
 
 // openRC opens /rc: the status page while the daemon runs, else the intro.
 func (a *App) openRC() tea.Cmd {

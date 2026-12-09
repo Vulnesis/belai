@@ -157,7 +157,7 @@ func (v *Vulnetix) Execute(ctx context.Context, args map[string]any) (Result, er
 	if err != nil {
 		return Result{}, err
 	}
-	ec.Env = append(append(proc.ScrubbedEnv(), applied.Env...), calltrace.Env(ctx)...)
+	ec.Env = append(proc.WithRetiredNames(append(proc.ScrubbedEnv(), applied.Env...)), calltrace.Env(ctx)...)
 	ec.WaitDelay = 2 * time.Second
 	proc.SetProcessGroup(ec)
 	maxBytes := v.MaxBytes

@@ -326,7 +326,7 @@ func syncClient(settings config.Settings, workdir string) *sessionsync.Client {
 	if err != nil || sessionsync.UsableCredential(header) != nil {
 		return nil
 	}
-	client, err := sessionsync.NewClient(sessionsync.BaseURL(os.Getenv("VULNETIX_WEB_URL")),
+	client, err := sessionsync.NewClient(sessionsync.BaseURL(os.Getenv("VULNESIS_WEB_URL")),
 		func() (string, error) { return header, nil }, httpclient.Default())
 	if err != nil {
 		return nil
@@ -344,7 +344,7 @@ func a2aSyncClient(settings config.Settings, workdir string) *sessionsync.Client
 	if err != nil || sessionsync.UsableCredential(header) != nil {
 		return nil
 	}
-	client, err := sessionsync.NewClient(sessionsync.BaseURL(os.Getenv("VULNETIX_WEB_URL")),
+	client, err := sessionsync.NewClient(sessionsync.BaseURL(os.Getenv("VULNESIS_WEB_URL")),
 		func() (string, error) { return header, nil }, httpclient.Default())
 	if err != nil {
 		return nil

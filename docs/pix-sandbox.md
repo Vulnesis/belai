@@ -23,8 +23,8 @@ The rules about host ids, settings and directories are pinned by
 |---|---|---|
 | `$BELAI_HOME/sync/host-id` | the sandbox's own uuid | the host id (`sessionsync.HostID`); a valid id already there is kept, never replaced |
 | `$BELAI_HOME/settings.json` | sync on with remote prompts, `firewall.active` `vulnetix`, the classifier (Clef on `cloudflare-workers-ai` by default, or Jev: `typesafe` with `jev-latest`) | ordinary global settings; guardrails stay at their default, on |
-| `VULNETIX_ORG_ID`, `VULNETIX_API_KEY` | the account's org id and its ApiKey | the Vulnetix credential (`ApiKey <org>:<key>`) used for sync and the AI Firewall |
-| `VULNETIX_API_TOKEN` | empty | no token login, which the website refuses for remote control |
+| `VULNESIS_ORG_ID`, `VULNESIS_API_KEY` | the account's org id and its ApiKey | the Vulnetix credential (`ApiKey <org>:<key>`) used for sync and the AI Firewall |
+| `VULNESIS_API_TOKEN` | empty | no token login, which the website refuses for remote control |
 | `TYPESAFE_API_KEY` | a placeholder, never the real key | the Jev key; the real one is swapped in at the network edge and never enters the machine |
 | `--dir <path>` | one per cloned repository | the only offered and trusted directories |
 | `--web-controls`, `--web-project-settings` | on by default, set per sandbox in the console's Launch tab | web sessions take session controls, and each offered directory's project preferences are managed from the console ([remote-control.md](remote-control.md#session-controls-from-the-web)) |
@@ -351,7 +351,7 @@ JSON result is capped at 64 KiB like any server's.
 - The decider is for the agent's choices, not for security. A guardrail verdict
   is never taken from it, and the classifier calls the decision backend directly,
   never through these tools.
-- A token login (`VULNETIX_API_TOKEN` set) fails preflight. The machine sets it
+- A token login (`VULNESIS_API_TOKEN` set) fails preflight. The machine sets it
   to the empty string so a stray token in its environment cannot shadow the
   ApiKey.
 - A settings file that turns guardrails off fails preflight: `belai rc` never

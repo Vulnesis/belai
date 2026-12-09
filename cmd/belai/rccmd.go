@@ -177,7 +177,7 @@ func runRCCLI(ctx context.Context, args []string, stdout, stderr io.Writer) int 
 		fmt.Fprintln(stderr, "belai rc: --factory-reserved-workers cannot be negative")
 		return 2
 	}
-	url := rc.ManageURL(os.Getenv("VULNETIX_WEB_URL"))
+	url := rc.ManageURL(os.Getenv("VULNESIS_WEB_URL"))
 
 	switch {
 	case *status:
@@ -436,7 +436,7 @@ func rcClient(wd string) (*sessionsync.Client, error) {
 		header, at = h, time.Now()
 		return header, nil
 	}
-	return sessionsync.NewClient(sessionsync.BaseURL(os.Getenv("VULNETIX_WEB_URL")), auth, httpclient.Default())
+	return sessionsync.NewClient(sessionsync.BaseURL(os.Getenv("VULNESIS_WEB_URL")), auth, httpclient.Default())
 }
 
 // rcKeleustes returns this host's active, unrevoked Keleustes profile, or

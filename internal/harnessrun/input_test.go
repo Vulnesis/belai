@@ -77,7 +77,7 @@ func TestWireNeverEditsUserFiles(t *testing.T) {
 }
 
 func TestEnvDropsOwnVariables(t *testing.T) {
-	env := Env([]string{"PATH=/usr/bin", "BELAI_X=1", "VULNETIX_TOKEN=t", "TERM=dumb", "HOME=/h"}, "/opt/c/bin/claude", "/s", []string{"A=1"})
+	env := Env([]string{"PATH=/usr/bin", "BELAI_X=1", "VULNESIS_TOKEN=t", "TERM=dumb", "HOME=/h"}, "/opt/c/bin/claude", "/s", []string{"A=1"})
 	got := strings.Join(env, " ")
 	if strings.Contains(got, "BELAI_X") || strings.Contains(got, "VULNETIX") || strings.Contains(got, "TERM=dumb") ||
 		!strings.Contains(got, "PATH=/opt/c/bin:/usr/bin") || !strings.Contains(got, "A=1") {

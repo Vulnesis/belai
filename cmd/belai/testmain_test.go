@@ -34,7 +34,7 @@ func TestMain(m *testing.M) {
 	}
 	os.Setenv("BELAI_HOME", filepath.Join(home, "belai"))
 	os.Setenv("HOME", home)
-	os.Setenv("VULNETIX_WEB_URL", testenv.OfflineWebURL)
+	os.Setenv("VULNESIS_WEB_URL", testenv.OfflineWebURL)
 	// These tests exercise the CLI's outside-the-sandbox path; the marker
 	// leaks in when `go test` itself runs inside a Belai sandbox.
 	os.Unsetenv(sandbox.EnvMarker)
@@ -44,7 +44,7 @@ func TestMain(m *testing.M) {
 	gittest.IsolateProcess()
 	// These tests assert Vulnetix URLs. Vulnesis is the default brand
 	// (internal/brand covers it); pin Vulnetix before anything reads the brand.
-	os.Setenv("VULNETIX_BRAND", "vulnetix")
+	os.Setenv("VULNESIS_BRAND", "vulnetix")
 	brand.Set(brand.Vulnetix)
 	code := m.Run()
 	_ = os.RemoveAll(home)

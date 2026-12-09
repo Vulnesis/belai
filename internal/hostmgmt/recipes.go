@@ -323,12 +323,12 @@ func slicesClone(s []string) []string { return append([]string(nil), s...) }
 // reads from its environment: an org-scoped ApiKey, or a SigV4 secret. Both
 // come from the environment only, never argv.
 var grantPairs = [][2]string{
-	{"VULNETIX_API_KEY", "VULNETIX_ORG_ID"},
+	{"VULNESIS_API_KEY", "VULNESIS_ORG_ID"},
 	{"VVD_ORG", "VVD_SECRET"},
 }
 
 // grantVars are every variable product_auth may take from the vault grant.
-var grantVars = []string{"VULNETIX_API_KEY", "VULNETIX_ORG_ID", "VVD_ORG", "VVD_SECRET"}
+var grantVars = []string{"VULNESIS_API_KEY", "VULNESIS_ORG_ID", "VVD_ORG", "VVD_SECRET"}
 
 // grantComplete reports whether the names hold at least one whole pair.
 func grantComplete(names []string) bool {
@@ -419,7 +419,7 @@ func (c *call) exec(ctx context.Context, s Step) error {
 	defer cancel()
 	cmd := exec.CommandContext(ctx, s.Argv[0], s.Argv[1:]...)
 	cmd.Dir = s.Dir
-	cmd.Env = append(proc.ScrubbedEnv(), grantValues(c, s.Env)...)
+	cmd.Env = proc.WithRetiredNames(append(proc.ScrubbedEnv(), grantValues(c, s.Env)...))
 	if s.Stdin != "" {
 		v := grantValue(c, s.Stdin)
 		if v == "" {

@@ -117,8 +117,9 @@ func Wire(l *harness.Launch, dir, exe, sock string, a2a bool) (Wiring, error) {
 	return w, nil
 }
 
-// ownEnvPrefixes are belai's own variables: none reaches a harness.
-var ownEnvPrefixes = []string{"BELAI_", "VULNETIX_", "KELEUSTES_"}
+// ownEnvPrefixes are belai's own variables: none reaches a harness. VULNETIX_ is
+// the retired prefix; nothing reads it, but an old export can still hold a key.
+var ownEnvPrefixes = []string{"BELAI_", "VULNESIS_", "VULNETIX_", "KELEUSTES_"}
 
 // Env is the harness's environment: belai's scrubbed tool environment
 // (credential-shaped names removed) without belai's own variables, with a

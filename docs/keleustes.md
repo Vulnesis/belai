@@ -836,8 +836,8 @@ too ([Deleting a session](harness-sessions.md#deleting-a-session)). Every state
 change is a `host.action.*`
 audit event with the action's origin. Actions run one at a time, and the
 queue in `rc/hostactions/` means a replayed action is answered again and
-never run twice. `product_auth` passes `VULNETIX_API_KEY` and
-`VULNETIX_ORG_ID` from the action's vault grant to the CLI's environment
+never run twice. `product_auth` passes `VULNESIS_API_KEY` and
+`VULNESIS_ORG_ID` from the action's vault grant to the CLI's environment
 only. A `product_install` of `broker` (Keleustes's local model broker,
 [Local models](#local-models)) downloads the pinned `kls-broker` asset from
 the Keleustes release and checks it against `checksums.txt`, then runs

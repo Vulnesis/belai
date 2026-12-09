@@ -27,7 +27,7 @@ func refusingCLI(t *testing.T, refusals int, failure string) (CLI, func() int, s
 	seen := filepath.Join(dir, "seen")
 	script := "#!/bin/sh\n" +
 		"n=$(cat " + count + " 2>/dev/null || echo 0); n=$((n+1)); echo $n > " + count + "\n" +
-		"printf '%s|%s|%s\\n' \"$VULNETIX_ORG_ID\" \"$VULNETIX_API_KEY\" \"$*\" >> " + seen + "\n" +
+		"printf '%s|%s|%s\\n' \"$VULNESIS_ORG_ID\" \"$VULNESIS_API_KEY\" \"$*\" >> " + seen + "\n" +
 		"if [ $n -le " + strconv.Itoa(refusals) + " ]; then echo 'Testing authentication...'; echo '" + failure + "' >&2; exit 1; fi\n" +
 		"echo 'Credentials saved to home store'\n"
 	path := filepath.Join(dir, "vulnesis")

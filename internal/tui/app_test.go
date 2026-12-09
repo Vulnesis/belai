@@ -79,7 +79,7 @@ func TestMain(m *testing.M) {
 	os.Setenv(attribution.FileEnv, os.DevNull)
 	// These tests assert Vulnetix URLs. Vulnesis is the default brand
 	// (internal/brand covers it); pin Vulnetix before anything reads the brand.
-	os.Setenv("VULNETIX_BRAND", "vulnetix")
+	os.Setenv("VULNESIS_BRAND", "vulnetix")
 	brand.Set(brand.Vulnetix)
 	code := m.Run()
 	os.RemoveAll(tmp)

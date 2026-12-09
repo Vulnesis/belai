@@ -161,13 +161,13 @@ website, and `factorylink.SyncBackend` maps the same calls onto the
     takes web prompts, and the host applies it and confirms it in its next
     repository state.
 - **Destination:** requests go to `https://www.vulnetix.com/api/site/v1/belai/*`.
-  - `$VULNETIX_WEB_URL` overrides the origin.
+  - `$VULNESIS_WEB_URL` overrides the origin.
   - The credential is only sent to `https://*.vulnetix.com` or a loopback
     origin for local development.
 - **Credential:** the Vulnetix CLI's own credential in the `Authorization`
   header. That is `ApiKey <org>:<hmac>` from `vulnesis auth login`, read the
   same way as the MCP `vulnetix:cli` reference and cached for five minutes.
-  - An opaque API-token login (`--token`, `VULNETIX_API_TOKEN`) is not
+  - An opaque API-token login (`--token`, `VULNESIS_API_TOKEN`) is not
     accepted by the console, so sync stays off with that reason.
 - **Visibility:** only the principal whose credential uploaded a session can
   see or prompt it on the website.

@@ -1,10 +1,10 @@
 // Package brand selects which brand belai speaks for: Vulnesis
 // (vulnes.is, the default) or Vulnetix (vulnetix.com, retired).
 //
-// The brand is chosen at run time by the VULNETIX_BRAND environment variable
-// (VULNESIS_BRAND is an alias): "vulnetix" or "vulnesis", in any case. Anything
-// else, or nothing, is Vulnesis: the vulnetix.com hosts are retired (they
-// redirect, and a redirect drops credentials), so Vulnetix is opt-in.
+// The brand is chosen at run time by the VULNESIS_BRAND environment variable:
+// "vulnetix" or "vulnesis", in any case. Anything else, or nothing, is Vulnesis:
+// the vulnetix.com hosts are retired (they redirect, and a redirect drops
+// credentials), so Vulnetix is opt-in.
 //
 // Code that builds or shows a vulnetix.com endpoint or link passes it through
 // URL (or Host for a bare hostname). Under Vulnetix both are the identity.
@@ -28,17 +28,14 @@ import (
 type Brand int
 
 const (
-	// Vulnetix is vulnetix.com (retired; opt in with VULNETIX_BRAND=vulnetix).
+	// Vulnetix is vulnetix.com (retired; opt in with VULNESIS_BRAND=vulnetix).
 	Vulnetix Brand = iota
 	// Vulnesis is vulnes.is.
 	Vulnesis
 )
 
-// EnvVar selects the brand; AliasEnvVar is read when EnvVar is unset or empty.
-const (
-	EnvVar      = "VULNETIX_BRAND"
-	AliasEnvVar = "VULNESIS_BRAND"
-)
+// EnvVar selects the brand.
+const EnvVar = "VULNESIS_BRAND"
 
 const (
 	vulnetixDomain = "vulnetix.com"
@@ -65,11 +62,7 @@ func Parse(s string) (b Brand, ok bool) {
 
 // FromEnv is the brand the environment selects, read now.
 func FromEnv() Brand {
-	v := os.Getenv(EnvVar)
-	if strings.TrimSpace(v) == "" {
-		v = os.Getenv(AliasEnvVar)
-	}
-	b, _ := Parse(v)
+	b, _ := Parse(os.Getenv(EnvVar))
 	return b
 }
 
@@ -107,7 +100,7 @@ func (b Brand) Name() string {
 	return "Vulnetix"
 }
 
-// String is the lower-case name VULNETIX_BRAND takes.
+// String is the lower-case name VULNESIS_BRAND takes.
 func (b Brand) String() string {
 	return strings.ToLower(b.Name())
 }
