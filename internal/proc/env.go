@@ -115,7 +115,7 @@ func WithRetiredNames(env []string) []string {
 	if len(mirrored) == 0 {
 		return env
 	}
-	out := make([]string, 0, len(env)+len(mirrored))
+	out := make([]string, 0, len(env))
 	for _, e := range env {
 		if rest, ok := strings.CutPrefix(e, retiredEnvPrefix); ok {
 			name, _, _ := strings.Cut(rest, "=")
