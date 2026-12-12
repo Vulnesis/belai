@@ -1,3 +1,5 @@
+// nosec GOSEC-G304 -- test paths are under t.TempDir, testdata, this repository or a fixture home the test built
+
 package filelib
 
 import (

@@ -1,3 +1,5 @@
+// nosec GOSEC-G304 -- test paths are under t.TempDir, testdata, this repository or a fixture home the test built
+
 // Package e2e builds the belai binary and runs it noninteractively against a
 // mock provider to verify the Role Manager business rules hold end to end.
 package e2e
