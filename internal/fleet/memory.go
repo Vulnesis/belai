@@ -96,7 +96,7 @@ func ReadMemoryN(profile string, maxBytes int) string {
 	if err != nil {
 		return ""
 	}
-	data, err := os.ReadFile(path)
+	data, err := os.ReadFile(path) // nosec GOSEC-G304 -- fleet memory files under the belai home dir
 	if err != nil {
 		return ""
 	}
@@ -156,7 +156,7 @@ func AppendMemory(profile string, lessons []string, maxBytes int, now time.Time)
 		return err
 	}
 	var lines []string
-	if data, err := os.ReadFile(path); err == nil {
+	if data, err := os.ReadFile(path); err == nil { // nosec GOSEC-G304 -- fleet memory files under the belai home dir
 		for _, l := range strings.Split(strings.TrimSpace(string(data)), "\n") {
 			if strings.TrimSpace(l) != "" {
 				lines = append(lines, l)

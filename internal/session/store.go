@@ -24,7 +24,7 @@ const maxListBytes = 32 << 20
 // skipPaths lists exact session files to protect regardless of age (e.g. the
 // session just resumed via --resume).
 func (s *Store) Prune(maxAge time.Duration, skipPaths ...string) (removed int, err error) {
-	if _, err := os.Stat(s.Root); err != nil {
+	if _, err := os.Stat(s.Root); err != nil { // nosec GOSEC-G304 -- session files under the belai home dir
 		if os.IsNotExist(err) {
 			return 0, nil
 		}
@@ -153,7 +153,7 @@ func (s *Store) Create(k Key, sessionID string) error {
 func (s *Store) lookupIn(k Key, idOrPrefix string) ([]string, error) {
 	dir := s.dirForKey(k)
 	exact := filepath.Join(dir, idOrPrefix+".jsonl")
-	if _, err := os.Stat(exact); err == nil {
+	if _, err := os.Stat(exact); err == nil { // nosec GOSEC-G304 -- session files under the belai home dir
 		return []string{idOrPrefix}, nil
 	}
 	des, err := os.ReadDir(dir)
@@ -291,7 +291,7 @@ func (s *Store) AppendTo(k Key, sessionID string, e Entry) error {
 // entries. It is the single scanner for Read/ReadFrom/SessionsIn so the three
 // can never drift on buffer limits or blank-line handling.
 func readEntriesFile(path string) ([]Entry, error) {
-	f, err := os.Open(path)
+	f, err := os.Open(path) // nosec GOSEC-G304 -- session files under the belai home dir
 	if err != nil {
 		if errors.Is(err, os.ErrNotExist) {
 			return nil, fmt.Errorf("session file %s not found", path)

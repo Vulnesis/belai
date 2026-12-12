@@ -69,7 +69,7 @@ func envMatch(list []string, name string) bool {
 // tools.json does not record for that harness stops the build: a launch
 // profile decides what argv belai may run and where a vault key may go.
 func ApplyLaunch(hs []harness.Harness, path string, env Env) error {
-	raw, err := os.ReadFile(path)
+	raw, err := os.ReadFile(path) // nosec GOSEC-G304 -- developer tool: an input file from its own flags
 	if err != nil {
 		return err
 	}

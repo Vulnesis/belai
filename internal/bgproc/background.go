@@ -139,7 +139,7 @@ func (m *Manager) ReadBackground(id, filter string, max int) (string, tools.Back
 
 	p.mu.Lock()
 	defer p.mu.Unlock()
-	f, err := os.Open(p.logPath)
+	f, err := os.Open(p.logPath) // nosec GOSEC-G304 -- the process log belai created under its own run dir
 	if err != nil {
 		return "", tools.BackgroundInfo{}, fmt.Errorf("open log: %w", err)
 	}

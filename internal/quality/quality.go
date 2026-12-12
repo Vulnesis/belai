@@ -267,7 +267,7 @@ func ReadRecord(root, commit string) (Record, bool) {
 	if !validCommit(commit) {
 		return Record{}, false
 	}
-	data, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(Dir), commit+".json"))
+	data, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(Dir), commit+".json")) // nosec GOSEC-G304 -- quality records under the project config dir, named from a commit
 	if err != nil || len(data) > maxRecordLen {
 		return Record{}, false
 	}

@@ -304,7 +304,7 @@ func (a *App) addWorktree(value string) tea.Cmd {
 		a.addSystem("worktree path " + displayPath(path) + " is outside the session roots; /add-dir its parent first or choose a path under " + displayPath(a.workdir))
 		return nil
 	}
-	if _, err := os.Stat(path); err == nil {
+	if _, err := os.Stat(path); err == nil { // nosec GOSEC-G304 -- a fixed template path under the repo root
 		a.addSystem("worktree path " + displayPath(path) + " already exists")
 		return nil
 	}

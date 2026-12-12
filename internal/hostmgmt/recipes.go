@@ -365,7 +365,7 @@ func grantValues(c *call, names []string) []string {
 
 // fileState pins a file's content.
 func fileState(path string) FileState {
-	data, err := os.ReadFile(path)
+	data, err := os.ReadFile(path) // nosec GOSEC-G304 -- the recipe file under the belai home dir
 	if err != nil {
 		return FileState{Path: path, SHA256: "absent"}
 	}

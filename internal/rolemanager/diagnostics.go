@@ -167,7 +167,7 @@ func DiagnoseFile(ctx context.Context, d Diagnoser, abs string) lsp.Report {
 	if d == nil {
 		return lsp.Report{Status: lsp.StatusUnsupported}
 	}
-	body, err := os.ReadFile(abs)
+	body, err := os.ReadFile(abs) // nosec GOSEC-G304 -- a file an edit tool just changed, already confined to a session root
 	if err != nil {
 		return lsp.Report{Status: lsp.StatusUnavailable}
 	}

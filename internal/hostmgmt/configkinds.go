@@ -27,7 +27,7 @@ func settingsSHA256() (string, []byte, error) {
 	if err != nil {
 		return "", nil, err
 	}
-	data, err := os.ReadFile(path)
+	data, err := os.ReadFile(path) // nosec GOSEC-G304 -- host config files under the belai home dir
 	if err != nil && !errors.Is(err, os.ErrNotExist) {
 		return "", nil, err
 	}

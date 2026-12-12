@@ -314,7 +314,7 @@ func severity(n yaml.Node) string {
 
 func fetch(ref string) ([]byte, error) {
 	if !strings.HasPrefix(ref, "http://") && !strings.HasPrefix(ref, "https://") {
-		return os.ReadFile(ref)
+		return os.ReadFile(ref) // nosec GOSEC-G304 -- developer tool: a reference file from its own flags
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
 	defer cancel()

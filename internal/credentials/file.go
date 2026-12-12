@@ -57,21 +57,21 @@ func (f *fileStore) load() (*credentialFile, string, error) {
 
 func (f *fileStore) readFile() ([]byte, string, error) {
 	// If the literal path is a regular file (not a directory), read it directly.
-	info, err := os.Stat(f.path)
+	info, err := os.Stat(f.path) // nosec GOSEC-G304 -- the credentials file under the belai home dir
 	if err == nil && !info.IsDir() {
-		data, err := os.ReadFile(f.path)
+		data, err := os.ReadFile(f.path) // nosec GOSEC-G304 -- the credentials file under the belai home dir
 		return data, f.path, err
 	}
 	// Accommodation: if the parent is a regular file, read it (global dir as file).
 	if !f.isProject {
 		parent := filepath.Dir(f.path)
-		pi, err := os.Stat(parent)
+		pi, err := os.Stat(parent) // nosec GOSEC-G304 -- the credentials file under the belai home dir
 		if err == nil && !pi.IsDir() {
-			data, err := os.ReadFile(parent)
+			data, err := os.ReadFile(parent) // nosec GOSEC-G304 -- the credentials file under the belai home dir
 			return data, parent, err
 		}
 	}
-	data, err := os.ReadFile(f.path)
+	data, err := os.ReadFile(f.path) // nosec GOSEC-G304 -- the credentials file under the belai home dir
 	return data, f.path, err
 }
 
@@ -106,7 +106,7 @@ func (f *fileStore) resolveEntry(entry credentialFileEntry, provider, field stri
 			return Value{}, false, fmt.Sprintf("inline secret rejected in project file for %s:%s", provider, field)
 		}
 		if !f.allowInsecure && runtime.GOOS != "windows" {
-			info, err := os.Stat(effPath)
+			info, err := os.Stat(effPath) // nosec GOSEC-G304 -- the credentials file under the belai home dir
 			if err == nil && !info.IsDir() {
 				if info.Mode().Perm()&0o077 != 0 {
 					return Value{}, false, fmt.Sprintf("file mode %04o rejected (allow_insecure_perms to override)", info.Mode().Perm())
@@ -213,6 +213,6 @@ func (f *fileStore) save(cf *credentialFile) error {
 }
 
 func (f *fileStore) exists() bool {
-	_, err := os.Stat(f.path)
+	_, err := os.Stat(f.path) // nosec GOSEC-G304 -- the credentials file under the belai home dir
 	return err == nil
 }

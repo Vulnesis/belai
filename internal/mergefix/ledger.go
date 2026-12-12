@@ -435,7 +435,7 @@ func ReadLedger(dir, item string) (Ledger, bool) {
 	if err != nil || !fi.Mode().IsRegular() || fi.Size() > MaxLedgerBytes {
 		return Ledger{}, false
 	}
-	data, err := os.ReadFile(p)
+	data, err := os.ReadFile(p) // nosec GOSEC-G304 -- the merge ledger under the belai home dir
 	if err != nil {
 		return Ledger{}, false
 	}

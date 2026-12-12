@@ -259,7 +259,7 @@ func (m *Manager) resolveUnder(raw string, roots []string, what string) (string,
 	if err != nil {
 		return "", errors.New("no such directory on this host")
 	}
-	if info, err := os.Stat(real); err != nil || !info.IsDir() {
+	if info, err := os.Stat(real); err != nil || !info.IsDir() { // nosec GOSEC-G304 -- symlinks resolved, .. refused and roots checked around this line
 		return "", errors.New("not a directory")
 	}
 	for _, r := range roots {

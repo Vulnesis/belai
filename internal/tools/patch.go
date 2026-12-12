@@ -223,7 +223,7 @@ func (p *ApplyPatch) prepare(pt *patchfmt.Patch, enforceReads bool) ([]change, e
 					return nil, err
 				}
 			}
-			body, err := os.ReadFile(abs)
+			body, err := os.ReadFile(abs) // nosec GOSEC-G304 -- a path argument confined to a session root by resolvePath and SanitizePath
 			if err != nil {
 				return nil, err
 			}

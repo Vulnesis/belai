@@ -227,7 +227,7 @@ func ReadVerification(root, item, commit string) (Verification, bool) {
 	if !validCommit(commit) || !itemShortRE.MatchString(item) {
 		return Verification{}, false
 	}
-	data, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(VerifyDir), item+"-"+commit+".json"))
+	data, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(VerifyDir), item+"-"+commit+".json")) // nosec GOSEC-G304 -- quality records under the project config dir, named from item and commit
 	if err != nil || len(data) > maxRecordLen {
 		return Verification{}, false
 	}

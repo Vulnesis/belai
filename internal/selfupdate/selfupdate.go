@@ -323,7 +323,7 @@ func cachePath() (string, error) {
 }
 
 func loadCache(path string) (*releaseCache, error) {
-	data, err := os.ReadFile(path)
+	data, err := os.ReadFile(path) // nosec GOSEC-G304 -- the self-update state file under the belai home dir
 	if err != nil {
 		if errors.Is(err, os.ErrNotExist) {
 			return nil, nil

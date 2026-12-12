@@ -35,7 +35,7 @@ func writeMeta(phase string, attackLabel int) error {
 	path := filepath.Join(root, "internal", "mlclassify", "assets_meta.go")
 
 	content := ""
-	if data, err := os.ReadFile(path); err == nil {
+	if data, err := os.ReadFile(path); err == nil { // nosec GOSEC-G304 -- developer tool: files in its own work dir
 		content = string(data)
 	} else {
 		content = metaTemplate

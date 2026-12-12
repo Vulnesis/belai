@@ -81,7 +81,7 @@ func runPreflight(ctx context.Context, c *call, _ *Plan) result {
 // tailLines reads the last n lines of path, reading at most 4 MiB from the
 // end.
 func tailLines(path string, n int) ([]string, error) {
-	f, err := os.Open(path)
+	f, err := os.Open(path) // nosec GOSEC-G304 -- diagnostic logs under the belai home dir
 	if err != nil {
 		return nil, err
 	}

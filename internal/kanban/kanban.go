@@ -399,7 +399,7 @@ func (s *Store) notify() {
 func (s *Store) nowMs() int64 { return s.now().UnixMilli() }
 
 func stat(path string) (fileStamp, error) {
-	fi, err := os.Stat(path)
+	fi, err := os.Stat(path) // nosec GOSEC-G304 -- the kanban store under the belai home dir
 	if errors.Is(err, os.ErrNotExist) {
 		return fileStamp{}, nil
 	}
@@ -425,7 +425,7 @@ func (s *Store) refreshLocked() error {
 		s.board, s.loadErr = Board{}, nil
 		return nil
 	}
-	data, err := os.ReadFile(s.path)
+	data, err := os.ReadFile(s.path) // nosec GOSEC-G304 -- the kanban store under the belai home dir
 	if err != nil {
 		s.loadErr = err
 		return err

@@ -78,7 +78,7 @@ func (a *App) enterPlanReview() tea.Cmd {
 	}
 	a.planReview.path = abs
 
-	body, err := os.ReadFile(abs)
+	body, err := os.ReadFile(abs) // nosec GOSEC-G304 -- the plan file this session wrote
 	if err != nil {
 		a.planReview.raw = fmt.Sprintf("(could not read plan file: %v)", err)
 	} else {
@@ -416,7 +416,7 @@ func (a *App) handlePlanEdited(m planEditedMsg) tea.Cmd {
 		a.addSystem("edit failed: " + m.err.Error())
 		return nil
 	}
-	data, err := os.ReadFile(m.path)
+	data, err := os.ReadFile(m.path) // nosec GOSEC-G304 -- the plan file this session wrote
 	if err != nil {
 		a.addSystem("edit failed: " + err.Error())
 		return nil

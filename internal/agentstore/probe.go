@@ -84,7 +84,7 @@ func (r *Registry) probeLocked() []AgentStatus {
 func anyStoreDirExists(a Agent, home, workdir string) bool {
 	for _, p := range append(append([]string{}, a.Sessions...), a.Prompts...) {
 		if dir, ok := staticDir(p, home, workdir); ok {
-			if _, err := os.Stat(dir); err == nil {
+			if _, err := os.Stat(dir); err == nil { // nosec GOSEC-G304 -- a harness data dir under the user's home
 				return true
 			}
 		}

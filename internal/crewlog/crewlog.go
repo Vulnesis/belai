@@ -299,7 +299,7 @@ func (l *Log) write(name string, line []byte) error {
 // last) when it has reached rotateAt. It reports whether it rotated.
 func (l *Log) rotate(name string) (bool, error) {
 	path := filepath.Join(l.dir, name)
-	info, err := os.Stat(path)
+	info, err := os.Stat(path) // nosec GOSEC-G304 -- crew logs under the belai home dir
 	if errors.Is(err, os.ErrNotExist) {
 		return false, nil
 	}
@@ -413,7 +413,7 @@ func hashOf(e Entry) (string, error) {
 // lastEntry reads the last complete line of path; nil for no file or an empty
 // one.
 func lastEntry(path string) (*Entry, error) {
-	f, err := os.Open(path)
+	f, err := os.Open(path) // nosec GOSEC-G304 -- crew logs under the belai home dir
 	if errors.Is(err, os.ErrNotExist) {
 		return nil, nil
 	}
@@ -458,7 +458,7 @@ func lastEntry(path string) (*Entry, error) {
 func readLines(dir, name string, fn func([]byte)) error {
 	path := filepath.Join(dir, name)
 	for g := Generations; g >= 0; g-- {
-		f, err := os.Open(generation(path, g))
+		f, err := os.Open(generation(path, g)) // nosec GOSEC-G304 -- crew logs under the belai home dir
 		if errors.Is(err, os.ErrNotExist) {
 			continue
 		}
@@ -533,7 +533,7 @@ func limit[T any](xs []T, n int) []T {
 // starts the chain: its Prev is empty, since rotation starts a new chain.
 // Rotated generations are not walked.
 func Verify(dir string) (int64, error) {
-	f, err := os.Open(filepath.Join(dir, AuditFile))
+	f, err := os.Open(filepath.Join(dir, AuditFile)) // nosec GOSEC-G304 -- crew logs under the belai home dir
 	if errors.Is(err, os.ErrNotExist) {
 		return -1, nil
 	}

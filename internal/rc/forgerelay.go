@@ -138,7 +138,7 @@ func (d *Daemon) relayForge(ctx context.Context) int {
 // the contract does not name, and every field in shape.
 func readSpool(path string) (sessionsync.ForgeRequest, error) {
 	var req sessionsync.ForgeRequest
-	f, err := os.Open(path)
+	f, err := os.Open(path) // nosec GOSEC-G304 -- spool files under the belai home dir
 	if err != nil {
 		return req, err
 	}

@@ -251,7 +251,7 @@ func nodeFramework(root string) string {
 // hasScriptName reports whether package.json declares the named script key. It
 // reads only script names (keys), never the script bodies (values).
 func hasScriptName(path, name string) bool {
-	data, err := os.ReadFile(path)
+	data, err := os.ReadFile(path) // nosec GOSEC-G304 -- a fixed manifest name under the project root
 	if err != nil {
 		return false
 	}
@@ -287,6 +287,6 @@ func HasDotnetProject(root string) bool {
 
 // exists reports whether a marker file is present under root.
 func exists(root, name string) bool {
-	_, err := os.Stat(filepath.Join(root, name))
+	_, err := os.Stat(filepath.Join(root, name)) // nosec GOSEC-G304 -- a fixed manifest name under the project root
 	return err == nil
 }

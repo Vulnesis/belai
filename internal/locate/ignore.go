@@ -147,7 +147,7 @@ func dirPrefixMatch(r ignoreRule, sub string) bool {
 
 // readIgnore loads a .gitignore or .ignore from dir (an absolute directory).
 func readIgnore(abs, rel, name string, git bool) *ignoreFile {
-	data, err := os.ReadFile(abs + "/" + name)
+	data, err := os.ReadFile(abs + "/" + name) // nosec GOSEC-G304 -- an ignore file in a dir under the session root
 	if err != nil || len(data) > 1<<20 {
 		return nil
 	}

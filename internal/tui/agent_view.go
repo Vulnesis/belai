@@ -885,7 +885,7 @@ func (a *App) handleAgentFieldEdited(m agentFieldEditedMsg) tea.Cmd {
 		a.addSystem("editor failed: " + m.err.Error())
 		return tea.Batch(cmds...)
 	}
-	data, err := os.ReadFile(m.path)
+	data, err := os.ReadFile(m.path) // nosec GOSEC-G304 -- the profile file the user opened in their editor
 	_ = os.Remove(m.path)
 	if err != nil {
 		a.addSystem("editor failed: " + err.Error())

@@ -58,7 +58,7 @@ func ownPath(repo, file string) (string, error) {
 // (".part", ".incomplete") never counts.
 func FindModelFile(repo, file string) string {
 	if p, err := ownPath(repo, file); err == nil {
-		if fi, err := os.Stat(p); err == nil && fi.Mode().IsRegular() && fi.Size() > 0 {
+		if fi, err := os.Stat(p); err == nil && fi.Mode().IsRegular() && fi.Size() > 0 { // nosec GOSEC-G304 -- model files in the Hugging Face cache or belai models dir
 			return p
 		}
 	}
@@ -71,7 +71,7 @@ func FindModelFile(repo, file string) string {
 		}
 		for _, rev := range revs {
 			p := filepath.Join(snap, rev.Name(), file)
-			if fi, err := os.Stat(p); err == nil && fi.Size() > 0 {
+			if fi, err := os.Stat(p); err == nil && fi.Size() > 0 { // nosec GOSEC-G304 -- model files in the Hugging Face cache or belai models dir
 				return p
 			}
 		}
@@ -79,7 +79,7 @@ func FindModelFile(repo, file string) string {
 	for _, dir := range llamaCacheDirs() {
 		// llama.cpp names -hf downloads "<org>_<repo>_<file>".
 		p := filepath.Join(dir, strings.ReplaceAll(repo, "/", "_")+"_"+base)
-		if fi, err := os.Stat(p); err == nil && fi.Size() > 0 {
+		if fi, err := os.Stat(p); err == nil && fi.Size() > 0 { // nosec GOSEC-G304 -- model files in the Hugging Face cache or belai models dir
 			return p
 		}
 	}
@@ -250,7 +250,7 @@ func DownloadTo(ctx context.Context, client *http.Client, repo, revision, file, 
 	}
 	part := dest + ".part"
 	var have int64
-	if fi, err := os.Stat(part); err == nil {
+	if fi, err := os.Stat(part); err == nil { // nosec GOSEC-G304 -- model files in the Hugging Face cache or belai models dir
 		have = fi.Size()
 		if want.Size > 0 && have > want.Size {
 			_ = os.Remove(part)
@@ -319,7 +319,7 @@ func DownloadTo(ctx context.Context, client *http.Client, repo, revision, file, 
 	}
 
 	if want.Size > 0 {
-		if fi, err := os.Stat(part); err != nil || fi.Size() != want.Size {
+		if fi, err := os.Stat(part); err != nil || fi.Size() != want.Size { // nosec GOSEC-G304 -- model files in the Hugging Face cache or belai models dir
 			return "", &DownloadError{Class: DownloadNetwork, Msg: "download incomplete (it resumes on retry)"}
 		}
 	}
@@ -363,7 +363,7 @@ func escapePath(file string) string {
 }
 
 func fileSHA256(ctx context.Context, path string) (string, error) {
-	f, err := os.Open(path)
+	f, err := os.Open(path) // nosec GOSEC-G304 -- model files in the Hugging Face cache or belai models dir
 	if err != nil {
 		return "", err
 	}

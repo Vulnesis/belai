@@ -220,7 +220,7 @@ func readLibraryFile(kind libitem.Kind, path string, stdin io.Reader) ([]byte, e
 	limit := int64(kind.MaxBytes())*2 + 1
 	var r io.Reader = stdin
 	if path != "-" {
-		f, err := os.Open(path)
+		f, err := os.Open(path) // nosec GOSEC-G304 -- a file the user named on the belai command line
 		if err != nil {
 			return nil, err
 		}

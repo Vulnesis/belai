@@ -66,7 +66,7 @@ func Load(dir, name string) (*Index, error) {
 	if err := refuseSymlinkDir(dir); err != nil {
 		return nil, err
 	}
-	data, err := os.ReadFile(p)
+	data, err := os.ReadFile(p) // nosec GOSEC-G304 -- the knowledge store under the belai home dir
 	if err != nil {
 		return nil, err
 	}

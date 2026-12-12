@@ -243,7 +243,7 @@ func (a *App) syncTouch() {
 	}
 	if a.syncedID != a.sessionID {
 		path := a.store.SessionPath(a.sessionKey, a.sessionID)
-		if _, err := os.Stat(path); err != nil {
+		if _, err := os.Stat(path); err != nil { // nosec GOSEC-G304 -- the session file this TUI writes
 			return
 		}
 		a.syncer.Activate(sessionsync.SessionInfo{

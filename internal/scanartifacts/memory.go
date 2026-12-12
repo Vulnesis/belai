@@ -32,7 +32,7 @@ type MemorySummary struct {
 // pulling a multi-megabyte history/findings tail into memory.
 func ParseMemorySummary(path string) (MemorySummary, error) {
 	var zero MemorySummary
-	f, err := os.Open(path)
+	f, err := os.Open(path) // nosec GOSEC-G304 -- scanner artefacts under the project root
 	if err != nil {
 		return zero, err
 	}

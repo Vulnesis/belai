@@ -249,7 +249,7 @@ func lookPath(dirs, names []string) string {
 		}
 		for _, d := range dirs {
 			p := filepath.Join(d, n)
-			fi, err := os.Stat(p)
+			fi, err := os.Stat(p) // nosec GOSEC-G304 -- harness binaries and config files at known install locations
 			if err != nil || !fi.Mode().IsRegular() || fi.Mode().Perm()&0o111 == 0 {
 				continue
 			}
@@ -498,7 +498,7 @@ func (c *Catalog) Preload(path string) bool {
 		return false
 	}
 	c.set = true
-	f, err := os.Open(path)
+	f, err := os.Open(path) // nosec GOSEC-G304 -- harness binaries and config files at known install locations
 	if err != nil {
 		return false
 	}
@@ -551,7 +551,7 @@ func startup(path, id string) (p50, p95 int64, n int, at int64) {
 	if path == "" {
 		return
 	}
-	data, err := os.ReadFile(path)
+	data, err := os.ReadFile(path) // nosec GOSEC-G304 -- harness binaries and config files at known install locations
 	if err != nil {
 		return
 	}

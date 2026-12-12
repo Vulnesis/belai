@@ -40,7 +40,7 @@ func (s *ReadState) Note(abs string) {
 	if s == nil {
 		return
 	}
-	fi, err := os.Stat(abs)
+	fi, err := os.Stat(abs) // nosec GOSEC-G304 -- a path already confined to a session root by the calling tool
 	if err != nil {
 		return
 	}
@@ -56,7 +56,7 @@ func (s *ReadState) Check(abs, rel string) error {
 	if s == nil {
 		return nil
 	}
-	fi, err := os.Stat(abs)
+	fi, err := os.Stat(abs) // nosec GOSEC-G304 -- a path already confined to a session root by the calling tool
 	if err != nil {
 		return nil
 	}

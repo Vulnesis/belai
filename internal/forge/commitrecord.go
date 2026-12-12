@@ -100,7 +100,7 @@ func AppendCommitRecord(dir, session string, rec CommitRecord) error {
 		if !fi.Mode().IsRegular() {
 			return errors.New("commit record: the record is not a regular file")
 		}
-		if data, rerr := os.ReadFile(file); rerr == nil {
+		if data, rerr := os.ReadFile(file); rerr == nil { // nosec GOSEC-G304 -- the commit record under the project config dir
 			var old commitRecordFile
 			if json.Unmarshal(data, &old) == nil && old.Session == session {
 				cur = old

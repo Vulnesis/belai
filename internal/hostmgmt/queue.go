@@ -79,7 +79,7 @@ func (q *queue) path(id string) string { return filepath.Join(q.dir, id+".json")
 
 // get reads one record; false when there is none.
 func (q *queue) get(id string) (*record, bool) {
-	data, err := os.ReadFile(q.path(id))
+	data, err := os.ReadFile(q.path(id)) // nosec GOSEC-G304 -- queue files under the belai home dir, named from validated ids
 	if err != nil {
 		return nil, false
 	}

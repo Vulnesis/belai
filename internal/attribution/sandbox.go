@@ -33,7 +33,7 @@ func Load(path string) (Context, bool) {
 	if path == "" {
 		return Context{}, false
 	}
-	f, err := os.Open(path)
+	f, err := os.Open(path) // nosec GOSEC-G304 -- a fixed proc or sandbox status file
 	if err != nil {
 		return Context{}, false
 	}

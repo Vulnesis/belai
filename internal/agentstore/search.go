@@ -154,7 +154,7 @@ func (r *Registry) SearchSessions(ctx context.Context, q SessionQuery) (SessionS
 					break
 				}
 				src := Source{Agent: st.Name, Format: FormatJSONLPrompts, Path: path}
-				if fi, err := os.Stat(path); err == nil {
+				if fi, err := os.Stat(path); err == nil { // nosec GOSEC-G304 -- a harness session file discovered in that harness's own data dir
 					src.ModTime = fi.ModTime()
 				}
 				if !sourceMatchesTime(src, q.Since, q.Until) {

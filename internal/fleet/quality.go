@@ -126,7 +126,7 @@ func withCoverage(plan testrun.Plan, suites []testdetect.Suite, root string) tes
 		}
 	}
 	if !goSuite && len(plan.Argvs) > 0 {
-		if _, err := os.Stat(filepath.Join(root, "go.mod")); err == nil {
+		if _, err := os.Stat(filepath.Join(root, "go.mod")); err == nil { // nosec GOSEC-G304 -- a fixed manifest name under the worktree root
 			plan.Names = append(plan.Names, "go-cover")
 			plan.Argvs = append(plan.Argvs, []string{"go", "test", "-cover", "./..."})
 		}

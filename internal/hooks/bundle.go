@@ -62,7 +62,7 @@ func loadBundle(name, dir string, allowed []string) ([]*Hook, error) {
 	if !fi.Mode().IsRegular() {
 		return nil, fmt.Errorf("%s is not a regular file", BundleDefinitionFile)
 	}
-	f, err := os.Open(path)
+	f, err := os.Open(path) // nosec GOSEC-G304 -- a hook bundle file from the user's hook config dirs
 	if err != nil {
 		return nil, err
 	}

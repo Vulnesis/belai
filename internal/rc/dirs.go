@@ -37,7 +37,7 @@ func Normalize(dir string) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	info, err := os.Stat(real)
+	info, err := os.Stat(real) // nosec GOSEC-G304 -- a directory being normalised; trust is checked by the caller
 	if err != nil {
 		return "", err
 	}

@@ -49,7 +49,7 @@ func (m *Manager) writeMarker(mk restartMarker) error {
 
 func (m *Manager) readMarker() (restartMarker, bool) {
 	var mk restartMarker
-	b, err := os.ReadFile(m.markerPath())
+	b, err := os.ReadFile(m.markerPath()) // nosec GOSEC-G304 -- marker files under the belai home dir
 	if err != nil || json.Unmarshal(b, &mk) != nil || mk.ActionID == "" {
 		return restartMarker{}, false
 	}
@@ -94,6 +94,6 @@ func (m *Manager) checkRestart(id string) bool {
 }
 
 func fileExists(p string) bool {
-	st, err := os.Stat(p)
+	st, err := os.Stat(p) // nosec GOSEC-G304 -- marker files under the belai home dir
 	return err == nil && st.Mode().IsRegular()
 }

@@ -303,7 +303,7 @@ func inputSource(root string, args map[string]any) (string, error) {
 		if err != nil {
 			return "", err
 		}
-		b, err := os.ReadFile(abs)
+		b, err := os.ReadFile(abs) // nosec GOSEC-G304 -- a path argument confined to the session root by nativePath and SanitizePath
 		if err != nil {
 			return "", err
 		}

@@ -59,7 +59,7 @@ var sqliteQuery = runSQLite
 // into an error.
 func runSQLite(db, query string) ([]byte, error) {
 	bin := "/usr/bin/sqlite3"
-	if _, err := os.Stat(bin); err != nil {
+	if _, err := os.Stat(bin); err != nil { // nosec GOSEC-G304 -- the Kiro CLI and its cache at fixed locations
 		if bin, err = exec.LookPath("sqlite3"); err != nil {
 			return nil, errors.New("reading kiro-cli's sign-in needs the sqlite3 command; install it, or run `belai login kiro` to sign in directly")
 		}
@@ -130,7 +130,7 @@ func ImportKiroCLI(home string) (Login, error) {
 func importCLI(home string) (Login, string, error) {
 	paths := CLIDatabasePaths(home)
 	for _, p := range paths {
-		if info, err := os.Stat(p); err == nil && info.Mode().IsRegular() {
+		if info, err := os.Stat(p); err == nil && info.Mode().IsRegular() { // nosec GOSEC-G304 -- the Kiro CLI and its cache at fixed locations
 			l, err := readCLI(p)
 			return l, p, err
 		}

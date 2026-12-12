@@ -27,7 +27,7 @@ func (s *Session) diagnoseEdit(ctx context.Context, res tools.Result) string {
 }
 
 func (s *Session) diagnoseFile(ctx context.Context, abs string) string {
-	body, err := os.ReadFile(abs)
+	body, err := os.ReadFile(abs) // nosec GOSEC-G304 -- a file the Edit or Write tool just changed, already confined to a session root
 	if err != nil {
 		return ""
 	}

@@ -68,7 +68,7 @@ func receiverName(e ast.Expr) string {
 // by walking up to go.mod.
 func Read(t testing.TB, rel string) string {
 	t.Helper()
-	b, err := os.ReadFile(filepath.Join(Root(t), rel))
+	b, err := os.ReadFile(filepath.Join(Root(t), rel)) // nosec GOSEC-G304 -- repository docs, a test helper reading this repo
 	if err != nil {
 		t.Fatalf("read %s: %v", rel, err)
 	}
@@ -84,7 +84,7 @@ func Root(t testing.TB) string {
 		t.Fatal(err)
 	}
 	for {
-		if _, err := os.Stat(filepath.Join(dir, "go.mod")); err == nil {
+		if _, err := os.Stat(filepath.Join(dir, "go.mod")); err == nil { // nosec GOSEC-G304 -- repository docs, a test helper reading this repo
 			return dir
 		}
 		parent := filepath.Dir(dir)
@@ -127,7 +127,7 @@ func ReadDir(t testing.TB, rel string) string {
 		if e.IsDir() || !strings.HasSuffix(e.Name(), ".md") {
 			continue
 		}
-		data, err := os.ReadFile(filepath.Join(dir, e.Name()))
+		data, err := os.ReadFile(filepath.Join(dir, e.Name())) // nosec GOSEC-G304 -- repository docs, a test helper reading this repo
 		if err != nil {
 			t.Fatalf("read %s/%s: %v", rel, e.Name(), err)
 		}

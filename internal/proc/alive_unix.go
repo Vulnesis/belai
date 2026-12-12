@@ -35,7 +35,7 @@ func Detach(cmd *exec.Cmd) error {
 // reports as running, so its slot is never freed. A short-lived parent just
 // exits and the child is re-parented as before.
 func DetachPID(cmd *exec.Cmd) (int, error) {
-	devnull, err := os.Open(os.DevNull)
+	devnull, err := os.Open(os.DevNull) // nosec GOSEC-G304 -- os.DevNull
 	if err != nil {
 		return 0, err
 	}

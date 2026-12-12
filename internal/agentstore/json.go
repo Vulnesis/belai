@@ -30,12 +30,12 @@ type vscodeMessage struct {
 }
 
 func (vscodeAdapter) Sources(path string) ([]Source, error) {
-	fi, err := os.Stat(path)
+	fi, err := os.Stat(path) // nosec GOSEC-G304 -- a harness session file discovered in that harness's own data dir
 	if err != nil {
 		return nil, err
 	}
 	src := Source{Agent: "copilot-vscode", Format: FormatJSONVSCode, Path: path, ModTime: fi.ModTime()}
-	data, err := os.ReadFile(path)
+	data, err := os.ReadFile(path) // nosec GOSEC-G304 -- a harness session file discovered in that harness's own data dir
 	if err != nil {
 		return nil, err
 	}
@@ -63,7 +63,7 @@ func (vscodeAdapter) Turns(src Source, from, to int) ([]Turn, error) {
 	if strings.HasSuffix(src.Path, ".jsonl") {
 		return nil, nil // listed only: belai does not replay the edits
 	}
-	data, err := os.ReadFile(src.Path)
+	data, err := os.ReadFile(src.Path) // nosec GOSEC-G304 -- a harness session file discovered in that harness's own data dir
 	if err != nil {
 		return nil, err
 	}
@@ -157,7 +157,7 @@ func vscodeTime(s string) time.Time {
 type genericAdapter struct{}
 
 func (genericAdapter) Sources(path string) ([]Source, error) {
-	fi, err := os.Stat(path)
+	fi, err := os.Stat(path) // nosec GOSEC-G304 -- a harness session file discovered in that harness's own data dir
 	if err != nil {
 		return nil, err
 	}

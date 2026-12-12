@@ -15,11 +15,11 @@ const maxLedgerRead = 64 << 20
 // aside). A reading that fails Valid at now, or whose window has reset, is
 // left out. It is what `belai rc` reports to Keleustes in HostStatus.
 func ReadLimits(path string, now time.Time) []PlanLimit {
-	fi, err := os.Stat(path)
+	fi, err := os.Stat(path) // nosec GOSEC-G304 -- budget files under the belai home dir
 	if err != nil || !fi.Mode().IsRegular() || fi.Size() > maxLedgerRead {
 		return nil
 	}
-	buf, err := os.ReadFile(path)
+	buf, err := os.ReadFile(path) // nosec GOSEC-G304 -- budget files under the belai home dir
 	if err != nil {
 		return nil
 	}

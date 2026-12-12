@@ -64,7 +64,7 @@ func (p *Profile) Dir() string { return p.dir }
 
 // Active loads the active profile from belai home.
 func Active(home string) (*Profile, error) {
-	id, err := os.ReadFile(filepath.Join(factoryDir(home), "active"))
+	id, err := os.ReadFile(filepath.Join(factoryDir(home), "active")) // nosec GOSEC-G304 -- factory link files under the belai home dir
 	if errors.Is(err, os.ErrNotExist) {
 		return nil, ErrNoProfile
 	}
@@ -80,7 +80,7 @@ func Load(home, serverID string) (*Profile, error) {
 		return nil, ErrNoProfile
 	}
 	dir := filepath.Join(factoryDir(home), serverID)
-	data, err := os.ReadFile(filepath.Join(dir, "profile.json"))
+	data, err := os.ReadFile(filepath.Join(dir, "profile.json")) // nosec GOSEC-G304 -- factory link files under the belai home dir
 	if errors.Is(err, os.ErrNotExist) {
 		return nil, ErrNoProfile
 	}
@@ -175,7 +175,7 @@ func Remove(home string, p *Profile) error {
 		_ = kc.Delete(keyAccount(p.ServerID, p.NodeID))
 		// The legacy account goes only when it holds this node's key: it
 		// may be another home's node of the same server.
-		if certPEM, err := os.ReadFile(filepath.Join(p.dir, "node.crt")); err == nil && p.NodeID != "" {
+		if certPEM, err := os.ReadFile(filepath.Join(p.dir, "node.crt")); err == nil && p.NodeID != "" { // nosec GOSEC-G304 -- factory link files under the belai home dir
 			if old, err := kc.Get(legacyKeyAccount(p.ServerID)); err == nil {
 				if _, err := tls.X509KeyPair(certPEM, []byte(old)); err == nil {
 					_ = kc.Delete(legacyKeyAccount(p.ServerID))
@@ -187,7 +187,7 @@ func Remove(home string, p *Profile) error {
 		return err
 	}
 	active := filepath.Join(factoryDir(home), "active")
-	if id, err := os.ReadFile(active); err == nil && strings.TrimSpace(string(id)) == p.ServerID {
+	if id, err := os.ReadFile(active); err == nil && strings.TrimSpace(string(id)) == p.ServerID { // nosec GOSEC-G304 -- factory link files under the belai home dir
 		return os.Remove(active)
 	}
 	return nil
@@ -195,13 +195,13 @@ func Remove(home string, p *Profile) error {
 
 // certificate loads the node's TLS client certificate and private key.
 func (p *Profile) certificate() (tls.Certificate, error) {
-	certPEM, err := os.ReadFile(filepath.Join(p.dir, "node.crt"))
+	certPEM, err := os.ReadFile(filepath.Join(p.dir, "node.crt")) // nosec GOSEC-G304 -- factory link files under the belai home dir
 	if err != nil {
 		return tls.Certificate{}, err
 	}
 	var keyPEM []byte
 	if p.KeyInFile {
-		keyPEM, err = os.ReadFile(filepath.Join(p.dir, "node.key"))
+		keyPEM, err = os.ReadFile(filepath.Join(p.dir, "node.key")) // nosec GOSEC-G304 -- factory link files under the belai home dir
 	} else {
 		kc := keychain()
 		var s string
@@ -227,7 +227,7 @@ func (p *Profile) certificate() (tls.Certificate, error) {
 }
 
 func (p *Profile) caPool() (*x509.CertPool, error) {
-	caPEM, err := os.ReadFile(filepath.Join(p.dir, "ca.pem"))
+	caPEM, err := os.ReadFile(filepath.Join(p.dir, "ca.pem")) // nosec GOSEC-G304 -- factory link files under the belai home dir
 	if err != nil {
 		return nil, err
 	}
@@ -240,7 +240,7 @@ func (p *Profile) caPool() (*x509.CertPool, error) {
 
 // resumeCursor is the highest server frame seq applied, kept across restarts.
 func (p *Profile) resumeCursor() uint64 {
-	data, err := os.ReadFile(filepath.Join(p.dir, "cursor"))
+	data, err := os.ReadFile(filepath.Join(p.dir, "cursor")) // nosec GOSEC-G304 -- factory link files under the belai home dir
 	if err != nil {
 		return 0
 	}

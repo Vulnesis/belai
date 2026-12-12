@@ -627,7 +627,7 @@ func (s *Syncer) sendAcks(ctx context.Context, pending *[]ack) {
 }
 
 func (s *Syncer) step(ctx context.Context, t *tail, hostOK *bool, live bool) error {
-	if _, err := os.Stat(t.info.Path); err != nil {
+	if _, err := os.Stat(t.info.Path); err != nil { // nosec GOSEC-G304 -- a session file this host recorded
 		// No file yet: the TUI creates the live session's file at startup,
 		// but another caller may point at a session that never gets one, and
 		// such a session is never registered.
@@ -733,7 +733,7 @@ func (s *Syncer) applyControls(id string, c Controls) {
 
 // scanMeta reads the whole file for display metadata only.
 func (s *Syncer) scanMeta(t *tail) {
-	f, err := os.Open(t.info.Path)
+	f, err := os.Open(t.info.Path) // nosec GOSEC-G304 -- a session file this host recorded
 	if err != nil {
 		return
 	}
@@ -760,7 +760,7 @@ func (s *Syncer) upload(ctx context.Context, t *tail) error {
 	if !t.registered {
 		return nil
 	}
-	f, err := os.Open(t.info.Path)
+	f, err := os.Open(t.info.Path) // nosec GOSEC-G304 -- a session file this host recorded
 	if err != nil {
 		return nil
 	}

@@ -140,7 +140,7 @@ func Detect(r Roots, cands []Candidate) []State {
 	for i := range out {
 		out[i].Live = Idle
 	}
-	_, procErr := os.Stat(r.Proc)
+	_, procErr := os.Stat(r.Proc) // nosec GOSEC-G304 -- proc entries and harness session files discovered on this host
 	hasProc := procErr == nil
 	claude := claudeLive(r, hasProc)
 	codexRecent := codexRecent(r)
@@ -250,7 +250,7 @@ func scanProcs(root string, wanted map[string]bool) []*process {
 			continue
 		}
 		dir := filepath.Join(root, e.Name())
-		raw, err := os.ReadFile(filepath.Join(dir, "cmdline"))
+		raw, err := os.ReadFile(filepath.Join(dir, "cmdline")) // nosec GOSEC-G304 -- proc entries and harness session files discovered on this host
 		if err != nil || len(raw) == 0 {
 			continue
 		}
@@ -278,7 +278,7 @@ func scanProcs(root string, wanted map[string]bool) []*process {
 
 // startTime is field 22 of /proc/<pid>/stat (clock ticks since boot).
 func startTime(root string, pid int) (string, bool) {
-	raw, err := os.ReadFile(filepath.Join(root, strconv.Itoa(pid), "stat"))
+	raw, err := os.ReadFile(filepath.Join(root, strconv.Itoa(pid), "stat")) // nosec GOSEC-G304 -- proc entries and harness session files discovered on this host
 	if err != nil {
 		return "", false
 	}
@@ -311,7 +311,7 @@ func claudeLive(r Roots, hasProc bool) map[string]int {
 		if e.IsDir() || !strings.HasSuffix(e.Name(), ".json") {
 			continue
 		}
-		raw, err := os.ReadFile(filepath.Join(dir, e.Name()))
+		raw, err := os.ReadFile(filepath.Join(dir, e.Name())) // nosec GOSEC-G304 -- proc entries and harness session files discovered on this host
 		if err != nil || len(raw) > 64<<10 {
 			continue
 		}
@@ -341,11 +341,11 @@ func claudeLive(r Roots, hasProc bool) map[string]int {
 func codexRecent(r Roots) map[string]bool {
 	out := map[string]bool{}
 	path := harness.ExpandHarness(r.Home, "~/.codex/session_index.jsonl", os.Getenv)
-	fi, err := os.Stat(path)
+	fi, err := os.Stat(path) // nosec GOSEC-G304 -- proc entries and harness session files discovered on this host
 	if err != nil || fi.Size() > 32<<20 || r.Now().Sub(fi.ModTime()) > RecentWindow {
 		return out
 	}
-	raw, err := os.ReadFile(path)
+	raw, err := os.ReadFile(path) // nosec GOSEC-G304 -- proc entries and harness session files discovered on this host
 	if err != nil {
 		return out
 	}

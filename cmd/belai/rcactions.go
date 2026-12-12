@@ -126,7 +126,7 @@ func rcPlanFile(tlog *turnlog.Log, name, path string) {
 	if w == nil {
 		return
 	}
-	data, err := os.ReadFile(path)
+	data, err := os.ReadFile(path) // nosec GOSEC-G304 -- the plan file this session wrote under its own plans dir
 	if err != nil || len(data) == 0 {
 		return
 	}

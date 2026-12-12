@@ -161,7 +161,7 @@ func (r *Recorder) ImportHistory(sessionsDir string) (int, error) {
 // total_tokens under its own provider/model. Goal-mode assistant rows are
 // skipped because the goal's tokensUsed already includes them.
 func readTranscriptUsage(path string, loc *time.Location) (historyUsage, string, error) {
-	f, err := os.Open(path)
+	f, err := os.Open(path) // nosec GOSEC-G304 -- budget files under the belai home dir
 	if err != nil {
 		return nil, "", err
 	}

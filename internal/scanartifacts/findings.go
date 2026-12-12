@@ -46,7 +46,7 @@ func renderFindingLines(lines []string) []string {
 // reusing the same result/rule shapes the summary parser uses. Suppressed and
 // absent-baseline results are skipped.
 func SARIFFindingLines(ctx context.Context, path string, maxBytes int64) ([]string, error) {
-	f, err := os.Open(path)
+	f, err := os.Open(path) // nosec GOSEC-G304 -- scanner artefacts under the project root
 	if err != nil {
 		return nil, err
 	}
@@ -96,7 +96,7 @@ func firstSARIFLocation(res sarifResult) (string, int) {
 // "id severity affected-refs" lines, streaming the vulnerabilities array with
 // the same token-walk ParseCycloneDX uses. License entries are skipped.
 func CycloneDXFindingLines(ctx context.Context, path string, maxBytes int64) ([]string, error) {
-	f, err := os.Open(path)
+	f, err := os.Open(path) // nosec GOSEC-G304 -- scanner artefacts under the project root
 	if err != nil {
 		return nil, err
 	}
@@ -156,7 +156,7 @@ func CycloneDXFindingLines(ctx context.Context, path string, maxBytes int64) ([]
 // OpenVEXFindingLines renders OpenVEX statements as "name status impact"
 // lines, reusing the VEX document shape the summary parser uses.
 func OpenVEXFindingLines(ctx context.Context, path string, maxBytes int64) ([]string, error) {
-	f, err := os.Open(path)
+	f, err := os.Open(path) // nosec GOSEC-G304 -- scanner artefacts under the project root
 	if err != nil {
 		return nil, err
 	}

@@ -102,7 +102,7 @@ func ByID(id string) (Harness, bool) {
 // Installed reports whether any of the harness's detect paths exists under home.
 func (h Harness) Installed(home string) bool {
 	for _, d := range h.Detect {
-		if _, err := os.Stat(Expand(home, d)); err == nil {
+		if _, err := os.Stat(Expand(home, d)); err == nil { // nosec GOSEC-G304 -- harness data dirs at known locations under the user's home
 			return true
 		}
 	}

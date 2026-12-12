@@ -44,7 +44,7 @@ func ModelPath() string { return localinfer.FindModelFile(ModelRepo, ModelFile) 
 
 // Verify checks that path hashes to ModelSHA256.
 func Verify(path string) error {
-	f, err := os.Open(path)
+	f, err := os.Open(path) // nosec GOSEC-G304 -- the speech model under the belai models dir
 	if err != nil {
 		return err
 	}

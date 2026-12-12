@@ -84,7 +84,7 @@ func idOf(path string) fileID {
 		real = path
 	}
 	id := fileID{path: real}
-	if st, err := os.Stat(real); err == nil {
+	if st, err := os.Stat(real); err == nil { // nosec GOSEC-G304 -- the resolved path of this belai executable
 		id.mod, id.size = st.ModTime(), st.Size()
 	}
 	return id

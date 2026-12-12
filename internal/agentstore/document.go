@@ -14,14 +14,14 @@ type docAdapter struct{ format Format }
 
 // docRecords reads a document's records.
 func docRecords(f Format, path string) (string, []Record, error) {
-	fi, err := os.Stat(path)
+	fi, err := os.Stat(path) // nosec GOSEC-G304 -- a harness session file discovered in that harness's own data dir
 	if err != nil {
 		return "", nil, err
 	}
 	if fi.Size() > maxDocBytes {
 		return "", nil, errDocTooLarge
 	}
-	data, err := os.ReadFile(path)
+	data, err := os.ReadFile(path) // nosec GOSEC-G304 -- a harness session file discovered in that harness's own data dir
 	if err != nil {
 		return "", nil, err
 	}
@@ -47,7 +47,7 @@ func docRecords(f Format, path string) (string, []Record, error) {
 const aiderSessionID = "chat-history"
 
 func (d docAdapter) Sources(path string) ([]Source, error) {
-	fi, err := os.Stat(path)
+	fi, err := os.Stat(path) // nosec GOSEC-G304 -- a harness session file discovered in that harness's own data dir
 	if err != nil {
 		return nil, err
 	}

@@ -448,7 +448,7 @@ func (r *Recorder) reload() error {
 // ledger returned with a notice naming where it went: losing a usage history
 // must never stop the harness, and the file is kept for inspection.
 func readLedger(path string) (ledgerData, string, error) {
-	buf, err := os.ReadFile(path)
+	buf, err := os.ReadFile(path) // nosec GOSEC-G304 -- budget files under the belai home dir
 	if errors.Is(err, os.ErrNotExist) {
 		return newLedgerData(), "", nil
 	}

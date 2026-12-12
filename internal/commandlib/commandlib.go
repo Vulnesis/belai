@@ -175,7 +175,7 @@ func loadFile(path, stem string, scope config.Scope) (Command, string) {
 	case fi.Size() > MaxFileBytes:
 		return Command{}, fmt.Sprintf("the file is larger than %d bytes", MaxFileBytes)
 	}
-	data, err := os.ReadFile(path)
+	data, err := os.ReadFile(path) // nosec GOSEC-G304 -- command library files under the belai home or project config dir
 	if err != nil {
 		return Command{}, err.Error()
 	}

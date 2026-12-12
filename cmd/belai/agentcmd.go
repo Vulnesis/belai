@@ -171,7 +171,7 @@ func agentCommand(ctx context.Context, cmd string, rest []string, stdin io.Reade
 		if *from != "" {
 			return agentImportForeign(cmd == "validate", *from, fs.Arg(0), *importName, *yes, *force, stdout, stderr)
 		}
-		data, err := os.ReadFile(fs.Arg(0))
+		data, err := os.ReadFile(fs.Arg(0)) // nosec GOSEC-G304 -- a file the user named on the belai command line
 		if err != nil {
 			return 1, err
 		}
@@ -874,7 +874,7 @@ func agentLogs(ctx context.Context, ref string, lines int, follow bool, stdout i
 	}
 	rec := recs[0]
 	path := filepath.Join(reg.LogDir(), rec.ID+".log")
-	f, err := os.Open(path)
+	f, err := os.Open(path) // nosec GOSEC-G304 -- a file the user named on the belai command line
 	if err != nil {
 		return 1, fmt.Errorf("no log for %s (a foreground worker logs to its terminal)", rec.ID)
 	}

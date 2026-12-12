@@ -53,7 +53,7 @@ func Load(workdir, name string) (Goal, error) {
 	if err != nil {
 		return Goal{}, err
 	}
-	data, err := os.ReadFile(filepath.Join(config.ProjectGoalsDir(workdir), fn))
+	data, err := os.ReadFile(filepath.Join(config.ProjectGoalsDir(workdir), fn)) // nosec GOSEC-G304 -- goal files listed from the project goals dir
 	if err != nil {
 		return Goal{}, err
 	}

@@ -49,7 +49,7 @@ func NewCache(maxSafe int, badPath string) *Cache {
 // only cost of a lost cache is a reclassification).
 func LoadCache(badPath string) (*Cache, error) {
 	c := NewCache(defaultSafeCacheSize, badPath)
-	data, err := os.ReadFile(badPath)
+	data, err := os.ReadFile(badPath) // nosec GOSEC-G304 -- the cache file under the belai home dir
 	if err != nil {
 		if os.IsNotExist(err) {
 			return c, nil

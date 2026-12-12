@@ -253,7 +253,7 @@ func findBrowser() (string, bool) {
 		}
 	}
 	if runtime.GOOS == "darwin" {
-		if _, err := os.Stat(macChrome); err == nil {
+		if _, err := os.Stat(macChrome); err == nil { // nosec GOSEC-G304 -- a browser binary at a fixed location, or the screenshot file this tool wrote
 			return macChrome, true
 		}
 	}
@@ -334,7 +334,7 @@ func runCapture(ctx context.Context, bin string, args []string) error {
 }
 
 func readCapped(path string, max int) ([]byte, error) {
-	f, err := os.Open(path)
+	f, err := os.Open(path) // nosec GOSEC-G304 -- a browser binary at a fixed location, or the screenshot file this tool wrote
 	if err != nil {
 		return nil, err
 	}

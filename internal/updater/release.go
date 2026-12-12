@@ -266,7 +266,7 @@ func replace(staged, dest string) error {
 }
 
 func copyFile(from, to string) error {
-	src, err := os.Open(from)
+	src, err := os.Open(from) // nosec GOSEC-G304 -- the downloaded release in belai's own temp dir
 	if err != nil {
 		return err
 	}
@@ -293,7 +293,7 @@ func writable(dir string) bool {
 }
 
 func fileSHA256(p string) (string, error) {
-	f, err := os.Open(p)
+	f, err := os.Open(p) // nosec GOSEC-G304 -- the downloaded release in belai's own temp dir
 	if err != nil {
 		return "", err
 	}

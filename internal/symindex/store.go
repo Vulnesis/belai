@@ -137,7 +137,7 @@ func Load(p, root string, maxFiles int) (*Index, error) {
 	if !info.Mode().IsRegular() || info.Size() > maxCacheBytes {
 		return nil, fmt.Errorf("%w: not a regular file of bounded size", ErrCache)
 	}
-	f, err := os.Open(p)
+	f, err := os.Open(p) // nosec GOSEC-G304 -- the symbol index under the belai home dir
 	if err != nil {
 		return nil, err
 	}

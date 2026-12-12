@@ -161,7 +161,7 @@ func ReadAttachmentsFile(path string) ([]run.Attachment, error) {
 		return nil, nil
 	}
 	defer os.Remove(path)
-	f, err := os.Open(path)
+	f, err := os.Open(path) // nosec GOSEC-G304 -- the attachments file the daemon wrote for this child
 	if err != nil {
 		return nil, err
 	}

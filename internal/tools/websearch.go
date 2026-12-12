@@ -196,7 +196,7 @@ func (w *WebSearch) Available() bool {
 			OK   bool  `json:"ok"`
 			Seen int64 `json:"seen"`
 		}
-		if data, err := os.ReadFile(path); err == nil && json.Unmarshal(data, &disk) == nil {
+		if data, err := os.ReadFile(path); err == nil && json.Unmarshal(data, &disk) == nil { // nosec GOSEC-G304 -- the search cache under the belai home dir
 			seen := time.Unix(0, disk.Seen)
 			if time.Since(seen) < webSearchProbeTTL {
 				webSearchOK, webSearchSeen = disk.OK, seen

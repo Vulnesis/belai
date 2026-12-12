@@ -152,7 +152,7 @@ func rcShellInside(root, path string) (string, error) {
 	if abs != root && !strings.HasPrefix(abs, root+string(os.PathSeparator)) {
 		return "", fmt.Errorf("%s is outside the session's workspace", path)
 	}
-	if info, err := os.Stat(abs); err != nil || !info.IsDir() {
+	if info, err := os.Stat(abs); err != nil || !info.IsDir() { // nosec GOSEC-G304 -- symlinks resolved and checked to be inside the session root just above
 		return "", fmt.Errorf("%s: not a directory", path)
 	}
 	return abs, nil

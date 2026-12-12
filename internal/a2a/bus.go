@@ -73,7 +73,7 @@ func OpenBus(dir string) (*Bus, error) {
 		return nil, fmt.Errorf("a2a: create bus dir: %w", err)
 	}
 	b := &Bus{dir: dir, now: time.Now, seen: map[string]bool{}}
-	if info, err := os.Stat(b.path()); err == nil {
+	if info, err := os.Stat(b.path()); err == nil { // nosec GOSEC-G304 -- bus files under the belai home dir, names fixed or listed from that dir
 		b.offset, b.info = info.Size(), info
 	}
 	return b, nil
@@ -128,7 +128,7 @@ func (b *Bus) Append(env Envelope) (bool, error) {
 	}
 	b.markSeen(env.MessageID)
 	// Our own line is behind the offset now: the next read starts after it.
-	if info, err := os.Stat(b.path()); err == nil {
+	if info, err := os.Stat(b.path()); err == nil { // nosec GOSEC-G304 -- bus files under the belai home dir, names fixed or listed from that dir
 		b.info, b.offset = info, info.Size()
 	}
 	return true, nil
@@ -150,7 +150,7 @@ func (b *Bus) Poll() ([]Envelope, error) {
 // start. The caller holds b.mu.
 func (b *Bus) readLocked() ([]Envelope, error) {
 	var out []Envelope
-	info, err := os.Stat(b.path())
+	info, err := os.Stat(b.path()) // nosec GOSEC-G304 -- bus files under the belai home dir, names fixed or listed from that dir
 	if errors.Is(err, os.ErrNotExist) {
 		return nil, nil
 	}
@@ -160,7 +160,7 @@ func (b *Bus) readLocked() ([]Envelope, error) {
 	if b.info != nil && !os.SameFile(b.info, info) {
 		// Rotated: finish the old file where it now lives.
 		old := b.path() + ".1"
-		if oi, err := os.Stat(old); err == nil && os.SameFile(b.info, oi) {
+		if oi, err := os.Stat(old); err == nil && os.SameFile(b.info, oi) { // nosec GOSEC-G304 -- bus files under the belai home dir, names fixed or listed from that dir
 			envs, _, _ := b.readFrom(old, b.offset)
 			out = append(out, envs...)
 		}
@@ -178,7 +178,7 @@ func (b *Bus) readLocked() ([]Envelope, error) {
 // readFrom reads complete lines of path from offset and returns the envelopes
 // and the offset after the last complete line.
 func (b *Bus) readFrom(path string, offset int64) ([]Envelope, int64, error) {
-	f, err := os.Open(path)
+	f, err := os.Open(path) // nosec GOSEC-G304 -- bus files under the belai home dir, names fixed or listed from that dir
 	if err != nil {
 		return nil, offset, err
 	}
@@ -229,7 +229,7 @@ func (b *Bus) markSeen(id string) {
 // rotateLocked moves bus.jsonl to bus.jsonl.1 once it has grown past
 // busRotateAt. The caller holds the lockfile.
 func (b *Bus) rotateLocked() error {
-	info, err := os.Stat(b.path())
+	info, err := os.Stat(b.path()) // nosec GOSEC-G304 -- bus files under the belai home dir, names fixed or listed from that dir
 	if errors.Is(err, os.ErrNotExist) {
 		return nil
 	}
@@ -311,7 +311,7 @@ func (b *Bus) Cards() []CardRecord {
 			continue
 		}
 		path := filepath.Join(b.dir, cardsDir, name)
-		data, err := os.ReadFile(path)
+		data, err := os.ReadFile(path) // nosec GOSEC-G304 -- bus files under the belai home dir, names fixed or listed from that dir
 		if err != nil || len(data) > maxBusLine {
 			continue
 		}

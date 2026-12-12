@@ -166,7 +166,7 @@ func Present(rootDir string, m decisions.DeciderModel) bool {
 			return false
 		}
 	}
-	ref, err := os.ReadFile(filepath.Join(baseRepoDir(rootDir, m), "refs", "main"))
+	ref, err := os.ReadFile(filepath.Join(baseRepoDir(rootDir, m), "refs", "main")) // nosec GOSEC-G304 -- model and state files under the belai home dir
 	return err == nil && strings.TrimSpace(string(ref)) == m.BaseRevision
 }
 
@@ -260,7 +260,7 @@ func Binary() (localinfer.Binary, bool) {
 	if err != nil {
 		return localinfer.Binary{}, false
 	}
-	fi, err := os.Stat(p)
+	fi, err := os.Stat(p) // nosec GOSEC-G304 -- model and state files under the belai home dir
 	if err != nil {
 		return localinfer.Binary{}, false
 	}
@@ -392,7 +392,7 @@ func readState() (state, bool) {
 	if err != nil {
 		return state{}, false
 	}
-	b, err := os.ReadFile(filepath.Join(dir, stateFile))
+	b, err := os.ReadFile(filepath.Join(dir, stateFile)) // nosec GOSEC-G304 -- model and state files under the belai home dir
 	if err != nil {
 		return state{}, false
 	}

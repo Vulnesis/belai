@@ -159,7 +159,7 @@ func Locate(ctx context.Context, s Spec) (Source, error) {
 func locateOnce(s Spec, pat string, src Source) (Source, bool) {
 	switch s.Transcript.Locate {
 	case "sqlite-row":
-		if _, err := os.Stat(pat); err != nil || s.SQLite == "" {
+		if _, err := os.Stat(pat); err != nil || s.SQLite == "" { // nosec GOSEC-G304 -- a harness session file discovered in that harness's own data dir
 			return src, false
 		}
 		srcs, err := agentstore.SQLiteSessions(s.SQLite, agentstore.Format(src.Dialect), pat)
@@ -197,7 +197,7 @@ func locateOnce(s Spec, pat string, src Source) (Source, bool) {
 }
 
 func mtime(p string) time.Time {
-	fi, err := os.Stat(p)
+	fi, err := os.Stat(p) // nosec GOSEC-G304 -- a harness session file discovered in that harness's own data dir
 	if err != nil {
 		return time.Time{}
 	}
@@ -209,7 +209,7 @@ func mtime(p string) time.Time {
 func matchesCwd(dialect, path, cwd string) (string, bool) {
 	switch dialect {
 	case string(agentstore.FormatJSONLCodex):
-		f, err := os.Open(path)
+		f, err := os.Open(path) // nosec GOSEC-G304 -- a harness session file discovered in that harness's own data dir
 		if err != nil {
 			return "", false
 		}
@@ -300,7 +300,7 @@ func followJSONL(ctx context.Context, src Source, off int64, poll time.Duration,
 	format := agentstore.Format(src.Dialect)
 	var pending []byte
 	for {
-		fi, err := os.Stat(src.Path)
+		fi, err := os.Stat(src.Path) // nosec GOSEC-G304 -- a harness session file discovered in that harness's own data dir
 		if err == nil && fi.Size() < off+int64(len(pending)) {
 			off, pending = 0, nil
 		}
@@ -348,7 +348,7 @@ func followDoc(ctx context.Context, src Source, off int64, poll time.Duration, e
 	var lastSize int64 = -1
 	still := 0
 	for {
-		fi, err := os.Stat(src.Path)
+		fi, err := os.Stat(src.Path) // nosec GOSEC-G304 -- a harness session file discovered in that harness's own data dir
 		if err == nil {
 			changed := !fi.ModTime().Equal(lastMod) || fi.Size() != lastSize
 			if changed {
@@ -358,7 +358,7 @@ func followDoc(ctx context.Context, src Source, off int64, poll time.Duration, e
 			}
 			if (changed || (holdLast && still == 2)) && fi.Size() <= MaxDocument {
 				lastMod, lastSize = fi.ModTime(), fi.Size()
-				if data, err := os.ReadFile(src.Path); err == nil {
+				if data, err := os.ReadFile(src.Path); err == nil { // nosec GOSEC-G304 -- a harness session file discovered in that harness's own data dir
 					if recs, err := parse(data); err == nil {
 						n := int64(len(recs))
 						if holdLast && still < 2 && n > 0 {

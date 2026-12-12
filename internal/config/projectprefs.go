@@ -157,7 +157,7 @@ func LoadProjectPrefs(workdir string) (ProjectPrefs, error) {
 	if err != nil {
 		return ProjectPrefs{}, err
 	}
-	data, err := os.ReadFile(path)
+	data, err := os.ReadFile(path) // nosec GOSEC-G304 -- a settings file under the belai home or project config dir
 	if errors.Is(err, os.ErrNotExist) {
 		return ProjectPrefs{}, nil
 	}

@@ -20,7 +20,7 @@ import (
 // scanJSONL streams a JSONL file line by line, calling fn for each non-empty
 // line. The buffer is 16 MiB, matching internal/session's store scanner.
 func scanJSONL(ctx context.Context, path string, fn func(line []byte) error) error {
-	f, err := os.Open(path)
+	f, err := os.Open(path) // nosec GOSEC-G304 -- a harness session file discovered in that harness's own data dir
 	if err != nil {
 		return err
 	}
@@ -205,7 +205,7 @@ type jsonlPayload struct {
 type claudeAdapter struct{}
 
 func (claudeAdapter) Sources(path string) ([]Source, error) {
-	fi, err := os.Stat(path)
+	fi, err := os.Stat(path) // nosec GOSEC-G304 -- a harness session file discovered in that harness's own data dir
 	if err != nil {
 		return nil, err
 	}
@@ -252,12 +252,12 @@ func (claudeAdapter) Scan(ctx context.Context, src Source, re *regexp.Regexp, ca
 type codexAdapter struct{}
 
 func (codexAdapter) Sources(path string) ([]Source, error) {
-	fi, err := os.Stat(path)
+	fi, err := os.Stat(path) // nosec GOSEC-G304 -- a harness session file discovered in that harness's own data dir
 	if err != nil {
 		return nil, err
 	}
 	src := Source{Agent: "codex", Format: FormatJSONLCodex, Path: path, ModTime: fi.ModTime()}
-	f, err := os.Open(path)
+	f, err := os.Open(path) // nosec GOSEC-G304 -- a harness session file discovered in that harness's own data dir
 	if err != nil {
 		return nil, err
 	}
@@ -290,12 +290,12 @@ func (codexAdapter) Scan(ctx context.Context, src Source, re *regexp.Regexp, cap
 type piAdapter struct{}
 
 func (piAdapter) Sources(path string) ([]Source, error) {
-	fi, err := os.Stat(path)
+	fi, err := os.Stat(path) // nosec GOSEC-G304 -- a harness session file discovered in that harness's own data dir
 	if err != nil {
 		return nil, err
 	}
 	src := Source{Agent: "pi", Format: FormatJSONLPi, Path: path, ModTime: fi.ModTime()}
-	f, err := os.Open(path)
+	f, err := os.Open(path) // nosec GOSEC-G304 -- a harness session file discovered in that harness's own data dir
 	if err != nil {
 		return nil, err
 	}
@@ -375,7 +375,7 @@ type belaiAdapter struct {
 
 func (s belaiAdapter) Sources(path string) ([]Source, error) {
 	// path is a concrete ~/.vulnesis/belai/sessions/<key>/<id>.jsonl file.
-	fi, err := os.Stat(path)
+	fi, err := os.Stat(path) // nosec GOSEC-G304 -- a harness session file discovered in that harness's own data dir
 	if err != nil {
 		return nil, err
 	}
@@ -475,7 +475,7 @@ func metaString(m map[string]any, key string) string {
 type promptsAdapter struct{}
 
 func (promptsAdapter) Sources(path string) ([]Source, error) {
-	fi, err := os.Stat(path)
+	fi, err := os.Stat(path) // nosec GOSEC-G304 -- a harness session file discovered in that harness's own data dir
 	if err != nil {
 		return nil, err
 	}

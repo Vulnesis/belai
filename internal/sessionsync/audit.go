@@ -300,7 +300,7 @@ func coalesce(ctx context.Context, nudge <-chan struct{}) {
 
 // step registers what is not yet registered and uploads the stream's new lines.
 func (s *AuditSyncer) step(ctx context.Context, t *auditTail, hostOK *bool, live bool) error {
-	if _, err := os.Stat(t.path); err != nil {
+	if _, err := os.Stat(t.path); err != nil { // nosec GOSEC-G304 -- the sync audit log under the belai home dir
 		return nil
 	}
 	if !*hostOK {
@@ -346,7 +346,7 @@ func (s *AuditSyncer) note(c AuditCursor) {
 // re-reads and re-sends, which is harmless: the server ignores repeats. It
 // returns the last cursor the server reported, nil when nothing was sent.
 func (s *AuditSyncer) upload(ctx context.Context, t *auditTail) (*AuditCursor, error) {
-	f, err := os.Open(t.path)
+	f, err := os.Open(t.path) // nosec GOSEC-G304 -- the sync audit log under the belai home dir
 	if err != nil {
 		return nil, nil
 	}
@@ -416,7 +416,7 @@ func (s *AuditSyncer) upload(ctx context.Context, t *auditTail) (*AuditCursor, e
 
 // drained reports whether every line in the file has been acknowledged.
 func drained(t *auditTail) bool {
-	fi, err := os.Stat(t.path)
+	fi, err := os.Stat(t.path) // nosec GOSEC-G304 -- the sync audit log under the belai home dir
 	return err == nil && t.registered && fi.Size() == t.offset
 }
 
@@ -453,7 +453,7 @@ func (s *AuditSyncer) sweep(ctx context.Context, own string, hostOK *bool) error
 		}
 		done++
 		path := filepath.Join(dir, de.Name())
-		if fi, err := os.Stat(path); err == nil && fi.Size() == 0 {
+		if fi, err := os.Stat(path); err == nil && fi.Size() == 0 { // nosec GOSEC-G304 -- the sync audit log under the belai home dir
 			_ = os.Remove(path) // a process that never recorded anything
 			continue
 		}

@@ -252,7 +252,7 @@ func expandGlob(pattern, home, workdir string) ([]string, error) {
 	}
 	if first < 0 {
 		// No metacharacter: a literal path. It is reported only when it exists.
-		if _, err := os.Stat(raw); err != nil {
+		if _, err := os.Stat(raw); err != nil { // nosec GOSEC-G304 -- a harness data dir configured by the user
 			return nil, nil
 		}
 		return []string{raw}, nil
@@ -273,7 +273,7 @@ func expandGlob(pattern, home, workdir string) ([]string, error) {
 		}
 	}
 
-	if _, err := os.Stat(base); err != nil {
+	if _, err := os.Stat(base); err != nil { // nosec GOSEC-G304 -- a harness data dir configured by the user
 		return nil, nil
 	}
 

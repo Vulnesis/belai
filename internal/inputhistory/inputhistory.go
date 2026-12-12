@@ -34,7 +34,7 @@ func Path(workdir string) (string, error) { return config.InputHistoryPath(workd
 // Load reads the history at path, oldest first. A missing file is an empty
 // history, not an error.
 func Load(path string) ([]Item, error) {
-	data, err := os.ReadFile(path)
+	data, err := os.ReadFile(path) // nosec GOSEC-G304 -- the input history file under the belai home dir
 	if errors.Is(err, os.ErrNotExist) {
 		return nil, nil
 	}

@@ -168,7 +168,7 @@ func (a *App) splitPathToken(prefix string) (dirPart, base, dir string) {
 	dirPart, base = prefix[:i+1], prefix[i+1:]
 	dir = expandHomePath(dirPart)
 	if filepath.IsAbs(dir) && !strings.HasPrefix(dirPart, "~") {
-		if info, err := os.Stat(dir); err != nil || !info.IsDir() {
+		if info, err := os.Stat(dir); err != nil || !info.IsDir() { // nosec GOSEC-G304 -- a directory the user is browsing in the picker
 			dir = filepath.Join(a.workdir, dir)
 		}
 	} else if !filepath.IsAbs(dir) {
@@ -216,7 +216,7 @@ func fsListCmd(dir string) tea.Cmd {
 			name := e.Name()
 			isDir := e.IsDir()
 			if e.Type()&os.ModeSymlink != 0 {
-				if info, err := os.Stat(filepath.Join(dir, name)); err == nil {
+				if info, err := os.Stat(filepath.Join(dir, name)); err == nil { // nosec GOSEC-G304 -- a directory the user is browsing in the picker
 					isDir = info.IsDir()
 				}
 			}

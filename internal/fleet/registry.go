@@ -194,7 +194,7 @@ func (r *Registry) Paused(id string) bool {
 	if !ValidID(id) {
 		return false
 	}
-	_, err := os.Stat(r.pausePath(id))
+	_, err := os.Stat(r.pausePath(id)) // nosec GOSEC-G304 -- fleet files under the belai home dir, ids checked by ValidID
 	return err == nil
 }
 
@@ -232,7 +232,7 @@ func (r *Registry) Get(id string) (Record, error) {
 	if !ValidID(id) {
 		return Record{}, fmt.Errorf("fleet: invalid worker id %q", id)
 	}
-	data, err := os.ReadFile(r.path(id))
+	data, err := os.ReadFile(r.path(id)) // nosec GOSEC-G304 -- fleet files under the belai home dir, ids checked by ValidID
 	if errors.Is(err, os.ErrNotExist) {
 		return Record{}, fmt.Errorf("no worker %q", id)
 	}

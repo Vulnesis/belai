@@ -94,7 +94,7 @@ func Probe(ctx context.Context, c CLI, opts ProbeOptions) Capabilities {
 		return cap
 	}
 
-	if _, err := os.Stat(c.Path); err != nil {
+	if _, err := os.Stat(c.Path); err != nil { // nosec GOSEC-G304 -- the resolved vulnesis CLI binary
 		cap.Degraded = append(cap.Degraded, fmt.Sprintf("binary not accessible: %v", err))
 		return cap
 	}

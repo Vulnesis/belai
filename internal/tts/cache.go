@@ -71,7 +71,7 @@ func (c *Cache) Get(key string) ([]byte, bool) {
 	}
 	c.mu.Lock()
 	defer c.mu.Unlock()
-	b, err := os.ReadFile(p)
+	b, err := os.ReadFile(p) // nosec GOSEC-G304 -- the speech cache under the belai home dir
 	if err != nil || len(b) == 0 || len(b)%BytesPerSample != 0 {
 		return nil, false
 	}

@@ -291,7 +291,7 @@ func (w *Worker) readCandidates(ctx context.Context, r forge.Runner, top string,
 	if err != nil {
 		return nil
 	}
-	data, err := os.ReadFile(path)
+	data, err := os.ReadFile(path) // nosec GOSEC-G304 -- fleet files under the belai home dir, names from validated ids
 	if err != nil {
 		return nil
 	}

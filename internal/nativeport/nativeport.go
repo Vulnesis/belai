@@ -267,14 +267,14 @@ func readStore(path string) ([]byte, error) {
 	if fi.Size() > MaxPayloadBytes {
 		return nil, errors.New("the session is larger than a teleport takes")
 	}
-	return os.ReadFile(path)
+	return os.ReadFile(path) // nosec GOSEC-G304 -- a harness session file discovered in that harness's own data dir
 }
 
 // writeNew writes data at path, atomically, 0600, its directories 0700. A
 // file already there with the same bytes is accepted (a repeated import);
 // with other bytes it is ErrExists.
 func writeNew(path string, data []byte) error {
-	if old, err := os.ReadFile(path); err == nil {
+	if old, err := os.ReadFile(path); err == nil { // nosec GOSEC-G304 -- a harness session file discovered in that harness's own data dir
 		if string(old) == string(data) {
 			return nil
 		}

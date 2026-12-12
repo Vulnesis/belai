@@ -87,7 +87,7 @@ var declRe = regexp.MustCompile(`^\s*(?:export\s+|pub(?:\([a-z]+\))?\s+|public\s
 // whether the file is readable text; a binary or unreadable file has no
 // declarations and is not a candidate.
 func Declarations(abs string) ([]Decl, bool) {
-	f, err := os.Open(abs)
+	f, err := os.Open(abs) // nosec GOSEC-G304 -- a file under the session root found by the walk
 	if err != nil {
 		return nil, false
 	}

@@ -53,7 +53,7 @@ func Open() (*Store, error) {
 func OpenAt(path string) *Store { return &Store{path: path} }
 
 func (s *Store) load() (File, error) {
-	data, err := os.ReadFile(s.path)
+	data, err := os.ReadFile(s.path) // nosec GOSEC-G304 -- the schedule store under the belai home dir
 	if errors.Is(err, os.ErrNotExist) {
 		return File{Version: fileVersion}, nil
 	}

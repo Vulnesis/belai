@@ -51,7 +51,7 @@ func OpenSettings(scope Scope, workdir string) (*Document, error) {
 		return nil, err
 	}
 	d := &Document{Path: path, raw: map[string]json.RawMessage{}}
-	data, err := os.ReadFile(path)
+	data, err := os.ReadFile(path) // nosec GOSEC-G304 -- a settings file under the belai home or project config dir
 	if errors.Is(err, os.ErrNotExist) {
 		return d, nil
 	}

@@ -158,7 +158,7 @@ func Compose(name, description, body string) (string, error) {
 const maxSkillFile = 1 << 20
 
 func readSkillFile(path string) ([]byte, error) {
-	f, err := os.Open(path)
+	f, err := os.Open(path) // nosec GOSEC-G304 -- a skill file listed from a skills dir
 	if err != nil {
 		return nil, err
 	}

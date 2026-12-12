@@ -61,7 +61,7 @@ func fsIssues(roots []string, s Step, i int, firstNew map[string]int) []string {
 		dir := strings.Trim(m[1], "`'\"")
 		var found []string
 		for _, r := range roots {
-			if st, err := os.Stat(filepath.Join(r, dir)); err == nil && st.IsDir() {
+			if st, err := os.Stat(filepath.Join(r, dir)); err == nil && st.IsDir() { // nosec GOSEC-G304 -- a path a plan step names, joined under the project root
 				found = append(found, filepath.Join(r, dir))
 			}
 		}
@@ -129,11 +129,11 @@ func pathLike(p string) bool {
 // existsUnder reports whether p exists under any root (or is absolute and exists).
 func existsUnder(roots []string, p string) bool {
 	if filepath.IsAbs(p) {
-		_, err := os.Stat(p)
+		_, err := os.Stat(p) // nosec GOSEC-G304 -- a path a plan step names, joined under the project root
 		return err == nil
 	}
 	for _, r := range roots {
-		if _, err := os.Stat(filepath.Join(r, p)); err == nil {
+		if _, err := os.Stat(filepath.Join(r, p)); err == nil { // nosec GOSEC-G304 -- a path a plan step names, joined under the project root
 			return true
 		}
 	}
@@ -145,7 +145,7 @@ func existsUnder(roots []string, p string) bool {
 // and defining, so only a certain absence is reported.
 func npmDefines(bases []string, script string) (has, defines bool) {
 	for _, b := range bases {
-		data, err := os.ReadFile(filepath.Join(b, "package.json"))
+		data, err := os.ReadFile(filepath.Join(b, "package.json")) // nosec GOSEC-G304 -- a path a plan step names, joined under the project root
 		if err != nil {
 			continue
 		}

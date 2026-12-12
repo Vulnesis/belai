@@ -53,7 +53,7 @@ func openProbeCache() *probeCache {
 		return c
 	}
 	c.path = filepath.Join(dir, "cache", "capability-probes.json")
-	if data, err := os.ReadFile(c.path); err == nil {
+	if data, err := os.ReadFile(c.path); err == nil { // nosec GOSEC-G304 -- the capability cache under the belai home dir
 		_ = json.Unmarshal(data, &c.entries)
 	}
 	return c
@@ -65,7 +65,7 @@ func probeKey(bin string, args []string) (string, int64, bool) {
 	if err != nil {
 		return "", 0, false
 	}
-	fi, err := os.Stat(p)
+	fi, err := os.Stat(p) // nosec GOSEC-G304 -- the capability cache under the belai home dir
 	if err != nil {
 		return "", 0, false
 	}

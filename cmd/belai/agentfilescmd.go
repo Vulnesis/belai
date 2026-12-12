@@ -136,7 +136,7 @@ func agentFilesAdd(fs *flag.FlagSet, rest []string, stdout io.Writer) (int, erro
 	if err != nil {
 		return 1, err
 	}
-	data, err := os.ReadFile(fs.Arg(1))
+	data, err := os.ReadFile(fs.Arg(1)) // nosec GOSEC-G304 -- a file the user named on the belai command line, or an entry of the directory they named
 	if err != nil {
 		return 1, err
 	}
@@ -227,7 +227,7 @@ func agentFilesAdopt(fs *flag.FlagSet, rest []string, stdout io.Writer) (int, er
 		if err != nil || p.Builtin {
 			continue
 		}
-		data, err := os.ReadFile(filepath.Join(dir, e.Name()))
+		data, err := os.ReadFile(filepath.Join(dir, e.Name())) // nosec GOSEC-G304 -- a file the user named on the belai command line, or an entry of the directory they named
 		if err != nil {
 			continue
 		}
@@ -270,7 +270,7 @@ func agentCrew(fs *flag.FlagSet, rest []string, stdout io.Writer) (int, error) {
 		if err := parseInterleaved(fs, rest); err != nil || fs.NArg() != 1 {
 			return 2, usage
 		}
-		data, err := os.ReadFile(fs.Arg(0))
+		data, err := os.ReadFile(fs.Arg(0)) // nosec GOSEC-G304 -- a file the user named on the belai command line, or an entry of the directory they named
 		if err != nil {
 			return 1, err
 		}

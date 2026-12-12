@@ -146,7 +146,7 @@ func readText(p string, max int64) ([]byte, os.FileInfo, error) {
 	if info.Size() > max {
 		return nil, info, errors.New("too large")
 	}
-	f, err := os.Open(p)
+	f, err := os.Open(p) // nosec GOSEC-G304 -- a knowledge source file inside a root the user added, checked by insideRoot
 	if err != nil {
 		return nil, info, err
 	}
@@ -339,7 +339,7 @@ func syncRecords(ctx context.Context, ix *Index, st *Stats, keep map[string]bool
 		st.Reused++
 		return false, nil
 	}
-	data, err := os.ReadFile(a.Path)
+	data, err := os.ReadFile(a.Path) // nosec GOSEC-G304 -- a knowledge source file inside a root the user added, checked by insideRoot
 	if err != nil {
 		st.Skipped++
 		return false, nil

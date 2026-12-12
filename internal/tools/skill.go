@@ -2,7 +2,9 @@ package tools
 
 import (
 	"context"
+	"errors"
 	"fmt"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"strings"
@@ -232,7 +234,10 @@ func (d SkillDraft) Preview(args map[string]any) (path, old, new string, ok bool
 	if err != nil {
 		return "", "", "", false
 	}
-	prev, _ := os.ReadFile(p)
+	prev, err := os.ReadFile(p) // nosec GOSEC-G304 -- the skill file under the skills dir, the name checked by skills.ValidName
+	if err != nil && !errors.Is(err, fs.ErrNotExist) {
+		return "", "", "", false
+	}
 	return p, string(prev), doc, true
 }
 

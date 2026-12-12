@@ -226,7 +226,7 @@ func resolve(path string) string {
 	}
 	if strings.EqualFold(filepath.Base(filepath.Dir(real)), "shims") {
 		shim := strings.TrimSuffix(real, filepath.Ext(real)) + ".shim"
-		if b, err := os.ReadFile(shim); err == nil {
+		if b, err := os.ReadFile(shim); err == nil { // nosec GOSEC-G304 -- the install shim or receipt of this belai executable
 			for _, l := range strings.Split(string(b), "\n") {
 				if k, v, ok := strings.Cut(l, "="); ok && strings.TrimSpace(k) == "path" {
 					return strings.Trim(strings.TrimSpace(v), `"`)
@@ -249,12 +249,12 @@ func above(exe, marker string) (root string, rest []string, ok bool) {
 }
 
 func readJSON(path string, v any) bool {
-	b, err := os.ReadFile(path)
+	b, err := os.ReadFile(path) // nosec GOSEC-G304 -- the install shim or receipt of this belai executable
 	return err == nil && json.Unmarshal(b, v) == nil
 }
 
 func isDir(p string) bool {
-	st, err := os.Stat(p)
+	st, err := os.Stat(p) // nosec GOSEC-G304 -- the install shim or receipt of this belai executable
 	return err == nil && st.IsDir()
 }
 

@@ -94,7 +94,7 @@ func ReadRecord() (Record, bool) {
 	if err != nil {
 		return Record{}, false
 	}
-	b, err := os.ReadFile(p)
+	b, err := os.ReadFile(p) // nosec GOSEC-G304 -- the daemon record under the belai home dir
 	if err != nil {
 		return Record{}, false
 	}

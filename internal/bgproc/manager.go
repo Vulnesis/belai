@@ -685,7 +685,7 @@ func (m *Manager) Tail(name string, n int) (string, error) {
 }
 
 func tailFile(path string, n int) (string, error) {
-	f, err := os.Open(path)
+	f, err := os.Open(path) // nosec GOSEC-G304 -- process logs and specs belai created under its own run dir
 	if err != nil {
 		return "", fmt.Errorf("open log: %w", err)
 	}
@@ -731,7 +731,7 @@ func (m *Manager) LogGrep(id, pattern string, maxMatches, context int) (string, 
 		return "", fmt.Errorf("invalid regex: %w", err)
 	}
 
-	f, err := os.Open(p.logPath)
+	f, err := os.Open(p.logPath) // nosec GOSEC-G304 -- process logs and specs belai created under its own run dir
 	if err != nil {
 		return "", fmt.Errorf("open log: %w", err)
 	}
@@ -799,7 +799,7 @@ func flatten(in [][]int) []int {
 }
 
 func readLine(path string, lineNum int) (string, error) {
-	f, err := os.Open(path)
+	f, err := os.Open(path) // nosec GOSEC-G304 -- process logs and specs belai created under its own run dir
 	if err != nil {
 		return "", err
 	}
@@ -966,7 +966,7 @@ func lockName(workdir, slug string) string {
 }
 
 func lockOwner(path string) (int, bool) {
-	data, err := os.ReadFile(path)
+	data, err := os.ReadFile(path) // nosec GOSEC-G304 -- process logs and specs belai created under its own run dir
 	if err != nil {
 		return 0, false
 	}

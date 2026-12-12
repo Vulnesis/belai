@@ -48,7 +48,7 @@ func (p *Profile) home() string { return filepath.Dir(filepath.Dir(p.dir)) }
 // Control reads the last control state recorded for the host. None is
 // running with no blackout.
 func (p *Profile) Control() Control {
-	data, err := os.ReadFile(p.controlPath())
+	data, err := os.ReadFile(p.controlPath()) // nosec GOSEC-G304 -- factory link files under the belai home dir
 	if err != nil {
 		return Control{}
 	}

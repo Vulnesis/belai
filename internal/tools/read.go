@@ -89,7 +89,7 @@ func (r *Read) Execute(ctx context.Context, args map[string]any) (Result, error)
 	}
 	full := res.Abs()
 
-	f, err := os.Open(full)
+	f, err := os.Open(full) // nosec GOSEC-G304 -- a path argument confined to a session root by resolvePath and SanitizePath
 	if err != nil {
 		return Result{}, err
 	}

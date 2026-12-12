@@ -137,7 +137,7 @@ func (c CLI) ExecStreamIn(ctx context.Context, dir string, sink func(string), ar
 		return Result{}, fmt.Errorf("vulnetix CLI path is empty")
 	}
 
-	if _, err := os.Stat(c.Path); err != nil {
+	if _, err := os.Stat(c.Path); err != nil { // nosec GOSEC-G304 -- the resolved vulnesis CLI binary
 		return Result{}, fmt.Errorf("vulnetix binary %q: %w", c.Path, err)
 	}
 

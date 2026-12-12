@@ -106,7 +106,7 @@ func (r *Recorder) captureBaselines(s *Snapshot, status map[string]string) {
 			note("not captured: too many bytes in one command")
 			continue
 		}
-		body, err := os.ReadFile(abs)
+		body, err := os.ReadFile(abs) // nosec GOSEC-G304 -- a tracked file under the session's repo root
 		if err != nil {
 			note("could not be read")
 			continue

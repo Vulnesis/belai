@@ -327,13 +327,13 @@ func Migrate() (migrated bool, err error) {
 		return false, err
 	}
 
-	if _, err := os.Stat(legacy); err != nil {
+	if _, err := os.Stat(legacy); err != nil { // nosec GOSEC-G304 -- belai home and legacy config dirs
 		if os.IsNotExist(err) {
 			return false, nil
 		}
 		return false, err
 	}
-	if _, err := os.Stat(newDir); err == nil {
+	if _, err := os.Stat(newDir); err == nil { // nosec GOSEC-G304 -- belai home and legacy config dirs
 		return false, nil
 	}
 
@@ -368,7 +368,7 @@ func copyDir(src, dst string) error {
 		if info.IsDir() {
 			return os.MkdirAll(dstPath, info.Mode())
 		}
-		sf, err := os.Open(path)
+		sf, err := os.Open(path) // nosec GOSEC-G304 -- belai home and legacy config dirs
 		if err != nil {
 			return err
 		}

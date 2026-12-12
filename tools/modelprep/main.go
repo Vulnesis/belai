@@ -133,7 +133,7 @@ func runPhase(spec modelSpec, python, phase string, force bool) error {
 // assetsComplete reports whether the four required files already exist.
 func assetsComplete(dir string) bool {
 	for _, f := range []string{"vocab.txt", "tokenizer_config.json", "config.json", "spago_model.bin"} {
-		if info, err := os.Stat(filepath.Join(dir, f)); err != nil || info.IsDir() {
+		if info, err := os.Stat(filepath.Join(dir, f)); err != nil || info.IsDir() { // nosec GOSEC-G304 -- developer tool: files in its own work dir
 			return false
 		}
 	}
@@ -184,7 +184,7 @@ func prepare(spec modelSpec, python string) (int, error) {
 	}
 
 	// Tokenizer config.
-	if _, err := os.Stat(filepath.Join(work, "tokenizer_config.json")); errors.Is(err, os.ErrNotExist) {
+	if _, err := os.Stat(filepath.Join(work, "tokenizer_config.json")); errors.Is(err, os.ErrNotExist) { // nosec GOSEC-G304 -- developer tool: files in its own work dir
 		if err := os.WriteFile(filepath.Join(work, "tokenizer_config.json"), []byte("{\"do_lower_case\": true}\n"), 0o600); err != nil {
 			return 0, err
 		}
@@ -223,7 +223,7 @@ func repoRoot() (string, error) {
 		return "", err
 	}
 	for {
-		if _, err := os.Stat(filepath.Join(dir, "go.mod")); err == nil {
+		if _, err := os.Stat(filepath.Join(dir, "go.mod")); err == nil { // nosec GOSEC-G304 -- developer tool: files in its own work dir
 			return dir, nil
 		}
 		parent := filepath.Dir(dir)
@@ -240,7 +240,7 @@ type modelConfig struct {
 }
 
 func readConfig(path string) (modelConfig, error) {
-	data, err := os.ReadFile(path)
+	data, err := os.ReadFile(path) // nosec GOSEC-G304 -- developer tool: files in its own work dir
 	if err != nil {
 		return modelConfig{}, err
 	}
@@ -303,7 +303,7 @@ func fetch(client *http.Client, spec modelSpec, file, dir, token string) error {
 // fetchIfAbsent fetches file when it is not already present, from either the
 // model repo or (when base is non-empty) the base model's repo.
 func fetchIfAbsent(client *http.Client, spec modelSpec, dir, file, base, token string) error {
-	if _, err := os.Stat(filepath.Join(dir, file)); err == nil {
+	if _, err := os.Stat(filepath.Join(dir, file)); err == nil { // nosec GOSEC-G304 -- developer tool: files in its own work dir
 		return nil
 	}
 	if err := fetch(client, spec, file, dir, token); err == nil {
@@ -327,7 +327,7 @@ func convertSafetensors(python, dir string) error {
 }
 
 func injectID2Label(path string) error {
-	data, err := os.ReadFile(path)
+	data, err := os.ReadFile(path) // nosec GOSEC-G304 -- developer tool: files in its own work dir
 	if err != nil {
 		return err
 	}
@@ -345,7 +345,7 @@ func injectID2Label(path string) error {
 }
 
 func countLines(path string) int {
-	data, err := os.ReadFile(path)
+	data, err := os.ReadFile(path) // nosec GOSEC-G304 -- developer tool: files in its own work dir
 	if err != nil {
 		return 0
 	}

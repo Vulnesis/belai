@@ -297,7 +297,7 @@ func PrepareWorktree(ctx context.Context, repo string, it kanban.Item, base stri
 
 // readDotGit reads a worktree's .git pointer and the admin directory it names.
 func readDotGit(dir string) (dotgit []byte, gitDir string, err error) {
-	dotgit, err = os.ReadFile(filepath.Join(dir, ".git"))
+	dotgit, err = os.ReadFile(filepath.Join(dir, ".git")) // nosec GOSEC-G304 -- git metadata files of a fleet worktree
 	if err != nil {
 		return nil, "", fmt.Errorf("worktree: %w", err)
 	}
@@ -352,7 +352,7 @@ func (w *Workspace) intact() error {
 	if !w.Worktree {
 		return nil
 	}
-	now, err := os.ReadFile(filepath.Join(w.Dir, ".git"))
+	now, err := os.ReadFile(filepath.Join(w.Dir, ".git")) // nosec GOSEC-G304 -- git metadata files of a fleet worktree
 	if err != nil || !bytes.Equal(now, w.dotgit) {
 		return errors.New("the worktree's .git file was changed; refusing to run git in it")
 	}
@@ -590,7 +590,7 @@ func (w *Workspace) preparePrivateGit() error {
 	}
 	// A copy, not an empty file: after a clone most refs, the main branch
 	// included, live only in packed-refs. An absent one is an empty one.
-	packed, err := os.ReadFile(filepath.Join(w.commonDir, "packed-refs"))
+	packed, err := os.ReadFile(filepath.Join(w.commonDir, "packed-refs")) // nosec GOSEC-G304 -- git metadata files of a fleet worktree
 	if err != nil && !errors.Is(err, os.ErrNotExist) {
 		return err
 	}
@@ -611,7 +611,7 @@ func (w *Workspace) preparePrivateGit() error {
 	// the harness left uncommitted (the merge-conflict loop) is copied too, so
 	// the model's git status and checkout --ours/--theirs see it.
 	for _, name := range []string{"HEAD", "index", "gitdir", "MERGE_HEAD", "MERGE_MODE", "MERGE_MSG"} {
-		data, err := os.ReadFile(filepath.Join(w.gitDir, name))
+		data, err := os.ReadFile(filepath.Join(w.gitDir, name)) // nosec GOSEC-G304 -- git metadata files of a fleet worktree
 		if errors.Is(err, os.ErrNotExist) {
 			continue
 		}
@@ -663,7 +663,7 @@ func (w *Workspace) absorbObjects() error {
 		if _, err := os.Lstat(dst); err == nil {
 			return nil
 		}
-		data, err := os.ReadFile(path)
+		data, err := os.ReadFile(path) // nosec GOSEC-G304 -- git metadata files of a fleet worktree
 		if err != nil {
 			return err
 		}

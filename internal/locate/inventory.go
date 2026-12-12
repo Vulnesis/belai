@@ -71,7 +71,7 @@ func (w *walker) dir(rel string, stack []*ignoreFile) {
 	}
 	nested := false
 	if rel != "" {
-		if _, err := os.Stat(filepath.Join(abs, ".git")); err == nil {
+		if _, err := os.Stat(filepath.Join(abs, ".git")); err == nil { // nosec GOSEC-G304 -- a dir under the session root found by the walk
 			nested = true
 		}
 	}

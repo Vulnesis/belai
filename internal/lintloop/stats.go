@@ -93,7 +93,7 @@ func ReadStats(root string) Stats { return load(config.ProjectLintLoopPath(root)
 
 func load(path string) Stats {
 	st := Stats{Version: statsVersion, Tools: map[string]ToolStats{}}
-	data, err := os.ReadFile(path)
+	data, err := os.ReadFile(path) // nosec GOSEC-G304 -- lint stats under the project config dir
 	if err != nil || len(data) > maxStatsLen {
 		return st
 	}

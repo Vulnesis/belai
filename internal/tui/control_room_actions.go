@@ -398,7 +398,7 @@ func (a *App) crewCommit(mode, text string) {
 		// is read before the user says yes. A failed check fails closed in
 		// CheckScopeDir.
 		if st, err := trustgate.Check(d.Path); err == nil && !st.Trusted {
-			if fi, err := os.Stat(d.Path); err == nil && fi.IsDir() {
+			if fi, err := os.Stat(d.Path); err == nil && fi.IsDir() { // nosec GOSEC-G304 -- a project dir from the user's registry
 				cr.trustDir, cr.mode = d, "trust-dir"
 				return
 			}

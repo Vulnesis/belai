@@ -14,7 +14,7 @@ func foreignHome(home string) bool {
 	if os.Geteuid() != 0 {
 		return false
 	}
-	fi, err := os.Stat(home)
+	fi, err := os.Stat(home) // nosec GOSEC-G304 -- the user's home dir
 	if err != nil {
 		return false
 	}

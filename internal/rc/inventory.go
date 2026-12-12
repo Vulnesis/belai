@@ -344,7 +344,7 @@ const logTailRead = 32 << 10
 // logTail returns the last n non-empty lines of the file at path, cleaned
 // with sessionsync.CleanLogLine. A missing or unreadable file has none.
 func logTail(path string, n int) []string {
-	f, err := os.Open(path)
+	f, err := os.Open(path) // nosec GOSEC-G304 -- log files under the belai home dir
 	if err != nil {
 		return nil
 	}

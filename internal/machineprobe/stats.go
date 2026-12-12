@@ -83,10 +83,10 @@ type statsSources struct {
 
 func readStats(ctx context.Context, src statsSources) Stats {
 	s := Stats{CPUs: runtime.NumCPU()}
-	if data, err := os.ReadFile(src.loadavg); err == nil {
+	if data, err := os.ReadFile(src.loadavg); err == nil { // nosec GOSEC-G304 -- fixed proc and sys files
 		s.Load1, s.LoadKnown = parseLoadavg(string(data))
 	}
-	if data, err := os.ReadFile(src.meminfo); err == nil {
+	if data, err := os.ReadFile(src.meminfo); err == nil { // nosec GOSEC-G304 -- fixed proc and sys files
 		s.RAMTotal, s.RAMFree = parseMeminfo(string(data))
 	}
 	s.DiskFree = diskFreeBytes(src.diskDir)
@@ -242,7 +242,7 @@ func pciID(uevent string) string {
 
 // readTrim reads a small sysfs file, trimmed; "" when it cannot be read.
 func readTrim(path string) string {
-	data, err := os.ReadFile(path)
+	data, err := os.ReadFile(path) // nosec GOSEC-G304 -- fixed proc and sys files
 	if err != nil || len(data) > 4096 {
 		return ""
 	}

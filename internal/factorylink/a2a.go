@@ -352,7 +352,7 @@ func derivedMessageID(id, from string) string {
 func (r *A2ARelay) cursorPath() string { return filepath.Join(r.c.Profile().Dir(), "a2a.cursor") }
 
 func (r *A2ARelay) loadCursor() uint64 {
-	data, err := os.ReadFile(r.cursorPath())
+	data, err := os.ReadFile(r.cursorPath()) // nosec GOSEC-G304 -- factory link files under the belai home dir
 	if err != nil {
 		return 0
 	}

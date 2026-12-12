@@ -310,7 +310,7 @@ func SharedStatus(p *Profile) NodeStatus {
 	if !lockHeld(p) {
 		return st
 	}
-	data, err := os.ReadFile(filepath.Join(p.dir, "link.json"))
+	data, err := os.ReadFile(filepath.Join(p.dir, "link.json")) // nosec GOSEC-G304 -- factory link files under the belai home dir
 	if err != nil {
 		return st
 	}

@@ -73,7 +73,7 @@ func (n *netrcStore) parse() ([]netrcEntry, []string, error) {
 	if n.path == "" {
 		return nil, notes, nil
 	}
-	info, err := os.Stat(n.path)
+	info, err := os.Stat(n.path) // nosec GOSEC-G304 -- the user's netrc file
 	if errors.Is(err, os.ErrNotExist) {
 		return nil, notes, nil
 	}
@@ -87,7 +87,7 @@ func (n *netrcStore) parse() ([]netrcEntry, []string, error) {
 		notes = append(notes, fmt.Sprintf("~/.netrc mode is %04o (world-readable)", info.Mode().Perm()))
 	}
 
-	f, err := os.Open(n.path)
+	f, err := os.Open(n.path) // nosec GOSEC-G304 -- the user's netrc file
 	if err != nil {
 		return nil, notes, err
 	}
@@ -165,7 +165,7 @@ func (n *netrcStore) exists() bool {
 	if n.path == "" {
 		return false
 	}
-	_, err := os.Stat(n.path)
+	_, err := os.Stat(n.path) // nosec GOSEC-G304 -- the user's netrc file
 	return err == nil
 }
 

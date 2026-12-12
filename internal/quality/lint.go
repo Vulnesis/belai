@@ -173,7 +173,7 @@ func ReadLintRecord(root, commit string) (LintRecord, bool) {
 	if !validCommit(commit) {
 		return LintRecord{}, false
 	}
-	data, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(LintDir), commit+".json"))
+	data, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(LintDir), commit+".json")) // nosec GOSEC-G304 -- quality records under the project config dir, named from a commit
 	if err != nil || len(data) > maxRecordLen {
 		return LintRecord{}, false
 	}

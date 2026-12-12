@@ -54,7 +54,7 @@ func looksLikeImage(abs string) bool {
 	if hasImageExtension(abs) {
 		return true
 	}
-	f, err := os.Open(abs)
+	f, err := os.Open(abs) // nosec GOSEC-G304 -- a file the user attached in the TUI
 	if err != nil {
 		return false
 	}
@@ -73,7 +73,7 @@ func admitImageFile(root, rel string) (attachedImage, attachMeta, error) {
 		return attachedImage{}, attachMeta{}, err
 	}
 	abs := filepath.Join(root, confined)
-	f, err := os.Open(abs)
+	f, err := os.Open(abs) // nosec GOSEC-G304 -- a file the user attached in the TUI
 	if err != nil {
 		return attachedImage{}, attachMeta{}, err
 	}

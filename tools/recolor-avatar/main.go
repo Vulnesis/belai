@@ -123,7 +123,7 @@ func main() {
 		flag.Usage()
 		os.Exit(2)
 	}
-	raw, err := os.ReadFile(*tpl)
+	raw, err := os.ReadFile(*tpl) // nosec GOSEC-G304 -- developer tool: the template named by its own flag
 	if err != nil {
 		log.Fatal(err)
 	}

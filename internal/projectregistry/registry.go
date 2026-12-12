@@ -134,7 +134,7 @@ func Load() (Registry, error) {
 	if err != nil {
 		return Registry{}, err
 	}
-	data, err := os.ReadFile(path)
+	data, err := os.ReadFile(path) // nosec GOSEC-G304 -- the project registry under the belai home, or a project dir the user registered
 	if err != nil {
 		if errors.Is(err, os.ErrNotExist) {
 			return Registry{file: File{Version: CurrentVersion}}, nil
@@ -423,7 +423,7 @@ func normalizeDir(dir string) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	info, err := os.Stat(abs)
+	info, err := os.Stat(abs) // nosec GOSEC-G304 -- the project registry under the belai home, or a project dir the user registered
 	if err != nil {
 		return "", err
 	}

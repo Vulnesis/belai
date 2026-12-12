@@ -34,7 +34,7 @@ func canFallback(lang *Language, path string, root string) bool {
 	}
 	if lang.ID == "c" || lang.ID == "cpp" || lang.ID == "objc" {
 		cc := filepath.Join(root, "compile_commands.json")
-		if _, err := os.Stat(cc); err != nil {
+		if _, err := os.Stat(cc); err != nil { // nosec GOSEC-G304 -- a compile_commands file under the project root
 			return false
 		}
 	}

@@ -268,7 +268,7 @@ var planReviewOptions = []string{webask.PlanApproveHere, webask.PlanRefine, weba
 // historyTokens estimates what approving here re-sends, 0 when unknown.
 func (b *askBridge) recordPlanReview(name, path string, models []webask.PlanModel, historyTokens int) *planReview {
 	body := ""
-	if data, err := os.ReadFile(path); err == nil {
+	if data, err := os.ReadFile(path); err == nil { // nosec GOSEC-G304 -- a plan file this session wrote
 		body = string(data)
 	}
 	est := planest.Compute(body, 0, historyTokens)

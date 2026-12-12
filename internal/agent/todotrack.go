@@ -77,7 +77,7 @@ func (s *Session) refuseOpenTodos(mode modes.Mode) (open, total int, refuse bool
 	if mode == modes.ModePlan || s.planMode || s.turnReadOnly || s.exploreSubagent || s.reportOnly || s.kanbanWrapUpPass {
 		return 0, 0, false
 	}
-	o := s.turnTodos.Open()
+	o := s.turnTodos.Open() // nosec GOSEC-G304 -- not a file open: the Open method of the todo list
 	if len(o) == 0 {
 		return 0, 0, false
 	}

@@ -86,7 +86,7 @@ func (e *Edit) Preview(args map[string]any) (path, old, new string, ok bool) {
 	if err != nil {
 		return "", "", "", false
 	}
-	body, err := os.ReadFile(res.Abs())
+	body, err := os.ReadFile(res.Abs()) // nosec GOSEC-G304 -- a path argument confined to a session root by resolvePath and SanitizePath
 	if err != nil {
 		return "", "", "", false
 	}
@@ -127,7 +127,7 @@ func (e *Edit) Execute(ctx context.Context, args map[string]any) (Result, error)
 	if err := e.Reads.Check(full, res.Rel); err != nil {
 		return Result{}, err
 	}
-	body, err := os.ReadFile(full)
+	body, err := os.ReadFile(full) // nosec GOSEC-G304 -- a path argument confined to a session root by resolvePath and SanitizePath
 	if err != nil {
 		return Result{}, err
 	}

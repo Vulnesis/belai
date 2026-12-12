@@ -199,7 +199,7 @@ func copyTree(src, dst string) error {
 		case info.IsDir():
 			return os.MkdirAll(t, info.Mode().Perm())
 		}
-		in, err := os.Open(p)
+		in, err := os.Open(p) // nosec GOSEC-G304 -- files inside the legacy belai home being migrated
 		if err != nil {
 			return err
 		}
@@ -279,7 +279,7 @@ func (s Store) read() (map[string]Record, error) {
 
 func (s Store) readRaw() (map[string]json.RawMessage, error) {
 	raw := map[string]json.RawMessage{}
-	b, err := os.ReadFile(s.Path)
+	b, err := os.ReadFile(s.Path) // nosec GOSEC-G304 -- files inside the legacy belai home being migrated
 	if errors.Is(err, fs.ErrNotExist) {
 		return raw, nil
 	}
@@ -425,7 +425,7 @@ func lock(path string, now time.Time) (func(), bool) {
 			_ = f.Close()
 			return func() { _ = os.Remove(path) }, true
 		}
-		fi, serr := os.Stat(path)
+		fi, serr := os.Stat(path) // nosec GOSEC-G304 -- files inside the legacy belai home being migrated
 		if serr != nil || now.Sub(fi.ModTime()) < lockStale {
 			return nil, false
 		}

@@ -370,7 +370,7 @@ func (a *App) handleRelayEdited(m relayEditedMsg) tea.Cmd {
 		return tea.Batch(cmds...)
 	}
 	path := filepath.Join(a.relay.editDir, "handoff.md")
-	data, err := os.ReadFile(path)
+	data, err := os.ReadFile(path) // nosec GOSEC-G304 -- the file the user edited in their editor
 	a.removeRelayScratch()
 	switch {
 	case m.err != nil:

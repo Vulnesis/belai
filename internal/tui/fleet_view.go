@@ -110,7 +110,7 @@ func (a *App) fleetLive() int {
 }
 
 func tailFile(path string, n int) []string {
-	f, err := os.Open(path)
+	f, err := os.Open(path) // nosec GOSEC-G304 -- fleet logs under the belai home dir
 	if err != nil {
 		return nil
 	}

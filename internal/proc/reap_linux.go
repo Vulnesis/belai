@@ -62,7 +62,7 @@ func reapPass(procRoot string, parent int, prev map[int]string) (map[int]string,
 		if err != nil || pid <= 1 {
 			continue
 		}
-		raw, err := os.ReadFile(procRoot + "/" + e.Name() + "/stat")
+		raw, err := os.ReadFile(procRoot + "/" + e.Name() + "/stat") // nosec GOSEC-G304 -- a proc stat entry
 		if err != nil {
 			continue
 		}

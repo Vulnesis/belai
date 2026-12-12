@@ -54,7 +54,7 @@ func readLibHashesLocked() map[string]libHashEntry {
 	if err != nil {
 		return out
 	}
-	data, err := os.ReadFile(p)
+	data, err := os.ReadFile(p) // nosec GOSEC-G304 -- the library hash file under the belai home dir
 	if err != nil {
 		return out
 	}

@@ -105,7 +105,7 @@ func newRemoteGate(phase Phase, mc ModelConfig, hfToken func() (string, error)) 
 	// binary so the tokenizer files are available even when the upstream
 	// repo does not ship them (e.g. the jailbreak model has no vocab.txt).
 	if spec, ok := embeddedSpecFor(mc.ID); ok {
-		if _, err := os.Stat(filepath.Join(dir, "spago_model.bin")); err != nil {
+		if _, err := os.Stat(filepath.Join(dir, "spago_model.bin")); err != nil { // nosec GOSEC-G304 -- model files under the belai models dir
 			if _, err := extractEmbedded(spec); err != nil {
 				// Non-fatal: fall through to remote fetch below.
 			}
@@ -113,7 +113,7 @@ func newRemoteGate(phase Phase, mc ModelConfig, hfToken func() (string, error)) 
 	}
 	for _, f := range []string{"vocab.txt", "tokenizer_config.json"} {
 		path := filepath.Join(dir, f)
-		if _, err := os.Stat(path); err == nil {
+		if _, err := os.Stat(path); err == nil { // nosec GOSEC-G304 -- model files under the belai models dir
 			continue
 		}
 		if !os.IsNotExist(err) {
@@ -293,7 +293,7 @@ func hasTokenizerFile(files []string) bool {
 func hfRepoTokenizable(client *http.Client, dir, id, token string) (bool, error) {
 	markerPath := filepath.Join(dir, hubFileCacheFile)
 	readMarker := func() (hubFilesMarker, bool) {
-		data, err := os.ReadFile(markerPath)
+		data, err := os.ReadFile(markerPath) // nosec GOSEC-G304 -- model files under the belai models dir
 		if err != nil {
 			return hubFilesMarker{}, false
 		}
