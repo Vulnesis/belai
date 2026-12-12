@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -118,6 +119,17 @@ func (s *Session) scanDialogs() {
 		s.audit("dialog", d.ID, map[string]string{"id": od.askID})
 		return
 	}
+}
+
+// mayAsk reports whether an Enter typed now could answer a question: a
+// profile dialog is up, or a turn runs. A harness asks for permission within a
+// turn, and not every such screen is one the profile knows.
+func (s *Session) mayAsk() bool {
+	if s.busy.Load() || s.dialogs.open() != nil {
+		return true
+	}
+	screen := s.r.screen.text()
+	return slices.ContainsFunc(s.l.Dialogs, func(d harness.Dialog) bool { return dialogOn(d, screen) })
 }
 
 func (s *Session) watchDialogs(ctx context.Context) {
