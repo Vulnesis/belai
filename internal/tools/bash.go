@@ -178,12 +178,12 @@ func (b *Bash) ExecuteStream(ctx context.Context, args map[string]any, sink Sink
 		if argv == nil {
 			return Result{}, fmt.Errorf("command refused by the read-only gate (%s): %s; %s", why, cmd, readOnlyBashHint)
 		}
-		ec = exec.CommandContext(ctx, argv[0], argv[1:]...)
+		ec = exec.CommandContext(ctx, argv[0], argv[1:]...) // nosec GOSEC-G204 -- the Bash tool runs the command the model asked for; that is its purpose and it is gated by the permission layer and sandbox
 	} else {
 		// Full mode: `sh -c` so &&, pipes, and substitutions work. The
 		// timeout, Dir confinement, env scrubbing, and output truncation
 		// hardening below still apply.
-		ec = exec.CommandContext(ctx, "sh", "-c", cmd)
+		ec = exec.CommandContext(ctx, "sh", "-c", cmd) // nosec GOSEC-G204 -- the Bash tool runs the command the model asked for; that is its purpose and it is gated by the permission layer and sandbox
 	}
 	ec.Dir = baseDir(b.Root, b.Cwd)
 	if b.ReadOnly {

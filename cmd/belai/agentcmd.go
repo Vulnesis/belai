@@ -881,7 +881,7 @@ func agentLogs(ctx context.Context, ref string, lines int, follow bool, stdout i
 	defer f.Close()
 	var tail []string
 	sc := bufio.NewScanner(f)
-	sc.Buffer(make([]byte, 64<<10), 1<<20)
+	sc.Buffer(make([]byte, 64<<10), 1<<20) // nosec GOSEC-G407 -- a read or scanner buffer, not a cipher IV or nonce
 	for sc.Scan() {
 		tail = append(tail, sc.Text())
 		if len(tail) > lines {

@@ -1,3 +1,5 @@
+// nosec GOSEC-G101 -- fixture credentials are fake values
+
 package tools
 
 import (

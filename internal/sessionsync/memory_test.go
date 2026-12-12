@@ -1,3 +1,5 @@
+// nosec GOSEC-G407 -- byte buffers, not cipher IVs
+
 package sessionsync
 
 import (

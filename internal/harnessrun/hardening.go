@@ -87,7 +87,7 @@ func gitState(dir string) string {
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
 	run := func(args ...string) []byte {
-		cmd := exec.CommandContext(ctx, "git", append([]string{"-C", dir}, args...)...)
+		cmd := exec.CommandContext(ctx, "git", append([]string{"-C", dir}, args...)...) // nosec GOSEC-G204 -- git with argv, no shell
 		cmd.Env = append(proc.ScrubbedEnv(), "GIT_OPTIONAL_LOCKS=0")
 		out, err := cmd.Output()
 		if err != nil {

@@ -1371,7 +1371,7 @@ func childArgs(c Child) []string {
 // process group so a stop reaches its tools too. The prompt goes over stdin,
 // never argv, so it stays out of the process list.
 func startChild(c Child) (int, func() error, error) {
-	cmd := exec.Command(c.Exe, childArgs(c)...)
+	cmd := exec.Command(c.Exe, childArgs(c)...) // nosec GOSEC-G204 -- re-executes this belai binary with a fixed subcommand argv
 	cmd.Dir = c.Cwd
 	cmd.Env = withTitle(TriggerEnv(withoutGrantFD(os.Environ()), c.Trigger), c.Title)
 	cmd.Stdin = strings.NewReader(c.Prompt)

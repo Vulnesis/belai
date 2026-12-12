@@ -168,7 +168,7 @@ func (g *Glob) enumerateFd(ctx context.Context, sub, root string) []candidate {
 		"--exclude", ".git",
 		".",
 	}
-	ec := exec.CommandContext(ctx, g.fdPath, args...)
+	ec := exec.CommandContext(ctx, g.fdPath, args...) // nosec GOSEC-G204 -- fd with a fixed argv, no shell
 	ec.Dir = base
 	ec.Env = proc.ScrubbedEnv()
 	ec.Env = append(ec.Env, calltrace.Env(ctx)...)

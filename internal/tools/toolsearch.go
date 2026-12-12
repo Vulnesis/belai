@@ -100,8 +100,8 @@ func (t ToolSearch) Execute(ctx context.Context, args map[string]any) (Result, e
 		return Result{}, fmt.Errorf("query is required: \"select:<Name>\" or keywords")
 	}
 	limit := 5
-	if n, ok := argInt64(args, "max_results"); ok && n > 0 {
-		limit = int(min(n, 25))
+	if n, ok := argIntSat(args, "max_results"); ok && n > 0 {
+		limit = min(n, 25)
 	}
 	deferred := t.Catalog.Deferred()
 	var skills []Candidate

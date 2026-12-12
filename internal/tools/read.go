@@ -152,7 +152,7 @@ func (r *Read) Execute(ctx context.Context, args map[string]any) (Result, error)
 	var src io.Reader = f
 	var whole *bytes.Buffer
 	if info.Size() <= WholeMaxBytes {
-		whole = bytes.NewBuffer(make([]byte, 0, info.Size()))
+		whole = bytes.NewBuffer(make([]byte, 0, info.Size())) // nosec GOSEC-G407 -- a read or scanner buffer, not a cipher IV or nonce
 		src = io.TeeReader(f, whole)
 	}
 	w, err := readWindow(src, start, limit, max)
@@ -277,7 +277,7 @@ func nextLine(br *bufio.Reader, keep int) (line []byte, clipped, ok bool, err er
 // readVerbatim returns up to maxBytes of f unchanged, ending a truncated read
 // on a whole UTF-8 character.
 func readVerbatim(f io.Reader, maxBytes int64) (string, error) {
-	buf := make([]byte, maxBytes)
+	buf := make([]byte, maxBytes) // nosec GOSEC-G407 -- a read or scanner buffer, not a cipher IV or nonce
 	n, err := io.ReadFull(f, buf)
 	if err != nil && err != io.EOF && err != io.ErrUnexpectedEOF {
 		return "", err

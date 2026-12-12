@@ -425,7 +425,7 @@ func runCLI(ctx context.Context, prog string, args []string, stdin string, env [
 		return Result{}, err
 	}
 	defer os.RemoveAll(dir)
-	cmd := exec.CommandContext(ctx, exe, args...)
+	cmd := exec.CommandContext(ctx, exe, args...) // nosec GOSEC-G204 -- forge CLI resolved with LookPath and run with the job argv, no shell
 	cmd.Dir = dir
 	cmd.Env = env
 	cmd.Stdin = strings.NewReader(stdin)

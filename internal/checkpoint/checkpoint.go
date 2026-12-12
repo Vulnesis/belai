@@ -270,7 +270,7 @@ func (t *Tracker) load() error {
 	defer f.Close()
 	byID := map[string]*cp{}
 	sc := bufio.NewScanner(f)
-	sc.Buffer(make([]byte, 0, 64<<10), 1<<20)
+	sc.Buffer(make([]byte, 0, 64<<10), 1<<20) // nosec GOSEC-G407 -- a read or scanner buffer, not a cipher IV or nonce
 	for sc.Scan() {
 		var r rec
 		if json.Unmarshal(sc.Bytes(), &r) != nil {

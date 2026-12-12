@@ -1,3 +1,5 @@
+// nosec GOSEC-G703 -- test paths are built under t.TempDir or the test fixture home
+
 package tts
 
 import (

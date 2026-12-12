@@ -76,18 +76,18 @@ func (s *SubAgentLog) Execute(ctx context.Context, args map[string]any) (Result,
 	if _, err := regexp.Compile(pattern); err != nil {
 		return Result{}, fmt.Errorf("invalid regex: %w", err)
 	}
-	maxMatches := int64(100)
-	if n, ok := argInt64(args, "max_matches"); ok && n > 0 {
+	maxMatches := 100
+	if n, ok := argIntSat(args, "max_matches"); ok && n > 0 {
 		maxMatches = n
 	}
-	context := int64(0)
-	if n, ok := argInt64(args, "context"); ok && n >= 0 {
+	context := 0
+	if n, ok := argIntSat(args, "context"); ok && n >= 0 {
 		context = n
 	}
 	if s.Logs == nil {
 		return Result{}, fmt.Errorf("process logging is not available")
 	}
-	out, err := s.Logs.LogGrep(id, pattern, int(maxMatches), int(context))
+	out, err := s.Logs.LogGrep(id, pattern, maxMatches, context)
 	if err != nil {
 		return Result{}, err
 	}

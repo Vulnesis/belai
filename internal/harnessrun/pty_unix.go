@@ -25,7 +25,7 @@ func StartPTY(s Spawn) (Term, error) {
 	if len(s.Argv) == 0 {
 		return nil, errors.New("harnessrun: empty argv")
 	}
-	cmd := exec.Command(s.Argv[0], s.Argv[1:]...)
+	cmd := exec.Command(s.Argv[0], s.Argv[1:]...) // nosec GOSEC-G204 -- launches the harness argv the user selected; that is this package's purpose
 	cmd.Dir, cmd.Env = s.Dir, s.Env
 	// pty.StartWithAttrs sets the controlling terminal; Setsid makes the
 	// harness its own session and process group leader.

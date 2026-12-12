@@ -126,7 +126,7 @@ func (k *kanbanCLI) assign(ref, profile, crew, host string, start bool, stdout i
 	if crew != "" {
 		args = []string{"agent", "start", "-crew", crew}
 	}
-	cmd := exec.Command(exe, args...)
+	cmd := exec.Command(exe, args...) // nosec GOSEC-G204 -- re-executes this belai binary with a fixed subcommand argv, no shell
 	cmd.Dir, cmd.Stdout, cmd.Stderr = k.wd, stdout, stdout
 	if err := cmd.Run(); err != nil {
 		return 1, fmt.Errorf("the item is assigned, but the start failed: %w", err)

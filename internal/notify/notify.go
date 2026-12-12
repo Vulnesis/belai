@@ -292,7 +292,7 @@ func (n *Notifier) write(s string) error {
 func runArgv(ctx context.Context, name string, args ...string) error {
 	ctx, cancel := context.WithTimeout(ctx, 5*time.Second)
 	defer cancel()
-	cmd := exec.CommandContext(ctx, name, args...)
+	cmd := exec.CommandContext(ctx, name, args...) // nosec GOSEC-G204 -- desktop notifier resolved from PATH with a fixed argv
 	cmd.Env = proc.ScrubbedEnv()
 	proc.SetProcessGroup(cmd)
 	return cmd.Run()

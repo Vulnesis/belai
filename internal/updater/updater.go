@@ -136,7 +136,7 @@ func (u *Updater) run(ctx context.Context, d time.Duration, env []string, argv .
 // runProgram runs argv without a shell, with credentials stripped from its
 // environment, in its own process group.
 func runProgram(ctx context.Context, env []string, argv ...string) (string, error) {
-	cmd := exec.CommandContext(ctx, argv[0], argv[1:]...)
+	cmd := exec.CommandContext(ctx, argv[0], argv[1:]...) // nosec GOSEC-G204 -- runs the update command argv for the detected install method
 	cmd.Env = append(proc.ScrubbedEnv(), env...)
 	proc.SetProcessGroup(cmd)
 	cmd.WaitDelay = 5 * time.Second

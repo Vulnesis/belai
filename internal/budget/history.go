@@ -178,7 +178,7 @@ func readTranscriptUsage(path string, loc *time.Location) (historyUsage, string,
 	goalModels := map[string]int{} // model key → goal-mode assistant rows
 
 	sc := bufio.NewScanner(f)
-	sc.Buffer(make([]byte, 0, 1<<20), 64<<20)
+	sc.Buffer(make([]byte, 0, 1<<20), 64<<20) // nosec GOSEC-G407 -- a read or scanner buffer, not a cipher IV or nonce
 	for sc.Scan() {
 		var e transcriptLine
 		if json.Unmarshal(sc.Bytes(), &e) != nil || e.Timestamp <= 0 {

@@ -92,7 +92,7 @@ func tailLines(path string, n int) ([]string, error) {
 	}
 	const window = 4 << 20
 	off := max(info.Size()-window, 0)
-	buf := make([]byte, info.Size()-off)
+	buf := make([]byte, info.Size()-off) // nosec GOSEC-G407 -- a read or scanner buffer, not a cipher IV or nonce
 	if _, err := f.ReadAt(buf, off); err != nil && len(buf) > 0 {
 		return nil, err
 	}

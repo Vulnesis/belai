@@ -90,7 +90,7 @@ func installHint(readers [][]string) string {
 func runReader(ctx context.Context, bin string, args []string) ([]byte, error) {
 	ctx, cancel := context.WithTimeout(ctx, readTimeout)
 	defer cancel()
-	ec := exec.CommandContext(ctx, bin, args...)
+	ec := exec.CommandContext(ctx, bin, args...) // nosec GOSEC-G204 -- fixed clipboard helper resolved from PATH, fixed argv
 	ec.Env = proc.ScrubbedEnv()
 	proc.SetProcessGroup(ec)
 	ec.WaitDelay = time.Second

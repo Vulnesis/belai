@@ -488,7 +488,7 @@ func SQLiteJSON(ctx context.Context, sqlite, db, query string) ([]map[string]jso
 	if sqlite == "" {
 		return nil, errors.New("agentstore: sqlite3 is not on PATH")
 	}
-	ec := exec.CommandContext(ctx, sqlite, "-readonly", "-json", db, query)
+	ec := exec.CommandContext(ctx, sqlite, "-readonly", "-json", db, query) // nosec GOSEC-G204 -- sqlite3 run read-only with argv; values in the query are hex literals
 	ec.Env = proc.ScrubbedEnv()
 	out, err := ec.Output()
 	if err != nil {

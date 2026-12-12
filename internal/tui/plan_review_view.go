@@ -403,7 +403,7 @@ func (a *App) openPlanEditor() tea.Cmd {
 		a.addSystem("no $VISUAL or $EDITOR found; refine instead")
 		return nil
 	}
-	cmd := exec.Command(bin, append(args, path)...)
+	cmd := exec.Command(bin, append(args, path)...) // nosec GOSEC-G204 -- opens the user's $EDITOR on a file, argv only
 	return a.execEditor(cmd, func(err error) tea.Msg {
 		return planEditedMsg{path: path, err: err}
 	})

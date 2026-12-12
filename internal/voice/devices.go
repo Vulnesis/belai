@@ -21,7 +21,7 @@ var probe = func(ctx context.Context, name string, args ...string) (string, erro
 	}
 	ctx, cancel := context.WithTimeout(ctx, 3*time.Second)
 	defer cancel()
-	cmd := exec.CommandContext(ctx, path, args...)
+	cmd := exec.CommandContext(ctx, path, args...) // nosec GOSEC-G204 -- audio recorder resolved from PATH with a fixed argv
 	cmd.Env = proc.ScrubbedEnv()
 	proc.SetProcessGroup(cmd)
 	var out bytes.Buffer

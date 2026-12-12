@@ -1,3 +1,5 @@
+// nosec GOSEC-G101 GOSEC-G703 -- fixture credentials are fake values; test paths are built under t.TempDir or the test fixture home
+
 package kiroauth
 
 import (

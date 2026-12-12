@@ -153,7 +153,7 @@ func (c CLI) ExecStreamIn(ctx context.Context, dir string, sink func(string), ar
 		tmpDir = c.Dir
 	}
 
-	ec := exec.CommandContext(ctx, c.Path, argv(args)...)
+	ec := exec.CommandContext(ctx, c.Path, argv(args)...) // nosec GOSEC-G204 -- the vulnesis CLI with a fixed argv
 	ec.Dir = tmpDir
 	ec.Env = c.Env
 	ec.Stdin = c.Stdin

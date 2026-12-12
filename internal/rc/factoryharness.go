@@ -117,7 +117,7 @@ func (d *Daemon) spawnHarness(r sessionsync.Dispatch, cwd, what string, args fun
 	if err != nil {
 		return "", "could not mint a session id"
 	}
-	cmd := exec.Command(d.o.Exe, args(sid)...)
+	cmd := exec.Command(d.o.Exe, args(sid)...) // nosec GOSEC-G204 -- re-executes this belai binary with a fixed subcommand argv
 	cmd.Dir = cwd
 	cmd.Env = withTitle(withoutGrantFD(os.Environ()), r.Title)
 	cmd.Stdin = strings.NewReader(prompt)

@@ -259,8 +259,8 @@ func (KanbanSearch) Kind() Kind { return KindKanban }
 func (t KanbanSearch) Execute(ctx context.Context, args map[string]any) (Result, error) {
 	q := kanban.Query{Limit: 20}
 	q.Text, _ = argString(args, "query")
-	if n, ok := argInt64(args, "limit"); ok && n > 0 {
-		q.Limit = int(min(n, 100))
+	if n, ok := argIntSat(args, "limit"); ok && n > 0 {
+		q.Limit = min(n, 100)
 	}
 	lists, err := argLists(args, "lists")
 	if err != nil {
@@ -641,8 +641,8 @@ func (t KanbanHandoff) Execute(ctx context.Context, args map[string]any) (Result
 	if c.HandoffCheckpoint != "" {
 		in.Labels = append(in.Labels, kanban.CheckpointLabel(c.HandoffCheckpoint))
 	}
-	if p, ok := argInt64(args, "priority"); ok {
-		in.Priority = kanban.ClampPriority(int(p))
+	if p, ok := argIntSat(args, "priority"); ok {
+		in.Priority = kanban.ClampPriority(p)
 	}
 	if in.DependsOn, err = argStrings(args, "depends_on"); err != nil {
 		return Result{}, err

@@ -350,7 +350,7 @@ func rgPrefilter(ctx context.Context, sources []Source, re *regexp.Regexp) map[s
 	for _, s := range sources {
 		args = append(args, s.Path)
 	}
-	ec := exec.CommandContext(ctx, rg, args...)
+	ec := exec.CommandContext(ctx, rg, args...) // nosec GOSEC-G204 -- ripgrep run with argv and the pattern after --, no shell
 	ec.Env = proc.ScrubbedEnv()
 	out, err := ec.Output()
 	if err != nil {

@@ -1485,11 +1485,11 @@ func resolveBuiltin(cfg *Config, status *Status, d provider.Descriptor, src Cred
 	switch cfg.Provider {
 	case "ollama":
 		if cfg.APIKey == "" {
-			cfg.APIKey = "ollama"
+			cfg.APIKey = "ollama" // nosec GOSEC-G101 -- not a credential: the placeholder key local OpenAI-compatible servers expect
 		}
 	case "llama-server":
 		if cfg.APIKey == "" {
-			cfg.APIKey = "llama"
+			cfg.APIKey = "llama" // nosec GOSEC-G101 -- not a credential: the placeholder key local OpenAI-compatible servers expect
 		}
 	}
 }

@@ -563,7 +563,7 @@ func (r *Registry) StartSupervisor(exe string) SupervisorStarter {
 			return 0, err
 		}
 		defer logFile.Close()
-		cmd := exec.Command(exe, "agent", "supervise", "-run", run.ID)
+		cmd := exec.Command(exe, "agent", "supervise", "-run", run.ID) // nosec GOSEC-G204 -- re-executes this belai binary with a fixed subcommand argv
 		cmd.Dir = run.Scope[0].Path
 		cmd.Stdout, cmd.Stderr = logFile, logFile
 		return proc.DetachPID(cmd)

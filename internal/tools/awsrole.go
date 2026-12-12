@@ -281,7 +281,7 @@ var awsErrorCode = regexp.MustCompile(`\(([A-Za-z][A-Za-z0-9]{2,63})\)`)
 func awsExec(ctx context.Context, n *Native, env []string, args ...string) ([]byte, error) {
 	ctx, cancel := context.WithTimeout(ctx, stsTimeout)
 	defer cancel()
-	cmd := exec.CommandContext(ctx, "aws", args...)
+	cmd := exec.CommandContext(ctx, "aws", args...) // nosec GOSEC-G204 -- aws CLI with argv, no shell
 	cmd.Dir = baseDir(n.Root, n.Cwd)
 	cmd.Env = env
 	cmd.WaitDelay = 2 * time.Second

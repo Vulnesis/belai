@@ -17,7 +17,7 @@ import (
 // path is resolved at probe time; a missing binary makes the agent
 // unavailable rather than erroring.
 func sqliteQuery(ctx context.Context, sqlite, db, query string) (string, error) {
-	ec := exec.CommandContext(ctx, sqlite, "-readonly", db, query)
+	ec := exec.CommandContext(ctx, sqlite, "-readonly", db, query) // nosec GOSEC-G204 -- sqlite3 run read-only with argv; values in the query are hex literals
 	ec.Env = proc.ScrubbedEnv()
 	out, err := ec.Output()
 	if err != nil {

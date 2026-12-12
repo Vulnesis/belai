@@ -317,7 +317,7 @@ func fetchIfAbsent(client *http.Client, spec modelSpec, dir, file, base, token s
 
 func convertSafetensors(python, dir string) error {
 	script := "import sys, torch; from safetensors.torch import load_file; torch.save(load_file(sys.argv[1]), sys.argv[2])"
-	cmd := exec.Command(python, "-c", script, filepath.Join(dir, "model.safetensors"), filepath.Join(dir, "pytorch_model.bin"))
+	cmd := exec.Command(python, "-c", script, filepath.Join(dir, "model.safetensors"), filepath.Join(dir, "pytorch_model.bin")) // nosec GOSEC-G204 GOSEC-G702 -- developer tool: runs the chosen python with a constant script and fixed paths
 	cmd.Stdout = os.Stdout
 	cmd.Stderr = os.Stderr
 	if err := cmd.Run(); err != nil {

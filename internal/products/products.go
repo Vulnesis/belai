@@ -76,7 +76,7 @@ type Runner func(ctx context.Context, name string, args ...string) (Output, erro
 func ExecRunner(ctx context.Context, name string, args ...string) (Output, error) {
 	ctx, cancel := context.WithTimeout(ctx, ProbeTimeout)
 	defer cancel()
-	cmd := exec.CommandContext(ctx, name, args...)
+	cmd := exec.CommandContext(ctx, name, args...) // nosec GOSEC-G204 -- probes a known product CLI with a fixed version argv
 	cmd.Env = proc.ScrubbedEnv()
 	proc.SetProcessGroup(cmd)
 	var out capped

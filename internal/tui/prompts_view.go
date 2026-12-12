@@ -431,7 +431,7 @@ func (a *App) openPromptEditor(e promptlib.Entry) tea.Cmd {
 		a.addSystem("no $VISUAL or $EDITOR found; edit the prompt inline")
 		return nil
 	}
-	cmd := exec.Command(bin, append(args, e.Path)...)
+	cmd := exec.Command(bin, append(args, e.Path)...) // nosec GOSEC-G204 -- opens the user's $EDITOR on a file, argv only
 	return a.execEditor(cmd, func(err error) tea.Msg {
 		return promptEditedMsg{path: e.Path, err: err}
 	})

@@ -36,7 +36,7 @@ func IsGitSource(source string) bool {
 // transport, no credential prompt, and the scrubbed environment.
 var gitCmd = func(ctx context.Context, dir string, args ...string) (string, error) {
 	base := []string{"-c", "core.hooksPath=/dev/null", "-c", "protocol.file.allow=never", "-c", "credential.interactive=never"}
-	cmd := exec.CommandContext(ctx, "git", append(base, args...)...)
+	cmd := exec.CommandContext(ctx, "git", append(base, args...)...) // nosec GOSEC-G204 -- git with argv and hooks, file protocol and prompts disabled
 	cmd.Dir = dir
 	cmd.Env = append(proc.ScrubbedEnv(), "GIT_TERMINAL_PROMPT=0")
 	proc.SetProcessGroup(cmd)

@@ -58,7 +58,7 @@ func execRun(ctx context.Context, dir string, env []string, argv []string) ([]by
 	if len(argv) == 0 {
 		return nil, errors.New("forge: empty command")
 	}
-	cmd := exec.CommandContext(ctx, argv[0], argv[1:]...)
+	cmd := exec.CommandContext(ctx, argv[0], argv[1:]...) // nosec GOSEC-G204 -- runs the forge command argv the caller built, no shell
 	cmd.Dir = dir
 	if len(env) > 0 {
 		cmd.Env = append(os.Environ(), env...)
@@ -102,7 +102,7 @@ func HardenedGit(gitDir, workTree string, extraEnv ...string) Runner {
 			}
 			argv = append(pre, argv[1:]...)
 		}
-		cmd := exec.CommandContext(ctx, argv[0], argv[1:]...)
+		cmd := exec.CommandContext(ctx, argv[0], argv[1:]...) // nosec GOSEC-G204 -- runs the forge command argv the caller built, no shell
 		cmd.Dir = dir
 		cmd.Env = append(append(proc.ScrubbedEnv(), "GIT_TERMINAL_PROMPT=0"), extraEnv...)
 		proc.SetProcessGroup(cmd)

@@ -42,7 +42,7 @@ func landlockMissing(e syscall.Errno) error {
 // whose own binary cannot act as the helper (a test binary without the hook)
 // finds no backend rather than one it cannot use.
 func landlockProbe(exe string) (int, error) {
-	out, err := exec.Command(exe, LandlockCommand, "-probe").CombinedOutput()
+	out, err := exec.Command(exe, LandlockCommand, "-probe").CombinedOutput() // nosec GOSEC-G204 -- re-executes this belai binary to probe landlock
 	if err != nil {
 		msg := strings.TrimSpace(string(out))
 		if msg == "" {

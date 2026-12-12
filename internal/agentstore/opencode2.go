@@ -21,7 +21,7 @@ const (
 	opencode2Sources = "SELECT id, directory, time_created FROM session_v2 ORDER BY time_created DESC LIMIT 5000;"
 	opencode2List    = "SELECT s.id AS id, s.title AS name, s.directory AS dir, s.time_updated AS updated, " +
 		"(SELECT count(*) FROM session_message m WHERE m.session_id = s.id AND m.type IN ('user','assistant')) AS turns, " +
-		"(SELECT coalesce(sum(length(m.data)), 0) FROM session_message m WHERE m.session_id = s.id) + " +
+		"(SELECT coalesce(sum(length(m.data)), 0) FROM session_message m WHERE m.session_id = s.id) + " + // nosec GOSEC-G202 -- a constant query with no values spliced in
 		"(SELECT coalesce(sum(length(p.data)), 0) FROM session_part p WHERE p.session_id = s.id) AS size " +
 		"FROM session_v2 s WHERE s.parent_id IS NULL ORDER BY s.time_updated DESC LIMIT 5000;"
 )

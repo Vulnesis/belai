@@ -522,7 +522,7 @@ func (r *Registry) Spawn(o SpawnOptions) (string, error) {
 		return "", err
 	}
 	defer logFile.Close()
-	cmd := exec.Command(o.Exe, args...)
+	cmd := exec.Command(o.Exe, args...) // nosec GOSEC-G204 GOSEC-G702 -- re-executes this belai binary with a fixed subcommand argv
 	cmd.Dir = o.Repo
 	cmd.Stdout, cmd.Stderr = logFile, logFile
 	// A vault grant goes over its own pipe (fd 3), never argv or the

@@ -79,8 +79,8 @@ func (t Locate) Execute(ctx context.Context, args map[string]any) (Result, error
 		return Result{Kind: KindGlob, Content: "locate is not available in this session"}, nil
 	}
 	max := 12
-	if n, ok := argInt64(args, "max_results"); ok && n > 0 {
-		max = int(min(n, 25))
+	if n, ok := argIntSat(args, "max_results"); ok && n > 0 {
+		max = min(n, 25)
 	}
 	res := t.Locator.Locate(ctx, q, max)
 	if len(res.Hits) == 0 {

@@ -221,7 +221,7 @@ func tryLaunch(ctx context.Context, bin Binary, args []string, baseURL string, o
 	// A context-bound command would be killed (with its whole process group)
 	// the moment the caller's startup context is cancelled, which for a
 	// successful launch is right after this function returns.
-	cmd := exec.Command(bin.Path, args...)
+	cmd := exec.Command(bin.Path, args...) // nosec GOSEC-G204 -- starts the resolved local inference server with an argv built from settings
 	proc.SetProcessGroup(cmd)
 	cmd.Cancel = nil
 

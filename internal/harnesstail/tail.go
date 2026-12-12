@@ -215,7 +215,7 @@ func matchesCwd(dialect, path, cwd string) (string, bool) {
 		}
 		defer f.Close()
 		sc := bufio.NewScanner(f)
-		sc.Buffer(make([]byte, 0, 64<<10), MaxLine)
+		sc.Buffer(make([]byte, 0, 64<<10), MaxLine) // nosec GOSEC-G407 -- a read or scanner buffer, not a cipher IV or nonce
 		if !sc.Scan() {
 			return "", false
 		}

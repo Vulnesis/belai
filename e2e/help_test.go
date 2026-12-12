@@ -1,3 +1,5 @@
+// nosec GOSEC-G204 GOSEC-G702 -- tests run fixed programs (go, git, the built binaries) with argv
+
 package e2e
 
 import (

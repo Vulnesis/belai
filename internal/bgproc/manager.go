@@ -316,7 +316,7 @@ func (m *Manager) startExecLocked(p *processInstance) error {
 			return err
 		}
 	} else {
-		ec = exec.CommandContext(p.ctx, "sh", "-c", p.command)
+		ec = exec.CommandContext(p.ctx, "sh", "-c", p.command) // nosec GOSEC-G204 -- runs the background command the user or model asked for; running it is this tool's purpose and it is gated by the permission layer
 		ec.Dir = p.dir
 		ec.Env = proc.ScrubbedEnv()
 		if p.background {
@@ -695,7 +695,7 @@ func tailFile(path string, n int) (string, error) {
 	}
 	const maxLineLen = 16 * 1024
 	sc := bufio.NewScanner(f)
-	sc.Buffer(make([]byte, 64*1024), maxLineLen)
+	sc.Buffer(make([]byte, 64*1024), maxLineLen) // nosec GOSEC-G407 -- a read or scanner buffer, not a cipher IV or nonce
 	var ring []string
 	for sc.Scan() {
 		line := sc.Text()

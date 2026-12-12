@@ -369,7 +369,7 @@ func fileSHA256(ctx context.Context, path string) (string, error) {
 	}
 	defer f.Close()
 	h := sha256.New()
-	buf := make([]byte, 1<<20)
+	buf := make([]byte, 1<<20) // nosec GOSEC-G407 -- a read or scanner buffer, not a cipher IV or nonce
 	for {
 		if ctx.Err() != nil {
 			return "", ctx.Err()
@@ -435,7 +435,10 @@ func HFDownloadFile(ctx context.Context, binary, repo, file, token string, sink 
 	if binary == "" {
 		return "", fmt.Errorf("hf binary is required")
 	}
-	cmd := exec.CommandContext(ctx, binary, "download", repo, file)
+	if err := hfOperands(repo, file); err != nil {
+		return "", err
+	}
+	cmd := exec.CommandContext(ctx, binary, "download", repo, file) // nosec GOSEC-G204 -- hf CLI with argv; repo and file are refused when option-shaped
 	proc.SetProcessGroup(cmd)
 	cmd.Env = proc.ScrubbedEnv()
 	if token != "" {

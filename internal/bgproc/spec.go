@@ -92,7 +92,7 @@ func validateSpec(doc libitem.ProcessDoc) error {
 func (m *Manager) specCommand(p *processInstance) (*exec.Cmd, *specRun, error) {
 	doc := *p.spec
 	argv := doc.Argv()
-	ec := exec.CommandContext(p.ctx, argv[0], argv[1:]...)
+	ec := exec.CommandContext(p.ctx, argv[0], argv[1:]...) // nosec GOSEC-G204 -- runs the process document's argv the user configured, no shell
 	run := &specRun{doc: doc, user: doc.User}
 	fail := func(err error) (*exec.Cmd, *specRun, error) {
 		run.close()

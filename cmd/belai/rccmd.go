@@ -540,7 +540,7 @@ func rcDetach(args []string, stdout, stderr io.Writer, url string) int {
 	}
 	defer logFile.Close()
 	start, _ := logFile.Seek(0, io.SeekEnd)
-	cmd := exec.Command(exe, append([]string{"rc"}, rest...)...)
+	cmd := exec.Command(exe, append([]string{"rc"}, rest...)...) // nosec GOSEC-G204 GOSEC-G702 -- re-executes this belai binary with the user's own rc arguments as argv, no shell
 	cmd.Stdout, cmd.Stderr = logFile, logFile
 	cmd.Env = append(os.Environ(), "BELAI_RC_DETACHED=1")
 	if wd, err := os.Getwd(); err == nil {

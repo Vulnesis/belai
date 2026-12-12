@@ -22,7 +22,7 @@ import (
 // and the client registration are JSON values in its auth_kv table, and an
 // Identity Center login's profile is in its state table.
 const (
-	cliSocialToken  = "kirocli:social:token"
+	cliSocialToken  = "kirocli:social:token" // nosec GOSEC-G101 -- not a credential: the key name the Kiro CLI stores its token under
 	cliStateProfile = "api.codewhisperer.profile"
 )
 
@@ -66,7 +66,7 @@ func runSQLite(db, query string) ([]byte, error) {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
-	cmd := exec.CommandContext(ctx, bin, "-readonly", "-json", db, query)
+	cmd := exec.CommandContext(ctx, bin, "-readonly", "-json", db, query) // nosec GOSEC-G204 -- sqlite3 run read-only on the Kiro CLI cache with a constant query
 	cmd.Env = proc.ScrubbedEnv()
 	stdout, err := cmd.StdoutPipe()
 	if err != nil {

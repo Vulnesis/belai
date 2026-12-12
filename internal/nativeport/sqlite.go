@@ -122,11 +122,11 @@ func lit(s string) string { return "CAST(X'" + hex.EncodeToString([]byte(s)) + "
 func ident(s string) string { return `"` + strings.ReplaceAll(s, `"`, `""`) + `"` }
 
 func (t tableSpec) query(sid string) string {
-	return "SELECT * FROM " + ident(t.name) + " WHERE " + strings.ReplaceAll(t.where, ":sid", lit(sid)) + ";"
+	return "SELECT * FROM " + ident(t.name) + " WHERE " + strings.ReplaceAll(t.where, ":sid", lit(sid)) + ";" // nosec GOSEC-G202 -- sqlite3 script built here: values are hex literals and identifiers are quoted
 }
 
 func run(ctx context.Context, sqlite string, stdin string, args ...string) ([]byte, error) {
-	ec := exec.CommandContext(ctx, sqlite, args...)
+	ec := exec.CommandContext(ctx, sqlite, args...) // nosec GOSEC-G204 -- sqlite3 with argv; values in the script are hex literals and identifiers are quoted
 	ec.Env = proc.ScrubbedEnv()
 	ec.Stdin = strings.NewReader(stdin)
 	var stderr bytes.Buffer
@@ -406,7 +406,7 @@ func existing(ctx context.Context, sqlite, db string, spec tableSpec, ids []stri
 			lits = append(lits, lit(id))
 		}
 		ids = ids[n:]
-		q := "SELECT " + ident(spec.pk) + " AS id FROM " + ident(spec.name) + " WHERE " + ident(spec.pk) + " IN (" + strings.Join(lits, ",") + ");"
+		q := "SELECT " + ident(spec.pk) + " AS id FROM " + ident(spec.name) + " WHERE " + ident(spec.pk) + " IN (" + strings.Join(lits, ",") + ");" // nosec GOSEC-G202 -- sqlite3 script built here: values are hex literals and identifiers are quoted
 		rows, err := agentstore.SQLiteJSON(ctx, sqlite, db, q)
 		if err != nil {
 			return nil, err

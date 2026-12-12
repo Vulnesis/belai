@@ -210,7 +210,7 @@ func (a *App) rcStart() tea.Cmd {
 		for _, d := range extra {
 			args = append(args, "--dir", d)
 		}
-		cmd := exec.Command(exe, args...)
+		cmd := exec.Command(exe, args...) // nosec GOSEC-G204 -- re-executes this belai binary with a fixed subcommand argv
 		cmd.Dir = wd
 		out, err := cmd.CombinedOutput()
 		return rcStartDoneMsg{out: string(out), err: err}

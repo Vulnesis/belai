@@ -93,7 +93,7 @@ func WarmDocs(ctx context.Context, pipe *rolemanager.Pipeline, root string) int 
 // warmDocFiles lists the prose files git tracks under root, skipping
 // dependency, hidden and sensitive paths and anything over the size cap.
 func warmDocFiles(ctx context.Context, root string) []string {
-	out, err := exec.CommandContext(ctx, "git", "-C", root, "ls-files", "-z").Output()
+	out, err := exec.CommandContext(ctx, "git", "-C", root, "ls-files", "-z").Output() // nosec GOSEC-G204 -- git run with a fixed argv, no shell
 	if err != nil {
 		return nil
 	}

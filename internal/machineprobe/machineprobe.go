@@ -113,7 +113,7 @@ func probeGPUs(ctx context.Context) []GPU {
 	}
 	cctx, cancel := context.WithTimeout(ctx, 5*time.Second)
 	defer cancel()
-	out, err := exec.CommandContext(cctx, bin, "--list-devices").CombinedOutput()
+	out, err := exec.CommandContext(cctx, bin, "--list-devices").CombinedOutput() // nosec GOSEC-G204 -- resolved GPU probe binary with a fixed flag
 	if err != nil {
 		return nil
 	}

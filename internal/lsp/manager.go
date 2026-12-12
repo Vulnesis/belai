@@ -529,7 +529,7 @@ func isManifest(abs string) bool {
 
 // defaultStart is the real process spawner.
 func defaultStart(ctx context.Context, argv []string, dir string) (Conn, error) {
-	cmd := exec.CommandContext(ctx, argv[0], argv[1:]...)
+	cmd := exec.CommandContext(ctx, argv[0], argv[1:]...) // nosec GOSEC-G204 -- runs the configured language-server argv, no shell
 	cmd.Dir = dir
 	cmd.Env = proc.ScrubbedEnv()
 	proc.SetProcessGroup(cmd)

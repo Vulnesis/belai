@@ -345,3 +345,14 @@ func TestHFDownloadFileMapsCLIFailure(t *testing.T) {
 		t.Fatalf("err = %q, want the CLI's last output line", err)
 	}
 }
+
+func TestHFDownloadRefusesOptionShapedOperands(t *testing.T) {
+	for _, c := range [][2]string{{"--local-dir=/", "f.gguf"}, {"org/model", "-x"}} {
+		if _, err := HFDownloadFile(context.Background(), "hf", c[0], c[1], "", nil); err == nil {
+			t.Errorf("HFDownloadFile(%q, %q) = nil error, want a refusal", c[0], c[1])
+		}
+	}
+	if _, err := HFDownload(context.Background(), "hf", "-r", "Q4", "", nil); err == nil {
+		t.Error("HFDownload with an option-shaped repo = nil error, want a refusal")
+	}
+}

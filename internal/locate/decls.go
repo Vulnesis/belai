@@ -92,7 +92,7 @@ func Declarations(abs string) ([]Decl, bool) {
 		return nil, false
 	}
 	defer f.Close()
-	buf := make([]byte, maxDeclBytes)
+	buf := make([]byte, maxDeclBytes) // nosec GOSEC-G407 -- a read or scanner buffer, not a cipher IV or nonce
 	n, _ := f.Read(buf)
 	buf = buf[:n]
 	if !IsText(buf) {

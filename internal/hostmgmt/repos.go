@@ -241,7 +241,7 @@ func lastChange(dir string) time.Time {
 func gitOut(ctx context.Context, dir string, args ...string) (string, error) {
 	ctx, cancel := context.WithTimeout(ctx, 20*time.Second)
 	defer cancel()
-	cmd := exec.CommandContext(ctx, "git", append([]string{"-C", dir, "-c", "core.hooksPath=/dev/null"}, args...)...)
+	cmd := exec.CommandContext(ctx, "git", append([]string{"-C", dir, "-c", "core.hooksPath=/dev/null"}, args...)...) // nosec GOSEC-G204 -- git with argv and hooks disabled, no shell
 	cmd.Env = append(proc.WithoutGitEnv(proc.ScrubbedEnv()), "GIT_TERMINAL_PROMPT=0")
 	proc.SetProcessGroup(cmd)
 	out, err := cmd.Output()

@@ -383,7 +383,7 @@ func (k *kanbanCLI) importItems(path string, stdin io.Reader, stdout io.Writer) 
 		r = f
 	}
 	sc := bufio.NewScanner(r)
-	sc.Buffer(make([]byte, 64<<10), 1<<20)
+	sc.Buffer(make([]byte, 64<<10), 1<<20) // nosec GOSEC-G407 -- a read or scanner buffer, not a cipher IV or nonce
 	n, line := 0, 0
 	for sc.Scan() {
 		line++

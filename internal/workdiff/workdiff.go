@@ -251,7 +251,7 @@ func git(ctx context.Context, dir string, args ...string) ([]byte, error) {
 		"-c", "protocol.file.allow=never",
 		"-c", "credential.interactive=never",
 	}, args...)
-	cmd := exec.CommandContext(ctx, "git", argv...)
+	cmd := exec.CommandContext(ctx, "git", argv...) // nosec GOSEC-G204 -- git with argv and hardened -c config, no shell
 	cmd.Dir = dir
 	cmd.Env = append(proc.WithoutGitEnv(proc.ScrubbedEnv()), "GIT_TERMINAL_PROMPT=0", "GIT_OPTIONAL_LOCKS=0", "GIT_PAGER=cat")
 	proc.SetProcessGroup(cmd)

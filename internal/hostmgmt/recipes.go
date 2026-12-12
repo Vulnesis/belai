@@ -417,7 +417,7 @@ func (c *call) exec(ctx context.Context, s Step) error {
 	}
 	ctx, cancel := context.WithTimeout(ctx, timeout)
 	defer cancel()
-	cmd := exec.CommandContext(ctx, s.Argv[0], s.Argv[1:]...)
+	cmd := exec.CommandContext(ctx, s.Argv[0], s.Argv[1:]...) // nosec GOSEC-G204 -- runs the install recipe argv from the built-in recipe table
 	cmd.Dir = s.Dir
 	cmd.Env = proc.WithRetiredNames(append(proc.ScrubbedEnv(), grantValues(c, s.Env)...))
 	if s.Stdin != "" {

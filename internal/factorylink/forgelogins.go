@@ -34,7 +34,7 @@ var forgeRun = func(ctx context.Context, prog string, args ...string) (string, b
 	}
 	ctx, cancel := context.WithTimeout(ctx, 8*time.Second)
 	defer cancel()
-	cmd := exec.CommandContext(ctx, path, args...)
+	cmd := exec.CommandContext(ctx, path, args...) // nosec GOSEC-G204 -- forge CLI resolved from PATH with a fixed status argv
 	cmd.Env = proc.ScrubbedEnv()
 	out, err := cmd.CombinedOutput()
 	if len(out) > 64<<10 {

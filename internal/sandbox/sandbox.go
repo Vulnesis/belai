@@ -239,7 +239,7 @@ var (
 	// runBwrapProbe runs the one command that proves bubblewrap works here and
 	// returns what it printed with its error.
 	runBwrapProbe = func(path string) (string, error) {
-		out, err := exec.Command(path, "--ro-bind", "/", "/", "--dev", "/dev", "--", "true").CombinedOutput()
+		out, err := exec.Command(path, "--ro-bind", "/", "/", "--dev", "/dev", "--", "true").CombinedOutput() // nosec GOSEC-G204 -- bwrap probes with fixed argv; the only script interpolates a pid integer
 		return string(out), err
 	}
 	// runLandlockProbe asks this executable, as the helper, which Landlock ABI
@@ -454,11 +454,11 @@ func pidIsolation() pidMode {
 			return
 		}
 		base := []string{"--ro-bind", "/", "/", "--dev", "/dev"}
-		if exec.Command(path, append(append([]string{}, base...), "--proc", "/proc", "--unshare-pid", "--", "true")...).Run() == nil {
+		if exec.Command(path, append(append([]string{}, base...), "--proc", "/proc", "--unshare-pid", "--", "true")...).Run() == nil { // nosec GOSEC-G204 -- bwrap probes with fixed argv; the only script interpolates a pid integer
 			pidState = pidNamespace
 			return
 		}
-		holder := exec.Command("sleep", "30")
+		holder := exec.Command("sleep", "30") // nosec GOSEC-G204 -- bwrap probes with fixed argv; the only script interpolates a pid integer
 		holder.Env = append(os.Environ(), "BELAI_PIDPROBE=1")
 		if holder.Start() != nil {
 			return
@@ -468,7 +468,7 @@ func pidIsolation() pidMode {
 		// it read the other process's. Exit 4: it could not.
 		script := fmt.Sprintf("( : < /proc/self/environ ) || exit 3; ( : < /proc/%d/environ ) 2>/dev/null && exit 0; exit 4", holder.Process.Pid)
 		args := append(append([]string{}, base...), "--proc", "/proc", "--tmpfs", "/tmp", "--", "sh", "-c", script)
-		if err := exec.Command(path, args...).Run(); err != nil {
+		if err := exec.Command(path, args...).Run(); err != nil { // nosec GOSEC-G204 -- bwrap probes with fixed argv; the only script interpolates a pid integer
 			if ee, ok := err.(*exec.ExitError); ok && ee.ExitCode() == 4 {
 				pidState = pidUserNS
 			}

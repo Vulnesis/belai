@@ -308,7 +308,7 @@ func (c *capped) Write(p []byte) (int, error) {
 }
 
 func run(ctx context.Context, bin string, args, env []string) ([]byte, error) {
-	cmd := exec.CommandContext(ctx, bin, args...)
+	cmd := exec.CommandContext(ctx, bin, args...) // nosec GOSEC-G204 -- runs a detected harness binary or the login shell with a fixed script, no input interpolated
 	cmd.Env = env
 	cmd.Stdin = nil
 	out := &capped{max: HelpOutput}
@@ -362,7 +362,7 @@ func LoginPath(ctx context.Context) string {
 	}
 	ctx, cancel := context.WithTimeout(ctx, ProbeTimeout)
 	defer cancel()
-	cmd := exec.CommandContext(ctx, sh, "-lc", `printf %s "$PATH"`)
+	cmd := exec.CommandContext(ctx, sh, "-lc", `printf %s "$PATH"`) // nosec GOSEC-G204 -- runs a detected harness binary or the login shell with a fixed script, no input interpolated
 	cmd.Env = proc.ScrubbedEnv()
 	out := &capped{max: ProbeOutput}
 	cmd.Stdout, cmd.Stderr = out, io.Discard
