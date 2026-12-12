@@ -1,6 +1,6 @@
 // Package vulnetixenroll creates a Vulnetix account through the Authentik
-// enrollment flow at auth.vulnetix.com, the same flow the web sign-up page
-// runs (/if/flow/vulnetix-enrollment/), driven over its flow-executor API.
+// enrollment flow at auth.vulnes.is, the same flow the web sign-up page
+// runs (/if/flow/vulnesis-enrollment/), driven over its flow-executor API.
 //
 // The email and password go to that one host over TLS and nowhere else: the
 // client refuses redirects off it, never logs or stores the form, and its
@@ -30,9 +30,9 @@ import (
 
 const (
 	// BaseURL is the Vulnetix identity provider.
-	BaseURL = "https://auth.vulnetix.com"
+	BaseURL = "https://auth.vulnes.is"
 	// FlowSlug is the enrollment flow.
-	FlowSlug = "vulnetix-enrollment"
+	FlowSlug = "vulnesis-enrollment"
 
 	requestTimeout = 20 * time.Second
 	maxBody        = 256 << 10
@@ -105,7 +105,7 @@ type Client struct {
 	http *http.Client
 }
 
-// New returns a client for auth.vulnetix.com.
+// New returns a client for auth.vulnes.is.
 func New() *Client { return newClient(brand.URL(BaseURL), nil) }
 
 func newClient(base string, transport http.RoundTripper) *Client {

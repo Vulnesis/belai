@@ -200,7 +200,7 @@ reopen it.
 3. **Account** — skipped when a CLI credential already loads. Otherwise you
    can create an account, log in to an existing one, or skip.
    - *Create* posts email, optional company and password to the enrollment
-     flow at `https://auth.vulnetix.com/if/flow/vulnetix-enrollment/`
+     flow at `https://auth.vulnes.is/if/flow/vulnesis-enrollment/`
      (`internal/vulnetixenroll`, Authentik's flow-executor API). The form is
      sent to that host only, redirects off it are refused, and the password
      fields are cleared as soon as the post returns or the form is left. The

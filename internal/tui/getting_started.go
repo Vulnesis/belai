@@ -28,7 +28,7 @@ import (
 // and turn the AI Firewall and the Vulnetix MCP server on.
 //
 // The sign-up password lives only in this view's form until it is posted to
-// auth.vulnetix.com; it is cleared as soon as the post returns, whenever the
+// auth.vulnes.is; it is cleared as soon as the post returns, whenever the
 // form is left, and never reaches the transcript, a log or a model.
 
 type gsStep int
@@ -772,7 +772,7 @@ func (a *App) gettingStartedView() string {
 			line("A Vulnetix account turns on the AI Firewall and the Vulnetix MCP server.")
 		}
 	case gsSignup:
-		line(muted.Render("Sent only to " + brand.Host("auth.vulnetix.com") + ". The password is never stored or shown to a model."))
+		line(muted.Render("Sent only to " + brand.Host("auth.vulnes.is") + ". The password is never stored or shown to a model."))
 		line("")
 		if st.editing {
 			f := st.fields[st.sel]
