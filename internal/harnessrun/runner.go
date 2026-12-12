@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"io"
+	"slices"
 	"sync"
 	"sync/atomic"
 	"syscall"
@@ -58,6 +59,9 @@ type Runner struct {
 	raw *Ring
 	// screen is the emulated terminal (raw output; this process only).
 	screen *grid
+	// asks reports whether the harness asks something now, or may be about
+	// to. Stop types no Enter then. Set before the first Stop.
+	asks func() bool
 }
 
 // StartRunner starts the harness and its output reader.
@@ -238,8 +242,10 @@ func (r *Runner) Interrupt() error {
 }
 
 // Stop ends the harness: the profile's exit sequence, then SIGTERM to the
-// process group, then SIGKILL, waiting between each. It returns the steps
-// taken ("exit", "term", "kill").
+// process group, then SIGKILL, waiting between each. An exit sequence that
+// presses Enter is left out while the harness asks something: that Enter
+// would say yes. It returns the steps taken ("exit" or "held", "term",
+// "kill").
 func (r *Runner) Stop() []string {
 	if !r.stopping.CompareAndSwap(false, true) {
 		<-r.done
@@ -251,14 +257,14 @@ func (r *Runner) Stop() []string {
 		return steps
 	default:
 	}
-	if seq := ExitBytes(r.profile.Keys.Exit); len(seq) > 0 {
-		steps = append(steps, "exit")
-		for _, b := range seq {
-			_ = r.write(b)
-			time.Sleep(100 * time.Millisecond)
-		}
-		if r.wait(r.t.ExitWait) {
-			return steps
+	if len(r.profile.Keys.Exit) > 0 {
+		if r.typeExit() {
+			steps = append(steps, "exit")
+			if r.wait(r.t.ExitWait) {
+				return steps
+			}
+		} else {
+			steps = append(steps, "held")
 		}
 	}
 	steps = append(steps, "term")
@@ -270,6 +276,21 @@ func (r *Runner) Stop() []string {
 	_ = r.term.Signal(syscall.SIGKILL)
 	<-r.done
 	return steps
+}
+
+// typeExit types the profile's exit sequence. It reports false when it held
+// back because of a question, looking again before each write: one can come up
+// between the exit line and its Enter.
+func (r *Runner) typeExit() bool {
+	enters := slices.Contains(r.profile.Keys.Exit, "enter")
+	for _, b := range ExitBytes(r.profile.Keys.Exit) {
+		if enters && r.asks != nil && r.asks() {
+			return false
+		}
+		_ = r.write(b)
+		time.Sleep(100 * time.Millisecond)
+	}
+	return true
 }
 
 func (r *Runner) wait(d time.Duration) bool {

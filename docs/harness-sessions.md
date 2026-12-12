@@ -116,7 +116,9 @@ shape and the node must advertise the harness with resume.
 
 The owner's `stop` is always taken, with or without `--web-controls` (the rc
 Keleustes starts runs without it): it types the exit sequence, then sends
-SIGTERM and SIGKILL to the process group. With `belai rc --web-controls`,
+SIGTERM and SIGKILL to the process group. An exit sequence that presses Enter
+is not typed while a turn runs or a question is on the screen, because that
+Enter could approve it: the stop then starts at SIGTERM. With `belai rc --web-controls`,
 `interrupt` sends the profile's
 interrupt key; `key <name>` sends only a key the profile allows. Answers,
 shell lines, checkouts and slash commands are refused. When Keleustes stops
@@ -191,7 +193,9 @@ bracketed paste), `FAKE_IGNORE_EXIT` (ignore the exit line and SIGTERM, to
 test escalation), `FAKE_ENV_FILE` (write the variable names it got) and
 `FAKE_ECHO` (print one variable's value, to test the scrubber), `FAKE_SPLASH` (show a loading screen for that long), `FAKE_TRUST` (put up a folder trust dialog first) and
 `FAKE_KEY_ENV` (answer the prompt "show key" with whether that variable is
-set, never its value), `FAKE_NO_REPLY` (record the prompt and never answer) and
+set, never its value), `FAKE_NO_REPLY` (record the prompt and never answer), `FAKE_PERMISSION` (ask
+for permission on each prompt and take Enter as yes; `known` draws a screen the
+profile knows) and
 `FAKE_FORK` (resume into a different session id, to test continuity). A prompt `a2a peers`, `a2a inbox` or
 `a2a send <to> <text>` makes it call that tool of the bridge it was given
 with `--mcp-config`.

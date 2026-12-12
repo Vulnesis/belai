@@ -573,6 +573,42 @@ func TestTrustDialogIsAskedNeverAutoAccepted(t *testing.T) {
 	}
 }
 
+// Stopping must not answer an open question: the exit line's Enter would
+// approve it.
+func TestStopNeverAnswersAnOpenQuestion(t *testing.T) {
+	for _, screen := range []string{"known", "unknown"} {
+		t.Run(screen, func(t *testing.T) {
+			e := setup(t, func(c *Config) { c.BaseEnv = append(c.BaseEnv, "FAKE_PERMISSION="+screen) })
+			if screen == "known" {
+				e.waitFor("the permission ask", func() bool { return e.mirror.has("ask", "Do you want to create note.txt?") })
+			} else {
+				e.waitFor("the prompt", func() bool { return e.mirror.has("user", "list the crates") })
+			}
+			e.mirror.inbox <- sessionsync.Inbox{Commands: []sessionsync.RemoteCommand{{ID: "c", Signal: sessionsync.SignalStop}}}
+			_ = e.finish()
+			raw, _ := os.ReadFile(e.raw)
+			if strings.Contains(string(raw), "approved") || strings.Contains(string(raw), "/exit") {
+				t.Fatalf("the stop answered the question: %s", raw)
+			}
+			if got := e.sess.Load().r.Exit().Signal; got == "" {
+				t.Fatal("the harness was not ended by a signal")
+			}
+		})
+	}
+}
+
+// With nothing asked, the harness still leaves by its own exit line.
+func TestStopOfAnIdleHarnessTypesItsExit(t *testing.T) {
+	e := setup(t, nil)
+	s := e.sess.Load
+	e.waitFor("the end of the turn", func() bool { return e.mirror.has("assistant", "done list") && !s().busy.Load() })
+	e.mirror.inbox <- sessionsync.Inbox{Commands: []sessionsync.RemoteCommand{{ID: "c", Signal: sessionsync.SignalStop}}}
+	_ = e.finish()
+	if raw, _ := os.ReadFile(e.raw); !strings.Contains(string(raw), "/exit") {
+		t.Fatalf("no exit line was typed: %s", raw)
+	}
+}
+
 func TestNothingIsTypedIntoTheLoadingScreen(t *testing.T) {
 	e := setup(t, func(c *Config) {
 		l := *c.Harness.Launch

@@ -105,6 +105,19 @@ func main() {
 		n++
 		write(map[string]any{"type": "user", "uuid": fmt.Sprintf("u%d", n), "message": map[string]any{"role": "user", "content": text}})
 		fmt.Printf("working on %q\n", text)
+		if v := os.Getenv("FAKE_PERMISSION"); v != "" {
+			// "known" draws the screen Claude Code's profile knows.
+			if v == "known" {
+				fmt.Print("Do you want to create note.txt?\r\n❯ 1. Yes\r\n  2. Yes, allow all\r\n  3. No\r\nEsc to cancel\r\n")
+			} else {
+				fmt.Print("Run this? (enter = yes)\r\n")
+			}
+			// Enter says yes, whatever was typed before it.
+			if line, err := rd.ReadString('\n'); err == nil && raw != nil {
+				_, _ = raw.WriteString(fmt.Sprintf("approved by %q\n", line))
+			}
+			return
+		}
 		if os.Getenv("FAKE_NO_REPLY") != "" {
 			fmt.Print("> ")
 			continue

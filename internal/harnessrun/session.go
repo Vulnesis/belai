@@ -324,6 +324,7 @@ func Run(ctx context.Context, c Config) error {
 	if err != nil {
 		return s.refuse(ctx, "could not start the harness: "+err.Error())
 	}
+	r.asks = s.mayAsk
 	s.r = r
 	s.harnessPID.Store(int64(r.PID()))
 	fmt.Fprintf(c.Log, "rc-harness: %s pid %d\n", c.Harness.ID, r.PID())
