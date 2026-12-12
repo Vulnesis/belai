@@ -88,7 +88,7 @@ func (r *Registry) Control(id string) (Control, bool) {
 		return Control{}, false
 	}
 	var c Control
-	data, err := os.ReadFile(r.controlPath(id))
+	data, err := os.ReadFile(r.controlPath(id)) // nosec GOSEC-G304 -- fleet files under the belai home dir, ids checked by ValidID
 	if err != nil || json.Unmarshal(data, &c) != nil {
 		return Control{}, false
 	}
@@ -101,7 +101,7 @@ func (r *Registry) Ack(id string) (ControlAck, bool) {
 		return ControlAck{}, false
 	}
 	var a ControlAck
-	data, err := os.ReadFile(r.ackPath(id))
+	data, err := os.ReadFile(r.ackPath(id)) // nosec GOSEC-G304 -- fleet files under the belai home dir, ids checked by ValidID
 	if err != nil || json.Unmarshal(data, &a) != nil {
 		return ControlAck{}, false
 	}

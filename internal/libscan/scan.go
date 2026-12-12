@@ -350,7 +350,7 @@ func belaiHome() (string, error) { return config.GlobalDir() }
 // homeLabel names where a harness lives, with the user's home as ~.
 func homeLabel(home string, detect []string) string {
 	for _, d := range detect {
-		if _, err := os.Stat(expand(home, d)); err == nil {
+		if _, err := os.Stat(expand(home, d)); err == nil { // nosec GOSEC-G304 -- library dirs at known locations under the user's home
 			return d
 		}
 	}
@@ -614,7 +614,7 @@ func readDir(p string, fi fs.FileInfo) ([]fs.DirEntry, bool) {
 	if !fi.IsDir() {
 		return nil, false
 	}
-	f, err := os.Open(p)
+	f, err := os.Open(p) // nosec GOSEC-G304 -- library dirs at known locations under the user's home
 	if err != nil {
 		return nil, false
 	}

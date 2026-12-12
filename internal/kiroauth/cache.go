@@ -121,7 +121,7 @@ func importIDECache(home string) (Login, error) {
 }
 
 func readCapped(path string) ([]byte, error) {
-	f, err := os.Open(path)
+	f, err := os.Open(path) // nosec GOSEC-G304 -- the Kiro token cache at its fixed location in the user's home
 	if err != nil {
 		return nil, err
 	}

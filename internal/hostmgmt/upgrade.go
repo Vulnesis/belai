@@ -55,7 +55,7 @@ func planBelaiUpgrade(_ context.Context, c *call) (*Plan, string) {
 
 // backup copies the binary about to be replaced to its backup path.
 func backup(from, to string) error {
-	src, err := os.Open(from)
+	src, err := os.Open(from) // nosec GOSEC-G304 -- the downloaded release binary in belai's own temp dir
 	if err != nil {
 		return err
 	}

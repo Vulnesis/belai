@@ -205,7 +205,7 @@ func (a *App) resolveAttachment(att *attachment) tea.Cmd {
 		return nil
 	}
 	dir := target
-	if info, statErr := os.Stat(target); statErr == nil && !info.IsDir() {
+	if info, statErr := os.Stat(target); statErr == nil && !info.IsDir() { // nosec GOSEC-G304 -- a file the user attached in the TUI
 		dir = filepath.Dir(target)
 	}
 	abs, checkErr := a.rootSet().CheckRoot(dir)
@@ -408,7 +408,7 @@ func (a *App) validateAttachmentCmd(id int, root, rel string) tea.Cmd {
 		// listing is sanitised and admitted without a classifier round trip,
 		// exactly like an LS result: it carries no file content to classify.
 		abs := filepath.Join(root, rel)
-		if info, err := os.Stat(abs); err == nil && info.IsDir() {
+		if info, err := os.Stat(abs); err == nil && info.IsDir() { // nosec GOSEC-G304 -- a file the user attached in the TUI
 			body, err := listDirForAttachment(abs)
 			if err != nil {
 				return attachValidatedMsg{id: id, err: err, sentinel: rolemanager.SentinelMalformed, isDir: true}

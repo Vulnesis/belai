@@ -83,7 +83,7 @@ func (x *Index) Record(key Key, callID, result string, whole bool, span string) 
 	if x == nil || result == "" {
 		return
 	}
-	fi, err := os.Stat(key.Path)
+	fi, err := os.Stat(key.Path) // nosec GOSEC-G304 -- files already read through the confined Read tool
 	if err != nil || fi.IsDir() {
 		return
 	}
@@ -111,7 +111,7 @@ func (x *Index) Lookup(key Key, live func(Entry) bool) (Entry, bool) {
 	if x == nil {
 		return Entry{}, false
 	}
-	fi, err := os.Stat(key.Path)
+	fi, err := os.Stat(key.Path) // nosec GOSEC-G304 -- files already read through the confined Read tool
 	if err != nil || fi.IsDir() {
 		return Entry{}, false
 	}
@@ -211,7 +211,7 @@ func (x *Index) Summary(root string, max int, keep func(Entry) bool) []string {
 
 // Current reports whether the file still has the stat it had when read.
 func (e Entry) Current() bool {
-	fi, err := os.Stat(e.Path)
+	fi, err := os.Stat(e.Path) // nosec GOSEC-G304 -- files already read through the confined Read tool
 	return err == nil && fi.Size() == e.Size && fi.ModTime().Equal(e.ModTime)
 }
 
@@ -238,7 +238,7 @@ func (e Entry) Describe(root string) string {
 // the id `git hash-object` prints for the working-tree file, so a tracked,
 // unmodified file shows the same id git records. "" on any read error.
 func blobID(path string, size int64) string {
-	f, err := os.Open(path)
+	f, err := os.Open(path) // nosec GOSEC-G304 -- files already read through the confined Read tool
 	if err != nil {
 		return ""
 	}

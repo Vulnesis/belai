@@ -3931,7 +3931,7 @@ func (a *App) openPromptAction() tea.Cmd {
 	if a.loadedPrompt == nil {
 		return nil
 	}
-	if _, err := os.Stat(a.loadedPrompt.Path); err != nil {
+	if _, err := os.Stat(a.loadedPrompt.Path); err != nil { // nosec GOSEC-G304 -- files the user picked or belai saved under its home dir
 		a.clearLoadedPrompt()
 		a.addSystem("prompt file no longer exists")
 		return nil
@@ -3994,7 +3994,7 @@ func (a *App) confirmOverwritePrompt() tea.Cmd {
 		a.clearLoadedPrompt()
 		return nil
 	}
-	if _, err := os.Stat(a.loadedPrompt.Path); err != nil {
+	if _, err := os.Stat(a.loadedPrompt.Path); err != nil { // nosec GOSEC-G304 -- files the user picked or belai saved under its home dir
 		a.clearLoadedPrompt()
 		a.addSystem("prompt file no longer exists")
 		return nil
@@ -5378,10 +5378,10 @@ func (a *App) maybeNoticeLegacyPrompts() {
 	a.promptLegacyNoticed = true
 
 	legacy := func(jsonPath, dirPath string) bool {
-		if _, err := os.Stat(jsonPath); err != nil {
+		if _, err := os.Stat(jsonPath); err != nil { // nosec GOSEC-G304 -- files the user picked or belai saved under its home dir
 			return false
 		}
-		if _, err := os.Stat(dirPath); err == nil {
+		if _, err := os.Stat(dirPath); err == nil { // nosec GOSEC-G304 -- files the user picked or belai saved under its home dir
 			return false
 		}
 		return true

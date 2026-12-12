@@ -327,7 +327,7 @@ func (a *App) recordPermissionAsk(ask *agent.AskRequest) string {
 // to and the estimate of what each approve route re-sends.
 func (a *App) recordPlanReviewAsk(name, path string) string {
 	body := ""
-	if data, err := os.ReadFile(path); err == nil {
+	if data, err := os.ReadFile(path); err == nil { // nosec GOSEC-G304 -- a plan file this session wrote
 		body = string(data)
 	}
 	est := a.planEstimate(body)

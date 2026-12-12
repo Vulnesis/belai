@@ -105,7 +105,7 @@ func copyTree(src, dest string) error {
 }
 
 func copyFile(src, dst string, mode os.FileMode) error {
-	in, err := os.Open(src)
+	in, err := os.Open(src) // nosec GOSEC-G304 -- a file inside the plugin checkout being installed
 	if err != nil {
 		return err
 	}

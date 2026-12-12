@@ -210,7 +210,7 @@ func loadPreferencesDir(dirFn func() (string, error)) (Policy, error) {
 // loadPreferencesPath reads a single preferences.yaml. Missing files are
 // benign.
 func loadPreferencesPath(path string) (Policy, error) {
-	data, err := os.ReadFile(path)
+	data, err := os.ReadFile(path) // nosec GOSEC-G304 -- the posture file under the project or belai config dir
 	if err != nil {
 		if os.IsNotExist(err) {
 			return nil, nil

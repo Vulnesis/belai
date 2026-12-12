@@ -88,7 +88,7 @@ func (s *Store) Load(repo, id string) (Result, bool) {
 	if err != nil || !fi.Mode().IsRegular() || fi.Size() > maxStored {
 		return Result{}, false
 	}
-	b, err := os.ReadFile(path)
+	b, err := os.ReadFile(path) // nosec GOSEC-G304 -- review files under the belai home dir
 	if err != nil {
 		return Result{}, false
 	}

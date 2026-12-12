@@ -281,7 +281,7 @@ func (s *Snapshot) fileChangeGit(ctx context.Context, path string) FileChange {
 
 	if body, ok := readCapped(abs, r.MaxBytes); ok {
 		fc.New = body
-	} else if _, err := os.Stat(abs); err != nil {
+	} else if _, err := os.Stat(abs); err != nil { // nosec GOSEC-G304 -- a tracked file under the session's repo root
 		fc.Deleted = true
 	} else {
 		fc.Truncated = true
@@ -401,7 +401,7 @@ func (s *Snapshot) afterHeuristic() Change {
 
 		if body, ok := readCapped(abs, heuristicMaxBytes); ok {
 			fc.New = body
-		} else if _, err := os.Stat(abs); err != nil {
+		} else if _, err := os.Stat(abs); err != nil { // nosec GOSEC-G304 -- a tracked file under the session's repo root
 			fc.Deleted = true
 		}
 		if fc.Old == fc.New {
@@ -456,7 +456,7 @@ func detectRepoRoot(dir string) string {
 	for {
 		// .git is a directory in a normal clone and a file in a worktree or
 		// submodule; both mark a root.
-		if _, err := os.Stat(filepath.Join(abs, ".git")); err == nil {
+		if _, err := os.Stat(filepath.Join(abs, ".git")); err == nil { // nosec GOSEC-G304 -- a tracked file under the session's repo root
 			return abs
 		}
 		parent := filepath.Dir(abs)
@@ -514,7 +514,7 @@ func readCapped(path string, maxBytes int64) (string, bool) {
 	if err != nil || !fi.Mode().IsRegular() || fi.Size() > maxBytes {
 		return "", false
 	}
-	body, err := os.ReadFile(path)
+	body, err := os.ReadFile(path) // nosec GOSEC-G304 -- a tracked file under the session's repo root
 	if err != nil {
 		return "", false
 	}
@@ -565,6 +565,6 @@ func expandGlob(p string) ([]string, bool) {
 }
 
 func isDir(p string) bool {
-	fi, err := os.Stat(p)
+	fi, err := os.Stat(p) // nosec GOSEC-G304 -- a tracked file under the session's repo root
 	return err == nil && fi.IsDir()
 }

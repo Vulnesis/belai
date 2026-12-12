@@ -118,7 +118,7 @@ func pastedImageToken(pasted string) (string, bool) {
 	default:
 		return "", false
 	}
-	if info, err := os.Stat(p); err != nil || !info.Mode().IsRegular() {
+	if info, err := os.Stat(p); err != nil || !info.Mode().IsRegular() { // nosec GOSEC-G304 -- an image path the user pasted
 		return "", false
 	}
 	if strings.ContainsAny(p, " \t\"") {

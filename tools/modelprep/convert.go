@@ -90,7 +90,7 @@ func emit(out, work string) error {
 		return err
 	}
 	for _, f := range []string{"vocab.txt", "tokenizer_config.json", "config.json", "spago_model.bin"} {
-		data, err := os.ReadFile(filepath.Join(work, f))
+		data, err := os.ReadFile(filepath.Join(work, f)) // nosec GOSEC-G304 -- developer tool: files in its own work dir
 		if err != nil {
 			return fmt.Errorf("read %s: %w", f, err)
 		}

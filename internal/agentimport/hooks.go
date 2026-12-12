@@ -571,7 +571,7 @@ func (cv *hookConverter) readScript(c scriptCandidate) (data []byte, found bool,
 	case fi.Size() > libstore.MaxBundleFileBytes:
 		return nil, false, fmt.Errorf("it is over %d bytes", libstore.MaxBundleFileBytes)
 	}
-	data, err = os.ReadFile(c.abs)
+	data, err = os.ReadFile(c.abs) // nosec GOSEC-G304 -- a file inside the import source the user chose
 	if err != nil {
 		return nil, false, errors.New("it cannot be read")
 	}

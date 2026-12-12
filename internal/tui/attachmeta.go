@@ -46,7 +46,7 @@ func (m attachMeta) SetBodyTokens(body string) attachMeta {
 
 // fileAttachmentMeta computes metadata for a resolved file attachment.
 func fileAttachmentMeta(path, body string) attachMeta {
-	info, err := os.Stat(path)
+	info, err := os.Stat(path) // nosec GOSEC-G304 -- a file the user attached in the TUI
 	m := attachMeta{MIMEType: "unknown", Trust: trustStatusForPath(path)}
 	if err == nil && !info.IsDir() {
 		m.FileSize = info.Size()
@@ -76,7 +76,7 @@ func detectMIMEType(path string) string {
 	if ct := mime.TypeByExtension(ext); ct != "" {
 		return ct
 	}
-	f, err := os.Open(path)
+	f, err := os.Open(path) // nosec GOSEC-G304 -- a file the user attached in the TUI
 	if err != nil {
 		return "unknown"
 	}
@@ -142,7 +142,7 @@ func attachmentFileCountLabel(n int) string {
 // token figure is the estimate for the re-encoded PNG that is actually sent.
 func imageAttachmentMeta(path string, adm imageguard.Image) attachMeta {
 	m := attachMeta{MIMEType: detectMIMEType(path), Trust: trustStatusForPath(path), Width: adm.Width, Height: adm.Height}
-	if info, err := os.Stat(path); err == nil {
+	if info, err := os.Stat(path); err == nil { // nosec GOSEC-G304 -- a file the user attached in the TUI
 		m.FileSize = info.Size()
 		m.DiskSize = diskSize(info)
 	}

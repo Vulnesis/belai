@@ -52,7 +52,7 @@ func Load(workdir, name string) (Plan, error) {
 	if err != nil {
 		return Plan{}, err
 	}
-	data, err := os.ReadFile(filepath.Join(config.ProjectPlansDir(workdir), fn))
+	data, err := os.ReadFile(filepath.Join(config.ProjectPlansDir(workdir), fn)) // nosec GOSEC-G304 -- plan files listed from the project plans dir
 	if err != nil {
 		return Plan{}, err
 	}

@@ -133,7 +133,7 @@ var mergeAdminFiles = []string{"index", "MERGE_HEAD", "MERGE_MODE", "MERGE_MSG"}
 func snapshotMerge(ws *Workspace, tree conflictTree) mergeState {
 	s := mergeState{admin: map[string][]byte{}, files: map[string][]byte{}}
 	for _, name := range mergeAdminFiles {
-		if data, err := os.ReadFile(filepath.Join(ws.gitDir, name)); err == nil {
+		if data, err := os.ReadFile(filepath.Join(ws.gitDir, name)); err == nil { // nosec GOSEC-G304 -- git metadata files of a fleet worktree
 			s.admin[name] = data
 		}
 	}
@@ -582,7 +582,7 @@ func readTreeFile(root, rel string) ([]byte, fileKind) {
 	case !fi.Mode().IsRegular() || fi.Size() > maxConflictBytes:
 		return nil, fileOther
 	}
-	data, err := os.ReadFile(p)
+	data, err := os.ReadFile(p) // nosec GOSEC-G304 -- git metadata files of a fleet worktree
 	if err != nil {
 		return nil, fileOther
 	}

@@ -77,7 +77,7 @@ func readState(path string) (Snapshot, bool) {
 	if err != nil || !info.Mode().IsRegular() || info.Size() > maxStateBytes {
 		return Snapshot{}, false
 	}
-	b, err := os.ReadFile(path)
+	b, err := os.ReadFile(path) // nosec GOSEC-G304 -- budget files under the belai home dir
 	if err != nil {
 		return Snapshot{}, false
 	}

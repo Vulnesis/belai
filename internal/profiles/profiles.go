@@ -114,7 +114,7 @@ func Load(name string) (Profile, error) {
 	if err != nil {
 		return Profile{}, err
 	}
-	data, err := os.ReadFile(filepath.Join(dir, fn))
+	data, err := os.ReadFile(filepath.Join(dir, fn)) // nosec GOSEC-G304 -- profile files listed from the profiles dir
 	if err != nil {
 		return Profile{}, err
 	}

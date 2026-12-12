@@ -103,7 +103,7 @@ func CopyDocs(workdir string, docs []ProfileFile, placed map[string]bool, skip f
 				continue
 			}
 		}
-		data, err := os.ReadFile(f.Abs)
+		data, err := os.ReadFile(f.Abs) // nosec GOSEC-G304 -- a knowledge source file inside a root the user added
 		if err != nil || bytes.IndexByte(data, 0) >= 0 {
 			continue
 		}

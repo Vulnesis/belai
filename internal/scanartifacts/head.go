@@ -64,7 +64,7 @@ func ReviewedAt(dir, head string) (bool, Evidence) {
 }
 
 func readProbe(path string) []byte {
-	f, err := os.Open(path)
+	f, err := os.Open(path) // nosec GOSEC-G304 -- scanner artefacts under the project root
 	if err != nil {
 		return nil
 	}

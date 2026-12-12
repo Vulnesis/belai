@@ -126,5 +126,5 @@ func readLimited(path string) ([]byte, error) {
 	if err != nil || !fi.Mode().IsRegular() || fi.Size() > 4<<20 {
 		return nil, os.ErrNotExist
 	}
-	return os.ReadFile(path)
+	return os.ReadFile(path) // nosec GOSEC-G304 -- a scanner output file under the project root, regular and size-capped by the Lstat above
 }

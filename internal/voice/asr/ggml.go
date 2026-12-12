@@ -64,7 +64,7 @@ func (r *reader) fail(msg string) {
 }
 
 func loadFile(path string) (*Model, error) {
-	b, err := os.ReadFile(path)
+	b, err := os.ReadFile(path) // nosec GOSEC-G304 -- the speech model under the belai models dir
 	if err != nil {
 		return nil, err
 	}

@@ -187,7 +187,7 @@ func ValidateLSP(s Settings) error {
 		if !filepath.IsAbs(path) {
 			return fmt.Errorf("lsp.servers[%q] is not an absolute path: %q", id, path)
 		}
-		fi, err := os.Stat(path)
+		fi, err := os.Stat(path) // nosec GOSEC-G304 -- a language-server binary path from the user's settings
 		if err != nil {
 			return fmt.Errorf("lsp.servers[%q]: %w", id, err)
 		}

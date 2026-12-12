@@ -616,7 +616,7 @@ func BwrapArgs(p Policy, dir string, argv []string) []string {
 		}
 	}
 	for _, h := range uniq(p.Hidden) {
-		if _, err := os.Stat(h); err == nil {
+		if _, err := os.Stat(h); err == nil { // nosec GOSEC-G304 -- a fixed system path probed for the sandbox
 			args = append(args, "--tmpfs", h)
 		}
 	}

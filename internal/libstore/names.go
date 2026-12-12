@@ -33,7 +33,7 @@ func loadNames() map[string]string {
 	if err != nil {
 		return map[string]string{}
 	}
-	data, err := os.ReadFile(p)
+	data, err := os.ReadFile(p) // nosec GOSEC-G304 -- library files under the belai home dir
 	if err != nil {
 		return map[string]string{}
 	}

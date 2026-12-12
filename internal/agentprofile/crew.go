@@ -132,7 +132,7 @@ func LoadCrew(name string) (Crew, error) {
 	if err != nil {
 		return Crew{}, err
 	}
-	data, err := os.ReadFile(filepath.Join(dir, deriveFileName(name)))
+	data, err := os.ReadFile(filepath.Join(dir, deriveFileName(name))) // nosec GOSEC-G304 -- profile store files under the belai home, named from a validated id or listed
 	if errors.Is(err, os.ErrNotExist) {
 		return Crew{}, fmt.Errorf("no crew named %q", name)
 	}
@@ -159,7 +159,7 @@ func ListCrews() []Crew {
 			if e.IsDir() || !strings.HasSuffix(e.Name(), ".json") {
 				continue
 			}
-			data, err := os.ReadFile(filepath.Join(dir, e.Name()))
+			data, err := os.ReadFile(filepath.Join(dir, e.Name())) // nosec GOSEC-G304 -- profile store files under the belai home, named from a validated id or listed
 			if err != nil {
 				continue
 			}
@@ -240,7 +240,7 @@ func userCrews() ([]Crew, []string, error) {
 		if e.IsDir() || !strings.HasSuffix(e.Name(), ".json") {
 			continue
 		}
-		data, err := os.ReadFile(filepath.Join(dir, e.Name()))
+		data, err := os.ReadFile(filepath.Join(dir, e.Name())) // nosec GOSEC-G304 -- profile store files under the belai home, named from a validated id or listed
 		if err != nil {
 			continue
 		}

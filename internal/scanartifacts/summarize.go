@@ -58,7 +58,7 @@ func parseArtifact(ctx context.Context, a *Artifact) (FileSummary, []FindingKey)
 		return fs, nil
 	}
 
-	f, err := os.Open(a.Path)
+	f, err := os.Open(a.Path) // nosec GOSEC-G304 -- scanner artefacts under the project root
 	if err != nil {
 		fs.SkipReason = fmt.Sprintf("open: %v", err)
 		return fs, nil
@@ -136,7 +136,7 @@ func licenseCounts(ctx context.Context, arts []Artifact) Counts {
 		if a.Superseded || (a.Kind != KindCycloneDXSBOM && a.Kind != KindCycloneDXCBOM && a.Kind != KindCycloneDXAIBOM) {
 			continue
 		}
-		f, err := os.Open(a.Path)
+		f, err := os.Open(a.Path) // nosec GOSEC-G304 -- scanner artefacts under the project root
 		if err != nil {
 			continue
 		}

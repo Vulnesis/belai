@@ -119,7 +119,7 @@ func NewBundle(ctx context.Context, o BundleOptions) (Bundle, string, error) {
 		}
 		dir = d
 	}
-	if fi, err := os.Stat(dir); err != nil || !fi.IsDir() {
+	if fi, err := os.Stat(dir); err != nil || !fi.IsDir() { // nosec GOSEC-G304 -- session files under the belai home dir
 		return Bundle{}, "", errors.New("the directory that session ran in is gone")
 	}
 	b := Bundle{Format: BundleFormat, SessionID: o.SessionID, Title: session.DisplayName(entries, o.SessionID),
@@ -156,7 +156,7 @@ func findSession(store *session.Store, id string) ([]session.Entry, error) {
 		return nil, err
 	}
 	for _, k := range keys {
-		if _, err := os.Stat(store.SessionPath(k, id)); err != nil {
+		if _, err := os.Stat(store.SessionPath(k, id)); err != nil { // nosec GOSEC-G304 -- session files under the belai home dir
 			continue
 		}
 		return store.ReadFrom(k, id)

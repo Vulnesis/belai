@@ -278,7 +278,7 @@ func readFile(listed, abs string) (File, string) {
 	if _, ok := locate.EligibleFile(abs, info.Size()); !ok {
 		return File{}, "refused"
 	}
-	fh, err := os.Open(abs)
+	fh, err := os.Open(abs) // nosec GOSEC-G304 -- a file under the listed agent-files root, checked by confined and EligibleFile
 	if err != nil {
 		return File{}, "refused"
 	}
@@ -414,7 +414,7 @@ func Owned(profileID string) ([]File, error) {
 			if err != nil {
 				return err
 			}
-			content, err := os.ReadFile(p)
+			content, err := os.ReadFile(p) // nosec GOSEC-G304 -- a file under the listed agent-files root, checked by confined and EligibleFile
 			if err != nil {
 				return err
 			}

@@ -107,7 +107,7 @@ func readState() (state, bool) {
 	if err != nil {
 		return state{}, false
 	}
-	b, err := os.ReadFile(filepath.Join(dir, "decision-server.json"))
+	b, err := os.ReadFile(filepath.Join(dir, "decision-server.json")) // nosec GOSEC-G304 -- the state file under the belai home dir
 	if err != nil {
 		return state{}, false
 	}

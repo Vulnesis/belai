@@ -18,7 +18,7 @@ var uuidPattern = regexp.MustCompile(`^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a
 // in state.json, which the TUI rewrites wholesale from its own copy.
 func HostID(dir string) (string, error) {
 	path := filepath.Join(dir, "sync", "host-id")
-	if data, err := os.ReadFile(path); err == nil {
+	if data, err := os.ReadFile(path); err == nil { // nosec GOSEC-G304 -- the host id file under the belai home dir
 		if id := strings.TrimSpace(string(data)); uuidPattern.MatchString(id) {
 			return id, nil
 		}

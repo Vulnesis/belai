@@ -259,7 +259,7 @@ func pathCreated(p string) bool {
 	if clean == "." || clean == "" || filepath.IsAbs(clean) || strings.Contains(clean, "..") {
 		return false
 	}
-	if _, err := os.Stat(clean); err != nil {
+	if _, err := os.Stat(clean); err != nil { // nosec GOSEC-G304 -- a path already cleaned and checked to be inside the repo above
 		return false // deleted or never existed
 	}
 	git, err := exec.LookPath("git")

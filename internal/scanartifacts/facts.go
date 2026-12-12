@@ -110,7 +110,7 @@ func CycloneDXFacts(ctx context.Context, path string, maxBytes int64) (BOMFacts,
 		PQC:        map[string][]string{},
 		PQCCounts:  map[string]int{},
 	}
-	file, err := os.Open(path)
+	file, err := os.Open(path) // nosec GOSEC-G304 -- scanner artefacts under the project root
 	if err != nil {
 		return f, err
 	}
@@ -249,7 +249,7 @@ type RunFacts struct {
 // baseline-absent results are not counted, matching ParseSARIF.
 func SARIFFacts(ctx context.Context, path string, maxBytes int64) (RunFacts, error) {
 	var out RunFacts
-	file, err := os.Open(path)
+	file, err := os.Open(path) // nosec GOSEC-G304 -- scanner artefacts under the project root
 	if err != nil {
 		return out, err
 	}

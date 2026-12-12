@@ -353,7 +353,7 @@ func classify(root, rel string) string {
 	case fi.Size() > MaxFileBytes:
 		return SkipLarge
 	}
-	f, err := os.Open(full)
+	f, err := os.Open(full) // nosec GOSEC-G304 -- a root-relative file under the session root, Lstat checked as regular above
 	if err != nil {
 		return SkipSpecial
 	}

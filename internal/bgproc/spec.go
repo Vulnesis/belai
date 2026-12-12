@@ -111,7 +111,7 @@ func (m *Manager) specCommand(p *processInstance) (*exec.Cmd, *specRun, error) {
 	if cwd == "" {
 		cwd = m.workdir
 	}
-	if fi, err := os.Stat(cwd); err != nil || !fi.IsDir() {
+	if fi, err := os.Stat(cwd); err != nil || !fi.IsDir() { // nosec GOSEC-G304 -- the working directory the user configured for this process
 		return fail(fmt.Errorf("working directory %s does not exist", cwd))
 	}
 	ec.Dir = cwd

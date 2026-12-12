@@ -91,7 +91,7 @@ func (p *Prober) pkgfwFromFiles() []*nodev1.Toggle {
 		if err != nil || !info.Mode().IsRegular() || info.Size() > 1<<20 {
 			continue
 		}
-		data, err := os.ReadFile(full)
+		data, err := os.ReadFile(full) // nosec GOSEC-G304 -- a product config file under the user's home
 		if err != nil {
 			continue
 		}

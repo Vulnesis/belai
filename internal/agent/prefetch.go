@@ -129,7 +129,7 @@ func (s *Session) startPrefetch(ctx context.Context, pipe *rolemanager.Pipeline,
 // all pass it, so no attachment is admitted on a looser test than a Read.
 func (s *Session) prefetchEligible(tool tools.Tool, root, rel string, history []run.Turn, maxBytes int64) (int64, bool) {
 	abs := filepath.Join(root, filepath.FromSlash(rel))
-	fi, err := os.Stat(abs)
+	fi, err := os.Stat(abs) // nosec GOSEC-G304 -- a root-relative file under the session root, held to the same permission check as a Read
 	if err != nil || !fi.Mode().IsRegular() || fi.Size() == 0 || fi.Size() > maxBytes {
 		return 0, false
 	}

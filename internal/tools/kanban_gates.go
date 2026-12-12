@@ -141,7 +141,7 @@ func dirInside(root, dir string) bool {
 	if err != nil || rel == ".." || strings.HasPrefix(rel, ".."+string(filepath.Separator)) {
 		return false
 	}
-	fi, err := os.Stat(real)
+	fi, err := os.Stat(real) // nosec GOSEC-G304 -- symlinks resolved and checked to be inside the root just above
 	return err == nil && fi.IsDir()
 }
 

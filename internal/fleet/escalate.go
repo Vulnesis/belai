@@ -266,7 +266,7 @@ func ForgeTitle(title string) string {
 
 // hashFile returns a file's size and SHA-256, refusing one over max bytes.
 func hashFile(path string, max int64) (int64, string, error) {
-	f, err := os.Open(path)
+	f, err := os.Open(path) // nosec GOSEC-G304 -- fleet files under the belai home dir
 	if err != nil {
 		return 0, "", err
 	}

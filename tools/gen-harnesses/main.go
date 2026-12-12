@@ -167,7 +167,7 @@ func Marshal(hs []harness.Harness) ([]byte, error) {
 // Build merges the three cli sources and the overlay.
 func Build(cli, overlayPath string) ([]harness.Harness, Overlay, error) {
 	var ov Overlay
-	raw, err := os.ReadFile(overlayPath)
+	raw, err := os.ReadFile(overlayPath) // nosec GOSEC-G304 -- developer tool: an input file from its own flags
 	if err != nil {
 		return nil, ov, err
 	}
@@ -426,7 +426,7 @@ func humanise(id string) string {
 }
 
 func parseTools(file string) ([]toolInfo, error) {
-	raw, err := os.ReadFile(file)
+	raw, err := os.ReadFile(file) // nosec GOSEC-G304 -- developer tool: an input file from its own flags
 	if err != nil {
 		return nil, err
 	}

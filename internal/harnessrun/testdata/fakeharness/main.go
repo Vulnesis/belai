@@ -151,7 +151,7 @@ func mcpCall(file, cmd string) string {
 			Args    []string `json:"args"`
 		} `json:"mcpServers"`
 	}
-	b, err := os.ReadFile(file)
+	b, err := os.ReadFile(file) // nosec GOSEC-G304 -- test fixture binary reading its own config
 	if err != nil || json.Unmarshal(b, &cfg) != nil {
 		return "no mcp config"
 	}

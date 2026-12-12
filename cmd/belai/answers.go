@@ -51,7 +51,7 @@ type answerScript struct {
 // loadAnswerScript reads and validates the answers file. The file is the
 // user's own words, so each note is admitted later exactly like typed answers.
 func loadAnswerScript(path string, log io.Writer) (*answerScript, error) {
-	f, err := os.Open(path)
+	f, err := os.Open(path) // nosec GOSEC-G304 -- the answers file the rc daemon handed this child process
 	if err != nil {
 		return nil, fmt.Errorf("answers: %w", err)
 	}

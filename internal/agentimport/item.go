@@ -222,7 +222,7 @@ func loadSkill(p string) (*tree, error) {
 	case fi.Size() > maxFileBytes:
 		return nil, skipped(fmt.Sprintf("SKILL.md is over %d bytes", maxFileBytes))
 	}
-	data, err := os.ReadFile(file)
+	data, err := os.ReadFile(file) // nosec GOSEC-G304 -- a file inside the import source the user chose
 	if err != nil {
 		return nil, err
 	}

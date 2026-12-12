@@ -124,7 +124,7 @@ func CommandStrings(ls []Linter) []string {
 // hasScriptName reports whether package.json declares the named script key. It
 // reads only script names (keys), never the script bodies (values).
 func hasScriptName(path, name string) bool {
-	data, err := os.ReadFile(path)
+	data, err := os.ReadFile(path) // nosec GOSEC-G304 -- a fixed config name under the project root
 	if err != nil {
 		return false
 	}
@@ -139,6 +139,6 @@ func hasScriptName(path, name string) bool {
 }
 
 func exists(root, name string) bool {
-	_, err := os.Stat(filepath.Join(root, name))
+	_, err := os.Stat(filepath.Join(root, name)) // nosec GOSEC-G304 -- a fixed config name under the project root
 	return err == nil
 }

@@ -127,7 +127,7 @@ func credentialPaths(getenv func(string) string, home, workdir string) []string 
 
 // loadToken reads a token-method credential's bearer token.
 func loadToken(path string, kc Keychain) (string, bool) {
-	data, err := os.ReadFile(path)
+	data, err := os.ReadFile(path) // nosec GOSEC-G304 -- the vulnesis credentials file under the user's home
 	if err != nil {
 		return "", false
 	}
@@ -148,7 +148,7 @@ func loadToken(path string, kc Keychain) (string, bool) {
 }
 
 func loadFile(path string, kc Keychain) (Credential, bool, error) {
-	data, err := os.ReadFile(path)
+	data, err := os.ReadFile(path) // nosec GOSEC-G304 -- the vulnesis credentials file under the user's home
 	if err != nil {
 		if os.IsNotExist(err) {
 			return Credential{}, false, nil

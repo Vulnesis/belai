@@ -38,7 +38,7 @@ func (r *Registry) SearchMemory(ctx context.Context, q MemoryQuery) (MemorySearc
 		if !containsString(files, q.File) {
 			return MemorySearch{}, fmt.Errorf("file %q is not in the probed memory set", q.File)
 		}
-		data, err := os.ReadFile(q.File)
+		data, err := os.ReadFile(q.File) // nosec GOSEC-G304 -- the file must be one of the probed memory files, checked just above
 		if err != nil {
 			return MemorySearch{}, err
 		}
@@ -89,7 +89,7 @@ func (r *Registry) SearchMemory(ctx context.Context, q MemoryQuery) (MemorySearc
 // searchMemoryFile searches one memory file, returning up to max matches with
 // surrounding context lines.
 func searchMemoryFile(ctx context.Context, path string, re *regexp.Regexp, ctxLines, max int) ([]MemoryHit, bool, error) {
-	f, err := os.Open(path)
+	f, err := os.Open(path) // nosec GOSEC-G304 -- the file must be one of the probed memory files, checked just above
 	if err != nil {
 		return nil, false, err
 	}

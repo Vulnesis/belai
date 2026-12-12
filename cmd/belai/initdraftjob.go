@@ -99,7 +99,7 @@ func initDraftOf(root, raw string) (rc.InitDraft, string, error) {
 		if err != nil || !fi.Mode().IsRegular() || fi.Size() > 4<<20 {
 			continue
 		}
-		if b, err := os.ReadFile(p); err == nil {
+		if b, err := os.ReadFile(p); err == nil { // nosec GOSEC-G304 -- a fixed instruction file name under the project the user opened
 			sum := sha256.Sum256(b)
 			d.Path, d.BaseSHA256 = name, hex.EncodeToString(sum[:])
 			break

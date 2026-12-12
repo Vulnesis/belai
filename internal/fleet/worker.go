@@ -671,7 +671,7 @@ func (w *Worker) survey(project string) (kanban.Item, bool) {
 	}
 	w.surveyed = true
 	stamp := w.surveyStamp()
-	if fi, err := os.Stat(stamp); err == nil && w.clock().Sub(fi.ModTime()) < k.Survey.EveryOr()-k.Survey.SurveyGrace() {
+	if fi, err := os.Stat(stamp); err == nil && w.clock().Sub(fi.ModTime()) < k.Survey.EveryOr()-k.Survey.SurveyGrace() { // nosec GOSEC-G304 -- a stamp file under the belai home dir
 		w.logf("survey skipped: last one here was %s ago", w.clock().Sub(fi.ModTime()).Round(time.Minute))
 		return kanban.Item{}, false
 	}

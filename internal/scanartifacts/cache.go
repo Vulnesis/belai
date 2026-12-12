@@ -37,7 +37,7 @@ func LoadCached(workdir string) (Summary, bool, error) {
 	if err != nil {
 		return zero, false, err
 	}
-	data, err := os.ReadFile(path)
+	data, err := os.ReadFile(path) // nosec GOSEC-G304 -- scanner artefacts under the project root
 	if err != nil {
 		if os.IsNotExist(err) {
 			return zero, false, nil

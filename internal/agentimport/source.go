@@ -122,7 +122,7 @@ func load(p string) (*tree, error) {
 			if strings.HasSuffix(strings.ToLower(t.base), ".tar") {
 				t.base = t.base[:len(t.base)-len(".tar")]
 			}
-			f, err := os.Open(p)
+			f, err := os.Open(p) // nosec GOSEC-G304 -- a file inside the import source the user chose
 			if err != nil {
 				return nil, err
 			}
@@ -135,7 +135,7 @@ func load(p string) (*tree, error) {
 		if fi.Size() > maxFileBytes {
 			return nil, skipped(fmt.Sprintf("the file is over %d bytes", maxFileBytes))
 		}
-		data, err := os.ReadFile(p)
+		data, err := os.ReadFile(p) // nosec GOSEC-G304 -- a file inside the import source the user chose
 		if err != nil {
 			return nil, err
 		}
@@ -203,7 +203,7 @@ func (t *tree) readDir(root string) error {
 			t.oversized = append(t.oversized, rel)
 			return nil
 		}
-		data, err := os.ReadFile(p)
+		data, err := os.ReadFile(p) // nosec GOSEC-G304 -- a file inside the import source the user chose
 		if err != nil {
 			t.skipped++
 			return nil

@@ -174,7 +174,7 @@ func readRecord(repo, id string) (WorktreeRecord, error) {
 	if !fi.Mode().IsRegular() {
 		return WorktreeRecord{}, errors.New("worktree record is not a regular file")
 	}
-	f, err := os.Open(path)
+	f, err := os.Open(path) // nosec GOSEC-G304 -- fleet worktree state under the belai home dir
 	if err != nil {
 		return WorktreeRecord{}, err
 	}

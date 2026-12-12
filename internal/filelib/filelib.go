@@ -553,7 +553,7 @@ func Match(e Entry, query string) bool {
 // a CR before it, so CRLF files round-trip too). The whole file is the body,
 // verbatim; the extension is for editor syntax highlighting only.
 func readEntry(path string) (string, error) {
-	data, err := os.ReadFile(path)
+	data, err := os.ReadFile(path) // nosec GOSEC-G304 -- file library entries under the belai home dir
 	if err != nil {
 		return "", err
 	}

@@ -106,7 +106,7 @@ func dotnetMarker(root string) string {
 // hasScriptName reports whether package.json declares the named script. Only
 // the keys are read, never a script body.
 func hasScriptName(path, name string) bool {
-	data, err := os.ReadFile(path)
+	data, err := os.ReadFile(path) // nosec GOSEC-G304 -- a fixed build manifest name under the project root
 	if err != nil {
 		return false
 	}

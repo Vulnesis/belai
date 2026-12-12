@@ -54,7 +54,7 @@ func SetBlackout(dir string, on bool, now time.Time) (bool, error) {
 
 // Blackout reports the host's last known A2A blackout. No state is off.
 func Blackout(dir string) bool {
-	data, err := os.ReadFile(filepath.Join(dir, blackoutFile))
+	data, err := os.ReadFile(filepath.Join(dir, blackoutFile)) // nosec GOSEC-G304 -- fixed file names under the relay dir in the belai home
 	if err != nil {
 		return false
 	}
@@ -311,7 +311,7 @@ func (r *Relay) flush(ctx context.Context) error {
 }
 
 func (r *Relay) loadCursor() int64 {
-	data, err := os.ReadFile(filepath.Join(r.dir, cursorFile))
+	data, err := os.ReadFile(filepath.Join(r.dir, cursorFile)) // nosec GOSEC-G304 -- fixed file names under the relay dir in the belai home
 	if err != nil {
 		return 0
 	}

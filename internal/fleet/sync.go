@@ -438,7 +438,7 @@ func readSyncFile(p string) ([]byte, error) {
 	if info.Size() > maxSyncFileBytes {
 		return nil, fmt.Errorf("larger than %d bytes", maxSyncFileBytes)
 	}
-	f, err := os.Open(p)
+	f, err := os.Open(p) // nosec GOSEC-G304 -- fleet files under the belai home dir
 	if err != nil {
 		return nil, err
 	}

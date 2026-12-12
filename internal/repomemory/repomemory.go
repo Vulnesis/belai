@@ -435,7 +435,7 @@ func (s *Store) read() ([]Note, error) { return readNotes(s.path()) }
 // readNotes returns the live notes of a file, oldest first, the last line of
 // a noteId winning. A line that does not parse or clean is skipped.
 func readNotes(path string) ([]Note, error) {
-	f, err := os.Open(path)
+	f, err := os.Open(path) // nosec GOSEC-G304 -- repo memory files under the belai home dir
 	if errors.Is(err, os.ErrNotExist) {
 		return nil, nil
 	}
@@ -507,7 +507,7 @@ func (s *Store) Search(query string, limit int) ([]Note, error) {
 // Exists reports whether the store has a file, even an empty one: notes were
 // written here or pulled for this key.
 func (s *Store) Exists() bool {
-	_, err := os.Stat(s.path())
+	_, err := os.Stat(s.path()) // nosec GOSEC-G304 -- repo memory files under the belai home dir
 	return err == nil
 }
 
@@ -534,7 +534,7 @@ func Apply(root string, notes []Note) (int, error) {
 	var errs []error
 	for path, in := range by {
 		err := locked(path, func() error {
-			f, err := os.Open(path)
+			f, err := os.Open(path) // nosec GOSEC-G304 -- repo memory files under the belai home dir
 			var all []Note
 			if err == nil {
 				sc := bufio.NewScanner(f)
@@ -628,7 +628,7 @@ func queue(root string, n Note) {
 // Outbox returns the queued changes from offset and the offset after them.
 func Outbox(root string, offset int64, limit int) ([]Note, int64, error) {
 	path := filepath.Join(root, outboxFile)
-	f, err := os.Open(path)
+	f, err := os.Open(path) // nosec GOSEC-G304 -- repo memory files under the belai home dir
 	if errors.Is(err, os.ErrNotExist) {
 		return nil, 0, nil
 	}
@@ -669,7 +669,7 @@ func CompactOutbox(root string, offset int64) bool {
 	path := filepath.Join(root, outboxFile)
 	done := false
 	_ = locked(path, func() error {
-		info, err := os.Stat(path)
+		info, err := os.Stat(path) // nosec GOSEC-G304 -- repo memory files under the belai home dir
 		if err != nil || info.Size() != offset || offset < 1<<20 {
 			return nil
 		}

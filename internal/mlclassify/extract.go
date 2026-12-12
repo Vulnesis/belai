@@ -52,7 +52,7 @@ func extractEmbedded(spec embeddedSpec) (string, error) {
 	dir := filepath.Join(root, modelFileName(spec.id))
 
 	marker := filepath.Join(dir, "spago_model.bin")
-	if info, err := os.Stat(marker); err == nil && !info.IsDir() {
+	if info, err := os.Stat(marker); err == nil && !info.IsDir() { // nosec GOSEC-G304 -- model marker files under the belai models dir
 		return dir, nil
 	}
 
@@ -78,7 +78,7 @@ func extractEmbedded(spec embeddedSpec) (string, error) {
 	}
 	// Re-verify the marker landed, so a partial extraction is a hard error
 	// rather than a silent next-startup retry against a broken directory.
-	if _, err := os.Stat(marker); err != nil {
+	if _, err := os.Stat(marker); err != nil { // nosec GOSEC-G304 -- model marker files under the belai models dir
 		return "", fmt.Errorf("embedded model %q extraction incomplete: %w", spec.id, err)
 	}
 	return dir, nil

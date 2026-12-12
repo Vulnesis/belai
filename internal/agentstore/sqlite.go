@@ -35,7 +35,7 @@ func sqlQuote(s string) string {
 type gooseAdapter struct{ sqlite string }
 
 func (g gooseAdapter) Sources(path string) ([]Source, error) {
-	fi, err := os.Stat(path)
+	fi, err := os.Stat(path) // nosec GOSEC-G304 -- a harness session database discovered in that harness's own data dir
 	if err != nil {
 		return nil, err
 	}
@@ -180,7 +180,7 @@ func (g gooseAdapter) Scan(ctx context.Context, src Source, re *regexp.Regexp, c
 type opencodeAdapter struct{ sqlite string }
 
 func (o opencodeAdapter) Sources(path string) ([]Source, error) {
-	fi, err := os.Stat(path)
+	fi, err := os.Stat(path) // nosec GOSEC-G304 -- a harness session database discovered in that harness's own data dir
 	if err != nil {
 		return nil, err
 	}

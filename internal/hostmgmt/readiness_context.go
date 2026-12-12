@@ -48,11 +48,11 @@ func lookupPair(t [][2]string, k string) string {
 
 // readSmall is a regular file's text, "" when it is missing or over limit.
 func readSmall(p string, limit int64) string {
-	fi, err := os.Stat(p)
+	fi, err := os.Stat(p) // nosec GOSEC-G304 -- fixed file names under the user's home or the project root
 	if err != nil || !fi.Mode().IsRegular() || fi.Size() > limit {
 		return ""
 	}
-	b, err := os.ReadFile(p)
+	b, err := os.ReadFile(p) // nosec GOSEC-G304 -- fixed file names under the user's home or the project root
 	if err != nil {
 		return ""
 	}
@@ -101,7 +101,7 @@ func contextFiles(root string) (paths []string, truncated bool) {
 					continue
 				}
 				if it.depth > 0 {
-					if _, err := os.Stat(filepath.Join(p, ".git")); err == nil {
+					if _, err := os.Stat(filepath.Join(p, ".git")); err == nil { // nosec GOSEC-G304 -- fixed file names under the user's home or the project root
 						continue
 					}
 				}
@@ -218,7 +218,7 @@ func repoContext(root, hooksDir, hooksPath string) *nodev1.ReadinessRepoContext 
 	}
 	c.Clouds = sortedKeys(clouds)
 	for _, d := range []string{".vulnesis", ".vulnetix"} {
-		if fi, err := os.Stat(filepath.Join(root, d)); err == nil && fi.IsDir() {
+		if fi, err := os.Stat(filepath.Join(root, d)); err == nil && fi.IsDir() { // nosec GOSEC-G304 -- fixed file names under the user's home or the project root
 			c.VulnesisConfig = true
 			scanners[[2]string{"vulnesis", d}] = true
 		}
@@ -280,7 +280,7 @@ func machineContext(home string) *nodev1.ReadinessMachineContext {
 	}
 	clouds := map[string]bool{}
 	for _, f := range contextCloudConfig {
-		if _, err := os.Stat(filepath.Join(home, filepath.FromSlash(f[0]))); err == nil {
+		if _, err := os.Stat(filepath.Join(home, filepath.FromSlash(f[0]))); err == nil { // nosec GOSEC-G304 -- fixed file names under the user's home or the project root
 			clouds[f[1]] = true
 		}
 	}
@@ -315,7 +315,7 @@ func harnessNames(home string, dirs []string, skills bool) []string {
 		}
 		for _, e := range ents {
 			if skills {
-				if fi, err := os.Stat(filepath.Join(dir, e.Name(), "SKILL.md")); err == nil && fi.Mode().IsRegular() {
+				if fi, err := os.Stat(filepath.Join(dir, e.Name(), "SKILL.md")); err == nil && fi.Mode().IsRegular() { // nosec GOSEC-G304 -- fixed file names under the user's home or the project root
 					names[e.Name()] = true
 				}
 			} else if n, ok := strings.CutSuffix(e.Name(), ".md"); ok {
@@ -373,7 +373,7 @@ func gitHooks(root, hooksDir, hooksPath string) *nodev1.ReadinessGitHooks {
 	h := hookSet{&nodev1.ReadinessGitHooks{HooksPath: hooksPath}}
 	managers := map[string]bool{}
 	for _, f := range lefthookFiles {
-		if fi, err := os.Stat(filepath.Join(root, f)); err != nil || !fi.Mode().IsRegular() {
+		if fi, err := os.Stat(filepath.Join(root, f)); err != nil || !fi.Mode().IsRegular() { // nosec GOSEC-G304 -- fixed file names under the user's home or the project root
 			continue
 		}
 		managers["lefthook"] = true
@@ -387,7 +387,7 @@ func gitHooks(root, hooksDir, hooksPath string) *nodev1.ReadinessGitHooks {
 		h.preCommit(v)
 	}
 	husky := filepath.Join(root, ".husky")
-	if fi, err := os.Stat(husky); err == nil && fi.IsDir() {
+	if fi, err := os.Stat(husky); err == nil && fi.IsDir() { // nosec GOSEC-G304 -- fixed file names under the user's home or the project root
 		managers["husky"] = true
 		for _, e := range gitHookEvents {
 			if t := readSmall(filepath.Join(husky, e), maxHookScript); t != "" {
@@ -590,6 +590,6 @@ func hookShimOwner(text string) string {
 }
 
 func isExecutable(p string) bool {
-	fi, err := os.Stat(p)
+	fi, err := os.Stat(p) // nosec GOSEC-G304 -- fixed file names under the user's home or the project root
 	return err == nil && fi.Mode().IsRegular() && (runtime.GOOS == "windows" || fi.Mode().Perm()&0o111 != 0)
 }

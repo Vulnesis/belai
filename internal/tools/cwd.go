@@ -144,7 +144,7 @@ func resolveRootDir(dir string) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	info, err := os.Stat(abs)
+	info, err := os.Stat(abs) // nosec GOSEC-G304 -- a path confined to a session root by the working-directory resolver
 	if err != nil {
 		return "", err
 	}
@@ -268,7 +268,7 @@ func (c *Cwd) Change(raw string) (string, error) {
 	if rel != "" {
 		abs = filepath.Join(c.primary, filepath.FromSlash(rel))
 	}
-	info, err := os.Stat(abs)
+	info, err := os.Stat(abs) // nosec GOSEC-G304 -- a path confined to a session root by the working-directory resolver
 	if err != nil {
 		return "", err
 	}
@@ -297,7 +297,7 @@ func (c *Cwd) Restore(rel string) bool {
 		return false
 	}
 	if rel != "" {
-		info, err := os.Stat(filepath.Join(c.primary, filepath.FromSlash(rel)))
+		info, err := os.Stat(filepath.Join(c.primary, filepath.FromSlash(rel))) // nosec GOSEC-G304 -- a path confined to a session root by the working-directory resolver
 		if err != nil || !info.IsDir() {
 			rel = ""
 		}

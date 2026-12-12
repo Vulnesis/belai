@@ -46,12 +46,12 @@ func dirGit(dir sessionsync.RCDir) sessionsync.RCDir {
 // or "" when the clone did not record one.
 func originHead(root string) string {
 	gitDir := filepath.Join(root, ".git")
-	if data, err := os.ReadFile(gitDir); err == nil {
+	if data, err := os.ReadFile(gitDir); err == nil { // nosec GOSEC-G304 -- git metadata of a trusted directory
 		// A linked worktree: the shared refs live in the main repository.
 		line := strings.TrimSpace(string(data))
 		if p, ok := strings.CutPrefix(line, "gitdir: "); ok {
 			gitDir = strings.TrimSpace(p)
-			if c, err := os.ReadFile(filepath.Join(gitDir, "commondir")); err == nil {
+			if c, err := os.ReadFile(filepath.Join(gitDir, "commondir")); err == nil { // nosec GOSEC-G304 -- git metadata of a trusted directory
 				common := strings.TrimSpace(string(c))
 				if !filepath.IsAbs(common) {
 					common = filepath.Join(gitDir, common)
@@ -60,7 +60,7 @@ func originHead(root string) string {
 			}
 		}
 	}
-	data, err := os.ReadFile(filepath.Join(gitDir, "refs", "remotes", "origin", "HEAD"))
+	data, err := os.ReadFile(filepath.Join(gitDir, "refs", "remotes", "origin", "HEAD")) // nosec GOSEC-G304 -- git metadata of a trusted directory
 	if err != nil {
 		return ""
 	}

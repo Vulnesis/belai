@@ -105,7 +105,7 @@ func (w *Write) Execute(ctx context.Context, args map[string]any) (Result, error
 		return Result{}, err
 	}
 	full := res.Abs()
-	if fi, err := os.Stat(full); err == nil && fi.IsDir() {
+	if fi, err := os.Stat(full); err == nil && fi.IsDir() { // nosec GOSEC-G304 -- a path argument confined to a session root by resolveNewPath and SanitizeNewPath
 		return Result{}, fmt.Errorf("path is a directory")
 	}
 	if err := w.Reads.Check(full, res.Rel); err != nil {
@@ -179,7 +179,7 @@ func readExisting(path string, max int64) (string, bool) {
 	if err != nil || !fi.Mode().IsRegular() || fi.Size() > max {
 		return "", false
 	}
-	body, err := os.ReadFile(path)
+	body, err := os.ReadFile(path) // nosec GOSEC-G304 -- a path argument confined to a session root by resolveNewPath and SanitizeNewPath
 	if err != nil {
 		return "", false
 	}

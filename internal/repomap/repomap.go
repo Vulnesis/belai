@@ -341,25 +341,25 @@ func commands(root string, recipes []string) Commands {
 		pick(&c.Fmt, "fmt")
 		pick(&c.Lint, "lint", "vet")
 	}
-	if _, err := os.Stat(filepath.Join(root, "Makefile")); err == nil {
+	if _, err := os.Stat(filepath.Join(root, "Makefile")); err == nil { // nosec GOSEC-G304 -- fixed manifest names under the project root
 		c.Build = append(c.Build, "make build")
 		c.Test = append(c.Test, "make test")
 	}
-	if _, err := os.Stat(filepath.Join(root, "go.mod")); err == nil {
+	if _, err := os.Stat(filepath.Join(root, "go.mod")); err == nil { // nosec GOSEC-G304 -- fixed manifest names under the project root
 		c.Build = append(c.Build, "go build ./...")
 		c.Test = append(c.Test, "go test ./...")
 		c.Fmt = append(c.Fmt, "gofmt -w .")
 		c.Lint = append(c.Lint, "go vet ./...")
 	}
-	if _, err := os.Stat(filepath.Join(root, "Cargo.toml")); err == nil {
+	if _, err := os.Stat(filepath.Join(root, "Cargo.toml")); err == nil { // nosec GOSEC-G304 -- fixed manifest names under the project root
 		c.Build = append(c.Build, "cargo build")
 		c.Test = append(c.Test, "cargo test")
 	}
-	if _, err := os.Stat(filepath.Join(root, "pyproject.toml")); err == nil {
+	if _, err := os.Stat(filepath.Join(root, "pyproject.toml")); err == nil { // nosec GOSEC-G304 -- fixed manifest names under the project root
 		c.Build = append(c.Build, "pip install -e .")
 		c.Test = append(c.Test, "pytest")
 	}
-	if _, err := os.Stat(filepath.Join(root, "package.json")); err == nil {
+	if _, err := os.Stat(filepath.Join(root, "package.json")); err == nil { // nosec GOSEC-G304 -- fixed manifest names under the project root
 		c.Build = append(c.Build, "npm run build")
 		c.Test = append(c.Test, "npm test")
 	}
@@ -405,7 +405,7 @@ func appendNew(dst []string, vals ...string) []string {
 
 // fileExists reports whether a marker file is present under root.
 func fileExists(root, name string) bool {
-	_, err := os.Stat(filepath.Join(root, name))
+	_, err := os.Stat(filepath.Join(root, name)) // nosec GOSEC-G304 -- fixed manifest names under the project root
 	return err == nil
 }
 
@@ -413,11 +413,11 @@ func fileExists(root, name string) bool {
 // main.go files under cmd/.
 func entrypoints(ctx context.Context, root string) []string {
 	var out []string
-	if _, err := os.Stat(filepath.Join(root, "main.go")); err == nil {
+	if _, err := os.Stat(filepath.Join(root, "main.go")); err == nil { // nosec GOSEC-G304 -- fixed manifest names under the project root
 		out = append(out, "main.go")
 	}
 	cmdDir := filepath.Join(root, "cmd")
-	if _, err := os.Stat(cmdDir); err == nil {
+	if _, err := os.Stat(cmdDir); err == nil { // nosec GOSEC-G304 -- fixed manifest names under the project root
 		_ = filepath.WalkDir(cmdDir, func(path string, d os.DirEntry, err error) error {
 			if ctx.Err() != nil {
 				return filepath.SkipAll
@@ -492,7 +492,7 @@ func layout(ctx context.Context, root string) []DirSummary {
 func agentsFiles(root string) []AgentsFile {
 	var out []AgentsFile
 	for _, name := range InstructionFileNames {
-		fi, err := os.Stat(filepath.Join(root, name))
+		fi, err := os.Stat(filepath.Join(root, name)) // nosec GOSEC-G304 -- fixed manifest names under the project root
 		if err == nil {
 			out = append(out, AgentsFile{Name: name, Size: fi.Size()})
 		}
@@ -510,7 +510,7 @@ const maxRecipes = 40
 func justRecipes(root string) []string {
 	var data []byte
 	for _, name := range []string{"justfile", "Justfile", ".justfile"} {
-		b, err := os.ReadFile(filepath.Join(root, name))
+		b, err := os.ReadFile(filepath.Join(root, name)) // nosec GOSEC-G304 -- fixed manifest names under the project root
 		if err == nil {
 			data = b
 			break

@@ -34,7 +34,7 @@ func AcquireFileLock(path string) (func(), error) {
 			// permission error will not clear by itself.
 			return nil, err
 		}
-		if fi, stErr := os.Stat(path); stErr == nil && time.Since(fi.ModTime()) > LockStaleAfter {
+		if fi, stErr := os.Stat(path); stErr == nil && time.Since(fi.ModTime()) > LockStaleAfter { // nosec GOSEC-G304 -- a lock file under the belai home dir
 			_ = os.Remove(path)
 			continue
 		}

@@ -372,7 +372,7 @@ func checkProgram(dir, first string, allowed []string) (bool, error) {
 		return false, fmt.Errorf("program %q must be a file inside the bundle or an allowed program name", clipKey(first))
 	}
 	if resolved, err := resolveIn(dir, first); err == nil {
-		if fi, serr := os.Stat(resolved); serr == nil && fi.Mode().IsRegular() {
+		if fi, serr := os.Stat(resolved); serr == nil && fi.Mode().IsRegular() { // nosec GOSEC-G304 -- a hook command resolved inside the hook's own dir
 			return false, nil
 		}
 	}

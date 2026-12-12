@@ -21,8 +21,8 @@ func StableExe(exe string) string {
 		}
 		opt := strings.Join(append(append(append([]string{}, parts[:i]...), "opt", parts[i+1]), parts[i+3:]...), "/")
 		opt = filepath.FromSlash(opt)
-		a, errA := os.Stat(opt)
-		b, errB := os.Stat(exe)
+		a, errA := os.Stat(opt) // nosec GOSEC-G304 -- the resolved vulnesis CLI binary and this executable
+		b, errB := os.Stat(exe) // nosec GOSEC-G304 -- the resolved vulnesis CLI binary and this executable
 		if errA == nil && errB == nil && os.SameFile(a, b) {
 			return opt
 		}

@@ -48,7 +48,7 @@ func save(p AgentProfile, replaces string) (string, error) {
 	path := filepath.Join(dir, p.FileName())
 	// A rename must never clobber a sibling profile: refuse to write a path
 	// that already exists and holds a different Name.
-	if existing, err := os.ReadFile(path); err == nil {
+	if existing, err := os.ReadFile(path); err == nil { // nosec GOSEC-G304 -- profile store files under the belai home, named from a validated id or listed
 		var prev AgentProfile
 		if json.Unmarshal(existing, &prev) == nil {
 			if prev.Name != "" && prev.Name != p.Name {
@@ -125,7 +125,7 @@ func stored() ([]AgentProfile, error) {
 		if e.IsDir() || !strings.HasSuffix(e.Name(), ".json") {
 			continue
 		}
-		data, err := os.ReadFile(filepath.Join(dir, e.Name()))
+		data, err := os.ReadFile(filepath.Join(dir, e.Name())) // nosec GOSEC-G304 -- profile store files under the belai home, named from a validated id or listed
 		if err != nil {
 			continue
 		}
@@ -267,7 +267,7 @@ func Load(name string) (AgentProfile, error) {
 	p := AgentProfile{Name: name}
 	fileName := p.FileName()
 	path := filepath.Join(dir, fileName)
-	data, err := os.ReadFile(path)
+	data, err := os.ReadFile(path) // nosec GOSEC-G304 -- profile store files under the belai home, named from a validated id or listed
 	if err != nil {
 		if !os.IsNotExist(err) {
 			return AgentProfile{}, err
@@ -283,7 +283,7 @@ func Load(name string) (AgentProfile, error) {
 			if e.IsDir() || !strings.HasSuffix(e.Name(), ".json") {
 				continue
 			}
-			data, readErr := os.ReadFile(filepath.Join(dir, e.Name()))
+			data, readErr := os.ReadFile(filepath.Join(dir, e.Name())) // nosec GOSEC-G304 -- profile store files under the belai home, named from a validated id or listed
 			if readErr != nil {
 				continue
 			}

@@ -169,7 +169,7 @@ func NoteHost(stateDir, version, osName, hostname string) {
 	}
 	path := filepath.Join(stateDir, "sync", "host-audit.json")
 	var prev hostState
-	data, err := os.ReadFile(path)
+	data, err := os.ReadFile(path) // nosec GOSEC-G304 -- the audit log under the belai home dir
 	first := errors.Is(err, os.ErrNotExist)
 	if err == nil {
 		_ = json.Unmarshal(data, &prev)

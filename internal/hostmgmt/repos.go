@@ -175,7 +175,7 @@ func runRepoClone(ctx context.Context, c *call, pl *Plan) result {
 
 // worktreeOrphan reports whether a linked worktree's repository is gone.
 func worktreeOrphan(dir string) (orphan, linked bool) {
-	data, err := os.ReadFile(filepath.Join(dir, ".git"))
+	data, err := os.ReadFile(filepath.Join(dir, ".git")) // nosec GOSEC-G304 -- git metadata under a repo the host manages
 	if err != nil {
 		return false, false
 	}
@@ -186,7 +186,7 @@ func worktreeOrphan(dir string) (orphan, linked bool) {
 	if !filepath.IsAbs(p) {
 		p = filepath.Join(dir, p)
 	}
-	_, err = os.Stat(p)
+	_, err = os.Stat(p) // nosec GOSEC-G304 -- git metadata under a repo the host manages
 	return os.IsNotExist(err), true
 }
 

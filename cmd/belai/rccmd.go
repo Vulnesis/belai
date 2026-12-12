@@ -565,7 +565,7 @@ func rcDetach(args []string, stdout, stderr io.Writer, url string) int {
 		time.Sleep(200 * time.Millisecond)
 	}
 	// It exited (a failed preflight) or never came up: show what it said.
-	if b, err := os.ReadFile(logPath); err == nil && int64(len(b)) > start {
+	if b, err := os.ReadFile(logPath); err == nil && int64(len(b)) > start { // nosec GOSEC-G304 -- the daemon log under the belai home dir
 		fmt.Fprint(stderr, string(b[start:]))
 	}
 	fmt.Fprintln(stderr, "belai rc did not start; see", logPath)

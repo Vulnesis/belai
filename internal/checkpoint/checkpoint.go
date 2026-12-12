@@ -260,7 +260,7 @@ func validPath(p string) bool {
 }
 
 func (t *Tracker) load() error {
-	f, err := os.Open(t.indexPath())
+	f, err := os.Open(t.indexPath()) // nosec GOSEC-G304 -- checkpoint index and blobs under the belai home, or a tracked file under the session root
 	if errors.Is(err, fs.ErrNotExist) {
 		return t.scanBlobs()
 	}
@@ -687,7 +687,7 @@ func (t *Tracker) captureLocked(c *cp, abs string) (fileRec, error) {
 	if why := t.copyDeniedLocked(abs); why != "" {
 		return skip(why)
 	}
-	body, err := os.ReadFile(abs)
+	body, err := os.ReadFile(abs) // nosec GOSEC-G304 -- checkpoint index and blobs under the belai home, or a tracked file under the session root
 	if err != nil {
 		return fr, fmt.Errorf("checkpoint: %w", err)
 	}
@@ -917,7 +917,7 @@ func (t *Tracker) planOneLocked(f fileRec) (Change, bool) {
 				return ch, true
 			}
 			if cur.Size() == f.Size {
-				if body, err := os.ReadFile(f.Path); err == nil {
+				if body, err := os.ReadFile(f.Path); err == nil { // nosec GOSEC-G304 -- checkpoint index and blobs under the belai home, or a tracked file under the session root
 					sum := sha256.Sum256(body)
 					if hex.EncodeToString(sum[:]) == f.SHA && uint32(cur.Mode().Perm()) == f.Mode {
 						return ch, false
@@ -1043,7 +1043,7 @@ func (t *Tracker) writeLocked(ch Change) bool {
 	if !t.recheckLocked(ch) || !validSHA(ch.sha) {
 		return false
 	}
-	body, err := os.ReadFile(filepath.Join(t.blobDir(), ch.sha))
+	body, err := os.ReadFile(filepath.Join(t.blobDir(), ch.sha)) // nosec GOSEC-G304 -- checkpoint index and blobs under the belai home, or a tracked file under the session root
 	if err != nil {
 		return false
 	}

@@ -80,7 +80,7 @@ func (r *Registry) TakeCoord(id string) (CoordSpec, bool, error) {
 		return CoordSpec{}, false, nil
 	}
 	p := r.coordPath(id)
-	f, err := os.Open(p)
+	f, err := os.Open(p) // nosec GOSEC-G304 -- fleet files under the belai home dir, names from validated ids
 	if errors.Is(err, os.ErrNotExist) {
 		return CoordSpec{}, false, nil
 	}

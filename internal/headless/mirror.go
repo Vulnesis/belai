@@ -90,7 +90,7 @@ func (m *Mirror) Touch() {
 		return
 	}
 	if !m.active {
-		if _, err := os.Stat(m.info.Path); err != nil {
+		if _, err := os.Stat(m.info.Path); err != nil { // nosec GOSEC-G304 -- the session file this headless run writes
 			return
 		}
 		m.syncer.Activate(m.info)

@@ -97,7 +97,7 @@ func ReadReviewFindings(dir, commit string) ReviewResult {
 }
 
 func scaFindings(path, commit string) ([]ReviewFinding, bool) {
-	f, err := os.Open(path)
+	f, err := os.Open(path) // nosec GOSEC-G304 -- scanner artefacts under the project root
 	if err != nil {
 		return nil, false
 	}
@@ -141,7 +141,7 @@ func scaFindings(path, commit string) ([]ReviewFinding, bool) {
 }
 
 func sarifFindings(path, kind string) ([]ReviewFinding, error) {
-	f, err := os.Open(path)
+	f, err := os.Open(path) // nosec GOSEC-G304 -- scanner artefacts under the project root
 	if err != nil {
 		return nil, err
 	}

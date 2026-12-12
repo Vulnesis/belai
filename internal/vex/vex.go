@@ -277,7 +277,7 @@ func Write(root string, in Input) (string, error) {
 }
 
 func previousVersion(path string) int {
-	data, err := os.ReadFile(path)
+	data, err := os.ReadFile(path) // nosec GOSEC-G304 -- a VEX file under the project root
 	if err != nil || len(data) > 1<<20 {
 		return 0
 	}

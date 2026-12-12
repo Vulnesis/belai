@@ -69,7 +69,7 @@ type Rollup struct {
 // RollupFile reads a session's JSONL and adds it up. A missing file is an
 // error; a damaged line is skipped.
 func RollupFile(path string) (*Rollup, error) {
-	f, err := os.Open(path)
+	f, err := os.Open(path) // nosec GOSEC-G304 -- session logs under the belai home dir
 	if err != nil {
 		return nil, err
 	}

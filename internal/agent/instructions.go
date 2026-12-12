@@ -175,7 +175,7 @@ func touchedDir(cwd *tools.Cwd, raw string) (string, bool) {
 		abs = filepath.Join(parent, filepath.Base(raw))
 	}
 	dir := abs
-	if fi, err := os.Stat(abs); err != nil || !fi.IsDir() {
+	if fi, err := os.Stat(abs); err != nil || !fi.IsDir() { // nosec GOSEC-G304 -- a directory under the session root, joined from a root-relative path
 		dir = filepath.Dir(abs)
 	}
 	rel, err := filepath.Rel(cwd.Root(), dir)

@@ -70,7 +70,7 @@ func prepare(out, name string, verify func(string) error, fetch func() (string, 
 }
 
 func copyFile(src, dest string) error {
-	in, err := os.Open(src)
+	in, err := os.Open(src) // nosec GOSEC-G304 -- developer tool: files in its own work dir
 	if err != nil {
 		return err
 	}
@@ -99,7 +99,7 @@ func repoRoot() (string, error) {
 		return "", err
 	}
 	for {
-		if _, err := os.Stat(filepath.Join(dir, "go.mod")); err == nil {
+		if _, err := os.Stat(filepath.Join(dir, "go.mod")); err == nil { // nosec GOSEC-G304 -- developer tool: files in its own work dir
 			return dir, nil
 		}
 		parent := filepath.Dir(dir)

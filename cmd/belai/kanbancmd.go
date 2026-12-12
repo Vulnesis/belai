@@ -169,7 +169,7 @@ func (k *kanbanCLI) run(cmd string, rest []string, stdin io.Reader, stdout, stde
 		}
 		title := strings.Join(fs.Args(), " ")
 		if *bodyFile != "" {
-			data, err := os.ReadFile(*bodyFile)
+			data, err := os.ReadFile(*bodyFile) // nosec GOSEC-G304 -- a file the user named on the belai command line
 			if err != nil {
 				return 1, err
 			}
@@ -375,7 +375,7 @@ type importGate struct {
 func (k *kanbanCLI) importItems(path string, stdin io.Reader, stdout io.Writer) (int, error) {
 	var r io.Reader = stdin
 	if path != "-" {
-		f, err := os.Open(path)
+		f, err := os.Open(path) // nosec GOSEC-G304 -- a file the user named on the belai command line
 		if err != nil {
 			return 1, err
 		}

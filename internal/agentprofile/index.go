@@ -52,7 +52,7 @@ const (
 // their index. Names come from the files themselves.
 func BuildIndex(root string) (Index, error) {
 	idx := Index{Schema: SchemaVersion}
-	read := func(rel string) ([]byte, error) { return os.ReadFile(filepath.Join(root, filepath.FromSlash(rel))) }
+	read := func(rel string) ([]byte, error) { return os.ReadFile(filepath.Join(root, filepath.FromSlash(rel))) } // nosec GOSEC-G304 -- profile store files under the belai home, joined from a listed relative path
 	sum := func(b []byte) string { h := sha256.Sum256(b); return hex.EncodeToString(h[:]) }
 
 	files, err := filepath.Glob(filepath.Join(root, filepath.FromSlash(profilesDir), "*.json"))

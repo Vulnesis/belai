@@ -81,7 +81,7 @@ func Scan(home string) []Found {
 
 // readCapped reads path, refusing any file larger than maxFileSize.
 func readCapped(path string) ([]byte, error) {
-	f, err := os.Open(path)
+	f, err := os.Open(path) // nosec GOSEC-G304 -- agent config files found in the user's home or project
 	if err != nil {
 		return nil, err
 	}
@@ -114,7 +114,7 @@ func dataDir(home string) string {
 
 // dirExists reports whether a directory (not a file) exists at path.
 func dirExists(path string) bool {
-	info, err := os.Stat(path)
+	info, err := os.Stat(path) // nosec GOSEC-G304 -- agent config files found in the user's home or project
 	return err == nil && info.IsDir()
 }
 

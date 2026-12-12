@@ -208,12 +208,12 @@ func (r *Registry) listAgent(ctx context.Context, a Agent, dirs []string) []Sour
 // cached returns the store's summary when the file is unchanged, the stale
 // one to continue from otherwise, and the file's current size and mtime.
 func (r *Registry) cached(path string) (c *listCache, fresh bool, size int64, mtime time.Time, err error) {
-	fi, err := os.Stat(path)
+	fi, err := os.Stat(path) // nosec GOSEC-G304 -- a harness session store discovered in that harness's own data dir
 	if err != nil {
 		return nil, false, 0, time.Time{}, err
 	}
 	size, mtime = fi.Size(), fi.ModTime()
-	if wal, err := os.Stat(path + "-wal"); err == nil && wal.ModTime().After(mtime) {
+	if wal, err := os.Stat(path + "-wal"); err == nil && wal.ModTime().After(mtime) { // nosec GOSEC-G304 -- a harness session store discovered in that harness's own data dir
 		mtime = wal.ModTime()
 	}
 	r.listMu.Lock()
@@ -308,7 +308,7 @@ func (r *Registry) listJSONL(a Agent, path string) (Source, bool) {
 // offset after the last complete line (a torn last line is read next time).
 // A line longer than maxListLine is skipped.
 func scanLinesFrom(path string, off int64, fn func([]byte)) (int64, error) {
-	f, err := os.Open(path)
+	f, err := os.Open(path) // nosec GOSEC-G304 -- a harness session store discovered in that harness's own data dir
 	if err != nil {
 		return off, err
 	}
@@ -418,7 +418,7 @@ func (r *Registry) listOpaque(a Agent, path string) []Source {
 		if srcs[i].SessionID == "" {
 			srcs[i].SessionID = strings.TrimSuffix(filepath.Base(path), filepath.Ext(path))
 		}
-		if fi, err := os.Stat(path); err == nil {
+		if fi, err := os.Stat(path); err == nil { // nosec GOSEC-G304 -- a harness session store discovered in that harness's own data dir
 			srcs[i].Size = fi.Size()
 		}
 	}
@@ -557,7 +557,7 @@ func textTime(s string) (time.Time, bool) {
 func codexThreadNames(home string) map[string]string {
 	out := map[string]string{}
 	path := harness.ExpandHarness(home, "~/.codex/session_index.jsonl", os.Getenv)
-	fi, err := os.Stat(path)
+	fi, err := os.Stat(path) // nosec GOSEC-G304 -- a harness session store discovered in that harness's own data dir
 	if err != nil || fi.Size() > maxDocBytes {
 		return out
 	}

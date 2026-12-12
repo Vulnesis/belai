@@ -73,7 +73,7 @@ func (s *Session) harnessReport() string {
 	msg := fmt.Sprintf("The turn ended without a written report after %d tool call(s).", s.turnToolRuns)
 	if s.turnHasTodos {
 		total := len(s.turnTodos.Items)
-		open := len(s.turnTodos.Open())
+		open := len(s.turnTodos.Open()) // nosec GOSEC-G304 -- not a file open: the Open method of the todo list
 		msg += fmt.Sprintf(" Todos: %d of %d done.", total-open, total)
 	}
 	return msg

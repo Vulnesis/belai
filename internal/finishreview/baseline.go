@@ -110,7 +110,7 @@ func LoadBaseline(file string) Baseline {
 	if err != nil || !st.Mode().IsRegular() || st.Size() > maxBaselineBytes {
 		return Baseline{}
 	}
-	data, err := os.ReadFile(file)
+	data, err := os.ReadFile(file) // nosec GOSEC-G304 -- the review baseline under the project config dir
 	if err != nil {
 		return Baseline{}
 	}

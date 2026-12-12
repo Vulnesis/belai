@@ -390,7 +390,7 @@ func (r *Registry) GetRun(id string) (CrewRun, error) {
 	if !runShape.MatchString(id) {
 		return CrewRun{}, fmt.Errorf("fleet: invalid crew run id %q", id)
 	}
-	data, err := os.ReadFile(r.runPath(id))
+	data, err := os.ReadFile(r.runPath(id)) // nosec GOSEC-G304 -- fleet files under the belai home dir, run ids checked by runShape
 	if errors.Is(err, os.ErrNotExist) {
 		return CrewRun{}, fmt.Errorf("no crew run %q", id)
 	}

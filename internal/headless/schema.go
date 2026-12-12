@@ -86,7 +86,7 @@ func ParseSchema(path string) (*Schema, error) {
 	if err := sanitize.PathText(path); err != nil {
 		return nil, fmt.Errorf("json-schema: the path has invalid characters")
 	}
-	f, err := os.Open(path)
+	f, err := os.Open(path) // nosec GOSEC-G304 -- a schema file the user named on the command line
 	if err != nil {
 		return nil, fmt.Errorf("json-schema: %w", err)
 	}

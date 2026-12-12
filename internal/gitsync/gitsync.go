@@ -403,7 +403,7 @@ func inProgress(gitDir string) string {
 		{"rebase-merge", "a rebase"}, {"rebase-apply", "a rebase"}, {"MERGE_HEAD", "a merge"},
 		{"CHERRY_PICK_HEAD", "a cherry-pick"}, {"REVERT_HEAD", "a revert"}, {"BISECT_LOG", "a bisect"},
 	} {
-		if _, err := os.Stat(filepath.Join(gitDir, c.file)); err == nil {
+		if _, err := os.Stat(filepath.Join(gitDir, c.file)); err == nil { // nosec GOSEC-G304 -- git metadata files under the repo root
 			return c.name
 		}
 	}

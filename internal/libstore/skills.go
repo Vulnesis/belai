@@ -122,7 +122,7 @@ func readRegular(path string, max int64) (data []byte, why string) {
 	case fi.Size() > max:
 		return nil, fmt.Sprintf("the file is larger than %d bytes", max)
 	}
-	data, err = os.ReadFile(path)
+	data, err = os.ReadFile(path) // nosec GOSEC-G304 -- library files under the belai home dir
 	if err != nil {
 		return nil, err.Error()
 	}

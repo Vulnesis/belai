@@ -61,7 +61,7 @@ func loadNegative() (map[string]int64, string) {
 	if path == "" {
 		return m, ""
 	}
-	if data, err := os.ReadFile(path); err == nil {
+	if data, err := os.ReadFile(path); err == nil { // nosec GOSEC-G304 -- the cache file under the belai home dir
 		_ = json.Unmarshal(data, &m)
 	}
 	return m, path

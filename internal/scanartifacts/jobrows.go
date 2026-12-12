@@ -26,7 +26,7 @@ type BOMRow struct {
 // whole, and a field that is not identifier-shaped is cleaned the way the
 // review findings are (plain).
 func BOMRows(ctx context.Context, path string, maxBytes int64, limit int) ([]BOMRow, error) {
-	file, err := os.Open(path)
+	file, err := os.Open(path) // nosec GOSEC-G304 -- scanner artefacts under the project root
 	if err != nil {
 		return nil, err
 	}
@@ -106,7 +106,7 @@ var triageResolved = map[string]bool{"not_affected": true, "fixed": true}
 // writes and returns the findings still open, at most limit. A file that is
 // not that array reads as an error and no rows.
 func ReadTriageRows(path string, limit int) ([]TriageRow, error) {
-	f, err := os.Open(path)
+	f, err := os.Open(path) // nosec GOSEC-G304 -- scanner artefacts under the project root
 	if err != nil {
 		return nil, err
 	}

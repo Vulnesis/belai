@@ -243,7 +243,7 @@ func (r *MemoryReplicator) Pull(ctx context.Context) error {
 
 func (r *MemoryReplicator) state() memoryState {
 	var st memoryState
-	data, err := os.ReadFile(filepath.Join(r.root, r.stateName()))
+	data, err := os.ReadFile(filepath.Join(r.root, r.stateName())) // nosec GOSEC-G304 -- sync state under the belai home dir
 	if err == nil {
 		_ = json.Unmarshal(data, &st)
 	}

@@ -66,7 +66,7 @@ func WarmDocs(ctx context.Context, pipe *rolemanager.Pipeline, root string) int 
 		go func(abs string) {
 			defer wg.Done()
 			defer func() { <-sem }()
-			b, err := os.ReadFile(abs)
+			b, err := os.ReadFile(abs) // nosec GOSEC-G304 -- a file git lists in the session root
 			if err != nil || len(b) > WarmDocsMaxBytes || bytes.IndexByte(b, 0) >= 0 {
 				return
 			}
@@ -110,7 +110,7 @@ func warmDocFiles(ctx context.Context, root string) []string {
 			continue
 		}
 		abs := filepath.Join(root, filepath.FromSlash(r))
-		if info, err := os.Stat(abs); err != nil || !info.Mode().IsRegular() || info.Size() > WarmDocsMaxBytes {
+		if info, err := os.Stat(abs); err != nil || !info.Mode().IsRegular() || info.Size() > WarmDocsMaxBytes { // nosec GOSEC-G304 -- a file git lists in the session root
 			continue
 		}
 		files = append(files, abs)

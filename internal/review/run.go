@@ -140,7 +140,7 @@ func readSmall(path string, max int64) (string, bool) {
 	if err != nil || !fi.Mode().IsRegular() || fi.Size() > max {
 		return "", false
 	}
-	f, err := os.Open(path)
+	f, err := os.Open(path) // nosec GOSEC-G304 -- review files under the belai home dir
 	if err != nil {
 		return "", false
 	}

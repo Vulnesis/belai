@@ -191,7 +191,7 @@ func listDirectories(root string) ([]string, error) {
 	if err != nil {
 		return nil, err
 	}
-	info, err := os.Stat(absRoot)
+	info, err := os.Stat(absRoot) // nosec GOSEC-G304 -- a directory the user is browsing in the picker
 	if err != nil {
 		return nil, err
 	}

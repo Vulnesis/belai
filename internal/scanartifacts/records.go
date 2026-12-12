@@ -32,7 +32,7 @@ func Records(ctx context.Context, kind Kind, path string, maxBytes int64) ([]str
 }
 
 func sarifRecords(ctx context.Context, path string, maxBytes int64) ([]string, error) {
-	f, err := os.Open(path)
+	f, err := os.Open(path) // nosec GOSEC-G304 -- scanner artefacts under the project root
 	if err != nil {
 		return nil, err
 	}
@@ -71,7 +71,7 @@ func sarifRecords(ctx context.Context, path string, maxBytes int64) ([]string, e
 }
 
 func cycloneDXRecords(ctx context.Context, path string, maxBytes int64) ([]string, error) {
-	file, err := os.Open(path)
+	file, err := os.Open(path) // nosec GOSEC-G304 -- scanner artefacts under the project root
 	if err != nil {
 		return nil, err
 	}
@@ -145,7 +145,7 @@ func cycloneDXRecords(ctx context.Context, path string, maxBytes int64) ([]strin
 }
 
 func openVEXRecords(ctx context.Context, path string, maxBytes int64) ([]string, error) {
-	f, err := os.Open(path)
+	f, err := os.Open(path) // nosec GOSEC-G304 -- scanner artefacts under the project root
 	if err != nil {
 		return nil, err
 	}

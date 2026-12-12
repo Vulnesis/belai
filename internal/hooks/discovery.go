@@ -25,7 +25,7 @@ func LoadDir(dir string, pol posture.Policy) ([]*Hook, error) {
 		if e.IsDir() || filepath.Ext(e.Name()) != ".json" {
 			continue
 		}
-		data, err := os.ReadFile(filepath.Join(dir, e.Name()))
+		data, err := os.ReadFile(filepath.Join(dir, e.Name())) // nosec GOSEC-G304 -- hook files listed from the user's hook config dirs
 		if err != nil {
 			continue
 		}

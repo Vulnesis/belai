@@ -24,7 +24,7 @@ func Detect(workdir string) (Info, bool) {
 	}
 
 	headFile := filepath.Join(gitDir, "HEAD")
-	data, err := os.ReadFile(headFile)
+	data, err := os.ReadFile(headFile) // nosec GOSEC-G304 -- git metadata files under the repo root
 	if err != nil {
 		return Info{Root: root}, true
 	}
@@ -59,13 +59,13 @@ func findGit(dir string) (root, gitDir string) {
 	}
 	for {
 		gitPath := filepath.Join(abs, ".git")
-		fi, err := os.Stat(gitPath)
+		fi, err := os.Stat(gitPath) // nosec GOSEC-G304 -- git metadata files under the repo root
 		if err == nil {
 			if fi.IsDir() {
-				if _, err := os.Stat(filepath.Join(gitPath, "HEAD")); err == nil {
+				if _, err := os.Stat(filepath.Join(gitPath, "HEAD")); err == nil { // nosec GOSEC-G304 -- git metadata files under the repo root
 					return abs, gitPath
 				}
-			} else if data, err := os.ReadFile(gitPath); err == nil {
+			} else if data, err := os.ReadFile(gitPath); err == nil { // nosec GOSEC-G304 -- git metadata files under the repo root
 				// .git file → worktree
 				line := strings.TrimSpace(string(data))
 				const prefix = "gitdir: "
@@ -91,14 +91,14 @@ func OriginURL(workdir string) string {
 	if gitDir == "" {
 		return ""
 	}
-	if data, err := os.ReadFile(filepath.Join(gitDir, "commondir")); err == nil {
+	if data, err := os.ReadFile(filepath.Join(gitDir, "commondir")); err == nil { // nosec GOSEC-G304 -- git metadata files under the repo root
 		common := strings.TrimSpace(string(data))
 		if !filepath.IsAbs(common) {
 			common = filepath.Join(gitDir, common)
 		}
 		gitDir = common
 	}
-	data, err := os.ReadFile(filepath.Join(gitDir, "config"))
+	data, err := os.ReadFile(filepath.Join(gitDir, "config")) // nosec GOSEC-G304 -- git metadata files under the repo root
 	if err != nil {
 		return ""
 	}

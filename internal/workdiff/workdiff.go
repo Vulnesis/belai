@@ -197,7 +197,7 @@ func build(ctx context.Context, root string, hasHead bool, f File, hide func(str
 			f.Note = "too large to diff"
 			return f
 		}
-		b, err := os.ReadFile(abs)
+		b, err := os.ReadFile(abs) // nosec GOSEC-G304 -- a changed file under the repo root git reported
 		if err != nil {
 			f.Note = "unreadable"
 			return f

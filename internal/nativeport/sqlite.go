@@ -257,7 +257,7 @@ func (d sqliteDialect) spec(name string) (tableSpec, bool) {
 func (d sqliteDialect) targetDB(home string) (string, error) {
 	for _, s := range d.stores {
 		p := filepath.Join(home, s)
-		if fi, err := os.Stat(p); err == nil && fi.Mode().IsRegular() {
+		if fi, err := os.Stat(p); err == nil && fi.Mode().IsRegular() { // nosec GOSEC-G304 -- a harness session database discovered in that harness's own data dir
 			return p, nil
 		}
 	}
