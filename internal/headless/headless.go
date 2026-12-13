@@ -40,7 +40,7 @@ import (
 )
 
 // Params configures one headless session.
-type Params struct {
+type Params struct { // nosec VNX-1043 -- parameter bag: every input of a headless session, set by name by its callers
 	Cfg     run.Config
 	Client  *http.Client
 	Posture posture.Policy

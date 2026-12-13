@@ -99,21 +99,28 @@ const (
 	recoveryAliveCheck = 10 * time.Second
 )
 
-// Manager owns the supervised-process library.
-type Manager struct {
-	mu       sync.RWMutex
-	procs    map[string]*processInstance
-	history  map[string]Process
-	nextID   int
-	events   chan Event
+// turnEnv is what a recovery subagent is built from: the directory,
+// provider configuration, HTTP client, settings and posture the manager was
+// created with (posture changes with SetPosture).
+type turnEnv struct {
 	workdir  string
 	cfg      run.Config
 	client   *http.Client
 	settings config.Settings
 	posture  posture.Policy
-	live     *posture.Live
-	caps     tools.Capabilities
-	logsDir  string
+}
+
+// Manager owns the supervised-process library.
+type Manager struct {
+	mu      sync.RWMutex
+	procs   map[string]*processInstance
+	history map[string]Process
+	nextID  int
+	events  chan Event
+	turnEnv
+	live    *posture.Live
+	caps    tools.Capabilities
+	logsDir string
 	// lookupEnv reads a host environment variable for an `env:NAME` value of a
 	// structured process (os.LookupEnv unless a test replaces it).
 	lookupEnv func(string) (string, bool)
@@ -194,17 +201,13 @@ func NewManager(workdir string, cfg run.Config, client *http.Client,
 	pruneLogs(logsDir)
 
 	m := &Manager{
-		procs:    make(map[string]*processInstance),
-		history:  make(map[string]Process),
-		events:   make(chan Event, 256),
-		workdir:  workdir,
-		cfg:      cfg,
-		client:   client,
-		settings: settings,
-		posture:  pol,
-		live:     posture.NewLive(pol, false),
-		caps:     caps,
-		logsDir:  logsDir,
+		procs:   make(map[string]*processInstance),
+		history: make(map[string]Process),
+		events:  make(chan Event, 256),
+		turnEnv: turnEnv{workdir: workdir, cfg: cfg, client: client, settings: settings, posture: pol},
+		live:    posture.NewLive(pol, false),
+		caps:    caps,
+		logsDir: logsDir,
 	}
 	return m
 }

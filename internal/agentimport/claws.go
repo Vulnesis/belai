@@ -32,7 +32,18 @@ func importClaws(t *tree, o Options) (Result, error) {
 		b.metaSet("source.name", id)
 	}
 	b.setDescription(agent.str("name"), "Imported Claws agent "+line(id, 60))
+	b.setPrompt(clawsPrompt(b, t, fm, body))
+	clawsAgent(b, agent)
+	clawsExtras(b, fm)
+	b.collectSkills(t, "skills")
+	b.noteSkipped(t)
+	clawsUnknownKeys(b, fm)
+	return b.finish()
+}
 
+// clawsPrompt picks the instructions: the CLAW.md body, else the SOUL.md the
+// workspace bootstrap names, else a top-level SOUL.md.
+func clawsPrompt(b *builder, t *tree, fm doc, body string) string {
 	prompt := body
 	if prompt == "" {
 		if src := fm.sub("workspace", "bootstrapFiles", "SOUL.md").str("source"); src != "" {
@@ -51,16 +62,17 @@ func importClaws(t *tree, o Options) (Result, error) {
 	if body != "" {
 		b.note(Mapped, "body", "the CLAW.md body became the system prompt")
 	}
-	b.setPrompt(prompt)
+	return prompt
+}
 
-	model := agent.sub("model")
-	if model != nil {
+// clawsAgent maps the agent block's model, tools, subagents and memory.
+func clawsAgent(b *builder, agent doc) {
+	if model := agent.sub("model"); model != nil {
 		b.setModel("agent.model.primary", "", model.str("primary"))
 		if fb := model.strs("fallbacks"); len(fb) > 0 {
 			b.keep("agent.model.fallbacks", "claws.model.fallbacks", strings.Join(fb, ", "))
 		}
 	}
-
 	if tl := agent.sub("tools"); tl != nil {
 		allow := append(tl.strs("allow"), tl.strs("alsoAllow")...)
 		deny := tl.strs("deny")
@@ -83,6 +95,11 @@ func importClaws(t *tree, o Options) (Result, error) {
 	if mem := agent.sub("memory", "search"); mem != nil {
 		b.keep("agent.memory.search", "claws.memory.search", fmt.Sprintf("enabled=%s sources=%s", mem.str("enabled"), strings.Join(mem.strs("sources"), "+")))
 	}
+}
+
+// clawsExtras records the packages, MCP servers, cron jobs and workspace that
+// Belai does not import, keeping what can be kept in metadata.
+func clawsExtras(b *builder, fm doc) {
 	if pk, ok := fm["packages"].([]any); ok && len(pk) > 0 {
 		var l []string
 		for _, x := range pk {
@@ -112,8 +129,10 @@ func importClaws(t *tree, o Options) (Result, error) {
 	if ws := fm.sub("workspace"); ws != nil {
 		b.note(Dropped, "workspace", "workspace files are not copied")
 	}
-	b.collectSkills(t, "skills")
-	b.noteSkipped(t)
+}
+
+// clawsUnknownKeys names the front matter keys this adapter does not read.
+func clawsUnknownKeys(b *builder, fm doc) {
 	known := map[string]bool{"schemaVersion": true, "agent": true, "workspace": true, "packages": true, "mcpServers": true, "cronJobs": true}
 	var unknown []string
 	for _, k := range fm.keys() {
@@ -124,7 +143,6 @@ func importClaws(t *tree, o Options) (Result, error) {
 	if len(unknown) > 0 {
 		b.note(Dropped, "front matter", "keys this adapter does not read: %s", strings.Join(capList(unknown, 10), ", "))
 	}
-	return b.finish()
 }
 
 // findFile returns the path in t whose base name is name (case-insensitive),

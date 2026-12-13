@@ -264,7 +264,7 @@ func ParseLevel(name string) Level {
 
 // Describe renders an Activity into its plain-English Description. It returns
 // false for the suppressed set, so callers drop those before rendering.
-func Describe(a Activity) (Description, bool) {
+func Describe(a Activity) (Description, bool) { // nosec VNX-1048 -- event-kind switch: one case per activity event, each rendering through its own describer
 	if suppressedEvents[a.Event] {
 		return Description{}, false
 	}

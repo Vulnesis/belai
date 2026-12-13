@@ -90,15 +90,22 @@ type AgentInstance struct {
 	mu   sync.Mutex
 }
 
-// Manager owns a map of active background agents.
-type Manager struct {
-	mu       sync.RWMutex
-	agents   map[string]*AgentInstance
+// turnEnv is what a background agent's session is built from: the
+// directory, provider configuration, HTTP client, settings and posture the
+// manager was created with (posture changes with SetPosture).
+type turnEnv struct {
 	workdir  string
 	cfg      run.Config
 	client   *http.Client
 	settings config.Settings
 	posture  posture.Policy
+}
+
+// Manager owns a map of active background agents.
+type Manager struct {
+	mu     sync.RWMutex
+	agents map[string]*AgentInstance
+	turnEnv
 	// pool caps every background-agent turn against the shared FIFO fan-out
 	// ceiling. nil means no shared ceiling.
 	pool *agentpool.Pool
@@ -128,12 +135,8 @@ func (m *Manager) sessionID() string {
 // NewManager creates a Manager.
 func NewManager(workdir string, cfg run.Config, client *http.Client, settings config.Settings, posture posture.Policy) *Manager {
 	return &Manager{
-		agents:   make(map[string]*AgentInstance),
-		workdir:  workdir,
-		cfg:      cfg,
-		client:   client,
-		settings: settings,
-		posture:  posture,
+		agents:  make(map[string]*AgentInstance),
+		turnEnv: turnEnv{workdir: workdir, cfg: cfg, client: client, settings: settings, posture: posture},
 	}
 }
 

@@ -31,7 +31,7 @@ const DefaultMaxIterations = 40
 
 // Settings holds user- and project-level configuration.
 // Project settings override global settings field-by-field.
-type Settings struct {
+type Settings struct { // nosec VNX-1043 -- mirrors the settings.json file format field for field
 	// Provider is the default provider name.
 	Provider string `json:"provider,omitempty"`
 	// Model is the default model ID (e.g. "gpt-5", "claude-opus-4-5").

@@ -108,17 +108,10 @@ func runRCHarness(ctx context.Context, a rcHarnessArgs, stderr io.Writer) error 
 	if !harnessrun.Supported {
 		return errors.New("harness sessions are not supported on this platform")
 	}
-	cwd, err := os.Getwd()
+	// The daemon checked the directory; check again where the work happens.
+	cwd, err := trustedCwd()
 	if err != nil {
 		return err
-	}
-	// The daemon checked the directory; check again where the work happens.
-	st, err := trustgate.Check(cwd)
-	if err != nil {
-		return fmt.Errorf("check trust for %s: %w", cwd, err)
-	}
-	if !st.Trusted {
-		return fmt.Errorf("%s is not trusted on this host", cwd)
 	}
 	h, ok := harness.ByID(a.id)
 	if !ok || !h.Launch.MayLaunch() {
@@ -147,13 +140,7 @@ func runRCHarness(ctx context.Context, a rcHarnessArgs, stderr io.Writer) error 
 	defer be.Close()
 	// Every harness start, prompt, key, hand-off and stop is a host audit fact,
 	// uploaded to Keleustes's ledger like the daemon's own.
-	if a, err := factorylink.ActiveAudit(home); err == nil {
-		host := sessionsync.Host{Hostname: sessionsync.Hostname(), OS: runtime.GOOS, BelaiVersion: version.Version}
-		if s := sessionsync.StartAuditOn(context.Background(), a, headless.HostID(), host, home); s != nil {
-			defer s.Close(5 * time.Second)
-		}
-		defer a.Close()
-	}
+	defer startHarnessAudit(home)()
 	eff, err := config.Resolve(cwd, os.Getenv, config.Settings{})
 	if err != nil {
 		return fmt.Errorf("load settings: %w", err)
@@ -181,16 +168,7 @@ func runRCHarness(ctx context.Context, a rcHarnessArgs, stderr io.Writer) error 
 	// bridge as an MCP server; every other one reaches the same socket with
 	// belai a2a (BELAI_A2A_SOCK).
 	if settings.A2AEnabled() && cfg.Exe != "" {
-		if link := rcHarnessA2A(ctx, cwd, a.sid, h.ID, settings, stderr); link != nil {
-			defer link.Close()
-			la := harnessrun.LinkA2A{L: link}
-			if relay, err := factorylink.ActiveA2A(home); err == nil {
-				defer relay.Close()
-				la.Directory = rcHarnessDirectory(relay)
-			}
-			cfg.A2A = la
-			cfg.OnStart = func(s *harnessrun.Session) { s.AttachLink(link) }
-		}
+		defer wireHarnessA2A(ctx, &cfg, home, settings, stderr)()
 	}
 	if c, err := factorylink.ActiveClient(home); err == nil {
 		defer c.Close()
@@ -218,16 +196,9 @@ func runRCFollow(ctx context.Context, a rcFollowArgs, stderr io.Writer) error {
 	if !harnessrun.Supported {
 		return errors.New("harness sessions are not supported on this platform")
 	}
-	cwd, err := os.Getwd()
+	cwd, err := trustedCwd()
 	if err != nil {
 		return err
-	}
-	st, err := trustgate.Check(cwd)
-	if err != nil {
-		return fmt.Errorf("check trust for %s: %w", cwd, err)
-	}
-	if !st.Trusted {
-		return fmt.Errorf("%s is not trusted on this host", cwd)
 	}
 	h, ok := harness.ByID(a.id)
 	if !ok {
@@ -246,13 +217,7 @@ func runRCFollow(ctx context.Context, a rcFollowArgs, stderr io.Writer) error {
 		return err
 	}
 	defer be.Close()
-	if au, err := factorylink.ActiveAudit(home); err == nil {
-		host := sessionsync.Host{Hostname: sessionsync.Hostname(), OS: runtime.GOOS, BelaiVersion: version.Version}
-		if s := sessionsync.StartAuditOn(context.Background(), au, headless.HostID(), host, home); s != nil {
-			defer s.Close(5 * time.Second)
-		}
-		defer au.Close()
-	}
+	defer startHarnessAudit(home)()
 	sqlite, _ := exec.LookPath("sqlite3")
 	fc := harnessrun.FollowConfig{SessionID: a.sid, DispatchID: a.dispatch, Harness: h, Cwd: cwd, Home: userHome,
 		NativeID: a.nativeID, Path: a.path, HostID: headless.HostID(), Mirror: be, SQLite: sqlite, Log: stderr,
@@ -265,6 +230,64 @@ func runRCFollow(ctx context.Context, a rcFollowArgs, stderr io.Writer) error {
 		fc.Alive = func() bool { return proc.Alive(pid) }
 	}
 	return harnessrun.Follow(ctx, fc)
+}
+
+// trustedCwd returns the working directory once it is checked as trusted on
+// this host.
+func trustedCwd() (string, error) {
+	cwd, err := os.Getwd()
+	if err != nil {
+		return "", err
+	}
+	st, err := trustgate.Check(cwd)
+	if err != nil {
+		return "", fmt.Errorf("check trust for %s: %w", cwd, err)
+	}
+	if !st.Trusted {
+		return "", fmt.Errorf("%s is not trusted on this host", cwd)
+	}
+	return cwd, nil
+}
+
+// startHarnessAudit starts uploading the host's audit facts to the joined
+// Keleustes server and returns the function that stops it. Without an audit
+// stream it does nothing.
+func startHarnessAudit(home string) (stop func()) {
+	au, err := factorylink.ActiveAudit(home)
+	if err != nil {
+		return func() {}
+	}
+	host := sessionsync.Host{Hostname: sessionsync.Hostname(), OS: runtime.GOOS, BelaiVersion: version.Version}
+	s := sessionsync.StartAuditOn(context.Background(), au, headless.HostID(), host, home)
+	return func() {
+		au.Close()
+		if s != nil {
+			s.Close(5 * time.Second)
+		}
+	}
+}
+
+// wireHarnessA2A opens the session's A2A link, with the Keleustes relay's
+// directory when there is one, sets it on cfg and returns the function that
+// closes them. Without a link cfg is left as it was.
+func wireHarnessA2A(ctx context.Context, cfg *harnessrun.Config, home string, settings config.Settings, stderr io.Writer) (stop func()) {
+	link := rcHarnessA2A(ctx, cfg.Cwd, cfg.SessionID, cfg.Harness.ID, settings, stderr)
+	if link == nil {
+		return func() {}
+	}
+	la := harnessrun.LinkA2A{L: link}
+	relay, err := factorylink.ActiveA2A(home)
+	if err == nil {
+		la.Directory = rcHarnessDirectory(relay)
+	}
+	cfg.A2A = la
+	cfg.OnStart = func(s *harnessrun.Session) { s.AttachLink(link) }
+	return func() {
+		if err == nil {
+			relay.Close()
+		}
+		link.Close()
+	}
 }
 
 // rcHarnessClassifier resolves the host's security classifier for a harness

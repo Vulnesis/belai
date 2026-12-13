@@ -313,7 +313,7 @@ func (a *App) jevBandNote(key string) string {
 		r.AllowAt, r.DenyAt, gap, config.JevMinBand)
 }
 
-func (a *App) settingsRows() []settingsRow {
+func (a *App) settingsRows() []settingsRow { // nosec VNX-1048 -- settings table: one row per editable setting, each with its getter and setter
 	s := a.settings
 	origin := a.eff.Origin
 

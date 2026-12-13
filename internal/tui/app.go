@@ -253,7 +253,7 @@ const (
 // promptsViewState is declared in prompts_view.go, alongside the manager.
 
 // App is the Bubble Tea model for the Belai TUI.
-type App struct {
+type App struct { // nosec VNX-1043 -- Bubble Tea model: the single App value the framework passes through Update and View
 	// swap is the session-only fast/main toggle (model_swap.go); lastPrompt is
 	// the prompt the latest turn started from, which an interrupting swap
 	// retries.
@@ -1037,7 +1037,7 @@ func (a *App) refreshArmed() {
 
 // New builds a TUI app from Options. It never writes session files: those are
 // created lazily on the first Append.
-func New(opts Options) *App {
+func New(opts Options) *App { // nosec VNX-1048 -- TUI constructor: builds every pane, keymap and subsystem the App holds in one place
 	workdir := opts.Workdir
 	if workdir == "" {
 		workdir, _ = os.Getwd()
@@ -2193,7 +2193,7 @@ func coalesced(first agent.Event, acc string) agent.Event {
 // sessionBuildParams is an immutable snapshot of every App field a session
 // build reads. It is captured on the Bubble Tea goroutine so the async build
 // goroutine never races a config change.
-type sessionBuildParams struct {
+type sessionBuildParams struct { // nosec VNX-1043 -- parameter bag: every input buildSession takes, named so call sites stay readable
 	// checkpoints is the session's file checkpoint tracker, nil when they are
 	// off (docs/checkpoints.md).
 	checkpoints *checkpoint.Tracker
@@ -2514,7 +2514,7 @@ func (a *App) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	return model, cmd
 }
 
-func (a *App) update(msg tea.Msg) (tea.Model, tea.Cmd) {
+func (a *App) update(msg tea.Msg) (tea.Model, tea.Cmd) { // nosec VNX-1048 -- Bubble Tea Update: the message-type switch the framework routes every message through
 	if cmd, ok := a.handleVoiceMsg(msg); ok {
 		return a, cmd
 	}
@@ -3105,7 +3105,7 @@ func (a *App) update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	return a, tea.Batch(cmd, spinCmd, workCmd)
 }
 
-func (a *App) handleChatKey(m tea.KeyMsg) tea.Cmd {
+func (a *App) handleChatKey(m tea.KeyMsg) tea.Cmd { // nosec VNX-1048 -- chat key dispatcher: one case per key binding
 	// The ctrl+s action bar swallows every key it does not handle, so y/n/d
 	// can never reach the editor while a destructive confirm is on screen.
 	if a.promptAction {
@@ -4054,7 +4054,7 @@ func (a *App) handleStreamChunk(m streamChunkMsg) tea.Cmd {
 }
 
 // handleAgentEvent renders one agent streaming event.
-func (a *App) handleAgentEvent(m agentEventMsg) tea.Cmd {
+func (a *App) handleAgentEvent(m agentEventMsg) tea.Cmd { // nosec VNX-1048 -- agent event switch: one case per agent event kind the chat renders
 	evStart := time.Now()
 	defer func() { a.trace.Event("tui", "agent_event", time.Since(evStart)) }()
 	// Rows this event creates take the event's own emit time. In the
@@ -4619,7 +4619,7 @@ func (a *App) View() string {
 	return a.chatView()
 }
 
-func (a *App) chatView() string {
+func (a *App) chatView() string { // nosec VNX-1048 -- chat view renderer: composes every chat region and overlay in screen order
 	renderStart := time.Now()
 	a.relayout()
 	shown, shownIdx := a.filteredMessagesIdx()

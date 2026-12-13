@@ -25,7 +25,7 @@ import (
 // Inventory is what the daemon tells the website about this host's fleet:
 // the worker profiles and crews it can start, its worker cap, and the
 // workers running now. Harness facts only; no prompt or profile text.
-type Inventory struct {
+type Inventory struct { // nosec VNX-1043 -- data shape: the fleet inventory the daemon advertises, one field per advertised list
 	MaxWorkers int
 	// ReservedWorkers is agents.factory_reserved_workers as set; the daemon
 	// clamps it under MaxWorkers when it advertises it.

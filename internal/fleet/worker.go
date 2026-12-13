@@ -98,7 +98,7 @@ type Turn struct {
 type TurnRunner func(ctx context.Context, t Turn) (run.Result, error)
 
 // Worker is one fleet worker: a profile claiming items from the board.
-type Worker struct {
+type Worker struct { // nosec VNX-1043 -- worker: exported configuration set by callers by name plus its runtime state; splitting would change the package API
 	Profile agentprofile.AgentProfile
 	// Repo is the trusted repository root. Settings, posture, credentials,
 	// provenance and the transcript key all come from it — never from a
@@ -410,48 +410,12 @@ func (w *Worker) Run(ctx context.Context) error {
 		defer w.startFactorySync()()
 	}
 	if w.Sync != nil && w.Factory == nil {
-		// The audit log goes where sync goes (docs/audit.md). Best effort: a
-		// worker that cannot open its stream still works.
-		if dir, err := config.GlobalDir(); err == nil {
-			aud := sessionsync.StartAudit(context.Background(), w.Sync, headless.HostID(),
-				sessionsync.Host{Hostname: sessionsync.Hostname(), OS: runtime.GOOS, BelaiVersion: version.Version}, dir)
-			defer aud.Close(5 * time.Second)
-			// The lessons this worker writes replicate with the shared
-			// memory (docs/fleet.md#memory).
-			mctx, mcancel := context.WithCancel(context.Background())
-			defer mcancel()
-			repl := sessionsync.NewMemoryReplicator(w.Sync, headless.HostID(), repomemory.Root(dir))
-			repl.Start(mctx)
-			defer func() {
-				fctx, fcancel := context.WithTimeout(context.Background(), 5*time.Second)
-				defer fcancel()
-				_ = repl.Upload(fctx)
-			}()
-		}
+		defer w.startAuditAndMemory()()
 	}
 	// A no-op unless a Recorder is installed (sync on, or a test's).
 	w.auditWorker(audit.WorkerStarted, "started")
 	if (w.Sync != nil || w.Factory != nil) && w.Sessions != nil {
-		opts := sessionsync.Options{
-			Client: w.Sync, HostID: headless.HostID(), RemotePrompts: w.RemotePrompts, RemoteCommands: w.Controls != nil,
-			Host: sessionsync.Host{Hostname: sessionsync.Hostname(), OS: runtime.GOOS, BelaiVersion: version.Version},
-		}
-		if w.Factory != nil {
-			opts.Client, opts.Backend = nil, w.Factory.Backend
-		}
-		w.mirror = sessionsync.New(opts)
-		// It outlives ctx long enough to upload the last lines and end the
-		// session on the website.
-		w.mirror.Start(context.Background())
-		defer w.mirror.Close(5 * time.Second)
-		if w.RemotePrompts {
-			w.web = &webInbox{mirror: w.mirror, facts: w.profileFacts}
-			go w.web.run(ctx)
-		}
-		if w.Controls != nil && w.WebControls {
-			w.mirror.SetSessionControls(w.Controls.StateJSON(), false)
-			go w.runControls(ctx, w.mirror)
-		}
+		defer w.startMirror(ctx)()
 	}
 	if w.Record.Run != "" && w.Registry != nil && w.AdoptSupervisor != nil {
 		watch, stopWatch := context.WithCancel(ctx)
@@ -476,6 +440,57 @@ func (w *Worker) Run(ctx context.Context) error {
 	return runErr
 }
 
+// startAuditAndMemory opens the audit stream and the shared memory
+// replication of a worker that syncs directly with the website, and returns
+// the function that uploads the last lessons and closes both. The audit log
+// goes where sync goes (docs/audit.md). Best effort: a worker that cannot
+// open its stream still works.
+func (w *Worker) startAuditAndMemory() (stop func()) {
+	dir, err := config.GlobalDir()
+	if err != nil {
+		return func() {}
+	}
+	aud := sessionsync.StartAudit(context.Background(), w.Sync, headless.HostID(),
+		sessionsync.Host{Hostname: sessionsync.Hostname(), OS: runtime.GOOS, BelaiVersion: version.Version}, dir)
+	// The lessons this worker writes replicate with the shared memory
+	// (docs/fleet.md#memory).
+	mctx, mcancel := context.WithCancel(context.Background())
+	repl := sessionsync.NewMemoryReplicator(w.Sync, headless.HostID(), repomemory.Root(dir))
+	repl.Start(mctx)
+	return func() {
+		fctx, fcancel := context.WithTimeout(context.Background(), 5*time.Second)
+		_ = repl.Upload(fctx)
+		fcancel()
+		mcancel()
+		aud.Close(5 * time.Second)
+	}
+}
+
+// startMirror starts the session mirror (and the web inbox and controls it
+// carries) and returns the function that closes it. The mirror outlives ctx
+// long enough to upload the last lines and end the session on the website.
+func (w *Worker) startMirror(ctx context.Context) (stop func()) {
+	opts := sessionsync.Options{
+		Client: w.Sync, HostID: headless.HostID(), RemotePrompts: w.RemotePrompts, RemoteCommands: w.Controls != nil,
+		Host: sessionsync.Host{Hostname: sessionsync.Hostname(), OS: runtime.GOOS, BelaiVersion: version.Version},
+	}
+	if w.Factory != nil {
+		opts.Client, opts.Backend = nil, w.Factory.Backend
+	}
+	w.mirror = sessionsync.New(opts)
+	w.mirror.Start(context.Background())
+	if w.RemotePrompts {
+		w.web = &webInbox{mirror: w.mirror, facts: w.profileFacts}
+		go w.web.run(ctx)
+	}
+	if w.Controls != nil && w.WebControls {
+		w.mirror.SetSessionControls(w.Controls.StateJSON(), false)
+		go w.runControls(ctx, w.mirror)
+	}
+	m := w.mirror
+	return func() { m.Close(5 * time.Second) }
+}
+
 func (w *Worker) loop(ctx context.Context) (string, error) {
 	p := w.Profile
 	maxItems := 0
@@ -486,17 +501,7 @@ func (w *Worker) loop(ctx context.Context) (string, error) {
 	if w.Drain {
 		isCron = false
 	}
-	project := ""
-	if p.Kanban != nil {
-		switch strings.ToLower(strings.TrimSpace(p.Kanban.Project)) {
-		case "", "current", ".":
-			_, project = kanban.ProjectFor(w.Repo)
-			w.claimRemote = kanban.RemoteFor(w.Repo)
-		case "all", "*":
-		default:
-			project = p.Kanban.Project
-		}
-	}
+	project := w.claimProject()
 	idle := p.PollInterval()
 	lastPull := time.Time{}
 	// quietSince starts the quiet window: at start (so crew members that
@@ -635,20 +640,9 @@ func (w *Worker) loop(ctx context.Context) (string, error) {
 			return fmt.Sprintf("worked max_items (%d)", maxItems), nil
 		}
 		if w.outages > 0 && !w.poolStep() {
-			// The provider is down, not the card: wait it out and claim the
-			// same card again, instead of hammering a failing endpoint or
-			// leaving the crew idle until the quiet window ends it.
-			d := outageDelay(w.outages)
-			if w.OutageDelay != nil {
-				d = w.OutageDelay(w.outages)
-			}
-			w.logf("model provider unavailable (%d in a row on %s); claiming again in %s", w.outages, w.currentTarget(), d.Round(time.Second))
-			w.Record.OutageUntil = w.clock().Add(d).UnixMilli()
-			w.save()
-			if !sleep(ctx, d) {
+			if !w.waitOutOutage(ctx) {
 				return "stopped", nil
 			}
-			w.Record.OutageUntil = 0
 			quietSince = w.clock()
 		}
 		if isCron {
@@ -658,6 +652,45 @@ func (w *Worker) loop(ctx context.Context) (string, error) {
 			}
 		}
 	}
+}
+
+// claimProject resolves the profile's kanban.project to the project the
+// worker claims from: "" (or current, .) is the repository's own project and
+// remote, all (or *) is every project, anything else is taken as named.
+func (w *Worker) claimProject() string {
+	k := w.Profile.Kanban
+	if k == nil {
+		return ""
+	}
+	switch strings.ToLower(strings.TrimSpace(k.Project)) {
+	case "", "current", ".":
+		_, project := kanban.ProjectFor(w.Repo)
+		w.claimRemote = kanban.RemoteFor(w.Repo)
+		return project
+	case "all", "*":
+		return ""
+	default:
+		return k.Project
+	}
+}
+
+// waitOutOutage sleeps through a model provider outage before the same card
+// is claimed again: the provider is down, not the card, so this neither
+// hammers a failing endpoint nor leaves the crew idle until the quiet window
+// ends it. It reports false when ctx ended during the wait.
+func (w *Worker) waitOutOutage(ctx context.Context) bool {
+	d := outageDelay(w.outages)
+	if w.OutageDelay != nil {
+		d = w.OutageDelay(w.outages)
+	}
+	w.logf("model provider unavailable (%d in a row on %s); claiming again in %s", w.outages, w.currentTarget(), d.Round(time.Second))
+	w.Record.OutageUntil = w.clock().Add(d).UnixMilli()
+	w.save()
+	if !sleep(ctx, d) {
+		return false
+	}
+	w.Record.OutageUntil = 0
+	return true
 }
 
 // survey files and claims this worker's own survey item (kanban.survey)
@@ -869,7 +902,7 @@ func budgetCause(cause error) bool {
 }
 
 // work runs one claimed item to a release.
-func (w *Worker) work(ctx context.Context, it kanban.Item) {
+func (w *Worker) work(ctx context.Context, it kanban.Item) { // nosec VNX-1048 -- item lifecycle state machine: claim, worktree, turn, scan, publish and release share one item's locals across every step
 	p := w.Profile
 	w.Record.State, w.Record.Item, w.Record.Branch = StateWorking, it.Short(), ""
 	w.save()
@@ -1890,47 +1923,10 @@ func (w *Worker) runAgent(ctx context.Context, t Turn) (run.Result, error) {
 	if paths := p.KnowledgePaths(); len(paths) > 0 {
 		params.KnowledgeProfile = &knowledge.Profile{ID: p.ID, Name: p.Name, Paths: paths}
 	}
-	publish := false
-	openPRs := ""
-	if ws := t.Workspace; ws != nil && ws.Worktree {
-		params.SandboxMounts, params.SandboxEnv = ws.Sandbox()
-		// A candidate attempt never publishes: the harness pushes the chosen
-		// candidate's branch once, after it picks (candidates.go).
-		if w.publishes() && !t.Candidate && ws.ForgeOrigin(ctx) {
-			publish = true
-			pub := &itemPublisher{ws: ws, store: w.Store, item: t.Item.ID, session: t.SessionID}
-			params.Extra = append(params.Extra, tools.PublishBranch{P: pub, Branch: ws.Branch})
-			// A retry pushes a new attempt branch, so an earlier attempt's pull
-			// request can still be open: say so, and let the worker close the one
-			// it judges the duplicate.
-			if prs, err := ws.CardPRs(ctx); err != nil {
-				w.logf("%s: list the item's pull requests: %v", t.Item.Short(), err)
-			} else if len(prs) > 1 {
-				openPRs = describePRs(prs, ws.Branch)
-				params.Extra = append(params.Extra, tools.CloseDuplicatePR{C: pub, Open: openPRs})
-			}
-		}
-	}
-	// What the profile names is placed in the worktree: the documents in its
-	// knowledge.paths, read-only, so the agent can open what the index also
-	// finds by meaning; and its workspace.sync files, which are editable with
-	// the ordinary file tools and merged back after the turn, the profile's own
-	// write permission lifting the worker's deny on exactly those paths. A setup
-	// turn runs in the repository itself and needs no copy.
-	var syncState *SyncState
-	specs := p.SyncPaths()
-	var docs []knowledge.ProfileFile
-	if paths := p.KnowledgePaths(); len(paths) > 0 && t.Workspace != nil && t.Workspace.Worktree && t.Setup == "" {
-		owned, _ := config.ProfileFilesDir(p.ID)
-		docs, _, _ = knowledge.EnumerateProfileOwned(ctx, w.Repo, owned, paths)
-	}
-	if (len(specs) > 0 || len(docs) > 0) && t.Workspace != nil && t.Workspace.Worktree && t.Setup == "" {
-		var serr error
-		t.Workspace.Owned, _ = config.ProfileFilesDir(p.ID)
-		if syncState, serr = t.Workspace.SyncIn(w.Repo, specs, docs); serr != nil {
-			return run.Result{}, fmt.Errorf("place the profile's files in the worktree: %w", serr)
-		}
-		params.Permit = SyncPermits(specs)
+	publish, openPRs := w.worktreeTools(ctx, t, &params)
+	syncState, err := w.placeProfileFiles(ctx, t, &params)
+	if err != nil {
+		return run.Result{}, err
 	}
 	// A2A: the worker broadcasts the card it works (its ticket) and the files
 	// it changes, hears matching broadcasts and answers messages in a
@@ -1998,13 +1994,78 @@ func (w *Worker) runAgent(ctx context.Context, t Turn) (run.Result, error) {
 	if syncState != nil {
 		// Merge back even when the turn failed or was cancelled: a note a
 		// worker wrote is still its teammates' to read.
-		if changed, serr := syncState.Out(context.WithoutCancel(ctx)); serr != nil {
-			w.logf("%s: crew files: %v", t.Item.Short(), serr)
-		} else if len(changed) > 0 {
-			w.logf("%s: crew files merged into the repository: %s", t.Item.Short(), strings.Join(changed, ", "))
-		}
+		w.mergeProfileFiles(ctx, t, syncState)
 	}
 	return res, err
+}
+
+// worktreeTools gives a turn in a worktree its sandbox and, when the worker
+// publishes, the branch publishing tools. It reports whether the turn
+// publishes and describes the item's open pull requests when an earlier
+// attempt left more than one.
+func (w *Worker) worktreeTools(ctx context.Context, t Turn, params *headless.Params) (publish bool, openPRs string) {
+	ws := t.Workspace
+	if ws == nil || !ws.Worktree {
+		return false, ""
+	}
+	params.SandboxMounts, params.SandboxEnv = ws.Sandbox()
+	// A candidate attempt never publishes: the harness pushes the chosen
+	// candidate's branch once, after it picks (candidates.go).
+	if !w.publishes() || t.Candidate || !ws.ForgeOrigin(ctx) {
+		return false, ""
+	}
+	pub := &itemPublisher{ws: ws, store: w.Store, item: t.Item.ID, session: t.SessionID}
+	params.Extra = append(params.Extra, tools.PublishBranch{P: pub, Branch: ws.Branch})
+	// A retry pushes a new attempt branch, so an earlier attempt's pull
+	// request can still be open: say so, and let the worker close the one
+	// it judges the duplicate.
+	if prs, err := ws.CardPRs(ctx); err != nil {
+		w.logf("%s: list the item's pull requests: %v", t.Item.Short(), err)
+	} else if len(prs) > 1 {
+		openPRs = describePRs(prs, ws.Branch)
+		params.Extra = append(params.Extra, tools.CloseDuplicatePR{C: pub, Open: openPRs})
+	}
+	return true, openPRs
+}
+
+// placeProfileFiles places what the profile names in the worktree: the
+// documents in its knowledge.paths, read-only, so the agent can open what the
+// index also finds by meaning; and its workspace.sync files, which are
+// editable with the ordinary file tools and merged back after the turn, the
+// profile's own write permission lifting the worker's deny on exactly those
+// paths. A setup turn runs in the repository itself and needs no copy. The
+// returned state is nil when nothing was placed.
+func (w *Worker) placeProfileFiles(ctx context.Context, t Turn, params *headless.Params) (*SyncState, error) {
+	p := w.Profile
+	if t.Workspace == nil || !t.Workspace.Worktree || t.Setup != "" {
+		return nil, nil
+	}
+	specs := p.SyncPaths()
+	var docs []knowledge.ProfileFile
+	if paths := p.KnowledgePaths(); len(paths) > 0 {
+		owned, _ := config.ProfileFilesDir(p.ID)
+		docs, _, _ = knowledge.EnumerateProfileOwned(ctx, w.Repo, owned, paths)
+	}
+	if len(specs) == 0 && len(docs) == 0 {
+		return nil, nil
+	}
+	t.Workspace.Owned, _ = config.ProfileFilesDir(p.ID)
+	syncState, err := t.Workspace.SyncIn(w.Repo, specs, docs)
+	if err != nil {
+		return nil, fmt.Errorf("place the profile's files in the worktree: %w", err)
+	}
+	params.Permit = SyncPermits(specs)
+	return syncState, nil
+}
+
+// mergeProfileFiles merges the turn's workspace.sync files back into the
+// repository, even when ctx was cancelled, and logs what changed.
+func (w *Worker) mergeProfileFiles(ctx context.Context, t Turn, syncState *SyncState) {
+	if changed, err := syncState.Out(context.WithoutCancel(ctx)); err != nil {
+		w.logf("%s: crew files: %v", t.Item.Short(), err)
+	} else if len(changed) > 0 {
+		w.logf("%s: crew files merged into the repository: %s", t.Item.Short(), strings.Join(changed, ", "))
+	}
 }
 
 // narrow applies a profile's tools allowlist. mcp__server__* matches every

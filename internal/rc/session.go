@@ -37,7 +37,7 @@ type Mirror interface {
 }
 
 // SessionOptions configure one remote session (`belai rc-session`).
-type SessionOptions struct {
+type SessionOptions struct { // nosec VNX-1043 -- options bag: every input of a remote session, set by name by the rc child and tests
 	Agent    Runner
 	Log      *turnlog.Log
 	Mirror   Mirror
@@ -150,7 +150,7 @@ type lastTurn struct {
 // this session, one at a time, until ctx ends (a stop from the website, or
 // the daemon shutting down) or it has been idle for Idle. Without Controls
 // asks never happen: the session was built with asks off.
-func RunSession(ctx context.Context, o SessionOptions) error {
+func RunSession(ctx context.Context, o SessionOptions) error { // nosec VNX-1048 -- session event loop: one select over prompts, answers, commands and timers that share the session's state
 	if o.Idle <= 0 {
 		o.Idle = DefaultIdle
 	}

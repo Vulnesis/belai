@@ -47,7 +47,7 @@ const DefaultMax = 3
 const DefaultIdle = 30 * time.Minute
 
 // Options configure the daemon.
-type Options struct {
+type Options struct { // nosec VNX-1043 -- options bag: every flag and dependency of belai rc, set by name by the CLI and tests
 	// Exe is the belai binary each session runs as `belai rc-session`.
 	Exe    string
 	Client *sessionsync.Client
@@ -366,7 +366,7 @@ type Child struct {
 }
 
 // Daemon is a running `belai rc`.
-type Daemon struct {
+type Daemon struct { // nosec VNX-1043 -- daemon runtime: sessions, slots, locks and link state the daemon's goroutines share
 	o Options
 
 	mu       sync.Mutex
@@ -815,7 +815,7 @@ func (d *Daemon) poll(ctx context.Context) {
 }
 
 // handle applies one request. Every field is untrusted.
-func (d *Daemon) handle(ctx context.Context, r sessionsync.Dispatch) {
+func (d *Daemon) handle(ctx context.Context, r sessionsync.Dispatch) { // nosec VNX-1048 -- dispatch-kind switch: one case per website request kind, each delegating to its own handler
 	// Every request is acknowledged through here, so the audit log holds each
 	// one with its kind and outcome. The kind is reduced to a known word: the
 	// request is the website's, and only the word the host recognised is kept.
@@ -1054,6 +1054,57 @@ func (d *Daemon) ack(ctx context.Context, id, status, sid, reason string) {
 // new session id, or the reason it refused.
 func (d *Daemon) start(r sessionsync.Dispatch) (string, string) { return d.startGrant(r, nil) }
 
+// admitStartInputs admits a start request's answers (Keleustes notes, note
+// by note) and its first prompt's attachments (row 53, as a local `@` one
+// is). It returns the reason it refused, if any. A pix-assistant session
+// takes neither.
+func (d *Daemon) admitStartInputs(r sessionsync.Dispatch, cwd string, pix bool) (answers []byte, atts []run.Attachment, why string) {
+	if r.Answers != "" {
+		if pix {
+			return nil, nil, "a pix-assistant session takes no answers"
+		}
+		actx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
+		b, why := d.checkAnswers(actx, cwd, r.Answers)
+		cancel()
+		if why != "" {
+			return nil, nil, why
+		}
+		answers = b
+	}
+	if len(r.Attachments) > 0 {
+		if pix {
+			return nil, nil, "a pix-assistant session takes no attachments"
+		}
+		actx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
+		a, err := AdmitAttachments(actx, r.Attachments, d.admitIn(cwd))
+		cancel()
+		if err != nil {
+			auditAttachments("", "attachments_refused", r.Attachments, err.Error())
+			return nil, nil, "an attachment was refused: " + clip(err.Error())
+		}
+		atts = a
+	}
+	return answers, atts, ""
+}
+
+// startWorkspace moves a session that names a branch or a workspace into a
+// worktree of cwd's repository (workspace.go). It returns the directory the
+// session runs in, or the reason it could not.
+func (d *Daemon) startWorkspace(cwd string, r sessionsync.Dispatch) (dir, why string) {
+	ctx, cancel := context.WithTimeout(context.Background(), workspaceTimeout)
+	dir, err := d.o.Workspace(ctx, cwd, r.Branch, r.Workspace)
+	cancel()
+	if err != nil {
+		return "", clip(err.Error())
+	}
+	if dir != cwd {
+		d.mu.Lock()
+		d.worktreesChanged = true
+		d.mu.Unlock()
+	}
+	return dir, ""
+}
+
 // startGrant is start with a Keleustes vault grant for the session (nil for
 // none), handed to the child on its own pipe.
 func (d *Daemon) startGrant(r sessionsync.Dispatch, grant *factorylink.Grant) (string, string) {
@@ -1086,33 +1137,9 @@ func (d *Daemon) startGrant(r sessionsync.Dispatch, grant *factorylink.Grant) (s
 	if why := d.checkResume(r, cwd); why != "" {
 		return "", why
 	}
-	var answers []byte
-	if r.Answers != "" {
-		if pix {
-			return "", "a pix-assistant session takes no answers"
-		}
-		actx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
-		b, why := d.checkAnswers(actx, cwd, r.Answers)
-		cancel()
-		if why != "" {
-			return "", why
-		}
-		answers = b
-	}
-	// Row 53: the first prompt's attachments, admitted as a local `@` one is.
-	var atts []run.Attachment
-	if len(r.Attachments) > 0 {
-		if pix {
-			return "", "a pix-assistant session takes no attachments"
-		}
-		actx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
-		a, err := AdmitAttachments(actx, r.Attachments, d.admitIn(cwd))
-		cancel()
-		if err != nil {
-			auditAttachments("", "attachments_refused", r.Attachments, err.Error())
-			return "", "an attachment was refused: " + clip(err.Error())
-		}
-		atts = a
+	answers, atts, why := d.admitStartInputs(r, cwd, pix)
+	if why != "" {
+		return "", why
 	}
 	options := gateIgnored(r.Options, cwd, r.ID)
 	d.mu.Lock()
@@ -1126,16 +1153,9 @@ func (d *Daemon) startGrant(r sessionsync.Dispatch, grant *factorylink.Grant) (s
 	// directory's repository (workspace.go). A pix-assistant session reads
 	// the directory as offered and ignores both.
 	if !pix && (r.Branch != "" || r.Workspace != "") {
-		ctx, cancel := context.WithTimeout(context.Background(), workspaceTimeout)
-		dir, err := d.o.Workspace(ctx, cwd, r.Branch, r.Workspace)
-		cancel()
-		if err != nil {
-			return "", clip(err.Error())
-		}
-		if dir != cwd {
-			d.mu.Lock()
-			d.worktreesChanged = true
-			d.mu.Unlock()
+		dir, why := d.startWorkspace(cwd, r)
+		if why != "" {
+			return "", why
 		}
 		cwd = dir
 	}

@@ -146,7 +146,7 @@ const (
 
 // Event is one streaming agent event. Only the fields for the event's Kind are
 // meaningful.
-type Event struct {
+type Event struct { // nosec VNX-1043 -- stream event: one flat event type whose kind selects the populated field, consumed across packages
 	Kind EventKind
 
 	// At is when the event was emitted, stamped once on the agent's emit

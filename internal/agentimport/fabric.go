@@ -33,37 +33,55 @@ func importFabric(t *tree, o Options) (Result, error) {
 	}
 
 	if models := d.sub("models"); len(models) > 0 {
-		var roles []string
-		for _, r := range models.keys() {
-			if models.sub(r) != nil {
-				roles = append(roles, r)
-			}
-		}
-		pick := chatRole(roles)
-		m := models.sub(pick)
-		if pick != "" {
-			b.setModel("models."+pick, m.str("provider"), m.str("model"))
-		} else if len(roles) > 0 {
-			b.note(Warning, "models", "no model role looks like the one that chats (default, main, chat...), so the profile uses the session's model")
-		}
-		for _, r := range roles {
-			if r == pick {
-				continue
-			}
-			mm := models.sub(r)
-			b.keep("models."+r, "fabric.models."+profileName(r), mm.str("provider")+"/"+mm.str("model"))
-		}
-		for _, r := range roles {
-			mm := models.sub(r)
-			if mm.str("base_url") != "" || mm.str("api_key_env") != "" {
-				b.note(Dropped, "models."+r, "endpoint and credential references are never imported")
-			}
-		}
-		if m != nil && (m.str("temperature") != "" || m.str("max_tokens") != "" || m.str("top_p") != "") {
-			b.keep("models."+pick, "fabric.sampling", fmt.Sprintf("temperature=%s top_p=%s max_tokens=%s", m.str("temperature"), m.str("top_p"), m.str("max_tokens")))
+		fabricModels(b, models)
+	}
+	fabricToolsAndRuntime(b, d)
+	if mcp := d.sub("mcp", "servers"); len(mcp) > 0 {
+		b.note(Dropped, "mcp.servers", "MCP servers (%s) are the user's own settings in Belai and are never taken from a definition", strings.Join(capList(mcp.keys(), 8), ", "))
+	}
+	fabricSkills(b, t, d)
+	b.noteSkipped(t)
+	fabricUnknownBlocks(b, d)
+	return b.finish()
+}
+
+// fabricModels picks the chatting model role for the profile and keeps the
+// other roles and the sampling settings in metadata.
+func fabricModels(b *builder, models doc) {
+	var roles []string
+	for _, r := range models.keys() {
+		if models.sub(r) != nil {
+			roles = append(roles, r)
 		}
 	}
+	pick := chatRole(roles)
+	m := models.sub(pick)
+	if pick != "" {
+		b.setModel("models."+pick, m.str("provider"), m.str("model"))
+	} else if len(roles) > 0 {
+		b.note(Warning, "models", "no model role looks like the one that chats (default, main, chat...), so the profile uses the session's model")
+	}
+	for _, r := range roles {
+		if r == pick {
+			continue
+		}
+		mm := models.sub(r)
+		b.keep("models."+r, "fabric.models."+profileName(r), mm.str("provider")+"/"+mm.str("model"))
+	}
+	for _, r := range roles {
+		mm := models.sub(r)
+		if mm.str("base_url") != "" || mm.str("api_key_env") != "" {
+			b.note(Dropped, "models."+r, "endpoint and credential references are never imported")
+		}
+	}
+	if m != nil && (m.str("temperature") != "" || m.str("max_tokens") != "" || m.str("top_p") != "") {
+		b.keep("models."+pick, "fabric.sampling", fmt.Sprintf("temperature=%s top_p=%s max_tokens=%s", m.str("temperature"), m.str("top_p"), m.str("max_tokens")))
+	}
+}
 
+// fabricToolsAndRuntime maps the tools block's allow and block lists and the
+// runtime limits.
+func fabricToolsAndRuntime(b *builder, d doc) {
 	if tl := d.sub("tools"); tl != nil {
 		_, hasEnabled := tl["enabled"]
 		if hasEnabled || len(tl.strs("blocked")) > 0 {
@@ -86,23 +104,31 @@ func importFabric(t *tree, o Options) (Result, error) {
 			b.keep("runtime.timeout_seconds", "fabric.timeout_seconds", ts)
 		}
 	}
-	if mcp := d.sub("mcp", "servers"); len(mcp) > 0 {
-		b.note(Dropped, "mcp.servers", "MCP servers (%s) are the user's own settings in Belai and are never taken from a definition", strings.Join(capList(mcp.keys(), 8), ", "))
+}
+
+// fabricSkills collects the skills under each skills.paths root.
+func fabricSkills(b *builder, t *tree, d doc) {
+	sk := d.sub("skills")
+	if sk == nil {
+		return
 	}
-	if sk := d.sub("skills"); sk != nil {
-		if paths := sk.strs("paths"); len(paths) > 0 {
-			for _, p := range paths {
-				root := strings.TrimSuffix(cleanRel(p), "/")
-				if root != "" && !strings.Contains(root, "..") {
-					b.collectSkills(t, root)
-				}
-			}
-			if len(b.skills) == 0 {
-				b.note(Dropped, "skills.paths", "no skill directory in the source holds a SKILL.md that Belai accepts")
-			}
+	paths := sk.strs("paths")
+	if len(paths) == 0 {
+		return
+	}
+	for _, p := range paths {
+		root := strings.TrimSuffix(cleanRel(p), "/")
+		if root != "" && !strings.Contains(root, "..") {
+			b.collectSkills(t, root)
 		}
 	}
-	b.noteSkipped(t)
+	if len(b.skills) == 0 {
+		b.note(Dropped, "skills.paths", "no skill directory in the source holds a SKILL.md that Belai accepts")
+	}
+}
+
+// fabricUnknownBlocks names the top-level blocks Belai does not read.
+func fabricUnknownBlocks(b *builder, d doc) {
 	known := map[string]bool{"schema_version": true, "metadata": true, "models": true, "instructions": true, "tools": true, "runtime": true, "mcp": true, "skills": true}
 	var rest []string
 	for _, k := range d.keys() {
@@ -114,7 +140,6 @@ func importFabric(t *tree, o Options) (Result, error) {
 	if len(rest) > 0 {
 		b.note(Dropped, "configuration", "blocks Belai has no use for: %s", strings.Join(rest, ", "))
 	}
-	return b.finish()
 }
 
 func isFabricDoc(d doc) bool {

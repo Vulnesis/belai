@@ -92,7 +92,7 @@ type GHResult struct {
 
 // handleFactoryJob takes one Keleustes job and answers it in the background.
 // The frame is acked when this returns, so a replay never runs a job twice.
-func (d *Daemon) handleFactoryJob(ctx context.Context, j *nodev1.Job) {
+func (d *Daemon) handleFactoryJob(ctx context.Context, j *nodev1.Job) { // nosec VNX-1048 -- job-kind switch: one case per Keleustes job kind, behind the shared grant, kill switch and timeout checks
 	id := j.GetId()
 	grant := factorylink.GrantFrom(j.GetVault(), time.Now())
 	if grant != nil {

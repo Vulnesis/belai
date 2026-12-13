@@ -351,7 +351,7 @@ func (u callUnit) execCtx(ctx context.Context) context.Context {
 // withheld-repair directive can tell the model the truth: plan mode has no
 // write tools and its deliverable is prose, while agent/goal mode has the
 // full mutating surface and a withheld streak means the tools are broken.
-func (s *Session) pass(ctx context.Context, pipe *rolemanager.Pipeline, system string, turns []run.Turn, streaming bool, emit func(Event), mode modes.Mode) (passOutcome, []run.Turn, error) {
+func (s *Session) pass(ctx context.Context, pipe *rolemanager.Pipeline, system string, turns []run.Turn, streaming bool, emit func(Event), mode modes.Mode) (passOutcome, []run.Turn, error) { // nosec VNX-1048 -- one model pass: request, stream, tool rounds and their guards in the order the protocol requires
 	var productive int
 	var withheld int
 	// repair counts consecutive iterations that failed only on errors in the

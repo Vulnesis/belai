@@ -149,7 +149,7 @@ type FactoryRelay interface {
 }
 
 // Link is one session's A2A endpoint.
-type Link struct {
+type Link struct { // nosec VNX-1043 -- session link runtime: node, relay, recorder and the attach and shutdown handshake each need their own field
 	o      Options
 	node   *a2a.Node
 	relay  *a2a.Relay

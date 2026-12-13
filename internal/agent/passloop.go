@@ -668,7 +668,7 @@ func (l *passLedger) gateDirective() string {
 // Guard: when the session may not run a pass loop (subagent) or the mode is
 // not goal, exactly one pass runs and today's max-iterations error is
 // preserved verbatim. Only a top-level goal-mode prompt enters the loop.
-func (s *Session) passLoop(ctx context.Context, pipe *rolemanager.Pipeline, system string, turns []run.Turn, modeDec rolemanager.ModeDecision, goalText, planContext, prompt string, streaming bool, emit func(Event)) (run.Result, error) {
+func (s *Session) passLoop(ctx context.Context, pipe *rolemanager.Pipeline, system string, turns []run.Turn, modeDec rolemanager.ModeDecision, goalText, planContext, prompt string, streaming bool, emit func(Event)) (run.Result, error) { // nosec VNX-1048 -- goal pass loop: the retry, judge and budget state machine shares locals across every branch
 	// Plan mode has its own pass loop: the harness contacts the model at a
 	// pass boundary like goal mode does, but with the exploration context
 	// gathered for the session and PLAN_* sentinels — never a goal definition
