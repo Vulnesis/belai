@@ -23,7 +23,7 @@ const (
 func AcquireFileLock(path string) (func(), error) {
 	deadline := time.Now().Add(lockWait)
 	for {
-		f, err := os.OpenFile(path, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o600)
+		f, err := os.OpenFile(path, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o600) // nosec GOSEC-G304 -- state file under a belai-owned directory
 		if err == nil {
 			_, _ = fmt.Fprintf(f, "%d", os.Getpid())
 			_ = f.Close()

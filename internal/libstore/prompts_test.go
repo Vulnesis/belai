@@ -172,7 +172,7 @@ func TestPromptInstallRefusals(t *testing.T) {
 		{"a name with a doubled hyphen", prompt("name: a--b\n", "x"), "lowercase letters, digits and hyphens"},
 		{"delimiter markup", prompt("name: a\n", `<agent nonce="n" integrity="i">x</agent>`), "delimiter markup"},
 		{"a control character", prompt("name: a\n", "x\x07y"), "control"},
-		{"a bidi override", prompt("name: a\n", "x‮y"), "bidirectional"},
+		{"a bidi override", prompt("name: a\n", "x\u202ey"), "bidirectional"},
 		{"an invalid document", []byte("not a prompt"), "front matter"},
 	}
 	for _, c := range cases {

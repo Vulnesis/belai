@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"github.com/vulnesis/belai/internal/intconv"
 	"sync"
 	"sync/atomic"
 )
@@ -592,7 +593,7 @@ func (l *loop) publish() {
 		return
 	}
 	l.lastState = s
-	l.e.state.Store(int32(s))
+	l.e.state.Store(intconv.I32(s))
 	l.e.emit(l.ctx, Event{Kind: EventState, State: s})
 }
 

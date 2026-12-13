@@ -283,7 +283,7 @@ func (l *Log) write(name string, line []byte) error {
 	if _, err := l.rotate(name); err != nil {
 		return err
 	}
-	f, err := os.OpenFile(filepath.Join(l.dir, name), os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o600)
+	f, err := os.OpenFile(filepath.Join(l.dir, name), os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o600) // nosec GOSEC-G304 -- state file under a belai-owned directory
 	if err != nil {
 		return err
 	}
@@ -473,7 +473,7 @@ func readLines(dir, name string, fn func([]byte)) error {
 			}
 		}
 		err = sc.Err()
-		f.Close()
+		_ = f.Close()
 		if err != nil {
 			return err
 		}

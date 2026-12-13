@@ -843,20 +843,20 @@ func (a *App) openAgentFieldEditor(row agentField) tea.Cmd {
 	}
 	path := f.Name()
 	if _, err := f.WriteString(p.SystemPrompt); err != nil {
-		f.Close()
-		os.Remove(path)
+		_ = f.Close()
+		_ = os.Remove(path)
 		a.addSystem("editor failed: " + err.Error())
 		return nil
 	}
 	if err := f.Close(); err != nil {
-		os.Remove(path)
+		_ = os.Remove(path)
 		a.addSystem("editor failed: " + err.Error())
 		return nil
 	}
 
 	bin, args, ok := resolveEditorCommand()
 	if !ok {
-		os.Remove(path)
+		_ = os.Remove(path)
 		a.addSystem("no $VISUAL or $EDITOR found; edit inline")
 		a.agentState.fieldEdit = true
 		a.editor.SetValue(p.SystemPrompt)

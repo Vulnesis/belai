@@ -887,7 +887,7 @@ func exitCode(err error) int {
 }
 
 func newCappedLogWriter(path string, max int) (*cappedLogWriter, error) {
-	f, err := os.OpenFile(path, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o600)
+	f, err := os.OpenFile(path, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o600) // nosec GOSEC-G304 -- log and state files in belai's own state dirs
 	if err != nil {
 		return nil, err
 	}
@@ -990,7 +990,7 @@ func lockOwner(path string) (int, bool) {
 func processAlive(pid int) bool { return proc.Alive(pid) }
 
 func writeLock(path string) error {
-	f, err := os.OpenFile(path, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o600)
+	f, err := os.OpenFile(path, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o600) // nosec GOSEC-G304 -- log and state files in belai's own state dirs
 	if err != nil {
 		return err
 	}

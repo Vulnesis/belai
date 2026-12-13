@@ -37,7 +37,7 @@ func Lock(ctx context.Context, wait time.Duration) (release func(), err error) {
 	if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
 		return nil, err
 	}
-	f, err := os.OpenFile(p, os.O_CREATE|os.O_WRONLY, 0o644)
+	f, err := os.OpenFile(p, os.O_CREATE|os.O_WRONLY, 0o644) // nosec GOSEC-G304 -- the updater's own lock and staged binary paths
 	if err != nil {
 		return nil, err
 	}
@@ -48,16 +48,16 @@ func Lock(ctx context.Context, wait time.Duration) (release func(), err error) {
 			return func() { f.Close() }, nil
 		}
 		if !errors.Is(err, errLocked) {
-			f.Close()
+			_ = f.Close()
 			return nil, err
 		}
 		if !time.Now().Before(deadline) {
-			f.Close()
+			_ = f.Close()
 			return nil, ErrBusy
 		}
 		select {
 		case <-ctx.Done():
-			f.Close()
+			_ = f.Close()
 			return nil, ctx.Err()
 		case <-time.After(200 * time.Millisecond):
 		}

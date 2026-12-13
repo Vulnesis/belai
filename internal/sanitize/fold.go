@@ -10,6 +10,7 @@ import (
 	"golang.org/x/text/unicode/norm"
 
 	"github.com/vulnesis/belai/internal/delimiters"
+	"github.com/vulnesis/belai/internal/intconv"
 )
 
 // A unit is one source symbol of the text being scanned: a single rune, or a
@@ -273,7 +274,7 @@ func stripUnits(s string) (string, bool) {
 	for i, u := range us {
 		fold.WriteString(u.fold)
 		for range len(u.fold) {
-			owner = append(owner, int32(i))
+			owner = append(owner, intconv.I32(i))
 		}
 	}
 	f := fold.String()

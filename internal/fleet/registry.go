@@ -216,12 +216,12 @@ func (r *Registry) Save(rec Record) error {
 	}
 	tmp := f.Name()
 	if _, err := f.Write(data); err != nil {
-		f.Close()
-		os.Remove(tmp)
+		_ = f.Close()
+		_ = os.Remove(tmp)
 		return err
 	}
 	if err := f.Close(); err != nil {
-		os.Remove(tmp)
+		_ = os.Remove(tmp)
 		return err
 	}
 	return os.Rename(tmp, r.path(rec.ID))
@@ -517,7 +517,7 @@ func (r *Registry) Spawn(o SpawnOptions) (string, error) {
 	if err := os.MkdirAll(r.LogDir(), 0o700); err != nil {
 		return "", err
 	}
-	logFile, err := os.OpenFile(filepath.Join(r.LogDir(), id+".log"), os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o600)
+	logFile, err := os.OpenFile(filepath.Join(r.LogDir(), id+".log"), os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o600) // nosec GOSEC-G304 -- log and state files in belai's own state dirs
 	if err != nil {
 		return "", err
 	}
@@ -541,7 +541,7 @@ func (r *Registry) Spawn(o SpawnOptions) (string, error) {
 	pid, err := proc.DetachPID(cmd)
 	if err != nil {
 		if grantW != nil {
-			grantW.Close()
+			_ = grantW.Close()
 		}
 		return "", fmt.Errorf("start %s: %w", o.Profile, err)
 	}
@@ -550,7 +550,7 @@ func (r *Registry) Spawn(o SpawnOptions) (string, error) {
 		go func() {
 			_, _ = grantW.Write(data)
 			clear(data)
-			grantW.Close()
+			_ = grantW.Close()
 		}()
 	}
 	// A starting record with the child's pid, so a worker that dies before

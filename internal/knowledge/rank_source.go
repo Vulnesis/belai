@@ -1,6 +1,7 @@
 package knowledge
 
 import (
+	"github.com/vulnesis/belai/internal/intconv"
 	"math"
 	"regexp"
 	"sort"
@@ -74,14 +75,14 @@ func (ix *Index) buildBM25() {
 			rel = relOf(ix.docs[c.Doc].Address)
 		}
 		words := codeTerms(codeVectorText(rel, c.Symbol, c.Text))
-		b.dl[ci] = int32(len(words))
+		b.dl[ci] = intconv.I32(len(words))
 		total += int64(len(words))
 		counts := map[string]int32{}
 		for _, w := range words {
 			counts[w]++
 		}
 		for w, n := range counts {
-			b.post[w] = append(b.post[w], bm25Posting{chunk: int32(ci), tf: n})
+			b.post[w] = append(b.post[w], bm25Posting{chunk: intconv.I32(ci), tf: n})
 		}
 	}
 	if len(ix.chunks) > 0 {

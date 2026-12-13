@@ -11,7 +11,7 @@ import (
 
 func TestParseWalksSchemas(t *testing.T) {
 	page := `{"models":[
-	  {"modelId":"claude-opus-4.5","modelName":"Claude‮ Opus","supportedInputTypes":["TEXT","IMAGE"],
+	  {"modelId":"claude-opus-4.5","modelName":"Claude` + "\u202e" + ` Opus","supportedInputTypes":["TEXT","IMAGE"],
 	   "tokenLimits":{"maxInputTokens":200000,"maxOutputTokens":32000},
 	   "whatever":{"deeper":{"properties":{"output_config":{"properties":{"effort":{"enum":["low","medium","high","bad value!"]}}},
 	                                      "max_tokens":{"minimum":1024,"maximum":32000}}}}},

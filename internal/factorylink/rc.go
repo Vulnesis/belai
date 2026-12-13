@@ -8,6 +8,7 @@ import (
 	"google.golang.org/protobuf/proto"
 
 	"github.com/vulnesis/belai/internal/factorylink/nodev1"
+	"github.com/vulnesis/belai/internal/intconv"
 	"github.com/vulnesis/belai/internal/sessionsync"
 )
 
@@ -197,16 +198,16 @@ func sameStatus(a, b *nodev1.HostStatus) bool {
 // HostStatusOf maps the daemon's registry snapshot (the same facts the
 // website's heartbeat carries, without the log tails) onto HostStatus.
 func HostStatusOf(running int, workers []sessionsync.RCWorker, runs []sessionsync.RCCrewRun) *nodev1.HostStatus {
-	st := &nodev1.HostStatus{RunningSessions: uint32(max(running, 0))}
+	st := &nodev1.HostStatus{RunningSessions: intconv.U32(running)}
 	for _, w := range workers {
 		st.Workers = append(st.Workers, &nodev1.WorkerStatus{Id: w.ID, Profile: w.Profile, Crew: w.Crew, Run: w.Run,
 			State: w.State, CardId: w.Item, Cwd: w.Project, SessionId: w.Session, StartedAtMs: w.Started,
-			BeatAtMs: w.Beat, Reason: w.Reason, Done: uint32(max(w.Done, 0)), Failed: uint32(max(w.Failed, 0)),
+			BeatAtMs: w.Beat, Reason: w.Reason, Done: intconv.U32(w.Done), Failed: intconv.U32(w.Failed),
 			Branch: w.Branch, Tokens: int64(w.Tokens), CostMicroUsd: w.CostMicroUSD, CostLiveMicroUsd: w.CostLive})
 	}
 	for _, r := range runs {
 		cr := &nodev1.CrewRunStatus{Id: r.ID, Crew: r.Crew, State: r.State, Reason: r.Reason,
-			MaxWorkers: uint32(max(r.MaxWorkers, 0)), Stay: r.Stay}
+			MaxWorkers: intconv.U32(r.MaxWorkers), Stay: r.Stay}
 		for _, s := range r.Scope {
 			cr.ScopeDirs = append(cr.ScopeDirs, s.Path)
 		}

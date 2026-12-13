@@ -17,6 +17,7 @@ import (
 	"google.golang.org/protobuf/proto"
 
 	"github.com/vulnesis/belai/internal/factorylink/nodev1"
+	"github.com/vulnesis/belai/internal/intconv"
 	"github.com/vulnesis/belai/internal/sanitize"
 )
 
@@ -232,7 +233,7 @@ func (m *Manager) emit(ctx context.Context, id string, u *nodev1.HostActionUpdat
 	if !ok {
 		r = &record{ID: id, Received: m.o.Now().UTC()}
 	}
-	u.ActionId, u.Seq = id, uint32(len(r.Updates)+1)
+	u.ActionId, u.Seq = id, intconv.U32(len(r.Updates)+1)
 	b, _ := protojson.Marshal(u)
 	r.Updates = append(r.Updates, storedUpdate{Update: b})
 	r.State = u.GetState()
@@ -345,7 +346,7 @@ func (m *Manager) settleOffline(id, state, why string) {
 	m.q.mu.Lock()
 	r, ok := m.q.get(id)
 	if ok {
-		u.ActionId, u.Seq = id, uint32(len(r.Updates)+1)
+		u.ActionId, u.Seq = id, intconv.U32(len(r.Updates)+1)
 		b, _ := protojson.Marshal(u)
 		r.Updates = append(r.Updates, storedUpdate{Update: b})
 		r.State = state

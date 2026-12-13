@@ -76,17 +76,17 @@ func copyFile(src, dest string) error {
 	}
 	defer in.Close()
 	tmp := dest + ".part"
-	f, err := os.Create(tmp)
+	f, err := os.OpenFile(tmp, os.O_RDWR|os.O_CREATE|os.O_TRUNC, 0o600) // nosec GOSEC-G304 -- release tooling writing into its own output directory
 	if err != nil {
 		return err
 	}
 	if _, err := io.Copy(f, in); err != nil {
-		f.Close()
-		os.Remove(tmp)
+		_ = f.Close()
+		_ = os.Remove(tmp)
 		return err
 	}
 	if err := f.Close(); err != nil {
-		os.Remove(tmp)
+		_ = os.Remove(tmp)
 		return err
 	}
 	return os.Rename(tmp, dest)

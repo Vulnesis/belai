@@ -16,6 +16,7 @@ import (
 	"github.com/vulnesis/belai/internal/factorylink/nodev1"
 	"github.com/vulnesis/belai/internal/forge"
 	"github.com/vulnesis/belai/internal/gitinfo"
+	"github.com/vulnesis/belai/internal/intconv"
 	"github.com/vulnesis/belai/internal/plugins"
 	"github.com/vulnesis/belai/internal/projectregistry"
 	"github.com/vulnesis/belai/internal/sandbox"
@@ -110,7 +111,7 @@ func (m *Manager) limits() *nodev1.HostLimits {
 		return &nodev1.HostLimits{}
 	}
 	l := m.o.Hooks.Limits()
-	u := func(n int) uint32 { return uint32(max(n, 0)) }
+	u := func(n int) uint32 { return intconv.U32(n) }
 	return &nodev1.HostLimits{MaxSessions: u(l.MaxSessions), MaxWorkers: u(l.MaxWorkers), ReservedWorkers: u(l.ReservedWorkers),
 		MaxJobs: u(l.MaxJobs), IdleS: u(l.IdleS), Sessions: u(l.Sessions), Workers: u(l.Workers), Jobs: u(l.Jobs)}
 }

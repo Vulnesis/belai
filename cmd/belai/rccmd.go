@@ -151,7 +151,10 @@ func runRCCLI(ctx context.Context, args []string, stdout, stderr io.Writer) int 
 	// here: a person who is needed is told through the website. The daemon, the
 	// detached copy rcDetach starts, and every session and worker they start
 	// inherit this.
-	os.Setenv(desktop.EnvNoBrowser, "1")
+	if err := os.Setenv(desktop.EnvNoBrowser, "1"); err != nil {
+		fmt.Fprintln(stderr, "belai rc:", err)
+		return 1
+	}
 	allowed, err := netguard.ParseAllowCIDRs(strings.Join(allowCIDRs, ","))
 	if err != nil {
 		fmt.Fprintln(stderr, "belai rc:", err)
@@ -533,7 +536,7 @@ func rcDetach(args []string, stdout, stderr io.Writer, url string) int {
 		fmt.Fprintln(stderr, "belai rc:", err)
 		return 1
 	}
-	logFile, err := os.OpenFile(logPath, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o600)
+	logFile, err := os.OpenFile(logPath, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o600) // nosec GOSEC-G304 -- log and state files in belai's own state dirs
 	if err != nil {
 		fmt.Fprintln(stderr, "belai rc:", err)
 		return 1

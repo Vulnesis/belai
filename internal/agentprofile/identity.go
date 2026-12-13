@@ -2,7 +2,7 @@ package agentprofile
 
 import (
 	"crypto/rand"
-	"crypto/sha1"
+	"crypto/sha1" // nosec GOSEC-G505 -- RFC 9562 version 5 UUIDs are defined over SHA-1
 	"fmt"
 	"regexp"
 	"strings"
@@ -78,7 +78,7 @@ var builtinNamespace = [16]byte{
 // BuiltinID returns the id of a built-in profile: a version 5 UUID of its
 // name, so every host agrees on it without storing anything.
 func BuiltinID(name string) string {
-	h := sha1.New()
+	h := sha1.New() // nosec GOSEC-G401 -- RFC 9562 version 5 UUIDs are defined over SHA-1
 	h.Write(builtinNamespace[:])
 	h.Write([]byte(name))
 	sum := h.Sum(nil)

@@ -254,7 +254,7 @@ func startFeatureRC(t *testing.T, k *keleustes, label, modelURL string, flags ..
 	h.cmd = exec.Command(belaiBin, append([]string{"rc", "--dir", h.project, "--max", "2", "--web-controls"}, flags...)...)
 	h.cmd.Env, h.cmd.Dir = h.env, h.project
 	h.rlog = filepath.Join(t.TempDir(), label+"-rc.log")
-	rlog, _ := os.Create(h.rlog)
+	rlog, _ := os.OpenFile(h.rlog, os.O_RDWR|os.O_CREATE|os.O_TRUNC, 0o600)
 	h.cmd.Stdout, h.cmd.Stderr = rlog, rlog
 	if err := h.cmd.Start(); err != nil {
 		t.Fatal(err)

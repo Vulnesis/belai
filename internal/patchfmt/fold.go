@@ -5,6 +5,7 @@ import (
 	"unicode/utf8"
 
 	"github.com/vulnesis/belai/internal/fuzzy"
+	"github.com/vulnesis/belai/internal/intconv"
 )
 
 // foldRune maps typographic punctuation to the ASCII a writer would have typed.
@@ -41,11 +42,11 @@ func fold(s string) (string, []int32) {
 		}
 		b.WriteString(rep)
 		for range len(rep) {
-			m = append(m, int32(off))
+			m = append(m, intconv.I32(off))
 		}
 		off += w
 	}
-	m = append(m, int32(len(s)))
+	m = append(m, intconv.I32(len(s)))
 	return b.String(), m
 }
 

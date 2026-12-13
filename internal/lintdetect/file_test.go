@@ -46,7 +46,7 @@ func TestFileArgvRefusesWrongExtensionAndUnsafePaths(t *testing.T) {
 	ruff := linter("lint-ruff")
 	for _, rel := range []string{
 		"main.go", "README", "", "/etc/x.py", "../x.py", "a/../x.py", "./x.py", "a//b.py",
-		"-rf.py", "--config=evil.py", "has space.py", "semi;colon.py", "new\nline.py", "uni‮code.py",
+		"-rf.py", "--config=evil.py", "has space.py", "semi;colon.py", "new\nline.py", "uni\u202ecode.py",
 		strings.Repeat("a/", 130) + "x.py",
 	} {
 		if argv, ok := FileArgv(ruff, rel); ok {

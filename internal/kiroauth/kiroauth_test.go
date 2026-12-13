@@ -311,7 +311,7 @@ func TestDiscoverProfiles(t *testing.T) {
 			t.Errorf("headers = %v", req.Header)
 		}
 	}
-	us := profiles(`{"profiles":[{"arn":"arn:aws:codewhisperer:us-east-1:1:profile/A","profileName":"Team‮A"},{"arn":"not-an-arn"}]}`, check)
+	us := profiles(`{"profiles":[{"arn":"arn:aws:codewhisperer:us-east-1:1:profile/A","profileName":"Team`+"\u202e"+`A"},{"arn":"not-an-arn"}]}`, check)
 	defer us.Close()
 	eu := profiles(`{"profiles":[{"arn":"arn:aws:codewhisperer:eu-central-1:1:profile/B","profileName":"B"},{"arn":"arn:aws:codewhisperer:us-east-1:1:profile/A"}]}`, check)
 	defer eu.Close()

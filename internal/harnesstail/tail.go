@@ -312,7 +312,7 @@ func followJSONL(ctx context.Context, src Source, off int64, poll time.Duration,
 					chunk, _ := io.ReadAll(io.LimitReader(f, MaxLine))
 					pending = append(pending, chunk...)
 				}
-				f.Close()
+				_ = f.Close()
 			}
 			for {
 				nl := bytes.IndexByte(pending, '\n')

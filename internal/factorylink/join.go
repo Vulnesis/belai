@@ -31,8 +31,8 @@ func pinnedTLS(pin []byte) *tls.Config {
 	return &tls.Config{
 		MinVersion: tls.VersionTLS13,
 		// The pin below is the whole verification.
-		InsecureSkipVerify: true, //nolint:gosec // replaced by VerifyPeerCertificate
-		VerifyPeerCertificate: func(raw [][]byte, _ [][]*x509.Certificate) error {
+		InsecureSkipVerify: true, // nosec GOSEC-G402,GOSEC-G123 -- replaced by the certificate pin in VerifyPeerCertificate
+		VerifyPeerCertificate: func(raw [][]byte, _ [][]*x509.Certificate) error { // nosec GOSEC-G123 -- pins the SHA-256 of the leaf certificate
 			if len(raw) == 0 {
 				return ErrPinMismatch
 			}

@@ -75,7 +75,7 @@ func ListProfiles(ctx context.Context, client *http.Client, base, accessToken st
 			return nil, fmt.Errorf("list kiro profiles: %w", err)
 		}
 		data, err := io.ReadAll(io.LimitReader(resp.Body, maxProfilesBody))
-		resp.Body.Close()
+		_ = resp.Body.Close()
 		if err != nil {
 			return nil, err
 		}

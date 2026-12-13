@@ -177,7 +177,7 @@ func sockPath(dir string) (string, func(), error) {
 	}
 	p := filepath.Join(d, "sock")
 	if len(p) >= maxSock {
-		os.RemoveAll(d)
+		_ = os.RemoveAll(d)
 		return "", nil, errors.New("no directory short enough for the session socket")
 	}
 	return p, func() { _ = os.RemoveAll(d) }, nil

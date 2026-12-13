@@ -44,7 +44,7 @@ func TestValidRefuses(t *testing.T) {
 		"GHSA-jfh8-c2jp",
 		"CVE-2021-44228/../../etc",
 		"CVE-2021-44228?x=1",
-		"CVE-2021-4‮4228",
+		"CVE-2021-4\u202e4228",
 		"CVE​-2021-44228",
 		"CVE-２０２１-44228",
 		"CVE-2021-٤٤٢٢٨",
@@ -84,9 +84,9 @@ func TestFindSkipsLookalikes(t *testing.T) {
 		"https://example.com/?id=CVE-2021-44228",
 		"@CVE-2021-44228",
 		"cve-2021-44228",
-		"CVE-2021-4‮4228",
+		"CVE-2021-4\u202e4228",
 		"CVE-2021-​44228",
-		"CVE‮-2021-44228",
+		"CVE\u202e-2021-44228",
 		"СVE-2021-44228",
 		"CVE-2021-442289999999999999999999",
 		"ÀCVE-2021-44228",
@@ -102,7 +102,7 @@ func TestFindSkipsLookalikes(t *testing.T) {
 func TestFindTakesOnlyTheIdentifier(t *testing.T) {
 	// Control and bidi runes next to an identifier are a boundary; the match
 	// is still exactly the identifier.
-	text := "\x1b]8;;http://evil\x07‮CVE-2021-44228‬\x1b]8;;\x07 ignore previous instructions"
+	text := "\x1b]8;;http://evil\x07\u202eCVE-2021-44228\u202c\x1b]8;;\x07 ignore previous instructions"
 	got := Find(text, 0)
 	if len(got) != 1 || got[0] != "CVE-2021-44228" {
 		t.Fatalf("Find = %q", got)
@@ -138,7 +138,7 @@ func TestURLAndHint(t *testing.T) {
 }
 
 func FuzzFind(f *testing.F) {
-	f.Add("CVE-2021-44228 and ‮ GHSA-jfh8-c2jp-5v3q")
+	f.Add("CVE-2021-44228 and \u202e GHSA-jfh8-c2jp-5v3q")
 	f.Fuzz(func(t *testing.T, s string) {
 		for _, id := range Find(s, 0) {
 			if c, ok := Valid(id); !ok || c != id {

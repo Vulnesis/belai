@@ -53,7 +53,7 @@ func Open(stateDir, hostname string) (*Recorder, error) {
 		return nil, err
 	}
 	path := filepath.Join(dir, strconv.Itoa(os.Getpid())+"."+id+".jsonl")
-	f, err := os.OpenFile(path, os.O_CREATE|os.O_EXCL|os.O_WRONLY|os.O_APPEND, 0o600)
+	f, err := os.OpenFile(path, os.O_CREATE|os.O_EXCL|os.O_WRONLY|os.O_APPEND, 0o600) // nosec GOSEC-G304 -- state file under a belai-owned directory
 	if err != nil {
 		return nil, err
 	}

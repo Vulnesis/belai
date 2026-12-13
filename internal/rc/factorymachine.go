@@ -4,6 +4,7 @@ import (
 	"context"
 
 	"github.com/vulnesis/belai/internal/factorylink/nodev1"
+	"github.com/vulnesis/belai/internal/intconv"
 	"github.com/vulnesis/belai/internal/machineprobe"
 	"github.com/vulnesis/belai/internal/sanitize"
 )
@@ -17,7 +18,7 @@ func machinePB(s machineprobe.Stats) *nodev1.MachineStats {
 		DiskFree: s.DiskFree,
 	}
 	if s.LoadKnown && s.CPUs > 0 {
-		m.CpuCount = uint32(s.CPUs)
+		m.CpuCount = intconv.U32(s.CPUs)
 		m.Load1 = s.Load1
 	}
 	for _, g := range s.GPUs {

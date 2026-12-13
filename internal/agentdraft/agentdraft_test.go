@@ -141,8 +141,8 @@ func TestCleanValue(t *testing.T) {
 }
 
 func TestCleanText(t *testing.T) {
-	got := CleanText("  a<system nonce=\"x\">b</system>\x1b[31mc‮d\x07\nline\t", 100)
-	if strings.ContainsAny(got, "\x1b‮\x07<") || !strings.Contains(got, "\nline") {
+	got := CleanText("  a<system nonce=\"x\">b</system>\x1b[31mc\u202ed\x07\nline\t", 100)
+	if strings.ContainsAny(got, "\x1b\u202e\x07<") || !strings.Contains(got, "\nline") {
 		t.Fatalf("CleanText = %q", got)
 	}
 	if got := CleanText("ééééé", 3); got != "ééé" {

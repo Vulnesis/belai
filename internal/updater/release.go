@@ -60,10 +60,10 @@ func (u *Updater) get(ctx context.Context, url string) (body io.ReadCloser, foun
 	case http.StatusOK:
 		return resp.Body, true, nil
 	case http.StatusNotFound:
-		resp.Body.Close()
+		_ = resp.Body.Close()
 		return nil, false, nil
 	}
-	resp.Body.Close()
+	_ = resp.Body.Close()
 	return nil, false, fmt.Errorf("the release server answered HTTP %d", resp.StatusCode)
 }
 
@@ -271,7 +271,7 @@ func copyFile(from, to string) error {
 		return err
 	}
 	defer src.Close()
-	dst, err := os.OpenFile(to, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o755)
+	dst, err := os.OpenFile(to, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o755) // nosec GOSEC-G304 -- the updater's own lock and staged binary paths
 	if err != nil {
 		return err
 	}
@@ -288,7 +288,7 @@ func writable(dir string) bool {
 	if err != nil {
 		return false
 	}
-	f.Close()
+	_ = f.Close()
 	return os.Remove(f.Name()) == nil
 }
 

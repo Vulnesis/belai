@@ -174,8 +174,8 @@ func TestAskSideCapsTheReplyOnARuneBoundary(t *testing.T) {
 }
 
 func TestFinishSideReply(t *testing.T) {
-	got, err := finishSideReply("  ok \x1b[31mred\x1b[0m‮ ", 100)
-	if err != nil || strings.ContainsAny(got, "\x1b‮") || !strings.HasPrefix(got, "ok") {
+	got, err := finishSideReply("  ok \x1b[31mred\x1b[0m\u202e ", 100)
+	if err != nil || strings.ContainsAny(got, "\x1b\u202e") || !strings.HasPrefix(got, "ok") {
 		t.Fatalf("got %q, %v", got, err)
 	}
 	if _, err := finishSideReply("\x1b[0m ​", 10); err == nil {

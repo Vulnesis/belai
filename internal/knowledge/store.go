@@ -133,18 +133,18 @@ func (ix *Index) Save(dir string) error {
 		return fmt.Errorf("knowledge: index would be %d bytes, over the %d limit", buf.Len(), maxIndexFile)
 	}
 	part := p + partFileSuffix
-	f, err := os.OpenFile(part, os.O_WRONLY|os.O_CREATE|os.O_TRUNC|os.O_EXCL, indexFileMode)
+	f, err := os.OpenFile(part, os.O_WRONLY|os.O_CREATE|os.O_TRUNC|os.O_EXCL, indexFileMode) // nosec GOSEC-G304 -- index files in the belai knowledge store
 	if err != nil {
 		if errors.Is(err, os.ErrExist) {
 			_ = os.Remove(part)
-			f, err = os.OpenFile(part, os.O_WRONLY|os.O_CREATE|os.O_TRUNC|os.O_EXCL, indexFileMode)
+			f, err = os.OpenFile(part, os.O_WRONLY|os.O_CREATE|os.O_TRUNC|os.O_EXCL, indexFileMode) // nosec GOSEC-G304 -- index files in the belai knowledge store
 		}
 		if err != nil {
 			return err
 		}
 	}
 	if _, err := io.Copy(f, &buf); err != nil {
-		f.Close()
+		_ = f.Close()
 		_ = os.Remove(part)
 		return err
 	}

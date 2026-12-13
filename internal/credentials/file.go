@@ -206,7 +206,7 @@ func (f *fileStore) save(cf *credentialFile) error {
 		return fmt.Errorf("write temp credential file: %w", err)
 	}
 	if err := os.Rename(tmp, f.path); err != nil {
-		os.Remove(tmp)
+		_ = os.Remove(tmp)
 		return fmt.Errorf("rename credential file: %w", err)
 	}
 	return nil

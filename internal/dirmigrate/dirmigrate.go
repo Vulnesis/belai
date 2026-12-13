@@ -178,44 +178,65 @@ func move(src, dst string) error {
 	return os.RemoveAll(src)
 }
 
+// copyTree copies src to dst, keeping symlinks, modes and modification
+// times. Both trees are opened as os.Root, so a symlink swapped in while the
+// copy runs cannot redirect a read or write outside them.
 func copyTree(src, dst string) error {
-	return filepath.WalkDir(src, func(p string, d fs.DirEntry, err error) error {
+	sr, err := os.OpenRoot(src)
+	if err != nil {
+		return err
+	}
+	defer sr.Close()
+	top, err := sr.Stat(".")
+	if err != nil {
+		return err
+	}
+	if err := os.MkdirAll(dst, top.Mode().Perm()); err != nil {
+		return err
+	}
+	dr, err := os.OpenRoot(dst)
+	if err != nil {
+		return err
+	}
+	defer dr.Close()
+	return fs.WalkDir(sr.FS(), ".", func(p string, d fs.DirEntry, err error) error {
 		if err != nil {
 			return err
 		}
-		rel, _ := filepath.Rel(src, p)
-		t := filepath.Join(dst, rel)
-		info, err := os.Lstat(p)
+		if p == "." {
+			return nil
+		}
+		info, err := sr.Lstat(p)
 		if err != nil {
 			return err
 		}
 		switch {
 		case info.Mode()&fs.ModeSymlink != 0:
-			link, err := os.Readlink(p)
+			link, err := sr.Readlink(p)
 			if err != nil {
 				return err
 			}
-			return os.Symlink(link, t)
+			return dr.Symlink(link, p)
 		case info.IsDir():
-			return os.MkdirAll(t, info.Mode().Perm())
+			return dr.MkdirAll(p, info.Mode().Perm())
 		}
-		in, err := os.Open(p) // nosec GOSEC-G304 -- files inside the legacy belai home being migrated
+		in, err := sr.Open(p)
 		if err != nil {
 			return err
 		}
 		defer in.Close()
-		out, err := os.OpenFile(t, os.O_CREATE|os.O_EXCL|os.O_WRONLY, info.Mode().Perm())
+		out, err := dr.OpenFile(p, os.O_CREATE|os.O_EXCL|os.O_WRONLY, info.Mode().Perm())
 		if err != nil {
 			return err
 		}
 		if _, err := io.Copy(out, in); err != nil {
-			out.Close()
+			_ = out.Close()
 			return err
 		}
 		if err := out.Close(); err != nil {
 			return err
 		}
-		return os.Chtimes(t, info.ModTime(), info.ModTime())
+		return dr.Chtimes(p, info.ModTime(), info.ModTime())
 	})
 }
 
@@ -419,7 +440,7 @@ func Run(o Options) ([]string, error) {
 func lock(path string, now time.Time) (func(), bool) {
 	_ = os.MkdirAll(filepath.Dir(path), 0o700)
 	for range 2 {
-		f, err := os.OpenFile(path, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o600)
+		f, err := os.OpenFile(path, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o600) // nosec GOSEC-G304 -- state file under a belai-owned directory
 		if err == nil {
 			_, _ = fmt.Fprintf(f, "%d\n", os.Getpid())
 			_ = f.Close()

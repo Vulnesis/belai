@@ -31,8 +31,8 @@ func TestCleanLogKeepsTextAndDropsControls(t *testing.T) {
 		{"newline and tab survive", "a\tb\nc", "a\tb\nc"},
 		{"C0 controls and DEL are dropped", "a\x00b\x07c\rd\x7fe", "abcde"},
 		{"C1 controls are dropped", "a\u0085b\u009bc", "abc"},
-		{"bidi embeddings and overrides are dropped", "a‪b‮c⁦d⁩e", "abcde"},
-		{"direction marks are dropped", "a‎b‏c؜d", "abcd"},
+		{"bidi embeddings and overrides are dropped", "a\u202ab\u202ec\u2066d\u2069e", "abcde"},
+		{"direction marks are dropped", "a\u200eb\u200fc\u061cd", "abcd"},
 		{"other non-ASCII text is kept", "naïve → ok", "naïve → ok"},
 	}
 	for _, tc := range cases {

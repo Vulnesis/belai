@@ -199,7 +199,7 @@ func (w *Worker) recordFault(it kanban.Item, o outcome) {
 			_ = l.AppendFault(crewlog.Fault{Run: w.Record.Run, Crew: w.Record.Crew, Worker: w.Record.ID, Profile: w.Profile.Name,
 				Item: it.Short(), Session: w.Record.Session, Repo: w.Record.Project, Class: code, Provider: t.Provider, Model: t.Model,
 				Status: o.fault.Status, Retries: w.outages, Outcome: state, Detail: o.note})
-			l.Close()
+			_ = l.Close()
 		}
 		if !o.transient {
 			w.notify(notify.EventCrewFault)
@@ -222,7 +222,7 @@ func (w *Worker) recordWorkerFault(err error) {
 		if l := openCrewLog(w.Record.Run); l != nil {
 			_ = l.AppendFault(crewlog.Fault{Run: w.Record.Run, Crew: w.Record.Crew, Worker: w.Record.ID, Profile: w.Profile.Name,
 				Repo: w.Record.Project, Class: code, Outcome: "failed", Detail: err.Error()})
-			l.Close()
+			_ = l.Close()
 		}
 	}
 }

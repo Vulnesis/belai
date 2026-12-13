@@ -210,7 +210,7 @@ func TestSessionsInSkipsOversizedFile(t *testing.T) {
 	}
 	// Write a file larger than maxListBytes but with a valid first line.
 	path := filepath.Join(dir, "big.jsonl")
-	f, err := os.Create(path)
+	f, err := os.OpenFile(path, os.O_RDWR|os.O_CREATE|os.O_TRUNC, 0o600)
 	if err != nil {
 		t.Fatalf("create: %v", err)
 	}

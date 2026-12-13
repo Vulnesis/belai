@@ -477,7 +477,7 @@ func (e *Exporter) post(path string, body any) {
 	if err != nil {
 		return
 	}
-	req, err := http.NewRequest(http.MethodPost, e.cfg.Endpoint+path, bytes.NewReader(data))
+	req, err := http.NewRequest(http.MethodPost, e.cfg.Endpoint+path, bytes.NewReader(data)) // nosec GOSEC-G107 -- the OTLP endpoint the operator configured
 	if err != nil {
 		return
 	}
@@ -489,7 +489,7 @@ func (e *Exporter) post(path string, body any) {
 	if err != nil {
 		return
 	}
-	resp.Body.Close()
+	_ = resp.Body.Close()
 }
 
 // Getenv is os.Getenv, named for FromSettings callers.

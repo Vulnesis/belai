@@ -9,6 +9,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"regexp"
 	"strings"
 	"time"
 
@@ -26,6 +27,9 @@ const hfInferenceEndpoint = "https://router.huggingface.co/hf-inference/models/"
 // hubModelsAPI is the Hub API endpoint that reports a model repo's file list.
 // It is a package variable so tests can point it at a stub server.
 var hubModelsAPI = "https://huggingface.co/api/models/"
+
+// hubRepoID matches a Hugging Face repo id: owner/name, or a bare name.
+var hubRepoID = regexp.MustCompile(`^(?:[A-Za-z0-9][A-Za-z0-9._-]*/)?[A-Za-z0-9][A-Za-z0-9._-]*$`)
 
 // hubFilesTTL bounds how stale the cached repo file list may be before the
 // gate re-checks it. The list only feeds the servability verdict, so a week
@@ -307,7 +311,13 @@ func hfRepoTokenizable(client *http.Client, dir, id, token string) (bool, error)
 		return hasTokenizerFile(m.Files), nil
 	}
 
-	req, err := http.NewRequest(http.MethodGet, hubModelsAPI+id, nil)
+	// A Hub repo id is owner/name; anything else (dot segments, a query, an
+	// extra path) could steer the request off the models API.
+	if !hubRepoID.MatchString(id) {
+		return false, fmt.Errorf("invalid Hugging Face repo id %q", id)
+	}
+	apiURL := hubModelsAPI + id
+	req, err := http.NewRequest(http.MethodGet, apiURL, nil) // nosec GOSEC-G107 -- fixed Hugging Face API origin
 	if err != nil {
 		return false, err
 	}

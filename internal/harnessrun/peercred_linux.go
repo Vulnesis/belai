@@ -35,7 +35,7 @@ func peerCred(c net.Conn) (pid, uid int, ok bool) {
 // readProcStat reads a process's parent, process group and session from
 // /proc/<pid>/stat.
 func readProcStat(pid int) (ppid, pgrp, sid int, ok bool) {
-	data, err := os.ReadFile("/proc/" + strconv.Itoa(pid) + "/stat")
+	data, err := os.ReadFile("/proc/" + strconv.Itoa(pid) + "/stat") // nosec GOSEC-G304 -- procfs path built from an integer pid
 	if err != nil {
 		return 0, 0, 0, false
 	}

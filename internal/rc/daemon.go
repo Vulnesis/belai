@@ -1405,16 +1405,16 @@ func startChild(c Child) (int, func() error, error) {
 	cmd.Cancel = nil
 	if err := cmd.Start(); err != nil {
 		if logFile != nil {
-			logFile.Close()
+			_ = logFile.Close()
 		}
 		if grantR != nil {
-			grantR.Close()
-			grantW.Close()
+			_ = grantR.Close()
+			_ = grantW.Close()
 		}
 		return 0, nil, err
 	}
 	if grantR != nil {
-		grantR.Close()
+		_ = grantR.Close()
 		// Encoded now, before the caller drops the grant; written in the
 		// background so a child slow to read never holds the daemon.
 		go writeGrant(grantW, c.Grant.Encode())
@@ -1422,7 +1422,7 @@ func startChild(c Child) (int, func() error, error) {
 	return cmd.Process.Pid, func() error {
 		err := cmd.Wait()
 		if logFile != nil {
-			logFile.Close()
+			_ = logFile.Close()
 		}
 		return err
 	}, nil

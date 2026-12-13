@@ -6,6 +6,7 @@ import (
 	"sync"
 
 	"github.com/vulnesis/belai/internal/factorylink/nodev1"
+	"github.com/vulnesis/belai/internal/intconv"
 	"github.com/vulnesis/belai/internal/sessionsync"
 )
 
@@ -58,7 +59,7 @@ func (k *KanbanRemote) KanbanList(ctx context.Context, since int64, limit int) (
 	if limit <= 0 || limit > kanbanPullMax {
 		limit = kanbanPullMax
 	}
-	page, err := k.c.KanbanPull(ctx, since, uint32(limit))
+	page, err := k.c.KanbanPull(ctx, since, intconv.U32(limit))
 	if err != nil {
 		return nil, 0, false, mapErr(err)
 	}
@@ -185,7 +186,7 @@ func listFor(status, hint string) string {
 }
 
 // clampPriority keeps a priority within Keleustes's -2..3.
-func clampPriority(p int) int32 { return int32(min(max(p, -2), 3)) }
+func clampPriority(p int) int32 { return intconv.I32(min(max(p, -2), 3)) }
 
 // ToKanbanItem maps a board item onto a Keleustes card. The columns
 // Keleustes shows (status, priority, labels, assignee, repository, branch,

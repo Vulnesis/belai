@@ -38,7 +38,7 @@ func TestValidateSkill(t *testing.T) {
 		{"a boolean in any case", skillDoc(okSkillFM+"disable-model-invocation: TRUE\n", "x"), ""},
 		{"description at the limit", skillDoc("name: release\ndescription: "+long+"\n", "x"), ""},
 		{"description over the limit", skillDoc("name: release\ndescription: "+long+"d\n", "x"), "description is 1025 bytes"},
-		{"a bidi override in the description", skillDoc("name: release\ndescription: a‮b\n", "x"), "bidirectional"},
+		{"a bidi override in the description", skillDoc("name: release\ndescription: a\u202eb\n", "x"), "bidirectional"},
 		{"an escape that decodes to a newline", skillDoc("name: release\ndescription: \"a\\n- evil: x\"\n", "x"), ""},
 		{"license at the limit", skillDoc(okSkillFM+"license: "+strings.Repeat("l", MaxSkillLicense)+"\n", "x"), ""},
 		{"license over the limit", skillDoc(okSkillFM+"license: "+strings.Repeat("l", MaxSkillLicense+1)+"\n", "x"), "license is over 128 bytes"},

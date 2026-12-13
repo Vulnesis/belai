@@ -126,7 +126,7 @@ func (e *Exchanger) exchange(ctx context.Context, oauth string) exchangeResult {
 	}
 
 	var payload struct {
-		Token     string `json:"token"`
+		Token     string `json:"token"` // nosec GOSEC-G117 -- decodes GitHub's token exchange response
 		ExpiresAt int64  `json:"expires_at"`
 	}
 	if err := json.NewDecoder(resp.Body).Decode(&payload); err != nil {

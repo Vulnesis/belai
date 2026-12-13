@@ -273,7 +273,7 @@ var hfBase = "https://huggingface.co"
 // callers decide whether to fall back to another filename.
 func fetch(client *http.Client, spec modelSpec, file, dir, token string) error {
 	url := fmt.Sprintf("%s/%s/resolve/%s/%s", hfBase, spec.id, spec.revision, file)
-	req, err := http.NewRequest(http.MethodGet, url, nil)
+	req, err := http.NewRequest(http.MethodGet, url, nil) // nosec GOSEC-G107 -- fixed Hugging Face origin and the pinned model table
 	if err != nil {
 		return err
 	}
@@ -289,12 +289,12 @@ func fetch(client *http.Client, spec modelSpec, file, dir, token string) error {
 		body, _ := io.ReadAll(io.LimitReader(resp.Body, 512))
 		return fmt.Errorf("fetch %s/%s: %s: %s", spec.id, file, resp.Status, strings.TrimSpace(string(body)))
 	}
-	f, err := os.Create(filepath.Join(dir, file))
+	f, err := os.OpenFile(filepath.Join(dir, file), os.O_RDWR|os.O_CREATE|os.O_TRUNC, 0o600) // nosec GOSEC-G304 -- release tooling writing into its own output directory
 	if err != nil {
 		return err
 	}
 	if _, err := io.Copy(f, resp.Body); err != nil {
-		f.Close()
+		_ = f.Close()
 		return err
 	}
 	return f.Close()

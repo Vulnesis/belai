@@ -79,7 +79,7 @@ func startManagedRC(t *testing.T, k *keleustes, label, modelURL, manage, user, s
 	}
 	rc := exec.Command(h.exe, "rc", "--dir", h.project, "--keleustes-manage="+manage)
 	rc.Env, rc.Dir = benv, h.project
-	rlog, _ := os.Create(filepath.Join(t.TempDir(), label+"-rc.log"))
+	rlog, _ := os.OpenFile(filepath.Join(t.TempDir(), label+"-rc.log"), os.O_RDWR|os.O_CREATE|os.O_TRUNC, 0o600)
 	h.log = rlog.Name()
 	rc.Stdout, rc.Stderr = rlog, rlog
 	if err := rc.Start(); err != nil {

@@ -75,7 +75,7 @@ func TestReadPromptCleansText(t *testing.T) {
 var _ io.Reader = (*countingReader)(nil)
 
 func TestStdinIsPrompt(t *testing.T) {
-	file, err := os.Create(filepath.Join(t.TempDir(), "p"))
+	file, err := os.OpenFile(filepath.Join(t.TempDir(), "p"), os.O_RDWR|os.O_CREATE|os.O_TRUNC, 0o600)
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -86,7 +86,7 @@ func (g gooseAdapter) Turns(src Source, from, to int) ([]Turn, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
 	out, err := sqliteQuery(ctx, g.sqlite, src.Path,
-		"SELECT role, content_json, created_timestamp FROM messages WHERE session_id = '"+sqlQuote(src.SessionID)+"' ORDER BY id;")
+		"SELECT role, content_json, created_timestamp FROM messages WHERE session_id = '"+sqlQuote(src.SessionID)+"' ORDER BY id;") // nosec GOSEC-G202 -- sqlite3 CLI script; the id is a quoted literal via sqlQuote
 	if err != nil {
 		return nil, err
 	}
@@ -232,7 +232,7 @@ func (o opencodeAdapter) Turns(src Source, from, to int) ([]Turn, error) {
 		}
 	} else {
 		out, err := sqliteQuery(ctx, o.sqlite, src.Path,
-			"SELECT m.data, p.data FROM part p JOIN message m ON m.id = p.message_id WHERE p.session_id = '"+sqlQuote(src.SessionID)+"' ORDER BY m.time_created, p.time_created;")
+			"SELECT m.data, p.data FROM part p JOIN message m ON m.id = p.message_id WHERE p.session_id = '"+sqlQuote(src.SessionID)+"' ORDER BY m.time_created, p.time_created;") // nosec GOSEC-G202 -- sqlite3 CLI script; the id is a quoted literal via sqlQuote
 		if err != nil {
 			return nil, err
 		}

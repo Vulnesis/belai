@@ -5,6 +5,7 @@ import (
 	"encoding/hex"
 	"fmt"
 	"io"
+	"io/fs"
 	"os"
 	"path/filepath"
 )
@@ -355,30 +356,45 @@ func Migrate() (migrated bool, err error) {
 	return true, nil
 }
 
+// copyDir copies the tree under src into dst, which must exist. Both ends
+// are opened as os.Root, so a symlink swapped into either tree while the copy
+// runs cannot redirect a read or write outside it.
 func copyDir(src, dst string) error {
-	return filepath.Walk(src, func(path string, info os.FileInfo, err error) error {
+	sr, err := os.OpenRoot(src)
+	if err != nil {
+		return err
+	}
+	defer sr.Close()
+	dr, err := os.OpenRoot(dst)
+	if err != nil {
+		return err
+	}
+	defer dr.Close()
+	return fs.WalkDir(sr.FS(), ".", func(rel string, d fs.DirEntry, err error) error {
 		if err != nil {
 			return err
 		}
-		rel, err := filepath.Rel(src, path)
+		info, err := d.Info()
 		if err != nil {
 			return err
 		}
-		dstPath := filepath.Join(dst, rel)
-		if info.IsDir() {
-			return os.MkdirAll(dstPath, info.Mode())
+		if d.IsDir() {
+			if rel == "." {
+				return nil
+			}
+			return dr.MkdirAll(rel, info.Mode().Perm())
 		}
-		sf, err := os.Open(path) // nosec GOSEC-G304 -- belai home and legacy config dirs
+		sf, err := sr.Open(rel)
 		if err != nil {
 			return err
 		}
 		defer sf.Close()
-		df, err := os.Create(dstPath)
+		df, err := dr.OpenFile(rel, os.O_RDWR|os.O_CREATE|os.O_TRUNC, info.Mode().Perm())
 		if err != nil {
 			return err
 		}
 		if _, err := io.Copy(df, sf); err != nil {
-			df.Close()
+			_ = df.Close()
 			return err
 		}
 		return df.Close()

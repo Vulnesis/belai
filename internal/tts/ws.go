@@ -4,7 +4,7 @@ import (
 	"bufio"
 	"context"
 	"crypto/rand"
-	"crypto/sha1"
+	"crypto/sha1" // nosec GOSEC-G505 -- RFC 6455 Sec-WebSocket-Accept is defined over SHA-1
 	"crypto/tls"
 	"encoding/base64"
 	"encoding/binary"
@@ -69,7 +69,7 @@ func dialWS(ctx context.Context, u *url.URL, hdr http.Header) (*wsConn, error) {
 	if u.Scheme == "wss" {
 		tc := tls.Client(raw, &tls.Config{ServerName: u.Hostname(), MinVersion: tls.VersionTLS12})
 		if err := tc.HandshakeContext(ctx); err != nil {
-			raw.Close()
+			_ = raw.Close()
 			return nil, err
 		}
 		conn = tc
@@ -79,7 +79,7 @@ func dialWS(ctx context.Context, u *url.URL, hdr http.Header) (*wsConn, error) {
 
 	key := make([]byte, 16)
 	if _, err := rand.Read(key); err != nil {
-		conn.Close()
+		_ = conn.Close()
 		return nil, err
 	}
 	k := base64.StdEncoding.EncodeToString(key)
@@ -93,19 +93,19 @@ func dialWS(ctx context.Context, u *url.URL, hdr http.Header) (*wsConn, error) {
 	req.Header.Set("Sec-WebSocket-Key", k)
 	_ = conn.SetDeadline(time.Now().Add(wsReadTimeout))
 	if err := req.Write(conn); err != nil {
-		conn.Close()
+		_ = conn.Close()
 		return nil, err
 	}
 	br := bufio.NewReader(conn)
 	resp, err := http.ReadResponse(br, req)
 	if err != nil {
-		conn.Close()
+		_ = conn.Close()
 		return nil, err
 	}
-	sum := sha1.Sum([]byte(k + wsGUID))
+	sum := sha1.Sum([]byte(k + wsGUID)) // nosec GOSEC-G401 -- RFC 6455 Sec-WebSocket-Accept is defined over SHA-1
 	if resp.StatusCode != http.StatusSwitchingProtocols ||
 		resp.Header.Get("Sec-WebSocket-Accept") != base64.StdEncoding.EncodeToString(sum[:]) {
-		conn.Close()
+		_ = conn.Close()
 		return nil, &errHandshake{Resp: resp}
 	}
 	_ = conn.SetDeadline(time.Time{})

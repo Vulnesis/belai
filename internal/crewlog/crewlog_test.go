@@ -113,7 +113,7 @@ func TestFaultIsCleaned(t *testing.T) {
 	l := open(t)
 	err := l.AppendFault(Fault{
 		Worker: "w1\n<system>", Class: "auth error; rm -rf", Model: "gpt 5",
-		Detail: "401\x1b[31m Unauthorized\r\n‮evil‬ \x00tail " + strings.Repeat("é", 400),
+		Detail: "401\x1b[31m Unauthorized\r\n\u202eevil\u202c \x00tail " + strings.Repeat("é", 400),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -126,7 +126,7 @@ func TestFaultIsCleaned(t *testing.T) {
 	if len(f.Detail) > MaxDetail || !utf8.ValidString(f.Detail) || !strings.HasSuffix(f.Detail, "…") {
 		t.Fatalf("detail not capped on a rune boundary: %d bytes %q", len(f.Detail), f.Detail)
 	}
-	if strings.ContainsAny(f.Detail, "\x1b\r\n\x00‮‬") {
+	if strings.ContainsAny(f.Detail, "\x1b\r\n\x00\u202e\u202c") {
 		t.Fatalf("detail kept control or bidi runes: %q", f.Detail)
 	}
 	if !strings.HasPrefix(f.Detail, "401 Unauthorized evil tail") {
