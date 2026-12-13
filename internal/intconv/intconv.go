@@ -19,10 +19,7 @@ func U32[T Integer](v T) uint32 {
 	if v < 0 {
 		return 0
 	}
-	if uint64(v) > math.MaxUint32 {
-		return math.MaxUint32
-	}
-	return uint32(v)
+	return u32(uint64(v))
 }
 
 // U16 converts v to uint16, saturating at 0 and math.MaxUint16.
@@ -30,22 +27,40 @@ func U16[T Integer](v T) uint16 {
 	if v < 0 {
 		return 0
 	}
-	if uint64(v) > math.MaxUint16 {
-		return math.MaxUint16
-	}
-	return uint16(v)
+	return u16(uint64(v))
 }
 
 // I32 converts v to int32, saturating at math.MinInt32 and math.MaxInt32.
 func I32[T Integer](v T) int32 {
 	if v < 0 {
-		if int64(v) < math.MinInt32 {
-			return math.MinInt32
-		}
-		return int32(v)
+		return i32(int64(v))
 	}
 	if uint64(v) > math.MaxInt32 {
 		return math.MaxInt32
+	}
+	return i32(int64(v))
+}
+
+func u32(v uint64) uint32 {
+	if v > math.MaxUint32 {
+		return math.MaxUint32
+	}
+	return uint32(v)
+}
+
+func u16(v uint64) uint16 {
+	if v > math.MaxUint16 {
+		return math.MaxUint16
+	}
+	return uint16(v)
+}
+
+func i32(v int64) int32 {
+	if v > math.MaxInt32 {
+		return math.MaxInt32
+	}
+	if v < math.MinInt32 {
+		return math.MinInt32
 	}
 	return int32(v)
 }
