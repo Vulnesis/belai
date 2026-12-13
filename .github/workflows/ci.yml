@@ -9,6 +9,11 @@ on:
     tags: ['**']
   pull_request:
 
+# Every job only reads the repository; upload-artifact and the caches use the
+# runtime token, not GITHUB_TOKEN.
+permissions:
+  contents: read
+
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
 

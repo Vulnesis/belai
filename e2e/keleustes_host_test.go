@@ -1,4 +1,4 @@
-// nosec GOSEC-G304,GOSEC-G204 -- test paths are under t.TempDir, testdata, this repository or a fixture home the test built; tests run fixed programs (go, git, the built binaries) with argv
+// nosec GOSEC-G304,GOSEC-G204,GOSEC-G504 -- test paths are under t.TempDir, testdata, this repository or a fixture home the test built; tests run fixed programs (go, git, the built binaries) with argv; net/http/cgi runs git http-backend as a local test forge
 
 package e2e
 

@@ -127,7 +127,7 @@ func cacheStatus(s config.Settings, st run.KeepAliveStatus, cs cacheStats) strin
 		b.WriteString("; the provider reports no cache use")
 	default:
 		fmt.Fprintf(b, "; last call %d%% read, session %d%% read over %d calls, %s tokens written",
-			cachePct(cs.last.CacheRead, cs.last.Prompt), cachePct(cs.read, cs.prompt), cs.calls, humanTokens(int64(cs.write)))
+			cachePct(cs.last.CacheRead, cs.last.Prompt), cachePct(cs.read, cs.prompt), cs.calls, humanCount(int64(cs.write)))
 	}
 	n := s.PromptCacheKeepaliveMax()
 	if n == 0 {
@@ -146,7 +146,7 @@ func cacheStatus(s config.Settings, st run.KeepAliveStatus, cs cacheStats) strin
 		b.WriteString("; next in " + st.NextIn.Round(time.Second).String())
 	}
 	if st.Tokens > 0 {
-		fmt.Fprintf(b, "\npings so far: %s tokens, %s read from cache", humanTokens(int64(st.Tokens)), humanTokens(int64(st.CacheRead)))
+		fmt.Fprintf(b, "\npings so far: %s tokens, %s read from cache", humanCount(int64(st.Tokens)), humanCount(int64(st.CacheRead)))
 	}
 	return b.String()
 }

@@ -76,11 +76,14 @@ func runLibraryScanCLI(ctx context.Context, args []string, stdout, stderr io.Wri
 		}
 		return 0
 	}
-	printScanReport(stdout, rep)
+	if err := printScanReport(stdout, rep); err != nil {
+		fmt.Fprintln(stderr, "belai:", err)
+		return 1
+	}
 	return 0
 }
 
-func printScanReport(w io.Writer, r libscan.Report) {
+func printScanReport(w io.Writer, r libscan.Report) error {
 	fmt.Fprintf(w, "Scanned %d locations in %d ms: %d item(s) found.\n", r.Locations, r.DurationMs, len(r.Items))
 	if r.Partial {
 		fmt.Fprintln(w, "The scan stopped at its time limit, so this report is partial.")
@@ -92,7 +95,9 @@ func printScanReport(w io.Writer, r libscan.Report) {
 		for _, it := range r.Items {
 			fmt.Fprintf(tw, "%s\t%s\t%s\t%s\t%s\t%s\n", it.Kind, it.Name, it.Verdict, it.Harness, it.Scope, it.Path)
 		}
-		tw.Flush()
+		if err := tw.Flush(); err != nil {
+			return err
+		}
 		var notes []string
 		for _, it := range r.Items {
 			if it.Reason != "" {
@@ -122,6 +127,7 @@ func printScanReport(w io.Writer, r libscan.Report) {
 	if r.Skipped > 0 {
 		fmt.Fprintf(w, "\n%d path(s) were not read: links, credential files and files over the size limit.\n", r.Skipped)
 	}
+	return nil
 }
 
 func countsText(c map[string]int) string {

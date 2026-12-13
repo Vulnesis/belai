@@ -116,13 +116,13 @@ func init() {
 
 func (d sqliteDialect) Format() string { return d.format }
 
-// lit is a text value as a SQL literal that no content can break out of.
-func lit(s string) string { return "CAST(X'" + hex.EncodeToString([]byte(s)) + "' AS TEXT)" }
+// quoteLiteral writes a text value as a SQL literal that no content can break out of.
+func quoteLiteral(s string) string { return "CAST(X'" + hex.EncodeToString([]byte(s)) + "' AS TEXT)" }
 
-func ident(s string) string { return `"` + strings.ReplaceAll(s, `"`, `""`) + `"` }
+func quoteIdent(s string) string { return `"` + strings.ReplaceAll(s, `"`, `""`) + `"` }
 
 func (t tableSpec) query(sid string) string {
-	return "SELECT * FROM " + ident(t.name) + " WHERE " + strings.ReplaceAll(t.where, ":sid", lit(sid)) + ";" // nosec GOSEC-G202 -- sqlite3 script built here: values are hex literals and identifiers are quoted
+	return "SELECT * FROM " + quoteIdent(t.name) + " WHERE " + strings.ReplaceAll(t.where, ":sid", quoteLiteral(sid)) + ";" // nosec GOSEC-G202 -- sqlite3 script built here: values are hex literals and identifiers are quoted
 }
 
 func run(ctx context.Context, sqlite string, stdin string, args ...string) ([]byte, error) {
@@ -169,7 +169,7 @@ func tables(ctx context.Context, sqlite, db string) (map[string]bool, error) {
 }
 
 func columns(ctx context.Context, sqlite, db, table string) (map[string]bool, error) {
-	rows, err := agentstore.SQLiteJSON(ctx, sqlite, db, "PRAGMA table_info("+ident(table)+");")
+	rows, err := agentstore.SQLiteJSON(ctx, sqlite, db, "PRAGMA table_info("+quoteIdent(table)+");")
 	if err != nil {
 		return nil, err
 	}
@@ -278,7 +278,7 @@ func sqlValue(raw jsonRaw) (string, error) {
 		if err := json.Unmarshal(t, &s); err != nil {
 			return "", err
 		}
-		return lit(s), nil
+		return quoteLiteral(s), nil
 	case string(t) == "true":
 		return "1", nil
 	case string(t) == "false":
@@ -403,10 +403,10 @@ func existing(ctx context.Context, sqlite, db string, spec tableSpec, ids []stri
 		n := min(len(ids), 400)
 		var lits []string
 		for _, id := range ids[:n] {
-			lits = append(lits, lit(id))
+			lits = append(lits, quoteLiteral(id))
 		}
 		ids = ids[n:]
-		q := "SELECT " + ident(spec.pk) + " AS id FROM " + ident(spec.name) + " WHERE " + ident(spec.pk) + " IN (" + strings.Join(lits, ",") + ");" // nosec GOSEC-G202 -- sqlite3 script built here: values are hex literals and identifiers are quoted
+		q := "SELECT " + quoteIdent(spec.pk) + " AS id FROM " + quoteIdent(spec.name) + " WHERE " + quoteIdent(spec.pk) + " IN (" + strings.Join(lits, ",") + ");" // nosec GOSEC-G202 -- sqlite3 script built here: values are hex literals and identifiers are quoted
 		rows, err := agentstore.SQLiteJSON(ctx, sqlite, db, q)
 		if err != nil {
 			return nil, err
@@ -450,24 +450,24 @@ func (d sqliteDialect) insert(spec tableSpec, row map[string]jsonRaw, remap map[
 			if n, ok := remap[spec.name][s]; ok {
 				s = n
 			}
-			vals = append(vals, lit(s))
+			vals = append(vals, quoteLiteral(s))
 			continue
 		case spec.refs[c] != "" && isStr:
 			if n, ok := remap[spec.refs[c]][s]; ok {
 				s = n
 			}
-			vals = append(vals, lit(s))
+			vals = append(vals, quoteLiteral(s))
 			continue
 		case slices.Contains(spec.cwd, c) && isStr:
 			n, _ := rebase(s, src, dst)
-			vals = append(vals, lit(n))
+			vals = append(vals, quoteLiteral(n))
 			continue
 		case slices.Contains(spec.jsonCols, c) && isStr:
 			for _, o := range olds {
 				s = strings.ReplaceAll(s, jsonStr(o), jsonStr(all[o]))
 			}
 			s = strings.ReplaceAll(s, jsonStr(src), jsonStr(dst))
-			vals = append(vals, lit(s))
+			vals = append(vals, quoteLiteral(s))
 			continue
 		}
 		v, err := sqlValue(raw)
@@ -478,11 +478,11 @@ func (d sqliteDialect) insert(spec tableSpec, row map[string]jsonRaw, remap map[
 	}
 	quoted := make([]string, len(cols))
 	for i, c := range cols {
-		quoted[i] = ident(c)
+		quoted[i] = quoteIdent(c)
 	}
 	verb := "INSERT"
 	if spec.keep {
 		verb = "INSERT OR IGNORE"
 	}
-	return verb + " INTO " + ident(spec.name) + " (" + strings.Join(quoted, ", ") + ") VALUES (" + strings.Join(vals, ", ") + ");\n", nil // nosec GOSEC-G202 -- sqlite3 script: values are hex literals and identifiers are quoted
+	return verb + " INTO " + quoteIdent(spec.name) + " (" + strings.Join(quoted, ", ") + ") VALUES (" + strings.Join(vals, ", ") + ");\n", nil // nosec GOSEC-G202 -- sqlite3 script: values are hex literals and identifiers are quoted
 }

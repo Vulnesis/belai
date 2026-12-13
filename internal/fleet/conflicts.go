@@ -201,7 +201,17 @@ func writeInTree(root, rel string, data []byte) error {
 			return err
 		}
 	}
-	return os.WriteFile(p, data, 0o644)
+	// Created exclusively: a link planted at p after the check above makes
+	// this fail instead of writing through it.
+	f, err := os.OpenFile(p, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o644)
+	if err != nil {
+		return err
+	}
+	if _, err := f.Write(data); err != nil {
+		_ = f.Close()
+		return err
+	}
+	return f.Close()
 }
 
 type conflictTree struct {
@@ -599,7 +609,7 @@ func blobID(data []byte, sha256Repo bool) string {
 		h.Write(data)
 		return hex.EncodeToString(h.Sum(nil))
 	}
-	h := sha1.New() // nosec GOSEC-G401 -- git object ids in a SHA-1 repository
+	h := sha1.New() // nosec GOSEC-G401,VNX-CRYPTO-002 -- git object ids in a SHA-1 repository
 	h.Write([]byte(header))
 	h.Write(data)
 	return hex.EncodeToString(h.Sum(nil))

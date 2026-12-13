@@ -96,7 +96,7 @@ func (a *App) budgetsView() string {
 		}
 		style := lipgloss.NewStyle().Foreground(fg.Colour())
 		line := fmt.Sprintf("%-8s %9s limit  %9s used  %s  %-14s ",
-			row.Scope, humanTokens(row.Tokens), humanTokens(used),
+			row.Scope, humanCount(row.Tokens), humanCount(used),
 			style.Render(fmt.Sprintf("%3d%% left", g.TokenPctLeft)), timeLeft)
 		selected := i == a.budgetsState.selected
 		if selected {
@@ -214,7 +214,7 @@ func (a *App) handleBudgetsKey(m tea.KeyMsg) (tea.Model, tea.Cmd) {
 			st.draft = rows[st.selected]
 			st.mode, st.errorMsg = "edit", ""
 			a.editor.Masked = false
-			a.editor.SetValue(humanTokens(st.draft.Tokens))
+			a.editor.SetValue(humanCount(st.draft.Tokens))
 			_ = a.editor.Focus()
 		}
 	case "x":

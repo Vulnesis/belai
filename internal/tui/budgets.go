@@ -127,7 +127,7 @@ func budgetWarning(g budget.Gauge) string {
 	switch g.State {
 	case budget.Red:
 		return fmt.Sprintf("budget: %s exhausted — %s of %s tokens used (%s)",
-			g.Budget.Scope, humanTokens(g.Used), humanTokens(g.Budget.Tokens), who)
+			g.Budget.Scope, humanCount(g.Used), humanCount(g.Budget.Tokens), who)
 	case budget.Amber:
 		return fmt.Sprintf("budget: %s — %d%% of tokens left with %d%% of the %s left (%s)",
 			g.Budget.Scope, g.TokenPctLeft, g.TimePctLeft, g.Budget.Scope, who)
@@ -212,7 +212,7 @@ func limitElapsed(l budget.PlanLimit, now time.Time) float64 {
 // toIntelGauge converts the ledger's intel into the footer's gauge.
 func toIntelGauge(in budget.Intel) *components.IntelGauge {
 	g := &components.IntelGauge{
-		Today:       humanTokens(in.Rollups[0].Tokens),
+		Today:       humanCount(in.Rollups[0].Tokens),
 		LimitFrac:   -1,
 		ElapsedFrac: -1,
 		Spark:       in.Spark[:],
@@ -246,8 +246,8 @@ func toFooterGauge(g budget.Gauge) *components.BudgetGauge {
 // precision: "3d 4h", "5h 12m", "42m", or "<1m" in the final minute.
 func formatTimeLeft(d time.Duration) string { return budget.FormatDuration(d) }
 
-// humanTokens renders a token count compactly: 950, 12.5k, 1.2M, 3B.
-func humanTokens(n int64) string {
+// humanCount renders a token count compactly: 950, 12.5k, 1.2M, 3B.
+func humanCount(n int64) string {
 	switch {
 	case n >= 1_000_000_000:
 		return trimDecimal(float64(n)/1e9) + "B"

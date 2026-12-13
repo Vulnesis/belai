@@ -22,6 +22,8 @@ import (
 	"image/draw"
 	"image/jpeg"
 	"image/png"
+
+	"github.com/vulnesis/belai/internal/intconv"
 )
 
 // Limits bounds an admitted image.
@@ -147,7 +149,7 @@ func boxScale(src image.Image, w, h int) *image.RGBA {
 					n++
 				}
 			}
-			dst.Set(x, y, color.RGBA64{R: uint16(r / n), G: uint16(g / n), B: uint16(b / n), A: uint16(a / n)})
+			dst.Set(x, y, color.RGBA64{R: intconv.U16(r / n), G: intconv.U16(g / n), B: intconv.U16(b / n), A: intconv.U16(a / n)})
 		}
 	}
 	return dst

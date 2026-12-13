@@ -438,7 +438,7 @@ func (c *call) exec(ctx context.Context, s Step) error {
 		cmd.Env = nil
 		return errors.New("the program could not start")
 	}
-	go func() { _ = cmd.Wait(); pw.Close() }()
+	go func() { _ = cmd.Wait(); _ = pw.Close() }() // an io.PipeWriter Close always returns nil
 	sc := bufio.NewScanner(pr)
 	sc.Buffer(make([]byte, 64<<10), 1<<20)
 	for sc.Scan() {

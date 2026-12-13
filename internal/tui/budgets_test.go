@@ -310,8 +310,8 @@ func TestBudgetFormatting(t *testing.T) {
 		}
 	}
 	for n, want := range map[int64]string{950: "950", 12_500: "12.5k", 1_200_000: "1.2M", 3_000_000_000: "3B", 1_999: "1.9k"} {
-		if got := humanTokens(n); got != want {
-			t.Errorf("humanTokens(%d) = %q, want %q", n, got, want)
+		if got := humanCount(n); got != want {
+			t.Errorf("humanCount(%d) = %q, want %q", n, got, want)
 		}
 	}
 }

@@ -163,7 +163,7 @@ func (d DeviceLogin) pollWith(ctx context.Context, g DeviceGrant, fallback time.
 		}
 		var res struct {
 			OrgID string `json:"orgId"`
-			Key   string `json:"apiKey"`
+			Key   string `json:"apiKey"` // nosec GOSEC-G117 -- decodes the login service's token response; never marshaled
 			Error string `json:"error"`
 		}
 		status, err := d.post(ctx, "/token", map[string]string{"device_code": g.DeviceCode}, &res)
@@ -202,7 +202,7 @@ var ErrDevicePending = errors.New("the login has not been approved yet")
 func (d DeviceLogin) Redeem(ctx context.Context, deviceCode string) (orgID, apiKey string, err error) {
 	var res struct {
 		OrgID string `json:"orgId"`
-		Key   string `json:"apiKey"`
+		Key   string `json:"apiKey"` // nosec GOSEC-G117 -- decodes the login service's token response; never marshaled
 		Error string `json:"error"`
 	}
 	status, err := d.post(ctx, "/token", map[string]string{"device_code": deviceCode}, &res)

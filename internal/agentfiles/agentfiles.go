@@ -196,7 +196,7 @@ func Capture(ctx context.Context, p agentprofile.AgentProfile, roots []string) (
 
 func (r *Report) count(why string) {
 	if why == "secret" {
-		r.Secrets++
+		r.Secrets++ // nosec VNX-342 -- a count of files left out, not a secret value
 		return
 	}
 	r.Refused++
@@ -400,7 +400,16 @@ func Owned(profileID string) ([]File, error) {
 	var out []File
 	for _, kind := range []string{knowledge.OwnedRel, knowledge.OwnedHome, knowledge.OwnedAbs} {
 		base := filepath.Join(dir, kind)
-		err := filepath.WalkDir(base, func(p string, d os.DirEntry, werr error) error {
+		root, err := os.OpenRoot(base)
+		if errors.Is(err, os.ErrNotExist) {
+			continue
+		}
+		if err != nil {
+			return nil, err
+		}
+		// Files are read through the root, so an entry swapped for a link after
+		// the walk reported it cannot lead outside the directory.
+		err = filepath.WalkDir(base, func(p string, d os.DirEntry, werr error) error {
 			if werr != nil {
 				if errors.Is(werr, os.ErrNotExist) {
 					return nil
@@ -414,7 +423,7 @@ func Owned(profileID string) ([]File, error) {
 			if err != nil {
 				return err
 			}
-			content, err := os.ReadFile(p) // nosec GOSEC-G304 -- a file under the listed agent-files root, checked by confined and EligibleFile
+			content, err := root.ReadFile(rel)
 			if err != nil {
 				return err
 			}
@@ -428,6 +437,9 @@ func Owned(profileID string) ([]File, error) {
 			out = append(out, File{Path: listed, Content: content, SHA256: Sum(content)})
 			return nil
 		})
+		if cerr := root.Close(); err == nil {
+			err = cerr
+		}
 		if err != nil {
 			return nil, err
 		}

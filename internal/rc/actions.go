@@ -514,7 +514,7 @@ func publishCheckpoints(o SessionOptions) {
 	}
 	list := o.Actions.Checkpoints.List()
 	var rows []map[string]any
-	sig := ""
+	ids := ""
 	for i := len(list) - 1; i >= 0 && len(rows) < maxPublishedCheckpoints; i-- {
 		c := list[i]
 		if c.Undone {
@@ -522,12 +522,12 @@ func publishCheckpoints(o SessionOptions) {
 		}
 		rows = append(rows, map[string]any{"id": c.ID, "at_ms": c.At.UnixMilli(), "label": sanitize.Line(c.Label, 120),
 			"entry_id": c.Entry, "files": c.Files})
-		sig += c.ID + ","
+		ids += c.ID + ","
 	}
-	if sig == o.Actions.published {
+	if ids == o.Actions.published {
 		return
 	}
-	o.Actions.published = sig
+	o.Actions.published = ids
 	if w := o.Log.Writer(); w != nil {
 		if rows == nil {
 			rows = []map[string]any{}

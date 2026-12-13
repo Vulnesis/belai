@@ -45,7 +45,7 @@ func Lock(ctx context.Context, wait time.Duration) (release func(), err error) {
 	for {
 		err := tryLock(f)
 		if err == nil {
-			return func() { f.Close() }, nil
+			return func() { _ = f.Close() }, nil // closing the file releases the lock; nothing was written to it
 		}
 		if !errors.Is(err, errLocked) {
 			_ = f.Close()

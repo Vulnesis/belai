@@ -53,13 +53,13 @@ func Synthesize(ctx context.Context, eng Engine, cache *Cache, voice string, gro
 				case <-ctx.Done():
 					return
 				}
-				wg.Add(1)
-				go func() {
-					defer wg.Done()
+				// Counted here, before the work starts; Wait runs only after
+				// launched closes, so every Go call precedes it.
+				wg.Go(func() {
 					defer func() { <-sem }()
 					pcm, err := eng.Synthesize(ctx, g, voice)
 					slots[i] <- Result{Index: i, Total: len(groups), PCM: pcm, Err: err}
-				}()
+				})
 			}
 		}()
 		var all []byte

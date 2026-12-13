@@ -69,11 +69,11 @@ func replyCostLine(ev run.UsageEvent) string {
 	if !counted {
 		return ""
 	}
-	in := "in " + humanTokens(int64(ev.Prompt))
+	in := "in " + humanCount(int64(ev.Prompt))
 	if ev.CacheRead+ev.CacheWrite > 0 {
 		in += fmt.Sprintf(" (cache %d%%)", cachePct(ev.CacheRead, ev.Prompt))
 	}
-	parts := []string{in, "out " + humanTokens(int64(ev.Completion))}
+	parts := []string{in, "out " + humanCount(int64(ev.Completion))}
 	if known {
 		parts = append(parts, "~"+formatMicroUSD(cost)+" est.")
 	}
@@ -131,13 +131,13 @@ func (a *App) contextText() string {
 	var out []string
 	if b.HasWindow {
 		out = append(out, fmt.Sprintf("context: %s of %s tokens used (%d%%), estimated",
-			humanTokens(int64(b.Used)), humanTokens(int64(b.Window)), b.Percent), "  "+textGauge(b.Percent, contextGaugeCells))
+			humanCount(int64(b.Used)), humanCount(int64(b.Window)), b.Percent), "  "+textGauge(b.Percent, contextGaugeCells))
 	} else {
 		out = append(out, fmt.Sprintf("context: %s tokens sent in the last request, estimated (the model's window is unknown)",
-			humanTokens(int64(b.Used))))
+			humanCount(int64(b.Used))))
 	}
 	row := func(name string, n int) string {
-		return fmt.Sprintf("  %-14s%8s", name, humanTokens(int64(n)))
+		return fmt.Sprintf("  %-14s%8s", name, humanCount(int64(n)))
 	}
 	out = append(out,
 		row("system", b.System),
@@ -149,7 +149,7 @@ func (a *App) contextText() string {
 		if name == "" {
 			name = "tool"
 		}
-		out = append(out, fmt.Sprintf("    %-12s%8s", name, humanTokens(int64(t.Tokens))))
+		out = append(out, fmt.Sprintf("    %-12s%8s", name, humanCount(int64(t.Tokens))))
 	}
 	if b.HasWindow {
 		out = append(out, row("free", b.Free))
@@ -185,7 +185,7 @@ func (a *App) intelContextLine(w int) string {
 	}
 	bar := components.LimitBar(float64(b.Percent)/100, -1, 20, components.ColorTeal)
 	return components.MutedStyle.Render(fmt.Sprintf("  context window · %s of %s (%d%%) ",
-		humanTokens(int64(b.Used)), humanTokens(int64(b.Window)), b.Percent)) + bar
+		humanCount(int64(b.Used)), humanCount(int64(b.Window)), b.Percent)) + bar
 }
 
 // contextCommand prints the /context breakdown as one system row.

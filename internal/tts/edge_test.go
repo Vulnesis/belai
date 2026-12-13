@@ -1,4 +1,4 @@
-// nosec GOSEC-G703 -- test paths are built under t.TempDir or the test fixture home
+// nosec GOSEC-G703,GOSEC-G401,GOSEC-G505 -- test paths are built under t.TempDir or the test fixture home; SHA-1 is the WebSocket accept key RFC 6455 defines for the fake server
 
 package tts
 

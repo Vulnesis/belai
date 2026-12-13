@@ -131,7 +131,9 @@ func (w *WebFetch) Execute(ctx context.Context, args map[string]any) (Result, er
 	// that: anonymous calls from a shared egress address hit the per-address
 	// rate limit. It goes to https://api.github.com and to no other host, and a
 	// redirect that leaves that host drops it for the rest of the chain.
-	token := githubAPIToken(u, time.Now())
+	// The clock only decides whether the vault's grant is still valid.
+	now := time.Now()
+	token := githubAPIToken(u, now)
 	if token != "" {
 		req.Header.Set("Authorization", "Bearer "+token)
 		inner := client.CheckRedirect

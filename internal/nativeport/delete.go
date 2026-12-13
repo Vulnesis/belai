@@ -168,7 +168,7 @@ func planRowsDelete(ctx context.Context, format string, s Source, o Options) (De
 		} else if v2 {
 			table = "session_v2"
 		}
-		kids, err := agentstore.SQLiteJSON(ctx, o.SQLite, s.Path, "SELECT id FROM "+ident(table)+" WHERE parent_id = "+lit(s.NativeID)+";") // nosec GOSEC-G202 -- sqlite3 script: values are hex literals and identifiers are quoted
+		kids, err := agentstore.SQLiteJSON(ctx, o.SQLite, s.Path, "SELECT id FROM "+quoteIdent(table)+" WHERE parent_id = "+quoteLiteral(s.NativeID)+";") // nosec GOSEC-G202 -- sqlite3 script: values are hex literals and identifiers are quoted
 		if err != nil {
 			return Deletion{}, err
 		}
@@ -194,7 +194,7 @@ func planRowsDelete(ctx context.Context, format string, s Source, o Options) (De
 			return 0, err
 		}
 		left, err := agentstore.SQLiteJSON(ctx, o.SQLite, s.Path,
-			"SELECT id FROM "+ident(table)+" WHERE id = "+lit(s.NativeID)+";") // nosec GOSEC-G202 -- sqlite3 script: values are hex literals and identifiers are quoted
+			"SELECT id FROM "+quoteIdent(table)+" WHERE id = "+quoteLiteral(s.NativeID)+";") // nosec GOSEC-G202 -- sqlite3 script: values are hex literals and identifiers are quoted
 		if err != nil {
 			return 0, err
 		}
@@ -211,19 +211,18 @@ func planRowsDelete(ctx context.Context, format string, s Source, o Options) (De
 // on: what goose ties to the session goes with it, and a row elsewhere that
 // still needs it fails the whole transaction rather than being orphaned.
 func gooseDelete(id string, threads bool) string {
-	sid := lit(id)
 	if !threads {
 		return strings.Join([]string{".bail on", "PRAGMA foreign_keys = ON;", "BEGIN IMMEDIATE;",
-			"DELETE FROM messages WHERE session_id = " + sid + ";", // nosec GOSEC-G202 -- sqlite3 script built here: values are hex literals and identifiers are quoted
-			"DELETE FROM sessions WHERE id = " + sid + ";",         // nosec GOSEC-G202 -- sqlite3 script built here: values are hex literals and identifiers are quoted
+			"DELETE FROM messages WHERE session_id = " + quoteLiteral(id) + ";", // nosec GOSEC-G202 -- sqlite3 script built here: values are hex literals and identifiers are quoted
+			"DELETE FROM sessions WHERE id = " + quoteLiteral(id) + ";",         // nosec GOSEC-G202 -- sqlite3 script built here: values are hex literals and identifiers are quoted
 			"COMMIT;", ""}, "\n")
 	}
 	return strings.Join([]string{".bail on", "PRAGMA foreign_keys = ON;", "BEGIN IMMEDIATE;",
-		"CREATE TEMP TABLE gone AS SELECT thread_id AS id FROM sessions s WHERE s.id = " + sid + // nosec GOSEC-G202 -- sqlite3 script built here: values are hex literals and identifiers are quoted
+		"CREATE TEMP TABLE gone AS SELECT thread_id AS id FROM sessions s WHERE s.id = " + quoteLiteral(id) + // nosec GOSEC-G202 -- sqlite3 script built here: values are hex literals and identifiers are quoted
 			" AND thread_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM sessions x WHERE x.thread_id = s.thread_id AND x.id <> s.id);",
-		"DELETE FROM messages WHERE session_id = " + sid + ";",                                              // nosec GOSEC-G202 -- sqlite3 script built here: values are hex literals and identifiers are quoted
-		"DELETE FROM thread_messages WHERE session_id = " + sid + " OR thread_id IN (SELECT id FROM gone);", // nosec GOSEC-G202 -- sqlite3 script built here: values are hex literals and identifiers are quoted
-		"DELETE FROM sessions WHERE id = " + sid + ";",                                                      // nosec GOSEC-G202 -- sqlite3 script built here: values are hex literals and identifiers are quoted
+		"DELETE FROM messages WHERE session_id = " + quoteLiteral(id) + ";",                                              // nosec GOSEC-G202 -- sqlite3 script built here: values are hex literals and identifiers are quoted
+		"DELETE FROM thread_messages WHERE session_id = " + quoteLiteral(id) + " OR thread_id IN (SELECT id FROM gone);", // nosec GOSEC-G202 -- sqlite3 script built here: values are hex literals and identifiers are quoted
+		"DELETE FROM sessions WHERE id = " + quoteLiteral(id) + ";",                                                      // nosec GOSEC-G202 -- sqlite3 script built here: values are hex literals and identifiers are quoted
 		"DELETE FROM threads WHERE id IN (SELECT id FROM gone);",
 		"COMMIT;", ""}, "\n")
 }

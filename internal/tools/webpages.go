@@ -163,7 +163,7 @@ func (p *WebPages) stage(url, text string) string {
 	if p == nil {
 		return ""
 	}
-	token := "w" + strconv.FormatUint(p.seq.Add(1), 36)
+	token := "w" + strconv.FormatUint(p.seq.Add(1), 36) // nosec VNX-342 -- a handle naming a staged page in this process; it grants nothing, so uniqueness is all it needs
 	p.mu.Lock()
 	defer p.mu.Unlock()
 	if p.staged == nil {

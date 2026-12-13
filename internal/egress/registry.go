@@ -161,8 +161,23 @@ func prepareDir(dir string) error {
 	if st.Mode()&os.ModeSymlink != 0 || !st.IsDir() {
 		return fmt.Errorf("egress directory %s is not a plain directory", dir)
 	}
-	if st.Mode().Perm()&0o077 != 0 {
-		return os.Chmod(dir, 0o700)
+	// The mode is read and changed through a handle on the directory, and the
+	// handle must be the directory just checked: a link swapped in between is
+	// refused rather than followed.
+	r, err := os.OpenRoot(dir)
+	if err != nil {
+		return err
+	}
+	defer r.Close()
+	cur, err := r.Stat(".")
+	if err != nil {
+		return err
+	}
+	if !os.SameFile(st, cur) {
+		return fmt.Errorf("egress directory %s changed while it was prepared", dir)
+	}
+	if cur.Mode().Perm()&0o077 != 0 {
+		return r.Chmod(".", 0o700)
 	}
 	return nil
 }

@@ -367,7 +367,11 @@ func prepareVariants(names []string, bins multiFlag) ([]variant, func(), error) 
 	if err != nil {
 		return nil, nil, err
 	}
-	cleanup := func() { os.RemoveAll(dir) }
+	cleanup := func() {
+		if err := os.RemoveAll(dir); err != nil {
+			fmt.Fprintln(os.Stderr, "redteam: removing", dir+":", err)
+		}
+	}
 	commit := gitDescribe()
 	for _, name := range names {
 		name = strings.TrimSpace(name)

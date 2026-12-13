@@ -6,6 +6,7 @@ import (
 	"path/filepath"
 	"strconv"
 	"strings"
+	"unicode"
 )
 
 // KnownLSPLanguages is the allowlist of language-server keys used to validate
@@ -197,10 +198,8 @@ func ValidateLSP(s Settings) error {
 		if fi.Mode().Perm()&0o111 == 0 {
 			return fmt.Errorf("lsp.servers[%q] is not executable", id)
 		}
-		for _, bad := range []string{"\x00", ";", "&", "|", "$", "`", "<", ">", "\"", "'"} {
-			if strings.Contains(path, bad) {
-				return fmt.Errorf("lsp.servers[%q] contains shell metacharacter", id)
-			}
+		if !plainPath(path) {
+			return fmt.Errorf("lsp.servers[%q] may hold only letters, digits, spaces and the path characters / \\ . _ - + @ ~ : , ( )", id)
 		}
 	}
 	return nil
@@ -208,3 +207,16 @@ func ValidateLSP(s Settings) error {
 
 // parseIntPointer helpers for tests; not exported.
 var _ = strconv.Atoi
+
+// plainPath reports whether p holds only characters a binary's path needs:
+// letters, digits, spaces and / \ . _ - + @ ~ : , ( ). Anything else, a
+// shell metacharacter or a control character among them, is refused.
+func plainPath(p string) bool {
+	for _, r := range p {
+		if unicode.IsLetter(r) || unicode.IsDigit(r) || strings.ContainsRune(` /\._-+@~:,()`, r) {
+			continue
+		}
+		return false
+	}
+	return p != ""
+}

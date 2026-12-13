@@ -60,6 +60,6 @@ func (c cacheStats) line(provider string) string {
 	l := c.last
 	return components.MutedStyle.Render(fmt.Sprintf(
 		"  prompt cache · last call %d%% read (%s of %s, %s written) · session %d%% read over %d calls",
-		cachePct(l.CacheRead, l.Prompt), humanTokens(int64(l.CacheRead)), humanTokens(int64(l.Prompt)),
-		humanTokens(int64(l.CacheWrite)), cachePct(c.read, c.prompt), c.calls))
+		cachePct(l.CacheRead, l.Prompt), humanCount(int64(l.CacheRead)), humanCount(int64(l.Prompt)),
+		humanCount(int64(l.CacheWrite)), cachePct(c.read, c.prompt), c.calls))
 }

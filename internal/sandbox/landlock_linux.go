@@ -98,9 +98,12 @@ func applyLandlock(plan llPlan, abi int) error {
 		}
 		pb := unix.LandlockPathBeneathAttr{Allowed_access: r.Access, Parent_fd: intconv.I32(pfd)}
 		_, _, e := unix.Syscall6(unix.SYS_LANDLOCK_ADD_RULE, fd, unix.LANDLOCK_RULE_PATH_BENEATH, uintptr(unsafe.Pointer(&pb)), 0, 0, 0) // nosec GOSEC-G103 -- landlock has no wrapper in x/sys; the struct is passed to the syscall
-		unix.Close(pfd)
+		cerr := unix.Close(pfd)
 		if e != 0 {
 			return fmt.Errorf("landlock rule for %s: %v", r.Path, e)
+		}
+		if cerr != nil {
+			return fmt.Errorf("landlock rule for %s: close: %v", r.Path, cerr)
 		}
 	}
 	if err := unix.Prctl(unix.PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0); err != nil {

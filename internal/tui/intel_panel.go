@@ -261,7 +261,7 @@ func (a *App) intelSummaryLine(in budget.Intel, w int) string {
 		left += components.MutedStyle.Render(" · ") + components.EmphStyle.Render(a.cfg.Model)
 	}
 	td := in.Rollups[0]
-	right := components.MutedStyle.Render("today ") + components.EmphStyle.Render(humanTokens(td.Tokens))
+	right := components.MutedStyle.Render("today ") + components.EmphStyle.Render(humanCount(td.Tokens))
 	if td.Calls > 0 {
 		right += components.MutedStyle.Render(fmt.Sprintf(" · %d calls", td.Calls))
 	}
@@ -278,7 +278,7 @@ func intelPaceLines(in budget.Intel, w int) []string {
 	if in.Pace.PctPerHour > 0 {
 		pace += components.MutedStyle.Render(fmt.Sprintf(" · %.1f%%/h", in.Pace.PctPerHour))
 	}
-	pace += components.MutedStyle.Render(" · " + humanTokens(int64(in.Pace.TokensPerHour)) + " tok/h")
+	pace += components.MutedStyle.Render(" · " + humanCount(int64(in.Pace.TokensPerHour)) + " tok/h")
 	glyph, text, style := trendText(in.Trend)
 	trend := components.MutedStyle.Render("trend  ") + style.Render(glyph+" "+text)
 
@@ -329,11 +329,11 @@ func (a *App) intelSubHeader(in budget.Intel, mode string, w int) string {
 		for _, r := range in.Roles {
 			total += r.Tokens
 		}
-		left = "  " + components.MutedStyle.Render("roles · this session · ") + components.EmphStyle.Render(humanTokens(total))
+		left = "  " + components.MutedStyle.Render("roles · this session · ") + components.EmphStyle.Render(humanCount(total))
 		right = components.LowStyle.Render("t timeline · m models")
 	} else {
 		left = "  " + components.MutedStyle.Render("models · ") + components.EmphStyle.Render(name) +
-			components.MutedStyle.Render(" · "+humanTokens(ru.Tokens)+" · "+nounCount(ru.Sessions, "session", "sessions"))
+			components.MutedStyle.Render(" · "+humanCount(ru.Tokens)+" · "+nounCount(ru.Sessions, "session", "sessions"))
 		right = components.LowStyle.Render("←→ window · t timeline · r roles")
 	}
 	return twoCol(left, right, w)
@@ -369,7 +369,7 @@ func (a *App) intelItemsFor(in budget.Intel, mode string) []runsItem {
 				ID:     "intel:" + m.Key,
 				Label:  m.Key,
 				Row:    components.MutedStyle.Render(padTo(m.Key, 34)) + components.LimitBar(share, -1, 20, teal),
-				Detail: components.MutedStyle.Render(fmt.Sprintf("%7s  %3d%%", humanTokens(m.Tokens), int(math.Round(share*100)))),
+				Detail: components.MutedStyle.Render(fmt.Sprintf("%7s  %3d%%", humanCount(m.Tokens), int(math.Round(share*100)))),
 			})
 		}
 		return items
@@ -385,7 +385,7 @@ func (a *App) intelItemsFor(in budget.Intel, mode string) []runsItem {
 				ID:     "intel:" + r.Role,
 				Label:  r.Role,
 				Row:    components.MutedStyle.Render(padTo(r.Role, 14)) + components.LimitBar(share, -1, 20, teal),
-				Detail: components.MutedStyle.Render(fmt.Sprintf("%7s  %3d%%", humanTokens(r.Tokens), int(math.Round(share*100)))),
+				Detail: components.MutedStyle.Render(fmt.Sprintf("%7s  %3d%%", humanCount(r.Tokens), int(math.Round(share*100)))),
 			})
 		}
 		return items
@@ -407,7 +407,7 @@ func (a *App) intelItemsFor(in budget.Intel, mode string) []runsItem {
 			ID:     fmt.Sprintf("intel:%d", i),
 			Label:  intelWindowNames[i],
 			Row:    components.MutedStyle.Render(padTo(intelWindowNames[i], 14)) + pic,
-			Detail: components.MutedStyle.Render(fmt.Sprintf("%7s  %s", humanTokens(ru.Tokens), nounCount(ru.Sessions, "session", "sessions"))),
+			Detail: components.MutedStyle.Render(fmt.Sprintf("%7s  %s", humanCount(ru.Tokens), nounCount(ru.Sessions, "session", "sessions"))),
 		})
 	}
 	return rows
@@ -581,7 +581,7 @@ func intelHeat(in budget.Intel, w int) []string {
 			cells = heatRow(in.Heat[i], peak, nowHour)
 		}
 		left := "  " + components.MutedStyle.Render(day+"  ") + cells
-		right := components.MutedStyle.Render(humanTokens(in.HeatDayTokens[i]))
+		right := components.MutedStyle.Render(humanCount(in.HeatDayTokens[i]))
 		if in.HeatDayOnly[i] {
 			right += components.LowStyle.Render(" day total")
 		}
@@ -607,7 +607,7 @@ func (a *App) intelCompositionLine(w int) string {
 	var segs []string
 	for _, p := range parts {
 		bar := components.LimitBar(intelShare(int64(p.n), int64(max(peak, 1))), -1, 6, components.ColorTeal)
-		segs = append(segs, components.MutedStyle.Render(p.name+" "+humanTokens(int64(p.n))+" ")+bar)
+		segs = append(segs, components.MutedStyle.Render(p.name+" "+humanCount(int64(p.n))+" ")+bar)
 	}
 	return ansi.Truncate("  "+strings.Join(segs, "  "), w, "…")
 }
@@ -683,5 +683,5 @@ func (a *App) intelStatus() string {
 	if !ok {
 		return ""
 	}
-	return fmt.Sprintf("today %s · %s", humanTokens(in.Rollups[0].Tokens), in.Pace.Label)
+	return fmt.Sprintf("today %s · %s", humanCount(in.Rollups[0].Tokens), in.Pace.Label)
 }

@@ -399,8 +399,8 @@ func (c *Client) ProviderKeys(ctx context.Context, hostID, dispatchID string) (k
 const (
 	// MaxMCPSecrets is how many credential keys one mcp_secrets_install request names.
 	MaxMCPSecrets = 16
-	// MaxMCPSecretBytes is the longest secret.
-	MaxMCPSecretBytes = 4096
+	// MCPSecretMaxBytes is the longest secret.
+	MCPSecretMaxBytes = 4096
 )
 
 // MCPSecret is one secret the library released for an MCP server of a host. Like a
@@ -467,8 +467,8 @@ func (c *Client) MCPSecrets(ctx context.Context, hostID, dispatchID string) (sec
 		return nil, nil, fmt.Errorf("sessionsync: the library sent more than %d MCP secrets", MaxMCPSecrets)
 	}
 	for _, s := range out.Secrets {
-		if len(s.Value) > MaxMCPSecretBytes {
-			return nil, nil, fmt.Errorf("sessionsync: the library sent a secret longer than %d bytes", MaxMCPSecretBytes)
+		if len(s.Value) > MCPSecretMaxBytes {
+			return nil, nil, fmt.Errorf("sessionsync: the library sent a secret longer than %d bytes", MCPSecretMaxBytes)
 		}
 		secrets = append(secrets, MCPSecret{Key: s.Key, value: s.Value})
 	}

@@ -25,7 +25,7 @@ func (a *App) syncIntel(now time.Time) {
 	}
 	state := budget.NewIntelState(a.budgets.Intel(now, a.cfg.Provider, a.cycleBudgets()))
 	sig := state.Signature()
-	if sig == a.intelSyncSig {
+	if sig == a.intelSyncSig { // nosec VNX-CRYPTO-008 -- change detection on the budget state this process computed; nothing is supplied by a caller
 		return
 	}
 	a.intelSyncAt = now
