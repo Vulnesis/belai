@@ -25,7 +25,7 @@ import (
 // Keleustes pins. No setting or environment variable replaces it; it is a
 // variable only so an end-to-end test can build a Belai (-ldflags -X) that
 // trusts its own releases.
-var ReleaseKey = "Xo9QjUnzvYeW1ifTmxORoEjP+koOJc3NSd0gXGGk0W4="
+var ReleaseKey = "1XzBsyOHiXLMvLYdWsCOcJKGtVRj1H2NVd7CEYzNYDk="
 
 const (
 	maxSums  = 256 << 10

@@ -226,7 +226,7 @@ jobs:
           sha256sum * > checksums.txt
 
       # As in the Keleustes and CLI releases: checksums.txt is signed with the
-      # Ed25519 key whose public half is the VULNETIX_RELEASE_PUBLIC_KEY
+      # Ed25519 key whose public half is the VULNESIS_RELEASE_PUBLIC_KEY
       # variable (base64 of the raw 32 bytes). Keleustes and Belai's own
       # updater pin the same public key and install nothing unattended from a
       # release whose checksums.txt.sig is missing or does not verify, so a
@@ -234,17 +234,17 @@ jobs:
       # secret is the private key as PEM (openssl genpkey -algorithm ed25519).
       - name: Sign checksums
         env:
-          PINNED: Xo9QjUnzvYeW1ifTmxORoEjP+koOJc3NSd0gXGGk0W4=
-          RELEASE_PUBLIC_KEY: ${{ vars.VULNETIX_RELEASE_PUBLIC_KEY }}
-          RELEASE_SIGNING_KEY: ${{ secrets.VULNETIX_RELEASE_SIGNING_KEY }}
+          PINNED: 1XzBsyOHiXLMvLYdWsCOcJKGtVRj1H2NVd7CEYzNYDk=
+          RELEASE_PUBLIC_KEY: ${{ vars.VULNESIS_RELEASE_PUBLIC_KEY }}
+          RELEASE_SIGNING_KEY: ${{ secrets.VULNESIS_RELEASE_SIGNING_KEY }}
         run: |
           set -euo pipefail
           if [ "$PINNED" != "$RELEASE_PUBLIC_KEY" ]; then
-            echo "::error::updaters pin $PINNED but vars.VULNETIX_RELEASE_PUBLIC_KEY is \"$RELEASE_PUBLIC_KEY\"; they would refuse this release" >&2
+            echo "::error::updaters pin $PINNED but vars.VULNESIS_RELEASE_PUBLIC_KEY is \"$RELEASE_PUBLIC_KEY\"; they would refuse this release" >&2
             exit 1
           fi
           if [ -z "$RELEASE_SIGNING_KEY" ]; then
-            echo "::error::the VULNETIX_RELEASE_SIGNING_KEY secret is not set" >&2
+            echo "::error::the VULNESIS_RELEASE_SIGNING_KEY secret is not set" >&2
             exit 1
           fi
           umask 077
