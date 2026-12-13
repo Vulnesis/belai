@@ -81,7 +81,7 @@ func RunInstall(ctx context.Context, p InstallPlan, sink func(string)) error {
 	defer cancel()
 	for _, s := range p.Steps {
 		tee := proc.NewLineTee(MaxOutputBytes, sink)
-		cmd := exec.CommandContext(ctx, s.Argv[0], s.Argv[1:]...)
+		cmd := exec.CommandContext(ctx, s.Argv[0], s.Argv[1:]...) // nosec GOSEC-G204 -- runs the install argv from the built-in install table
 		cmd.Env = proc.ScrubbedEnv()
 		cmd.Stdout, cmd.Stderr = tee, tee
 		cmd.WaitDelay = 2 * time.Second

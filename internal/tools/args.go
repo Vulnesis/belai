@@ -2,6 +2,7 @@ package tools
 
 import (
 	"encoding/json"
+	"math"
 	"strconv"
 	"strings"
 )
@@ -101,4 +102,22 @@ func argInt64(args map[string]any, key string) (int64, bool) {
 		return n, true
 	}
 	return 0, false
+}
+
+// argIntSat is argInt64 narrowed to int, saturating at the int32 range so the
+// conversion cannot wrap on a 32-bit build. Every caller clamps to a small
+// limit anyway; a model asking for 1<<40 lines gets the largest value instead
+// of a negative one.
+func argIntSat(args map[string]any, key string) (int, bool) {
+	n, ok := argInt64(args, key)
+	if !ok {
+		return 0, false
+	}
+	if n > math.MaxInt32 {
+		return math.MaxInt32, true
+	}
+	if n < math.MinInt32 {
+		return math.MinInt32, true
+	}
+	return int(n), true
 }

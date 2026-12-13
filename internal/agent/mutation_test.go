@@ -1,4 +1,4 @@
-// nosec GOSEC-G304 -- test paths are under t.TempDir, testdata, this repository or a fixture home the test built
+// nosec GOSEC-G304,GOSEC-G101 -- test paths are under t.TempDir, testdata, this repository or a fixture home the test built; fixture credentials are fake values
 
 package agent
 

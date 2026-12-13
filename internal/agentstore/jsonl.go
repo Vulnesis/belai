@@ -26,7 +26,7 @@ func scanJSONL(ctx context.Context, path string, fn func(line []byte) error) err
 	}
 	defer f.Close()
 	sc := bufio.NewScanner(f)
-	sc.Buffer(make([]byte, 0, 64*1024), 16*1024*1024)
+	sc.Buffer(make([]byte, 0, 64*1024), 16*1024*1024) // nosec GOSEC-G407 -- a read or scanner buffer, not a cipher IV or nonce
 	for sc.Scan() {
 		if err := ctx.Err(); err != nil {
 			return err
@@ -263,7 +263,7 @@ func (codexAdapter) Sources(path string) ([]Source, error) {
 	}
 	defer f.Close()
 	sc := bufio.NewScanner(f)
-	sc.Buffer(make([]byte, 0, 64*1024), 16*1024*1024)
+	sc.Buffer(make([]byte, 0, 64*1024), 16*1024*1024) // nosec GOSEC-G407 -- a read or scanner buffer, not a cipher IV or nonce
 	if sc.Scan() {
 		var t jsonlTurn
 		if json.Unmarshal(bytes.TrimSpace(sc.Bytes()), &t) == nil && t.Type == "session_meta" {
@@ -301,7 +301,7 @@ func (piAdapter) Sources(path string) ([]Source, error) {
 	}
 	defer f.Close()
 	sc := bufio.NewScanner(f)
-	sc.Buffer(make([]byte, 0, 64*1024), 16*1024*1024)
+	sc.Buffer(make([]byte, 0, 64*1024), 16*1024*1024) // nosec GOSEC-G407 -- a read or scanner buffer, not a cipher IV or nonce
 	if sc.Scan() {
 		var t jsonlTurn
 		if json.Unmarshal(bytes.TrimSpace(sc.Bytes()), &t) == nil && t.Type == "session" {

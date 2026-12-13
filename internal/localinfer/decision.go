@@ -130,7 +130,7 @@ func Version(ctx context.Context, bin Binary) (int, string) {
 	}
 	ctx, cancel := context.WithTimeout(ctx, VersionTimeout)
 	defer cancel()
-	out, _ := exec.CommandContext(ctx, bin.Path, "--version").CombinedOutput()
+	out, _ := exec.CommandContext(ctx, bin.Path, "--version").CombinedOutput() // nosec GOSEC-G204 -- probes the resolved inference binary with --version
 	text := strings.TrimSpace(string(out))
 	first := text
 	for _, line := range strings.Split(text, "\n") {

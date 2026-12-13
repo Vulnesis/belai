@@ -430,7 +430,7 @@ func lastEntry(path string) (*Entry, error) {
 	if start < 0 {
 		start = 0
 	}
-	buf := make([]byte, size-start)
+	buf := make([]byte, size-start) // nosec GOSEC-G407 -- a read or scanner buffer, not a cipher IV or nonce
 	if _, err := f.ReadAt(buf, start); err != nil && !errors.Is(err, io.EOF) {
 		return nil, err
 	}
@@ -466,7 +466,7 @@ func readLines(dir, name string, fn func([]byte)) error {
 			return err
 		}
 		sc := bufio.NewScanner(f)
-		sc.Buffer(make([]byte, 0, 64<<10), maxLine)
+		sc.Buffer(make([]byte, 0, 64<<10), maxLine) // nosec GOSEC-G407 -- a read or scanner buffer, not a cipher IV or nonce
 		for sc.Scan() {
 			if len(sc.Bytes()) > 0 {
 				fn(sc.Bytes())
@@ -542,7 +542,7 @@ func Verify(dir string) (int64, error) {
 	}
 	defer f.Close()
 	sc := bufio.NewScanner(f)
-	sc.Buffer(make([]byte, 0, 64<<10), maxLine)
+	sc.Buffer(make([]byte, 0, 64<<10), maxLine) // nosec GOSEC-G407 -- a read or scanner buffer, not a cipher IV or nonce
 	var prev *Entry
 	for sc.Scan() {
 		if len(sc.Bytes()) == 0 {

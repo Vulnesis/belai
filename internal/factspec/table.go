@@ -23,7 +23,7 @@ const (
 	ToolDoctl       = "Doctl"
 	ToolGH          = "GH"
 	ToolGlab        = "Glab"
-	ToolOnePassword = "OnePassword"
+	ToolOnePassword = "OnePassword" // nosec GOSEC-G101 -- not a credential: the name of the 1Password tool
 	ToolVulnetix    = "Vulnetix"
 )
 

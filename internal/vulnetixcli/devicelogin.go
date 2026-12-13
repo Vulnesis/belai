@@ -341,7 +341,7 @@ func (e *NoDesktopError) Error() string { return "not opening a browser: " + e.R
 var (
 	openEnv     = desktop.SystemEnv
 	startOpener = func(name string, args ...string) error {
-		cmd := exec.Command(name, args...)
+		cmd := exec.Command(name, args...) // nosec GOSEC-G204 -- desktop URL opener with an https URL checked by httpsURL
 		cmd.Stdout, cmd.Stderr = nil, nil
 		if err := cmd.Start(); err != nil {
 			return err

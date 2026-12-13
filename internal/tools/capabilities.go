@@ -89,7 +89,7 @@ func defaultProbe() CapabilityProbe {
 			return p, err == nil
 		},
 		Run: func(ctx context.Context, name string, args ...string) bool {
-			ec := exec.CommandContext(ctx, name, args...)
+			ec := exec.CommandContext(ctx, name, args...) // nosec GOSEC-G204 -- probes a known CLI with a fixed version argv
 			ec.Env = proc.ScrubbedEnv()
 			return ec.Run() == nil
 		},

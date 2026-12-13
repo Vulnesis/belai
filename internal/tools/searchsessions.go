@@ -95,8 +95,8 @@ func (s *SearchSessions) Execute(ctx context.Context, args map[string]any) (Resu
 	}
 	q.PromptsOnly, _ = argBool(args, "prompts_only")
 	q.MaxMatches = 50
-	if n, ok := argInt64(args, "max_matches"); ok && n > 0 {
-		q.MaxMatches = int(n)
+	if n, ok := argIntSat(args, "max_matches"); ok && n > 0 {
+		q.MaxMatches = n
 	}
 
 	res, err := s.Store.SearchSessions(ctx, q)

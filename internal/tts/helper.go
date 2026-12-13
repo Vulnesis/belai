@@ -62,7 +62,7 @@ func NewExecOpener() (Opener, string, error) {
 
 func execOpener(path string, args []string) Opener {
 	return func(ctx context.Context) (io.WriteCloser, error) {
-		cmd := exec.CommandContext(ctx, path, args...)
+		cmd := exec.CommandContext(ctx, path, args...) // nosec GOSEC-G204 -- audio player resolved from PATH with a fixed argv
 		cmd.Env = proc.ScrubbedEnv()
 		proc.SetProcessGroup(cmd)
 		var errTail tailBuf

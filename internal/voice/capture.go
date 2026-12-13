@@ -131,7 +131,7 @@ func (s *ExecSource) Name() string {
 // group, outside the sandbox. It is reachable only from the voice engine, never
 // from a tool call.
 func (s *ExecSource) Start(ctx context.Context) (Stream, error) {
-	cmd := exec.CommandContext(ctx, s.bin, s.args...)
+	cmd := exec.CommandContext(ctx, s.bin, s.args...) // nosec GOSEC-G204 -- audio recorder resolved from PATH with a fixed argv
 	// The helper runs in a private directory that is removed afterwards. It
 	// is given no file to write, but a mistake in an argument must never put
 	// a recording in the project or on disk beyond this session.

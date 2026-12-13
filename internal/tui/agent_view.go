@@ -867,7 +867,7 @@ func (a *App) openAgentFieldEditor(row agentField) tea.Cmd {
 
 	a.agentState.fieldEdit = false
 	a.editor.Reset()
-	cmd := exec.Command(bin, append(args, path)...)
+	cmd := exec.Command(bin, append(args, path)...) // nosec GOSEC-G204 -- opens the user's $EDITOR on a file, argv only
 	return a.execEditor(cmd, func(err error) tea.Msg {
 		return agentFieldEditedMsg{fieldKey: row.key, path: path, err: err}
 	})

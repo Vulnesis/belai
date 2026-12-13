@@ -146,7 +146,7 @@ func nvidiaSMI(ctx context.Context) string {
 	}
 	cctx, cancel := context.WithTimeout(ctx, gpuTimeout)
 	defer cancel()
-	out, err := exec.CommandContext(cctx, bin,
+	out, err := exec.CommandContext(cctx, bin, // nosec GOSEC-G204 -- resolved GPU probe binary with a fixed argv
 		"--query-gpu=name,memory.total,memory.free,utilization.gpu",
 		"--format=csv,noheader,nounits").Output()
 	if err != nil {

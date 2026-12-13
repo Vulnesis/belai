@@ -84,16 +84,16 @@ func (t ReadResultTool) Execute(ctx context.Context, args map[string]any) (Resul
 		}
 	}
 	contextLines := 3
-	if n, ok := argInt64(args, "context"); ok && n >= 0 {
-		contextLines = int(min(n, 20))
+	if n, ok := argIntSat(args, "context"); ok && n >= 0 {
+		contextLines = min(n, 20)
 	}
 	offset := 1
-	if n, ok := argInt64(args, "offset"); ok && n > 0 {
-		offset = int(n)
+	if n, ok := argIntSat(args, "offset"); ok && n > 0 {
+		offset = n
 	}
 	limit := 200
-	if n, ok := argInt64(args, "limit"); ok && n > 0 {
-		limit = int(n)
+	if n, ok := argIntSat(args, "limit"); ok && n > 0 {
+		limit = n
 	}
 	return Result{Kind: KindOffload, Content: offload.Slice(content, re, offset, limit, contextLines, readResultMaxChars)}, nil
 }

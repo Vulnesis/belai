@@ -195,11 +195,11 @@ func loopbackPage(args map[string]any) (*url.URL, error) {
 }
 
 func clampInt(args map[string]any, key string, def, lo, hi int) int {
-	n, ok := argInt64(args, key)
+	n, ok := argIntSat(args, key)
 	if !ok {
 		return def
 	}
-	return int(min(max(n, int64(lo)), int64(hi)))
+	return min(max(n, lo), hi)
 }
 
 // captureDesktop runs the first available screen capturer for this platform,
@@ -311,7 +311,7 @@ func capturePage(ctx context.Context, page *url.URL, path string, w, h, waitMs i
 // own process group and keeps only a short, cleaned tail of its stderr for a
 // failure.
 func runCapture(ctx context.Context, bin string, args []string) error {
-	ec := exec.CommandContext(ctx, bin, args...)
+	ec := exec.CommandContext(ctx, bin, args...) // nosec GOSEC-G204 -- resolved browser binary with an argv built here, no shell
 	ec.Env = proc.ScrubbedEnv()
 	proc.SetProcessGroup(ec)
 	ec.WaitDelay = 2 * time.Second

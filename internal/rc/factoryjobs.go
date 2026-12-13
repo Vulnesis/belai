@@ -473,7 +473,7 @@ func runGH(ctx context.Context, args []string, stdin string) (GHResult, error) {
 		return GHResult{}, err
 	}
 	defer os.RemoveAll(dir)
-	cmd := exec.CommandContext(ctx, exe, args...)
+	cmd := exec.CommandContext(ctx, exe, args...) // nosec GOSEC-G204 -- re-executes this belai binary with a fixed subcommand argv
 	cmd.Dir = dir
 	cmd.Env = append(proc.ScrubEnvKeeping(os.Environ(), ghEnvKeep),
 		"GH_PROMPT_DISABLED=1", "GH_NO_UPDATE_NOTIFIER=1", "GH_SPINNER_DISABLED=1", "NO_COLOR=1",

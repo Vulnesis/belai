@@ -117,7 +117,7 @@ func tailFile(path string, n int) []string {
 	defer f.Close()
 	var out []string
 	sc := bufio.NewScanner(f)
-	sc.Buffer(make([]byte, 64<<10), 1<<20)
+	sc.Buffer(make([]byte, 64<<10), 1<<20) // nosec GOSEC-G407 -- a read or scanner buffer, not a cipher IV or nonce
 	for sc.Scan() {
 		out = append(out, sc.Text())
 		if len(out) > n {

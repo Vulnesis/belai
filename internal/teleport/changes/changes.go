@@ -358,7 +358,7 @@ func classify(root, rel string) string {
 		return SkipSpecial
 	}
 	defer f.Close()
-	head := make([]byte, 8000)
+	head := make([]byte, 8000) // nosec GOSEC-G407 -- a read or scanner buffer, not a cipher IV or nonce
 	n, _ := f.Read(head)
 	if !locate.IsText(head[:n]) {
 		return SkipBinary

@@ -72,7 +72,7 @@ func (r *Runner) exec(ctx context.Context, h Hook, stdin []byte) (string, string
 		ctx, cancel = context.WithTimeout(ctx, timeout)
 		defer cancel()
 	}
-	ec := exec.CommandContext(ctx, resolved, fields[1:]...)
+	ec := exec.CommandContext(ctx, resolved, fields[1:]...) // nosec GOSEC-G204 -- runs the hook command the user configured, resolved and split into argv, no shell
 	ec.Dir = dir
 	ec.Env = append(append(proc.ScrubbedEnv(), calltrace.Env(ctx)...), h.Env...)
 	proc.SetProcessGroup(ec)

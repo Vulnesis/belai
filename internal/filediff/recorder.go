@@ -309,7 +309,7 @@ func (r *Recorder) gitStatus(ctx context.Context) (map[string]string, error) {
 	ctx, cancel := context.WithTimeout(ctx, r.GitTimeout)
 	defer cancel()
 
-	cmd := exec.CommandContext(ctx, "git", "-C", r.RepoRoot, "--no-optional-locks",
+	cmd := exec.CommandContext(ctx, "git", "-C", r.RepoRoot, "--no-optional-locks", // nosec GOSEC-G204 -- git with argv, paths passed after --
 		"status", "--porcelain=v1", "-z", "-uall", "--no-renames")
 	out, err := cmd.Output()
 	if err != nil {
@@ -337,7 +337,7 @@ func (r *Recorder) gitShowIndex(ctx context.Context, path string) (string, bool)
 	ctx, cancel := context.WithTimeout(ctx, r.GitTimeout)
 	defer cancel()
 
-	cmd := exec.CommandContext(ctx, "git", "-C", r.RepoRoot, "--no-optional-locks",
+	cmd := exec.CommandContext(ctx, "git", "-C", r.RepoRoot, "--no-optional-locks", // nosec GOSEC-G204 -- git with argv, paths passed after --
 		"show", ":"+path)
 	out, err := cmd.Output()
 	if err != nil || int64(len(out)) > r.MaxBytes {

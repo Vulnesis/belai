@@ -1,3 +1,5 @@
+// nosec GOSEC-G204 GOSEC-G703 -- tests run fixed programs (go, git, the built binaries) with argv; test paths are built under t.TempDir or the test fixture home
+
 package e2e
 
 import (

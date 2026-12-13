@@ -125,7 +125,7 @@ func (o Options) withDefaults() Options {
 
 // execRunner is the production Runner.
 func execRunner(ctx context.Context, dir string, env []string, argv ...string) ([]byte, error) {
-	cmd := exec.CommandContext(ctx, argv[0], argv[1:]...)
+	cmd := exec.CommandContext(ctx, argv[0], argv[1:]...) // nosec GOSEC-G204 -- git with argv and hardened -c config, no shell
 	cmd.Dir = dir
 	cmd.Env = env
 	proc.SetProcessGroup(cmd)

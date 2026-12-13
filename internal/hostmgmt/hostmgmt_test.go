@@ -1,4 +1,4 @@
-// nosec GOSEC-G304 -- test paths are under t.TempDir, testdata, this repository or a fixture home the test built
+// nosec GOSEC-G304,GOSEC-G101 GOSEC-G407 GOSEC-G703 -- test paths are under t.TempDir, testdata, this repository or a fixture home the test built; fixture credentials are fake values; byte buffers, not cipher IVs; test paths are built under t.TempDir or the test fixture home
 
 package hostmgmt
 

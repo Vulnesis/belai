@@ -167,7 +167,7 @@ func mcpCall(file, cmd string) string {
 	if f[0] == "send" && len(f) >= 3 {
 		args["to"], args["text"] = f[1], strings.Join(f[2:], " ")
 	}
-	c := exec.Command(srv.Command, srv.Args...)
+	c := exec.Command(srv.Command, srv.Args...) // nosec GOSEC-G204 GOSEC-G702 -- test fixture binary that starts the MCP server named in its own config
 	c.Env = os.Environ()
 	in, _ := c.StdinPipe()
 	out, _ := c.StdoutPipe()

@@ -43,7 +43,7 @@ func RemoteAuth(rem Remote, now time.Time) (env, gitArgs []string) {
 		return nil, nil
 	}
 
-	return []string{"GH_TOKEN=" + token, "GITHUB_TOKEN=" + token},
+	return []string{"GH_TOKEN=" + token, "GITHUB_TOKEN=" + token}, // nosec GOSEC-G101 -- not a credential: env var names joined to a token read at run time
 		[]string{"-c", "credential.https://" + rem.Host + ".helper=", "-c", "credential.https://" + rem.Host + ".helper=" + GitHubCredentialHelper}
 }
 

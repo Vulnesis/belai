@@ -1,4 +1,4 @@
-// nosec GOSEC-G304 -- test paths are under t.TempDir, testdata, this repository or a fixture home the test built
+// nosec GOSEC-G304,GOSEC-G204 -- test paths are under t.TempDir, testdata, this repository or a fixture home the test built; tests run fixed programs (go, git, the built binaries) with argv
 
 // Package e2e builds the belai binary and runs it noninteractively against a
 // mock provider to verify the Role Manager business rules hold end to end.

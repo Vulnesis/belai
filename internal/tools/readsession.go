@@ -63,11 +63,11 @@ func (r *ReadSession) Execute(ctx context.Context, args map[string]any) (Result,
 		return Result{}, fmt.Errorf("agent-store search is not available")
 	}
 	req := agentstore.ReadRequest{Agent: agent, SessionID: sessionID}
-	if n, ok := argInt64(args, "from"); ok && n > 0 {
-		req.From = int(n)
+	if n, ok := argIntSat(args, "from"); ok && n > 0 {
+		req.From = n
 	}
-	if n, ok := argInt64(args, "to"); ok && n > 0 {
-		req.To = int(n)
+	if n, ok := argIntSat(args, "to"); ok && n > 0 {
+		req.To = n
 	}
 
 	res, err := r.Store.ReadSession(ctx, req)

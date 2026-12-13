@@ -81,7 +81,7 @@ func detectMIMEType(path string) string {
 		return "unknown"
 	}
 	defer f.Close()
-	buf := make([]byte, 512)
+	buf := make([]byte, 512) // nosec GOSEC-G407 -- a read or scanner buffer, not a cipher IV or nonce
 	n, _ := io.ReadFull(f, buf)
 	if n == 0 {
 		return "unknown"

@@ -282,7 +282,7 @@ func Binary() (localinfer.Binary, bool) {
 func isDeciderCLI(p string) bool {
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 	defer cancel()
-	cmd := exec.CommandContext(ctx, p, "--help")
+	cmd := exec.CommandContext(ctx, p, "--help") // nosec GOSEC-G204 -- probes a resolved helper binary with a fixed flag
 	cmd.Env = proc.ScrubbedEnv()
 	proc.SetProcessGroup(cmd)
 	out, _ := cmd.CombinedOutput()

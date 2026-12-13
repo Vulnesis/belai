@@ -128,7 +128,7 @@ func (n New) remove(ctx context.Context, o nativeport.Options, prog string, args
 func (n New) run(ctx context.Context, bin string, args ...string) (string, error) {
 	ctx, cancel := context.WithTimeout(ctx, importTimeout)
 	defer cancel()
-	cmd := exec.CommandContext(ctx, bin, args...)
+	cmd := exec.CommandContext(ctx, bin, args...) // nosec GOSEC-G204 -- resolved harness CLI with an argv built here, no shell
 	cmd.Dir = n.Cwd
 	cmd.Env = proc.ScrubbedEnv()
 	out, err := cmd.CombinedOutput()

@@ -69,15 +69,15 @@ func (s *SearchMemory) Execute(ctx context.Context, args map[string]any) (Result
 		q.File = v
 	}
 	q.ContextLines = 2
-	if n, ok := argInt64(args, "context_lines"); ok {
+	if n, ok := argIntSat(args, "context_lines"); ok {
 		if n < 0 || n > 20 {
 			return Result{}, fmt.Errorf("context_lines must be between 0 and 20")
 		}
-		q.ContextLines = int(n)
+		q.ContextLines = n
 	}
 	q.MaxMatches = 50
-	if n, ok := argInt64(args, "max_matches"); ok && n > 0 {
-		q.MaxMatches = int(n)
+	if n, ok := argIntSat(args, "max_matches"); ok && n > 0 {
+		q.MaxMatches = n
 	}
 
 	res, err := s.Store.SearchMemory(ctx, q)

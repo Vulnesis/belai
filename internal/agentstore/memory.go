@@ -97,7 +97,7 @@ func searchMemoryFile(ctx context.Context, path string, re *regexp.Regexp, ctxLi
 
 	var lines []string
 	sc := bufio.NewScanner(f)
-	sc.Buffer(make([]byte, 0, 64*1024), 16*1024*1024)
+	sc.Buffer(make([]byte, 0, 64*1024), 16*1024*1024) // nosec GOSEC-G407 -- a read or scanner buffer, not a cipher IV or nonce
 	for sc.Scan() {
 		lines = append(lines, sc.Text())
 	}

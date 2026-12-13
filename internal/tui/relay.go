@@ -346,7 +346,7 @@ func (a *App) openRelayEditor() tea.Cmd {
 	}
 	a.relay.editDir = dir
 	seq := a.relay.seq
-	cmd := exec.Command(bin, append(args, path)...)
+	cmd := exec.Command(bin, append(args, path)...) // nosec GOSEC-G204 -- opens the user's $EDITOR on a file, argv only
 	return a.execEditor(cmd, func(err error) tea.Msg { return relayEditedMsg{seq: seq, err: err} })
 }
 

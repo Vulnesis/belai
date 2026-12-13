@@ -5,6 +5,7 @@ package bgproc
 import (
 	"errors"
 	"fmt"
+	"math"
 	"os"
 	"os/exec"
 	"os/user"
@@ -96,6 +97,11 @@ func chownToUser(f *os.File, name string) error {
 	ra, err := lookupRunAs(name)
 	if err != nil {
 		return errors.New(err.Error())
+	}
+	// An id past the int32 range would wrap on a 32-bit build and chown the file
+	// to some other account.
+	if ra.uid > math.MaxInt32 || ra.gid > math.MaxInt32 {
+		return fmt.Errorf("user %s: uid or gid out of range", name)
 	}
 	return f.Chown(int(ra.uid), int(ra.gid))
 }

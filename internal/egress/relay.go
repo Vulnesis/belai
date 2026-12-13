@@ -99,7 +99,7 @@ func ExecMain(args []string, stdout, stderr io.Writer) int {
 	done := make(chan struct{})
 	go func() { defer close(done); Relay(ln, *sock) }()
 
-	cmd := exec.Command(argv[0], argv[1:]...)
+	cmd := exec.Command(argv[0], argv[1:]...) // nosec GOSEC-G204 GOSEC-G702 -- runs the wrapped command argv belai itself was asked to run, no shell
 	cmd.Stdin, cmd.Stdout, cmd.Stderr = os.Stdin, os.Stdout, os.Stderr
 	cmd.SysProcAttr = childAttr()
 	if err := cmd.Start(); err != nil {

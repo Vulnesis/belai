@@ -166,7 +166,7 @@ func (m *Manager) ReadBackground(id, filter string, max int) (string, tools.Back
 	if re != nil {
 		var keep []string
 		sc := bufio.NewScanner(strings.NewReader(text))
-		sc.Buffer(make([]byte, 64*1024), 1<<20)
+		sc.Buffer(make([]byte, 64*1024), 1<<20) // nosec GOSEC-G407 -- a read or scanner buffer, not a cipher IV or nonce
 		for sc.Scan() {
 			if re.MatchString(sc.Text()) {
 				keep = append(keep, sc.Text())

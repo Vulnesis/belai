@@ -185,7 +185,7 @@ type repo struct {
 
 func (g *repo) git(ctx context.Context, env []string, stdin string, args ...string) (string, string, error) {
 	full := append(append([]string{"-C", g.dir}, g.cred...), args...)
-	cmd := exec.CommandContext(ctx, "git", full...)
+	cmd := exec.CommandContext(ctx, "git", full...) // nosec GOSEC-G204 -- git with argv and hardened -c config, no shell
 	cmd.Env = append(append(os.Environ(), "GIT_TERMINAL_PROMPT=0", "GIT_ASKPASS=true", "GIT_INDEX_FILE="+g.index), env...)
 	if stdin != "" {
 		cmd.Stdin = strings.NewReader(stdin)

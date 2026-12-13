@@ -30,7 +30,7 @@ const (
 	edgeFormat = "audio-24khz-48kbitrate-mono-mp3"
 	edgeHost   = "speech.platform.bing.com"
 	edgePath   = "/consumer/speech/synthesize/readaloud/edge/v1"
-	edgeToken  = "6A5AA1D4EAFF4E9FB37E23D68491D6F4"
+	edgeToken  = "6A5AA1D4EAFF4E9FB37E23D68491D6F4" // nosec GOSEC-G101 -- the public trusted-client token every Edge read-aloud client sends, not a secret
 	// DefaultVoice is used when none is set.
 	DefaultVoice = "en-US-AndrewMultilingualNeural"
 

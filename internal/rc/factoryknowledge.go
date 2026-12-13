@@ -166,7 +166,7 @@ func (d *Daemon) factoryReindex(ctx context.Context, fd *nodev1.Dispatch) (sid, 
 // check and runs each chunk through the security classifier. The clause it
 // returns carries a count only.
 func runProjectIndex(ctx context.Context, exe, root string) (string, error) {
-	cmd := exec.CommandContext(ctx, exe, "agent", "knowledge", "-index", "-json")
+	cmd := exec.CommandContext(ctx, exe, "agent", "knowledge", "-index", "-json") // nosec GOSEC-G204 -- re-executes this belai binary with a fixed subcommand argv
 	cmd.Dir = root
 	var out, errOut bytes.Buffer
 	cmd.Stdout, cmd.Stderr = &out, &errOut

@@ -1,4 +1,4 @@
-// nosec GOSEC-G304 -- test paths are under t.TempDir, testdata, this repository or a fixture home the test built
+// nosec GOSEC-G304,GOSEC-G407 -- test paths are under t.TempDir, testdata, this repository or a fixture home the test built; byte buffers, not cipher IVs
 
 package egress
 

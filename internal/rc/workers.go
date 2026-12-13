@@ -165,7 +165,7 @@ func runAgentStart(w WorkerStart) (string, error) {
 	args := agentStartArgs(w)
 	ctx, cancel := context.WithTimeout(context.Background(), 45*time.Second)
 	defer cancel()
-	cmd := exec.CommandContext(ctx, w.Exe, args...)
+	cmd := exec.CommandContext(ctx, w.Exe, args...) // nosec GOSEC-G204 GOSEC-G702 -- re-executes this belai binary with a fixed subcommand argv; a profile name is one argv element
 	cmd.Dir = w.Cwd
 	// The workers, and a crew run's supervisor and the members it starts
 	// later, inherit this environment, so the trigger reaches each of them.
@@ -292,7 +292,7 @@ func setWorkerPaused(id string, pause bool) error {
 // the security classifier, so what an install indexes is held to the same rules as
 // what the agent indexes itself. The clause it returns carries a count only.
 func runKnowledgeIndex(ctx context.Context, exe, dir, profile string) (string, error) {
-	cmd := exec.CommandContext(ctx, exe, "agent", "knowledge", "-index", "-json", profile)
+	cmd := exec.CommandContext(ctx, exe, "agent", "knowledge", "-index", "-json", profile) // nosec GOSEC-G204 GOSEC-G702 -- re-executes this belai binary with a fixed subcommand argv; a profile name is one argv element
 	cmd.Dir = dir
 	var out, errOut bytes.Buffer
 	cmd.Stdout, cmd.Stderr = &out, &errOut

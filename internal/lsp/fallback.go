@@ -54,7 +54,7 @@ func runFallback(ctx context.Context, lang *Language, path string) Report {
 			argv[i] = a
 		}
 	}
-	cmd := exec.CommandContext(ctx, argv[0], argv[1:]...)
+	cmd := exec.CommandContext(ctx, argv[0], argv[1:]...) // nosec GOSEC-G204 -- runs the configured language-server or checker argv, no shell
 	cmd.Env = proc.ScrubbedEnv()
 	cmd.Dir = filepath.Dir(path)
 	proc.SetProcessGroup(cmd)

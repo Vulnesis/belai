@@ -210,7 +210,7 @@ func (n *Native) Execute(ctx context.Context, args map[string]any) (Result, erro
 		defer cancel()
 	}
 
-	ec := exec.CommandContext(ctx, binary, argv...)
+	ec := exec.CommandContext(ctx, binary, argv...) // nosec GOSEC-G204 -- runs a catalogued cloud CLI with the argv its prepare step built, no shell
 	ec.Dir = baseDir(n.Root, n.Cwd)
 	ec.Env = append(call.env, calltrace.Env(ctx)...)
 	if stdin != "" {

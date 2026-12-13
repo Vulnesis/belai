@@ -151,7 +151,7 @@ func (v *Vulnetix) Execute(ctx context.Context, args map[string]any) (Result, er
 	if bin == "" {
 		bin = "vulnesis"
 	}
-	ec := exec.CommandContext(ctx, bin, argv...)
+	ec := exec.CommandContext(ctx, bin, argv...) // nosec GOSEC-G204 -- the vulnesis CLI with an argv built from validated tool arguments
 	ec.Dir = baseDir(v.Root, v.Cwd)
 	applied, err := factspec.Bind(factspec.ToolVulnetix, v.Cloud.Facts(), argv)
 	if err != nil {

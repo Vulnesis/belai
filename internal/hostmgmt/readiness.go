@@ -94,7 +94,7 @@ func osMachineID(ctx context.Context) string {
 	defer cancel()
 	switch runtime.GOOS {
 	case "darwin":
-		out, err := exec.CommandContext(ctx, "/usr/sbin/ioreg", "-rd1", "-c", "IOPlatformExpertDevice").Output()
+		out, err := exec.CommandContext(ctx, "/usr/sbin/ioreg", "-rd1", "-c", "IOPlatformExpertDevice").Output() // nosec GOSEC-G204 -- fixed system probes and git/forge CLIs with argv, no shell
 		if err == nil {
 			for _, l := range strings.Split(string(out), "\n") {
 				if strings.Contains(l, "IOPlatformUUID") {
@@ -106,7 +106,7 @@ func osMachineID(ctx context.Context) string {
 			}
 		}
 	case "windows":
-		out, err := exec.CommandContext(ctx, "reg", "query", `HKLM\SOFTWARE\Microsoft\Cryptography`, "/v", "MachineGuid").Output()
+		out, err := exec.CommandContext(ctx, "reg", "query", `HKLM\SOFTWARE\Microsoft\Cryptography`, "/v", "MachineGuid").Output() // nosec GOSEC-G204 -- fixed system probes and git/forge CLIs with argv, no shell
 		if err == nil {
 			for _, l := range strings.Split(string(out), "\n") {
 				if strings.Contains(l, "MachineGuid") {
@@ -465,7 +465,7 @@ func (m *Manager) walkRepos(roots, excludes []string, depth int, budget time.Dur
 func readinessGit(ctx context.Context, git, dir string, args ...string) (string, bool) {
 	ctx, cancel := context.WithTimeout(ctx, 15*time.Second)
 	defer cancel()
-	cmd := exec.CommandContext(ctx, git, args...)
+	cmd := exec.CommandContext(ctx, git, args...) // nosec GOSEC-G204 -- fixed system probes and git/forge CLIs with argv, no shell
 	cmd.Dir = dir
 	cmd.Env = append(os.Environ(), "LC_ALL=C", "GIT_TERMINAL_PROMPT=0")
 	out, err := cmd.Output()
@@ -523,8 +523,11 @@ func parseBranches(s string) []*nodev1.ReadinessBranch {
 		num := func(word string) uint32 {
 			for _, p := range strings.Split(get(3), ",") {
 				if rest, ok := strings.CutPrefix(strings.TrimSpace(p), word); ok {
-					n, _ := strconv.Atoi(strings.TrimSpace(rest))
-					return uint32(max(n, 0))
+					n, err := strconv.ParseUint(strings.TrimSpace(rest), 10, 32)
+					if err != nil {
+						return 0
+					}
+					return uint32(n)
 				}
 			}
 			return 0
@@ -805,9 +808,9 @@ func forgeCLIs(ctx context.Context, repos []*nodev1.ReadinessRepo, extra []strin
 		var cmd *exec.Cmd
 		switch cli {
 		case "tea":
-			cmd = exec.CommandContext(cctx, prog, "login", "list", "--output", "simple")
+			cmd = exec.CommandContext(cctx, prog, "login", "list", "--output", "simple") // nosec GOSEC-G204 -- fixed system probes and git/forge CLIs with argv, no shell
 		default:
-			cmd = exec.CommandContext(cctx, prog, "auth", "status", "--hostname", x.host)
+			cmd = exec.CommandContext(cctx, prog, "auth", "status", "--hostname", x.host) // nosec GOSEC-G204 -- fixed system probes and git/forge CLIs with argv, no shell
 		}
 		cmd.Env = append(os.Environ(), "GH_PROMPT_DISABLED=1", "NO_COLOR=1")
 		var buf bytes.Buffer

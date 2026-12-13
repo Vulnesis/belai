@@ -28,7 +28,7 @@ func HFBinary() (string, bool) {
 func isHFCLI(p string) bool {
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
-	out, _ := exec.CommandContext(ctx, p, "--help").CombinedOutput()
+	out, _ := exec.CommandContext(ctx, p, "--help").CombinedOutput() // nosec GOSEC-G204 -- probes the resolved hf CLI with --help
 	lower := strings.ToLower(string(out))
 	return strings.Contains(lower, "hugging face") || strings.Contains(lower, "huggingface")
 }
@@ -53,6 +53,9 @@ func HFDownload(ctx context.Context, binary, repo, quant, token string, sink fun
 	if binary == "" {
 		return "", fmt.Errorf("hf binary is required")
 	}
+	if err := hfOperands(repo, quant); err != nil {
+		return "", err
+	}
 
 	var args []string
 	if strings.HasSuffix(filepath.Base(binary), "huggingface-cli") {
@@ -61,7 +64,7 @@ func HFDownload(ctx context.Context, binary, repo, quant, token string, sink fun
 		args = []string{"download", repo, "--include", "*" + quant + "*.gguf"}
 	}
 
-	cmd := exec.CommandContext(ctx, binary, args...)
+	cmd := exec.CommandContext(ctx, binary, args...) // nosec GOSEC-G204 -- hf CLI with argv; repo and quantisation are refused when option-shaped
 	proc.SetProcessGroup(cmd)
 	cmd.Env = proc.ScrubbedEnv()
 	if token != "" {
@@ -166,7 +169,7 @@ func HFCacheScan(ctx context.Context, binary string) ([]CachedModel, error) {
 		args = []string{"cache", "scan"}
 	}
 
-	cmd := exec.CommandContext(ctx, binary, args...)
+	cmd := exec.CommandContext(ctx, binary, args...) // nosec GOSEC-G204 -- hf CLI with a fixed cache-scan argv
 	proc.SetProcessGroup(cmd)
 	out, err := cmd.CombinedOutput()
 	if err != nil || len(out) == 0 {
@@ -248,7 +251,7 @@ func HFWhoami(ctx context.Context, binary string) (string, bool) {
 	} else {
 		args = []string{"auth", "whoami"}
 	}
-	out, err := exec.CommandContext(ctx, binary, args...).CombinedOutput()
+	out, err := exec.CommandContext(ctx, binary, args...).CombinedOutput() // nosec GOSEC-G204 -- hf CLI with a fixed whoami argv
 	if err != nil {
 		return "", false
 	}
@@ -259,4 +262,16 @@ func HFWhoami(ctx context.Context, binary string) (string, bool) {
 		}
 	}
 	return "", false
+}
+
+// hfOperands refuses a repo, file or quantisation the HF CLI would read as an
+// option: they come from configuration and model choices, and "--include=..."
+// or "--local-dir=/" handed over as a repo would change what is written where.
+func hfOperands(vals ...string) error {
+	for _, v := range vals {
+		if strings.HasPrefix(v, "-") {
+			return fmt.Errorf("hf: %q is not a repository or file name", v)
+		}
+	}
+	return nil
 }

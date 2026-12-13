@@ -60,7 +60,7 @@ var ghAuthenticated = func(ctx context.Context) bool {
 	}
 	ctx, cancel := context.WithTimeout(ctx, 5*time.Second)
 	defer cancel()
-	cmd := exec.CommandContext(ctx, "gh", "auth", "status", "--hostname", "github.com")
+	cmd := exec.CommandContext(ctx, "gh", "auth", "status", "--hostname", "github.com") // nosec GOSEC-G204 -- gh with a fixed argv
 	cmd.Stdout, cmd.Stderr = nil, nil
 	return cmd.Run() == nil
 }

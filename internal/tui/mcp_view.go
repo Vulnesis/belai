@@ -59,7 +59,7 @@ const (
 	mcpFieldTimeout   = "timeout"
 	mcpFieldSandbox   = "sandbox"
 	mcpFieldSecretKey = "secret_key"
-	mcpFieldSecret    = "secret"
+	mcpFieldSecret    = "secret" // nosec GOSEC-G101 -- not a credential: a form field name
 )
 
 func (a *App) enterMCP() tea.Cmd {

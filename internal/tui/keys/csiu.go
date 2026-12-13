@@ -28,10 +28,13 @@ func DecodeParams(seq []byte) (code int, mods int, ok bool) {
 		return 0, 0, false
 	}
 	parts := strings.Split(string(m[1]), ";")
-	code, err := strconv.Atoi(parts[0])
+	// A key code is a Unicode code point: parsing it at 32 bits keeps the later
+	// rune conversion from wrapping.
+	c, err := strconv.ParseInt(parts[0], 10, 32)
 	if err != nil {
 		return 0, 0, false
 	}
+	code = int(c)
 	mods = 1
 	if len(parts) > 1 {
 		v, err := strconv.Atoi(parts[1])

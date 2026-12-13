@@ -39,7 +39,7 @@ func ParseMemorySummary(path string) (MemorySummary, error) {
 	defer f.Close()
 
 	sc := bufio.NewScanner(f)
-	sc.Buffer(make([]byte, 0, 64*1024), MaxYAMLPrefix)
+	sc.Buffer(make([]byte, 0, 64*1024), MaxYAMLPrefix) // nosec GOSEC-G407 -- a read or scanner buffer, not a cipher IV or nonce
 	inBlock := false
 	var block strings.Builder
 	bytesRead := 0

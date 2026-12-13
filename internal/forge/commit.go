@@ -266,7 +266,7 @@ func pathCreated(p string) bool {
 	if err != nil {
 		return false
 	}
-	cmd := exec.Command(git, "ls-files", "--error-unmatch", "--", clean)
+	cmd := exec.Command(git, "ls-files", "--error-unmatch", "--", clean) // nosec GOSEC-G204 -- git with argv, the path is cleaned and passed after --
 	if err := cmd.Run(); err != nil {
 		if ee, ok := err.(*exec.ExitError); ok && ee.ExitCode() == 1 {
 			return true // untracked

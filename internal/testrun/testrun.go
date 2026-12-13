@@ -111,7 +111,7 @@ func Run(ctx context.Context, opts Options, name string, argv []string) Result {
 		max = DefaultMaxBytes
 	}
 
-	ec := exec.CommandContext(runCtx, argv[0], argv[1:]...)
+	ec := exec.CommandContext(runCtx, argv[0], argv[1:]...) // nosec GOSEC-G204 -- runs the test command argv the user or model asked for; that is this tool's purpose
 	ec.Dir = opts.Dir
 	ec.Env = proc.ScrubbedEnv()
 	tw := proc.NewLineTee(max, nil).KeepTail()

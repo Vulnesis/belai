@@ -264,7 +264,7 @@ func (s *Snapshot) baselinesHeuristic() BaselineSet {
 func (r *Recorder) gitShowIndexCapped(ctx context.Context, path string, max int64) (string, bool) {
 	ctx, cancel := context.WithTimeout(ctx, r.GitTimeout)
 	defer cancel()
-	cmd := exec.CommandContext(ctx, "git", "-C", r.RepoRoot, "--no-optional-locks", "show", ":"+path)
+	cmd := exec.CommandContext(ctx, "git", "-C", r.RepoRoot, "--no-optional-locks", "show", ":"+path) // nosec GOSEC-G204 -- git with argv, the path is passed after -- or as a :path object name
 	out, err := cmd.Output()
 	if err != nil || int64(len(out)) > max {
 		return "", false
@@ -277,7 +277,7 @@ func (r *Recorder) gitShowIndexCapped(ctx context.Context, path string, max int6
 func (r *Recorder) indexMode(ctx context.Context, path string) fs.FileMode {
 	ctx, cancel := context.WithTimeout(ctx, r.GitTimeout)
 	defer cancel()
-	cmd := exec.CommandContext(ctx, "git", "-C", r.RepoRoot, "--no-optional-locks", "ls-files", "-s", "-z", "--", path)
+	cmd := exec.CommandContext(ctx, "git", "-C", r.RepoRoot, "--no-optional-locks", "ls-files", "-s", "-z", "--", path) // nosec GOSEC-G204 -- git with argv, the path is passed after -- or as a :path object name
 	out, err := cmd.Output()
 	if err == nil && bytes.HasPrefix(out, []byte("100755")) {
 		return 0o755

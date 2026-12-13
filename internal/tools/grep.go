@@ -133,14 +133,14 @@ func (g *Grep) parseGrepQuery(args map[string]any) (grepQuery, error) {
 		q.lineNumbers = n
 	}
 	ctxArg := func(key string) (int, error) {
-		v, ok := argInt64(args, key)
+		v, ok := argIntSat(args, key)
 		if !ok {
 			return 0, nil
 		}
 		if v < 0 {
 			return 0, fmt.Errorf("%s must not be negative", key)
 		}
-		return int(min(v, grepMaxContext)), nil
+		return min(v, grepMaxContext), nil
 	}
 	c, err := ctxArg("-C")
 	if err != nil {
@@ -169,11 +169,11 @@ func (g *Grep) parseGrepQuery(args map[string]any) (grepQuery, error) {
 	if q.limit <= 0 {
 		q.limit = 200
 	}
-	if hl, ok := argInt64(args, "head_limit"); ok {
+	if hl, ok := argIntSat(args, "head_limit"); ok {
 		if hl <= 0 {
 			return q, fmt.Errorf("head_limit must be positive")
 		}
-		q.limit = int(min(hl, grepMaxHeadLimit))
+		q.limit = min(hl, grepMaxHeadLimit)
 	}
 	return q, nil
 }
@@ -341,7 +341,7 @@ func grepArgs(q grepQuery) ([]string, error) {
 }
 
 func (g *Grep) runRg(ctx context.Context, q grepQuery, dir string) ([]byte, error) {
-	ec := exec.CommandContext(ctx, g.rgPath, rgArgs(q)...)
+	ec := exec.CommandContext(ctx, g.rgPath, rgArgs(q)...) // nosec GOSEC-G204 -- ripgrep or grep with argv and the pattern after --, no shell
 	ec.Dir = dir
 	ec.Env = proc.ScrubbedEnv()
 	ec.Env = append(ec.Env, calltrace.Env(ctx)...)
@@ -349,7 +349,7 @@ func (g *Grep) runRg(ctx context.Context, q grepQuery, dir string) ([]byte, erro
 }
 
 func (g *Grep) runGrep(ctx context.Context, args []string, dir string) ([]byte, error) {
-	ec := exec.CommandContext(ctx, "grep", args...)
+	ec := exec.CommandContext(ctx, "grep", args...) // nosec GOSEC-G204 -- ripgrep or grep with argv and the pattern after --, no shell
 	ec.Dir = dir
 	ec.Env = proc.ScrubbedEnv()
 	ec.Env = append(ec.Env, calltrace.Env(ctx)...)

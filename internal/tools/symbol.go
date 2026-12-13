@@ -267,8 +267,8 @@ func (t *Symbol) Execute(ctx context.Context, args map[string]any) (Result, erro
 	if limit <= 0 {
 		limit = 50
 	}
-	if n, ok := argInt64(args, "limit"); ok && n > 0 {
-		limit = int(min(n, int64(limit)))
+	if n, ok := argIntSat(args, "limit"); ok && n > 0 {
+		limit = min(n, limit)
 	}
 	src := t.Hub.Get()
 	if src == nil {

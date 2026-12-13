@@ -1,3 +1,5 @@
+// nosec GOSEC-G204 -- tests run fixed programs (go, git, the built binaries) with argv
+
 package review
 
 import (

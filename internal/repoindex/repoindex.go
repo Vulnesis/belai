@@ -283,7 +283,7 @@ func RunProbe(ctx context.Context, dir, name string, args ...string) string {
 	}
 	pctx, cancel := context.WithTimeout(ctx, probeTimeout)
 	defer cancel()
-	ec := exec.CommandContext(pctx, name, args...)
+	ec := exec.CommandContext(pctx, name, args...) // nosec GOSEC-G204 -- probes a CLI resolved from PATH with the caller fixed argv, no shell
 	ec.Dir = dir
 	ec.Env = proc.ScrubbedEnv()
 	out, err := ec.Output()

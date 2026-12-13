@@ -32,7 +32,7 @@ func startStdio(command string, args []string, env map[string]string, dir string
 	// The context lives as long as the server; cancelling it kills the
 	// process group (proc.SetProcessGroup installs that Cancel).
 	ctx, cancel := context.WithCancel(context.Background())
-	cmd := exec.CommandContext(ctx, command, args...)
+	cmd := exec.CommandContext(ctx, command, args...) // nosec GOSEC-G204 -- starts the MCP server command the user configured; that is this transport's purpose
 	cmd.Dir = dir
 	cmd.Env = proc.ScrubbedEnv()
 	keys := make([]string, 0, len(env))

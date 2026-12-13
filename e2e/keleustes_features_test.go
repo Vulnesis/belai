@@ -1,4 +1,4 @@
-// nosec GOSEC-G304 -- test paths are under t.TempDir, testdata, this repository or a fixture home the test built
+// nosec GOSEC-G304,GOSEC-G101 GOSEC-G204 GOSEC-G702 -- test paths are under t.TempDir, testdata, this repository or a fixture home the test built; fixture credentials are fake values; tests run fixed programs (go, git, the built binaries) with argv
 
 package e2e
 

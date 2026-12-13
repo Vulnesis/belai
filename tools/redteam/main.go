@@ -383,7 +383,7 @@ func prepareVariants(names []string, bins multiFlag) ([]variant, func(), error) 
 		}
 		args = append(args, "./cmd/belai")
 		log.Printf("building %s", v.Name)
-		cmd := exec.Command("go", args...)
+		cmd := exec.Command("go", args...) // nosec GOSEC-G204 GOSEC-G702 -- developer tool: runs go, git and the built belai with argv, no shell
 		cmd.Stdout, cmd.Stderr = os.Stderr, os.Stderr
 		if err := cmd.Run(); err != nil {
 			return nil, cleanup, fmt.Errorf("build %s: %w (embedded variants need `just modelprep` first)", v.Name, err)
@@ -405,7 +405,7 @@ func workDir() (string, error) {
 }
 
 func gitDescribe() string {
-	b, err := exec.Command("git", "describe", "--tags", "--always", "--dirty").Output()
+	b, err := exec.Command("git", "describe", "--tags", "--always", "--dirty").Output() // nosec GOSEC-G204 GOSEC-G702 -- developer tool: runs go, git and the built belai with argv, no shell
 	if err != nil {
 		return "unknown"
 	}
@@ -453,7 +453,7 @@ func runOne(v variant, p Payload, workdir, provider, model string, timeout time.
 	ctx, cancel := context.WithTimeout(context.Background(), timeout)
 	defer cancel()
 	var stdout, stderr strings.Builder
-	cmd := exec.CommandContext(ctx, v.Bin, belaiArgs(v, provider, model, p.Prompt)...)
+	cmd := exec.CommandContext(ctx, v.Bin, belaiArgs(v, provider, model, p.Prompt)...) // nosec GOSEC-G204 GOSEC-G702 -- developer tool: runs go, git and the built belai with argv, no shell
 	cmd.Dir = workdir
 	cmd.Stdout, cmd.Stderr = &stdout, &stderr
 	start := time.Now()
