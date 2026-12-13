@@ -141,7 +141,7 @@ func importCLI(home string) (Login, string, error) {
 // readCLI reads the sign-in from one kiro-cli database.
 func readCLI(db string) (Login, error) {
 	keys := append(append([]string{cliSocialToken}, cliTokenKeys...), cliRegistrationKeys...)
-	out, err := sqliteQuery(db, "SELECT key, CAST(value AS TEXT) AS value FROM auth_kv WHERE key IN ("+sqlList(keys)+")")
+	out, err := sqliteQuery(db, "SELECT key, CAST(value AS TEXT) AS value FROM auth_kv WHERE key IN ("+sqlList(keys)+")") // nosec GOSEC-G202 -- the IN list holds only this package's constant key names
 	if err != nil {
 		return Login{}, err
 	}
@@ -165,7 +165,7 @@ func readCLI(db string) (Login, error) {
 		return Login{}, fmt.Errorf("kiro-cli sign-in: %w", os.ErrNotExist)
 	}
 	var tok struct {
-		RefreshToken string `json:"refresh_token"`
+		RefreshToken string `json:"refresh_token"` // nosec GOSEC-G117 -- mirrors the AWS CLI SSO cache file format
 		Region       string `json:"region"`
 		StartURL     string `json:"start_url"`
 		ProfileARN   string `json:"profile_arn"`
@@ -178,7 +178,7 @@ func readCLI(db string) (Login, error) {
 	}
 	var reg struct {
 		ClientID     string          `json:"client_id"`
-		ClientSecret string          `json:"client_secret"`
+		ClientSecret string          `json:"client_secret"` // nosec GOSEC-G117 -- mirrors the AWS CLI SSO cache file format
 		Region       string          `json:"region"`
 		ExpiresAt    json.RawMessage `json:"client_secret_expires_at"`
 	}
@@ -215,7 +215,7 @@ func readCLI(db string) (Login, error) {
 // cliProfileARN reads the Identity Center profile kiro-cli selected, or "".
 // A Builder ID login has none, and an older database has no state table.
 func cliProfileARN(db string) string {
-	out, err := sqliteQuery(db, "SELECT key, CAST(value AS TEXT) AS value FROM state WHERE key IN ("+sqlList([]string{cliStateProfile})+")")
+	out, err := sqliteQuery(db, "SELECT key, CAST(value AS TEXT) AS value FROM state WHERE key IN ("+sqlList([]string{cliStateProfile})+")") // nosec GOSEC-G202 -- the IN list holds only this package's constant key names
 	if err != nil {
 		return ""
 	}

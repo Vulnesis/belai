@@ -56,7 +56,7 @@ func main() {
 	slug := strings.NewReplacer("/", "-", ".", "-").Replace(cwd)
 	dir := filepath.Join(os.Getenv("HOME"), ".claude", "projects", slug)
 	_ = os.MkdirAll(dir, 0o700)
-	tr, _ := os.OpenFile(filepath.Join(dir, sid+".jsonl"), os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0o600)
+	tr, _ := os.OpenFile(filepath.Join(dir, sid+".jsonl"), os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0o600) // nosec GOSEC-G304 -- test fixture writing into the directory the test gave it
 	write := func(v map[string]any) {
 		v["sessionId"], v["cwd"], v["timestamp"] = sid, cwd, time.Now().UTC().Format(time.RFC3339Nano)
 		b, _ := json.Marshal(v)

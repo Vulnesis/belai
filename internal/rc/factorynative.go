@@ -2,7 +2,6 @@ package rc
 
 import (
 	"context"
-	"math"
 	"os"
 	"os/exec"
 	"os/signal"
@@ -18,6 +17,7 @@ import (
 	"github.com/vulnesis/belai/internal/harness"
 	"github.com/vulnesis/belai/internal/harnessdetect"
 	"github.com/vulnesis/belai/internal/harnessrun"
+	"github.com/vulnesis/belai/internal/intconv"
 	"github.com/vulnesis/belai/internal/nativelive"
 	"github.com/vulnesis/belai/internal/nativeport"
 	"github.com/vulnesis/belai/internal/sanitize"
@@ -238,23 +238,11 @@ func nativeSessionPB(s agentstore.Source, st nativelive.State, dirs []Dir, cat *
 // clampInt32 and clampUint32 narrow a count or pid to the proto's width:
 // negative is 0, too large is the type's maximum.
 func clampInt32(v int) int32 {
-	if v <= 0 {
-		return 0
-	}
-	if v > math.MaxInt32 {
-		return math.MaxInt32
-	}
-	return int32(v)
+	return intconv.I32(max(v, 0))
 }
 
 func clampUint32(v int) uint32 {
-	if v <= 0 {
-		return 0
-	}
-	if uint64(v) > math.MaxUint32 {
-		return math.MaxUint32
-	}
-	return uint32(v)
+	return intconv.U32(v)
 }
 
 // watchNative keeps the native list current: at start, every two minutes, on

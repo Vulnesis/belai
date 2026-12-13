@@ -98,7 +98,7 @@ func (r *Registry) AdoptRun(id, by string, start SupervisorStarter) (Adoption, e
 		recordSupervisor(run, AdoptFailed)
 		if l := openCrewLog(run.ID); l != nil {
 			_ = l.AppendFault(crewlog.Fault{Run: run.ID, Crew: run.Crew, Class: FaultSupervisor, Outcome: "terminated", Detail: run.Reason})
-			l.Close()
+			_ = l.Close()
 		}
 		r.stopRunWorkers(run.ID, 20*time.Second)
 	}

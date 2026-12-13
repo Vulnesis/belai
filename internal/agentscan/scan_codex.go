@@ -24,7 +24,7 @@ func scanCodexAuth(path string) []Found {
 		return nil
 	}
 	var auth struct {
-		OpenAIAPIKey any    `json:"OPENAI_API_KEY"`
+		OpenAIAPIKey any    `json:"OPENAI_API_KEY"` // nosec GOSEC-G117 -- decodes the agent's own config file to detect it
 		AuthMode     string `json:"auth_mode"`
 	}
 	if err := json.Unmarshal(data, &auth); err != nil {

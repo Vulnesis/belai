@@ -86,13 +86,13 @@ func TestComposeRefusesWhatOpenVEXRequires(t *testing.T) {
 
 func TestComposeCleansModelText(t *testing.T) {
 	in := base(kanban.VerdictNoFix)
-	in.Action = "line one\n\x1b[31mred\x1b[0m ‮evil" + strings.Repeat("x", 900)
+	in.Action = "line one\n\x1b[31mred\x1b[0m \u202eevil" + strings.Repeat("x", 900)
 	data, err := Compose(in)
 	if err != nil {
 		t.Fatal(err)
 	}
 	a := decode(t, data).Statements[0].ActionStatement
-	if strings.ContainsAny(a, "\n\x1b‮") || len([]rune(a)) > maxStatement {
+	if strings.ContainsAny(a, "\n\x1b\u202e") || len([]rune(a)) > maxStatement {
 		t.Fatalf("action not cleaned: %q", a)
 	}
 }

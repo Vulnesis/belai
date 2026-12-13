@@ -278,7 +278,7 @@ func (s *Store) ForkPath(src Key, srcID string, dst Key, dstID, leaf string) err
 	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
 		return fmt.Errorf("create session dir: %w", err)
 	}
-	f, err := os.OpenFile(path, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o600)
+	f, err := os.OpenFile(path, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o600) // nosec GOSEC-G304 -- session files under the belai home dir
 	if err != nil {
 		return fmt.Errorf("create forked session: %w", err)
 	}

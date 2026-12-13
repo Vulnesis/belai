@@ -19,6 +19,7 @@ import (
 	"github.com/vulnesis/belai/internal/depwatch"
 	"github.com/vulnesis/belai/internal/factorylink/nodev1"
 	"github.com/vulnesis/belai/internal/harness"
+	"github.com/vulnesis/belai/internal/intconv"
 	"github.com/vulnesis/belai/internal/lintdetect"
 	"github.com/vulnesis/belai/internal/repomap"
 	"gopkg.in/yaml.v3"
@@ -141,7 +142,7 @@ func iacKind(i depwatch.Info) string {
 
 func repoContext(root, hooksDir, hooksPath string) *nodev1.ReadinessRepoContext {
 	files, truncated := contextFiles(root)
-	c := &nodev1.ReadinessRepoContext{Files: uint32(len(files)), Truncated: truncated}
+	c := &nodev1.ReadinessRepoContext{Files: intconv.U32(len(files)), Truncated: truncated}
 	langs := map[string]uint32{}
 	clouds, scanners := map[string]bool{}, map[[2]string]bool{}
 	addIaC := func(kind, rel string) {

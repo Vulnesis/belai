@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"sort"
@@ -37,15 +38,26 @@ func (s *Store) Prune(maxAge time.Duration, skipPaths ...string) (removed int, e
 		}
 	}
 	cutoff := time.Now().Add(-maxAge)
-	_ = filepath.Walk(s.Root, func(path string, info os.FileInfo, err error) error {
-		if err != nil || info.IsDir() || !strings.HasSuffix(info.Name(), ".jsonl") {
+	// Deletes go through an os.Root, so a directory swapped for a symlink
+	// while the walk runs cannot point a delete outside the store.
+	root, err := os.OpenRoot(s.Root)
+	if err != nil {
+		return 0, err
+	}
+	defer root.Close()
+	_ = fs.WalkDir(root.FS(), ".", func(rel string, d fs.DirEntry, err error) error {
+		if err != nil || d.IsDir() || !strings.HasSuffix(d.Name(), ".jsonl") {
 			return nil
 		}
-		if skip[path] {
+		if skip[filepath.Join(s.Root, filepath.FromSlash(rel))] {
+			return nil
+		}
+		info, err := d.Info()
+		if err != nil {
 			return nil
 		}
 		if info.ModTime().Before(cutoff) {
-			if os.Remove(path) == nil {
+			if root.Remove(rel) == nil {
 				removed++
 			}
 		}
@@ -138,7 +150,7 @@ func (s *Store) Create(k Key, sessionID string) error {
 	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
 		return fmt.Errorf("create session dir: %w", err)
 	}
-	f, err := os.OpenFile(path, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o600)
+	f, err := os.OpenFile(path, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o600) // nosec GOSEC-G304 -- session files under the belai home dir
 	if err != nil {
 		if os.IsExist(err) {
 			return nil
@@ -268,7 +280,7 @@ func (s *Store) AppendTo(k Key, sessionID string, e Entry) error {
 	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
 		return fmt.Errorf("create session dir: %w", err)
 	}
-	f, err := os.OpenFile(path, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o600)
+	f, err := os.OpenFile(path, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o600) // nosec GOSEC-G304 -- session files under the belai home dir
 	if err != nil {
 		return fmt.Errorf("open session: %w", err)
 	}
@@ -366,7 +378,7 @@ func (s *Store) ForkAcross(src Key, srcID string, dst Key, dstID string) error {
 	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
 		return fmt.Errorf("create session dir: %w", err)
 	}
-	f, err := os.OpenFile(path, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o600)
+	f, err := os.OpenFile(path, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o600) // nosec GOSEC-G304 -- session files under the belai home dir
 	if err != nil {
 		return fmt.Errorf("create forked session: %w", err)
 	}

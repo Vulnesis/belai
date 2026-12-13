@@ -2,6 +2,7 @@ package machineprobe
 
 import (
 	"context"
+	"github.com/vulnesis/belai/internal/intconv"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -176,7 +177,7 @@ func parseNvidiaSMI(out string) []GPUUse {
 			Name:      strings.TrimSpace(f[0]),
 			VRAMTotal: total << 20,
 			VRAMFree:  free << 20,
-			UtilPct:   uint32(min(util, 100)),
+			UtilPct:   intconv.U32(min(util, 100)),
 		})
 	}
 	return gpus
@@ -224,7 +225,7 @@ func amdGPUs(drm string) []GPUUse {
 			Name:      strings.TrimSpace(label),
 			VRAMTotal: total,
 			VRAMFree:  total - used,
-			UtilPct:   uint32(min(util, 100)),
+			UtilPct:   intconv.U32(min(util, 100)),
 		})
 	}
 	return gpus

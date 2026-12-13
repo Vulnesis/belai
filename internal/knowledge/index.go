@@ -10,6 +10,7 @@ import (
 	"sync"
 	"time"
 
+	"github.com/vulnesis/belai/internal/intconv"
 	"github.com/vulnesis/belai/internal/knowledge/tags"
 	"github.com/vulnesis/belai/internal/sanitize"
 )
@@ -204,7 +205,7 @@ func (ix *Index) Ingest(ctx context.Context, in Input, gate Gate, capTokens int)
 			res.Truncated = true
 			break
 		}
-		sc := storedChunk{Start: int32(c.Start), End: int32(c.End), Text: text, Tokens: int32(tok), Tf: termFreqs(text)}
+		sc := storedChunk{Start: intconv.I32(c.Start), End: intconv.I32(c.End), Text: text, Tokens: intconv.I32(tok), Tf: termFreqs(text)}
 		if ix.code {
 			sc.Symbol = sanitize.Line(c.Symbol, maxSymbolRunes)
 			sc.Tf = termFreqs(codeVectorText(relOf(in.Address), sc.Symbol, text))
@@ -247,7 +248,7 @@ func (ix *Index) Ingest(ctx context.Context, in Input, gate Gate, capTokens int)
 	ix.mu.Lock()
 	defer ix.mu.Unlock()
 	ix.removeLocked(in.Address)
-	di := int32(len(ix.docs))
+	di := intconv.I32(len(ix.docs))
 	for i := range kept {
 		kept[i].Doc = di
 	}
@@ -350,7 +351,7 @@ func (ix *Index) finalize() {
 	for ci, c := range ix.chunks {
 		w := weigh(c.Tf, ix.idf)
 		for _, f := range w {
-			ix.post[f.B] = append(ix.post[f.B], posting{chunk: int32(ci), w: f.W})
+			ix.post[f.B] = append(ix.post[f.B], posting{chunk: intconv.I32(ci), w: f.W})
 		}
 	}
 	ix.bm = nil

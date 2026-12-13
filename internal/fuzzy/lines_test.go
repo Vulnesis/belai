@@ -256,7 +256,7 @@ func TestNearestBounds(t *testing.T) {
 }
 
 func TestNearestSnippetIsCleanAndCapped(t *testing.T) {
-	long := "func " + strings.Repeat("x", 300) + "\x1b[31m‮(a)"
+	long := "func " + strings.Repeat("x", 300) + "\x1b[31m\u202e(a)"
 	got := Nearest(long+"\n", "func xxx(a)\n", 1)
 	if len(got) != 1 {
 		t.Fatalf("got %+v", got)
@@ -265,7 +265,7 @@ func TestNearestSnippetIsCleanAndCapped(t *testing.T) {
 	if len([]rune(s)) > SnippetRunes {
 		t.Fatalf("snippet has %d runes", len([]rune(s)))
 	}
-	if strings.ContainsAny(s, "\x1b‮") {
+	if strings.ContainsAny(s, "\x1b\u202e") {
 		t.Fatalf("snippet kept control or bidi runes: %q", s)
 	}
 }

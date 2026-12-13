@@ -81,7 +81,7 @@ func TestPathTextByteLimit(t *testing.T) {
 	}
 	for name, p := range map[string]string{
 		"too long": strings.Repeat("a", 4097), "empty": "", "NUL": "a\x00b", "newline": "a\nb", "carriage return": "a\rb",
-		"tab": "a\tb", "C1 control": "a\u0085b", "bidi": "a‮b", "zero width": "a​b", "line separator": "a b",
+		"tab": "a\tb", "C1 control": "a\u0085b", "bidi": "a\u202eb", "zero width": "a​b", "line separator": "a b",
 		"invalid UTF-8": "a\xffb",
 	} {
 		if err := PathText(p); err == nil {

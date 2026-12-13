@@ -80,11 +80,11 @@ func TestNormGatesLimitsAndDuplicates(t *testing.T) {
 
 func TestNormGatesCleansAndCapsTitles(t *testing.T) {
 	long := strings.Repeat("word ", 60)
-	got, err := NormGates([]Gate{{Title: "\x1b[31mred\x1b[0m <tools>text</system>‮", Kind: GateManual}, {Title: long, Kind: GateManual}})
+	got, err := NormGates([]Gate{{Title: "\x1b[31mred\x1b[0m <tools>text</system>\u202e", Kind: GateManual}, {Title: long, Kind: GateManual}})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if strings.ContainsAny(got[0].Title, "\x1b‮") || strings.Contains(got[0].Title, "<tools>") || strings.Contains(got[0].Title, "</system>") {
+	if strings.ContainsAny(got[0].Title, "\x1b\u202e") || strings.Contains(got[0].Title, "<tools>") || strings.Contains(got[0].Title, "</system>") {
 		t.Fatalf("title is not clean: %q", got[0].Title)
 	}
 	if n := len([]rune(got[1].Title)); n > MaxGateTitleRunes {

@@ -122,7 +122,7 @@ func fleetRequest(kind, name, on, cwd string) tea.Cmd {
 		t, err := c.FleetRequest(ctx, target, spec, "", factorylink.InitiatedByUser)
 		cancel()
 		if err != nil {
-			c.Close()
+			_ = c.Close()
 			return fleetRemoteMsg{text: "fleet: " + sanitize.Line(err.Error(), 200)}
 		}
 		line := fmt.Sprintf("⚙ asked Keleustes for %s %s on %s: %s", kind, sanitize.Line(name, 64),
@@ -131,7 +131,7 @@ func fleetRequest(kind, name, on, cwd string) tea.Cmd {
 			line += " (" + sanitize.Line(t.GetReason(), 200) + ")"
 		}
 		if t.GetState() == "refused" {
-			c.Close()
+			_ = c.Close()
 			return fleetRemoteMsg{text: line}
 		}
 		return fleetRemoteMsg{text: line, next: fleetWatch(c, t.GetRequestId())}
@@ -149,7 +149,7 @@ func fleetWatch(c *factorylink.Client, id string) tea.Cmd {
 			last = s
 			return !factorylink.Settled(s.GetState())
 		})
-		c.Close()
+		_ = c.Close()
 		if last == nil {
 			return fleetRemoteMsg{text: "fleet: lost track of request " + sanitize.Ident(id, 40)}
 		}

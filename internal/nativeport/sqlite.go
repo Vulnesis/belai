@@ -484,5 +484,5 @@ func (d sqliteDialect) insert(spec tableSpec, row map[string]jsonRaw, remap map[
 	if spec.keep {
 		verb = "INSERT OR IGNORE"
 	}
-	return verb + " INTO " + ident(spec.name) + " (" + strings.Join(quoted, ", ") + ") VALUES (" + strings.Join(vals, ", ") + ");\n", nil
+	return verb + " INTO " + ident(spec.name) + " (" + strings.Join(quoted, ", ") + ") VALUES (" + strings.Join(vals, ", ") + ");\n", nil // nosec GOSEC-G202 -- sqlite3 script: values are hex literals and identifiers are quoted
 }

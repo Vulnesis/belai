@@ -33,7 +33,7 @@ type Token struct {
 	Addrs      []string `json:"a"`
 	Pin        string   `json:"pin"`
 	TokenID    string   `json:"t"`
-	Secret     string   `json:"s"`
+	Secret     string   `json:"s"` // nosec GOSEC-G117 -- the join token is this secret by design
 	Expires    int64    `json:"e"`
 }
 

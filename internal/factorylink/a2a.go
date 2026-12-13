@@ -17,6 +17,7 @@ import (
 
 	"github.com/vulnesis/belai/internal/a2a"
 	"github.com/vulnesis/belai/internal/factorylink/nodev1"
+	"github.com/vulnesis/belai/internal/intconv"
 	"github.com/vulnesis/belai/internal/sessionsync"
 	"google.golang.org/protobuf/proto"
 )
@@ -400,7 +401,7 @@ func (r *A2ARelay) hostID() string {
 // and never hand it to a model as instructions.
 func (r *A2ARelay) Peers(ctx context.Context, repo string, limit int) ([]*nodev1.A2APeer, error) {
 	out, err := call(ctx, r.c, func(ctx context.Context, conn *grpc.ClientConn) (*nodev1.A2APeerList, error) {
-		return nodev1.NewBoardClient(conn).A2APeers(ctx, &nodev1.A2APeersRequest{Repo: repo, Limit: uint32(max(limit, 0))})
+		return nodev1.NewBoardClient(conn).A2APeers(ctx, &nodev1.A2APeersRequest{Repo: repo, Limit: intconv.U32(limit)})
 	})
 	if err != nil {
 		return nil, mapErr(err)

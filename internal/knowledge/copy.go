@@ -52,12 +52,12 @@ func WriteFileAtomic(p string, data []byte) error {
 	}
 	part := p + ".part"
 	_ = os.Remove(part)
-	f, err := os.OpenFile(part, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o644)
+	f, err := os.OpenFile(part, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o644) // nosec GOSEC-G304 -- index files in the belai knowledge store
 	if err != nil {
 		return err
 	}
 	if _, err := f.Write(data); err != nil {
-		f.Close()
+		_ = f.Close()
 		_ = os.Remove(part)
 		return err
 	}

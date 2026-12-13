@@ -4,6 +4,7 @@ import (
 	"context"
 	"strings"
 
+	"github.com/vulnesis/belai/internal/intconv"
 	"github.com/vulnesis/belai/internal/knowledge/tags"
 	"github.com/vulnesis/belai/internal/sanitize"
 )
@@ -50,7 +51,7 @@ func tagInput(d Doc, texts []string) tags.Input {
 // it. Its line is 0, which no real chunk has.
 func labelChunk(r tags.Result, rel string, doc int32) storedChunk {
 	text := sanitize.Text(tags.LabelText(r, rel))
-	return storedChunk{Doc: doc, Text: text, Tokens: int32(estimate(text)), Tf: termFreqs(text), Label: true}
+	return storedChunk{Doc: doc, Text: text, Tokens: intconv.I32(estimate(text)), Tf: termFreqs(text), Label: true}
 }
 
 // textsLocked returns the document's own chunk texts in order. The caller
@@ -97,6 +98,6 @@ func (ix *Index) refreshTags(ctx context.Context, address string) {
 	for i := len(kept); i < len(ix.chunks); i++ {
 		ix.chunks[i] = storedChunk{}
 	}
-	ix.chunks = append(kept, labelChunk(res, relOf(address), int32(di)))
+	ix.chunks = append(kept, labelChunk(res, relOf(address), intconv.I32(di)))
 	ix.dirty = true
 }

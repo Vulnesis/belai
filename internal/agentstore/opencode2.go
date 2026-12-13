@@ -33,7 +33,7 @@ func opencode2Turns(ctx context.Context, sqlite, db, sid string) ([]Turn, error)
 	rows, err := SQLiteJSON(ctx, sqlite, db, "SELECT m.id AS id, m.type AS role, m.time_created AS at, "+
 		"json_extract(m.data, '$.text') AS text, json_extract(m.data, '$.time.completed') AS completed, p.data AS part "+
 		"FROM session_message m LEFT JOIN session_part p ON p.message_id = m.id AND p.type = 'text' "+
-		"WHERE m.session_id = '"+sqlQuote(sid)+"' AND m.type IN ('user','assistant') ORDER BY m.seq, p.ordinal;")
+		"WHERE m.session_id = '"+sqlQuote(sid)+"' AND m.type IN ('user','assistant') ORDER BY m.seq, p.ordinal;") // nosec GOSEC-G202 -- sqlite3 CLI script; the id is a quoted literal via sqlQuote
 	if err != nil {
 		return nil, err
 	}

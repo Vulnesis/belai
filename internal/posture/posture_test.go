@@ -244,7 +244,7 @@ func TestGateDefaultsMatchDocumentedTable(t *testing.T) {
 // the policy is at or above its defaults.
 func TestPrintBannerWritesOneDowngradeLine(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "banner")
-	f, err := os.Create(path)
+	f, err := os.OpenFile(path, os.O_RDWR|os.O_CREATE|os.O_TRUNC, 0o600)
 	if err != nil {
 		t.Fatalf("create: %v", err)
 	}
@@ -264,7 +264,7 @@ func TestPrintBannerWritesOneDowngradeLine(t *testing.T) {
 
 func TestPrintBannerSilentAtDefaults(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "banner")
-	f, err := os.Create(path)
+	f, err := os.OpenFile(path, os.O_RDWR|os.O_CREATE|os.O_TRUNC, 0o600)
 	if err != nil {
 		t.Fatalf("create: %v", err)
 	}

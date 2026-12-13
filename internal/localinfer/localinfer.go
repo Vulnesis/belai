@@ -119,7 +119,7 @@ func ProbeRunning(ctx context.Context, bases []string) string {
 		if err != nil {
 			continue
 		}
-		resp.Body.Close()
+		_ = resp.Body.Close()
 		if resp.StatusCode == http.StatusOK {
 			return base
 		}
@@ -324,7 +324,7 @@ func serverReady(ctx context.Context, baseURL string) bool {
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, root+"/health", nil)
 	if err == nil {
 		if resp, err := httpclient.Default().Do(req); err == nil {
-			resp.Body.Close()
+			_ = resp.Body.Close()
 			switch resp.StatusCode {
 			case http.StatusOK:
 				return true

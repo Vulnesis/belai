@@ -12,6 +12,7 @@ import (
 	"syscall"
 	"unsafe"
 
+	"github.com/vulnesis/belai/internal/intconv"
 	"golang.org/x/sys/unix"
 )
 
@@ -74,14 +75,14 @@ func applyLandlock(plan llPlan, abi int) error {
 	if plan.Net {
 		attr.Handled_access_net = llNetBindTCP | llNetConnectTCP
 	}
-	fd, _, e := unix.Syscall(unix.SYS_LANDLOCK_CREATE_RULESET, uintptr(unsafe.Pointer(&attr)), unsafe.Sizeof(attr), 0)
+	fd, _, e := unix.Syscall(unix.SYS_LANDLOCK_CREATE_RULESET, uintptr(unsafe.Pointer(&attr)), unsafe.Sizeof(attr), 0) // nosec GOSEC-G103 -- landlock has no wrapper in x/sys; the struct is passed to the syscall
 	if e != 0 {
 		return fmt.Errorf("landlock ruleset: %v", landlockMissing(e))
 	}
 	defer unix.Close(int(fd))
 	for _, port := range plan.ConnectPorts {
 		na := landlockNetPortAttr{AllowedAccess: llNetConnectTCP, Port: uint64(port)}
-		_, _, e := unix.Syscall6(unix.SYS_LANDLOCK_ADD_RULE, fd, landlockRuleNetPort, uintptr(unsafe.Pointer(&na)), 0, 0, 0)
+		_, _, e := unix.Syscall6(unix.SYS_LANDLOCK_ADD_RULE, fd, landlockRuleNetPort, uintptr(unsafe.Pointer(&na)), 0, 0, 0) // nosec GOSEC-G103 -- landlock has no wrapper in x/sys; the struct is passed to the syscall
 		if e != 0 {
 			return fmt.Errorf("landlock net rule for port %d: %v", port, e)
 		}
@@ -95,8 +96,8 @@ func applyLandlock(plan llPlan, abi int) error {
 		if err != nil {
 			return fmt.Errorf("landlock rule for %s: %v", r.Path, err)
 		}
-		pb := unix.LandlockPathBeneathAttr{Allowed_access: r.Access, Parent_fd: int32(pfd)}
-		_, _, e := unix.Syscall6(unix.SYS_LANDLOCK_ADD_RULE, fd, unix.LANDLOCK_RULE_PATH_BENEATH, uintptr(unsafe.Pointer(&pb)), 0, 0, 0)
+		pb := unix.LandlockPathBeneathAttr{Allowed_access: r.Access, Parent_fd: intconv.I32(pfd)}
+		_, _, e := unix.Syscall6(unix.SYS_LANDLOCK_ADD_RULE, fd, unix.LANDLOCK_RULE_PATH_BENEATH, uintptr(unsafe.Pointer(&pb)), 0, 0, 0) // nosec GOSEC-G103 -- landlock has no wrapper in x/sys; the struct is passed to the syscall
 		unix.Close(pfd)
 		if e != 0 {
 			return fmt.Errorf("landlock rule for %s: %v", r.Path, e)

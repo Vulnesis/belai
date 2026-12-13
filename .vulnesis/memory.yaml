@@ -1,0 +1,138 @@
+version: "1"
+suppressions:
+    - uuid: d2fdda2e-9dda-4270-a06b-397081551453
+      rule_id: LICENSE:copyleft-in-production:github-actions:vulnesis/cli/attest@v0.2.5
+      category: license
+      type: risk_accepted
+      reason: Vulnesis/cli is our own AGPL CLI, run as a CI action against this repo; it is not linked into or distributed with Belai
+      created_at: 1797124178
+      is_active: true
+      origin: cli
+    - uuid: 600d8205-a229-4e63-acc6-d6361d452c16
+      rule_id: LICENSE:copyleft-in-production:github-actions:vulnesis/cli/setup@v0.2.5
+      category: license
+      type: risk_accepted
+      reason: Vulnesis/cli is our own AGPL CLI, run as a CI action against this repo; it is not linked into or distributed with Belai
+      created_at: 1797124179
+      is_active: true
+      origin: cli
+    - uuid: 6af0ebff-6011-4461-a4c8-97df79fe8c06
+      rule_id: LICENSE:copyleft-in-production:github-actions:vulnesis/cli/bom-merge@v0.2.5
+      category: license
+      type: risk_accepted
+      reason: Vulnesis/cli is our own AGPL CLI, run as a CI action against this repo; it is not linked into or distributed with Belai
+      created_at: 1797124179
+      is_active: true
+      origin: cli
+    - uuid: c8cf6ffb-ceac-4eed-8943-10b9e25cb45d
+      rule_id: LICENSE:copyleft-in-production:github-actions:vulnesis/cli/sca/yarn@v0.2.5
+      category: license
+      type: risk_accepted
+      reason: Vulnesis/cli is our own AGPL CLI, run as a CI action against this repo; it is not linked into or distributed with Belai
+      created_at: 1797124179
+      is_active: true
+      origin: cli
+    - uuid: be80615d-5121-4599-bc22-b256642bb53c
+      rule_id: LICENSE:copyleft-in-production:github-actions:vulnesis/cli/gha-actions@v0.2.5
+      category: license
+      type: risk_accepted
+      reason: Vulnesis/cli is our own AGPL CLI, run as a CI action against this repo; it is not linked into or distributed with Belai
+      created_at: 1797124180
+      is_active: true
+      origin: cli
+    - uuid: 5c067f08-0fbb-422e-9a83-1c61691cba43
+      rule_id: LICENSE:copyleft-in-production:github-actions:vulnesis/cli/sast/javascript@v0.2.5
+      category: license
+      type: risk_accepted
+      reason: Vulnesis/cli is our own AGPL CLI, run as a CI action against this repo; it is not linked into or distributed with Belai
+      created_at: 1797124180
+      is_active: true
+      origin: cli
+    - uuid: f2640046-fc9f-42c7-8d3f-43d20e35aca7
+      rule_id: LICENSE:copyleft-in-production:github-actions:vulnesis/cli/.github/workflows/slsa-provenance.yml@6e6dbb41be8fca996ee2204d96073b6aa63587a1
+      category: license
+      type: risk_accepted
+      reason: Vulnesis/cli is our own AGPL CLI, run as a CI action against this repo; it is not linked into or distributed with Belai
+      created_at: 1797124180
+      is_active: true
+      origin: cli
+    - uuid: 5bb9bab2-5b50-469c-ac87-ac538084314a
+      rule_id: LICENSE:unknown-license:golang:google.golang.org/genproto/googleapis/rpc@0.0.0-20260817212433-ac3dfec99bb1
+      category: license
+      type: risk_accepted
+      reason: Licence is Apache-2.0 (LICENSE in googleapis/go-genproto); the scanner did not resolve it
+      created_at: 1797124180
+      is_active: true
+      origin: cli
+    - uuid: f3b704ba-574b-4343-8bae-dd36118839b2
+      rule_id: LICENSE:unknown-license:golang:mvdan.cc/sh/v3@3.14.0
+      category: license
+      type: risk_accepted
+      reason: Licence is BSD-3-Clause (LICENSE in mvdan/sh); the scanner did not resolve it
+      created_at: 1797124180
+      is_active: true
+      origin: cli
+    - uuid: 3ac636f3-fd41-4e78-a118-71158c78c748
+      rule_id: LICENSE:unknown-license:pypi:torch@
+      category: license
+      type: risk_accepted
+      reason: CI-only pip install in a workflow; torch is BSD-3-Clause
+      created_at: 1797124181
+      is_active: true
+      origin: cli
+    - uuid: 6610ea5e-3214-423b-bc05-6b22be485765
+      rule_id: LICENSE:unknown-license:pypi:safetensors@
+      category: license
+      type: risk_accepted
+      reason: CI-only pip install in a workflow; safetensors is Apache-2.0
+      created_at: 1797124181
+      is_active: true
+      origin: cli
+    - uuid: 08250042-973f-4544-b818-c05191a29f3c
+      rule_id: LICENSE:unknown-license:pypi:belai.vulnes.is@
+      category: license
+      type: false_positive
+      reason: site/public/CNAME holds the site hostname, not a Python package
+      created_at: 1797124181
+      is_active: true
+      origin: cli
+    - uuid: 84aff18e-0a3f-41b8-bf93-0d60ac85f2f2
+      rule_id: LICENSE:unknown-license:golang:pkg@
+      category: license
+      type: false_positive
+      reason: a justfile variable read as a Go module
+      created_at: 1797124181
+      is_active: true
+      origin: cli
+    - uuid: 67b55f4d-eb1c-46d3-9096-293dd5427660
+      rule_id: LICENSE:unknown-license:golang:ldflags@
+      category: license
+      type: false_positive
+      reason: the go build -ldflags flag in the justfile read as a Go module
+      created_at: 1797124181
+      is_active: true
+      origin: cli
+    - uuid: 4400aa4f-a2a9-4f3a-8735-6b2133333f7f
+      rule_id: LICENSE:unknown-license:scoop:curl@
+      category: license
+      type: false_positive
+      reason: a shell command in release.yml read as a Scoop package
+      created_at: 1797124182
+      is_active: true
+      origin: cli
+    - uuid: 071e94c2-1d6a-45aa-bcee-41a5475f1e39
+      rule_id: LICENSE:unknown-license:scoop:install@
+      category: license
+      type: false_positive
+      reason: a shell command in release.yml read as a Scoop package
+      created_at: 1797124182
+      is_active: true
+      origin: cli
+    - uuid: 2955efd5-e62c-4849-865b-237c3879854c
+      rule_id: LICENSE:not-osi-approved:npm:caniuse-lite@1.0.30001810
+      category: license
+      type: risk_accepted
+      reason: CC-BY-4.0 browser-support data used at site build time by browserslist; attribution is in the package
+      created_at: 1797124182
+      is_active: true
+      origin: cli

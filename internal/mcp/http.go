@@ -70,7 +70,7 @@ func (t *httpTransport) post(ctx context.Context, m *jsonrpc.Message) (*http.Res
 	}
 	if resp.StatusCode >= 300 {
 		snippet, _ := io.ReadAll(io.LimitReader(resp.Body, 512))
-		resp.Body.Close()
+		_ = resp.Body.Close()
 		t.mu.Lock()
 		t.lastErr = fmt.Sprintf("HTTP %d: %s", resp.StatusCode, strings.TrimSpace(string(snippet)))
 		t.mu.Unlock()
@@ -176,7 +176,7 @@ func (t *httpTransport) notify(ctx context.Context, method string, params any) e
 	if err != nil {
 		return err
 	}
-	io.Copy(io.Discard, io.LimitReader(resp.Body, 64*1024))
+	_, _ = io.Copy(io.Discard, io.LimitReader(resp.Body, 64*1024))
 	return resp.Body.Close()
 }
 
@@ -187,7 +187,7 @@ func (t *httpTransport) close() error {
 	if sid == "" {
 		return nil
 	}
-	req, err := http.NewRequest(http.MethodDelete, t.url, nil)
+	req, err := http.NewRequest(http.MethodDelete, t.url, nil) // nosec GOSEC-G107 -- the MCP server URL the operator configured
 	if err != nil {
 		return err
 	}
@@ -196,7 +196,7 @@ func (t *httpTransport) close() error {
 	}
 	req.Header.Set("Mcp-Session-Id", sid)
 	if resp, err := t.client.Do(req); err == nil {
-		resp.Body.Close()
+		_ = resp.Body.Close()
 	}
 	return nil
 }

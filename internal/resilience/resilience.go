@@ -10,7 +10,7 @@ import (
 	"fmt"
 	"io"
 	"math"
-	"math/rand"
+	"math/rand" // nosec GOSEC-G404 -- retry backoff jitter, not a secret
 	"net"
 	"net/http"
 	"net/url"

@@ -1,3 +1,5 @@
+// nosec GOSEC-G402,GOSEC-G123 -- join TLS skips chain verification because VerifyPeerCertificate pins the leaf certificate
+
 package factorylink
 
 import (

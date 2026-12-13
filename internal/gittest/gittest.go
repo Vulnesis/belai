@@ -95,6 +95,8 @@ func IsolateProcess() {
 	}
 	for _, kv := range isolated {
 		key, value, _ := strings.Cut(kv, "=")
-		os.Setenv(key, value)
+		if err := os.Setenv(key, value); err != nil {
+			panic("gittest: isolate " + key + ": " + err.Error())
+		}
 	}
 }

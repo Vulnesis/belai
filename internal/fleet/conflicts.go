@@ -2,7 +2,7 @@ package fleet
 
 import (
 	"context"
-	"crypto/sha1"
+	"crypto/sha1" // nosec GOSEC-G505 -- git object ids in a SHA-1 repository
 	"crypto/sha256"
 	"encoding/hex"
 	"errors"
@@ -599,7 +599,7 @@ func blobID(data []byte, sha256Repo bool) string {
 		h.Write(data)
 		return hex.EncodeToString(h.Sum(nil))
 	}
-	h := sha1.New()
+	h := sha1.New() // nosec GOSEC-G401 -- git object ids in a SHA-1 repository
 	h.Write([]byte(header))
 	h.Write(data)
 	return hex.EncodeToString(h.Sum(nil))

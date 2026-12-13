@@ -245,7 +245,7 @@ func openRedirectFile(path string, appendTo bool) (*os.File, error) {
 	} else {
 		flags |= os.O_TRUNC
 	}
-	return os.OpenFile(path, flags, 0o600)
+	return os.OpenFile(path, flags, 0o600) // nosec GOSEC-G304 -- log and state files in belai's own state dirs
 }
 
 // resolveSpecPath turns a path a document names into an absolute one: `~` and

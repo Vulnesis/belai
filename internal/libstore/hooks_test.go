@@ -169,7 +169,7 @@ func TestHookBundleRefusesBadFilesAndLinks(t *testing.T) {
 		"a backslash":              {"a.sh": "x\n", `a\b`: "x\n"},
 		"an empty file":            {"a.sh": "x\n", "e": ""},
 		"a NUL":                    {"a.sh": "x\n", "n": "a\x00b"},
-		"a bidi override":          {"a.sh": "x\n", "t": "echo ‮\n"},
+		"a bidi override":          {"a.sh": "x\n", "t": "echo \u202e\n"},
 		"a file over the limit":    long,
 		"too many files":           many,
 	} {

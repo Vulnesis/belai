@@ -26,7 +26,7 @@ func TestValidateCommand(t *testing.T) {
 		{"missing name", skillDoc("description: d\n", "x"), `required front-matter field "name"`},
 		{"a bad name", skillDoc("name: Triage\ndescription: d\n", "x"), "is not valid"},
 		{"a name with a slash", skillDoc("name: a/b\ndescription: d\n", "x"), "is not valid"},
-		{"a bidi override in the hint", skillDoc(okCommandFM+"argument-hint: a‮b\n", "x"), "bidirectional"},
+		{"a bidi override in the hint", skillDoc(okCommandFM+"argument-hint: a\u202eb\n", "x"), "bidirectional"},
 		{"empty body", skillDoc(okCommandFM, ""), "no instructions"},
 		{"no front matter", "just a body\n", "must open with a --- front matter line"},
 		{"allowed-tools over the limit", skillDoc(okCommandFM+"allowed-tools: ["+strings.Repeat("t, ", MaxSkillAllowedTools)+"t]\n", "x"), "allowed-tools has 65 entries"},

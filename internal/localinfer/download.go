@@ -293,7 +293,7 @@ func DownloadTo(ctx context.Context, client *http.Client, repo, revision, file, 
 			flags = os.O_CREATE | os.O_WRONLY | os.O_TRUNC
 			have = 0
 		}
-		f, err := os.OpenFile(part, flags, 0o644)
+		f, err := os.OpenFile(part, flags, 0o644) // nosec GOSEC-G304 -- model files in the belai models dir
 		if err != nil {
 			return "", &DownloadError{Class: DownloadDisk, Msg: "open " + part, Err: err}
 		}

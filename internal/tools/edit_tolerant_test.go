@@ -155,13 +155,13 @@ func TestEditNearMissDiagnostic(t *testing.T) {
 }
 
 func TestEditNearMissStripsControlRunesAndCaps(t *testing.T) {
-	body := "func target(" + strings.Repeat("a", 300) + "\x1b]0;x\x07‮)\n"
+	body := "func target(" + strings.Repeat("a", 300) + "\x1b]0;x\x07\u202e)\n"
 	e, _ := editFixture(t, body, true)
 	_, err := e.Execute(context.Background(), editArgs("func target(\n", "z"))
 	if err == nil {
 		t.Fatal("expected an error")
 	}
-	if strings.ContainsAny(err.Error(), "\x1b\x07‮") {
+	if strings.ContainsAny(err.Error(), "\x1b\x07\u202e") {
 		t.Fatalf("diagnostic kept control or bidi runes: %q", err)
 	}
 	for _, line := range strings.Split(err.Error(), "\n") {

@@ -97,7 +97,7 @@ func (o oidcClient) post(ctx context.Context, region, path string, body, out any
 
 type registration struct {
 	ClientID              string `json:"clientId"`
-	ClientSecret          string `json:"clientSecret"`
+	ClientSecret          string `json:"clientSecret"` // nosec GOSEC-G117 -- AWS SSO OIDC wire format
 	ClientSecretExpiresAt int64  `json:"clientSecretExpiresAt"`
 }
 
@@ -123,8 +123,8 @@ func (o oidcClient) register(ctx context.Context, region, startURL string) (regi
 }
 
 type tokenResponse struct {
-	AccessToken  string `json:"accessToken"`
-	RefreshToken string `json:"refreshToken"`
+	AccessToken  string `json:"accessToken"`  // nosec GOSEC-G117 -- AWS SSO OIDC wire format
+	RefreshToken string `json:"refreshToken"` // nosec GOSEC-G117 -- AWS SSO OIDC wire format
 	ExpiresIn    int64  `json:"expiresIn"`
 }
 

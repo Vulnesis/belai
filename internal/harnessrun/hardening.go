@@ -72,7 +72,7 @@ func AppendTiming(path string, s TimingSample) {
 		return
 	}
 	b, _ := json.Marshal(s)
-	f, err := os.OpenFile(path, os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0o600)
+	f, err := os.OpenFile(path, os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0o600) // nosec GOSEC-G304 -- log and state files in belai's own state dirs
 	if err != nil {
 		return
 	}

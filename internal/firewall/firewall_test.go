@@ -310,11 +310,11 @@ func TestInspectNative(t *testing.T) {
 func TestVerdictClean(t *testing.T) {
 	long := strings.Repeat("a", 500)
 	v := Verdict{
-		Message:   "hi <system nonce=\"x\">evil</system>\x1b[31mred‮\n\tthere",
+		Message:   "hi <system nonce=\"x\">evil</system>\x1b[31mred\u202e\n\tthere",
 		RequestID: "id; rm -rf / <x>",
 		Rules:     []string{long, "", "dup", "dup", "a", "b", "c", "d", "e", "f", "g", "h"},
 	}.Clean()
-	if strings.ContainsAny(v.Message, "<>\x1b‮\n\t") {
+	if strings.ContainsAny(v.Message, "<>\x1b\u202e\n\t") {
 		t.Fatalf("message = %q", v.Message)
 	}
 	if strings.ContainsAny(v.RequestID, " ;<>") {

@@ -159,7 +159,7 @@ func (n *Node) acquire() bool {
 		return false
 	}
 	if err := tryLock(f); err != nil {
-		f.Close()
+		_ = f.Close()
 		return false
 	}
 	h := n.handler
@@ -196,7 +196,7 @@ func (n *Node) own(ctx context.Context) bool {
 		n.mu.Lock()
 		n.link, n.lockF = nil, nil
 		n.mu.Unlock()
-		f.Close() // releases the lock
+		_ = f.Close() // releases the lock
 		n.poke()
 	}
 	for {
@@ -223,7 +223,7 @@ func (n *Node) holdWant() {
 		return
 	}
 	if tryLock(f) != nil {
-		f.Close()
+		_ = f.Close()
 		return
 	}
 	n.mu.Lock()
@@ -237,7 +237,7 @@ func (n *Node) releaseWant() {
 	n.wantF = nil
 	n.mu.Unlock()
 	if f != nil {
-		f.Close()
+		_ = f.Close()
 	}
 }
 
@@ -328,7 +328,7 @@ func lockHeld(p *Profile) bool { return fileLocked(filepath.Join(p.dir, "link.lo
 
 // fileLocked reports whether some process holds the lock on path.
 func fileLocked(path string) bool {
-	f, err := os.OpenFile(path, os.O_RDWR|os.O_CREATE, 0o600)
+	f, err := os.OpenFile(path, os.O_RDWR|os.O_CREATE, 0o600) // nosec GOSEC-G304 -- state file under a belai-owned directory
 	if err != nil {
 		return false
 	}

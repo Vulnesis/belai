@@ -297,7 +297,7 @@ func TestEmpty(t *testing.T) {
 		t.Fatal("scope directories without notes are not empty")
 	}
 	for _, sub := range []string{"repos", "profiles"} {
-		f, err := os.Create(filepath.Join(dir, sub, "scope.jsonl"))
+		f, err := os.OpenFile(filepath.Join(dir, sub, "scope.jsonl"), os.O_RDWR|os.O_CREATE|os.O_TRUNC, 0o600)
 		if err != nil {
 			t.Fatal(err)
 		}

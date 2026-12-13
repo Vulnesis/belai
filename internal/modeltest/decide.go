@@ -261,7 +261,7 @@ func reachable(ctx context.Context, c *http.Client, base string) bool {
 		cc.CheckRedirect = func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }
 		resp, err := cc.Do(req)
 		if err == nil {
-			resp.Body.Close()
+			_ = resp.Body.Close()
 			return true
 		}
 	}

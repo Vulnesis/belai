@@ -18,7 +18,7 @@
 package readindex
 
 import (
-	"crypto/sha1"
+	"crypto/sha1" // nosec GOSEC-G505 -- git blob ids are SHA-1
 	"crypto/sha256"
 	"encoding/hex"
 	"fmt"
@@ -243,7 +243,7 @@ func blobID(path string, size int64) string {
 		return ""
 	}
 	defer f.Close()
-	h := sha1.New()
+	h := sha1.New() // nosec GOSEC-G401 -- git blob ids are SHA-1
 	fmt.Fprintf(h, "blob %d\x00", size)
 	if n, err := io.Copy(h, f); err != nil || n != size {
 		return ""

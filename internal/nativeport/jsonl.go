@@ -244,9 +244,9 @@ func (codexDialect) Import(_ context.Context, p Payload, t Target, _ Options) (R
 	line, err := marshal(map[string]string{"id": p.NativeID, "thread_name": title, "updated_at": codexNow().UTC().Format(time.RFC3339Nano)})
 	if err == nil {
 		idx := harness.ExpandHarness(t.Home, "~/.codex/session_index.jsonl", os.Getenv)
-		if fh, err := os.OpenFile(idx, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o600); err == nil {
+		if fh, err := os.OpenFile(idx, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o600); err == nil { // nosec GOSEC-G304 -- state file under a belai-owned directory
 			_, _ = fh.Write(append(line, '\n'))
-			fh.Close()
+			_ = fh.Close()
 		}
 	}
 	return Result{NativeID: p.NativeID, Path: path}, nil

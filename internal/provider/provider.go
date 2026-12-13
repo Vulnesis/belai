@@ -269,7 +269,7 @@ func (p *Provider) newRequest(endpoint string, body any) (*http.Request, error) 
 	if err != nil {
 		return nil, fmt.Errorf("marshal request body: %w", err)
 	}
-	req, err := http.NewRequest(http.MethodPost, endpoint, bytes.NewReader(data))
+	req, err := http.NewRequest(http.MethodPost, endpoint, bytes.NewReader(data)) // nosec GOSEC-G107 -- provider base URL from the operator's settings
 	if err != nil {
 		return nil, fmt.Errorf("build request: %w", err)
 	}
@@ -282,7 +282,7 @@ func (p *Provider) newRequest(endpoint string, body any) (*http.Request, error) 
 // NewGetRequest builds a GET request with the provider's auth headers, for
 // read-only endpoints such as /models.
 func (p *Provider) NewGetRequest(endpoint string) (*http.Request, error) {
-	req, err := http.NewRequest(http.MethodGet, endpoint, nil)
+	req, err := http.NewRequest(http.MethodGet, endpoint, nil) // nosec GOSEC-G107 -- provider base URL from the operator's settings
 	if err != nil {
 		return nil, fmt.Errorf("build get request: %w", err)
 	}

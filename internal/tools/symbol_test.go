@@ -106,7 +106,7 @@ func TestOutlineConfinesThePathBeforeTheIndexIsAsked(t *testing.T) {
 	if err := os.Symlink(filepath.Join(outside, "o.go"), link); err != nil {
 		t.Log("no symlinks:", err)
 	}
-	for _, p := range []string{"../a.go", "/etc/passwd", filepath.Join(outside, "o.go"), "escape.go", "pkg/missing.go", "pkg/\x00a.go", "pkg/a‮.go", ""} {
+	for _, p := range []string{"../a.go", "/etc/passwd", filepath.Join(outside, "o.go"), "escape.go", "pkg/missing.go", "pkg/\x00a.go", "pkg/a\u202e.go", ""} {
 		src.outline = nil
 		if _, err := tool.Execute(context.Background(), map[string]any{"file_path": p}); err == nil {
 			t.Errorf("%q was accepted", p)

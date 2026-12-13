@@ -31,6 +31,10 @@ Thumbs.db
 
 # Project-local state
 .vulnesis/
+!/.vulnesis/
+/.vulnesis/*
+!/.vulnesis/workflow.yaml
+!/.vulnesis/memory.yaml
 
 # Marketing site (site/)
 site/.env

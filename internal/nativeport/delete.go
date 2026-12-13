@@ -168,7 +168,7 @@ func planRowsDelete(ctx context.Context, format string, s Source, o Options) (De
 		} else if v2 {
 			table = "session_v2"
 		}
-		kids, err := agentstore.SQLiteJSON(ctx, o.SQLite, s.Path, "SELECT id FROM "+ident(table)+" WHERE parent_id = "+lit(s.NativeID)+";")
+		kids, err := agentstore.SQLiteJSON(ctx, o.SQLite, s.Path, "SELECT id FROM "+ident(table)+" WHERE parent_id = "+lit(s.NativeID)+";") // nosec GOSEC-G202 -- sqlite3 script: values are hex literals and identifiers are quoted
 		if err != nil {
 			return Deletion{}, err
 		}
@@ -194,7 +194,7 @@ func planRowsDelete(ctx context.Context, format string, s Source, o Options) (De
 			return 0, err
 		}
 		left, err := agentstore.SQLiteJSON(ctx, o.SQLite, s.Path,
-			"SELECT id FROM "+ident(table)+" WHERE id = "+lit(s.NativeID)+";")
+			"SELECT id FROM "+ident(table)+" WHERE id = "+lit(s.NativeID)+";") // nosec GOSEC-G202 -- sqlite3 script: values are hex literals and identifiers are quoted
 		if err != nil {
 			return 0, err
 		}

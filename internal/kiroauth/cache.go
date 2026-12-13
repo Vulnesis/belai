@@ -65,7 +65,7 @@ func importIDECache(home string) (Login, error) {
 		return Login{}, err
 	}
 	var tok struct {
-		RefreshToken string `json:"refreshToken"`
+		RefreshToken string `json:"refreshToken"` // nosec GOSEC-G117 -- mirrors the Kiro token cache file format
 		AuthMethod   string `json:"authMethod"`
 		Provider     string `json:"provider"`
 		Region       string `json:"region"`
@@ -91,7 +91,7 @@ func importIDECache(home string) (Login, error) {
 	}
 	var reg struct {
 		ClientID     string `json:"clientId"`
-		ClientSecret string `json:"clientSecret"`
+		ClientSecret string `json:"clientSecret"` // nosec GOSEC-G117 -- mirrors the Kiro token cache file format
 		ExpiresAt    string `json:"expiresAt"`
 	}
 	if err := json.Unmarshal(regData, &reg); err != nil || reg.ClientID == "" || reg.ClientSecret == "" {

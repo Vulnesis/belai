@@ -69,7 +69,7 @@ func startKeleustes(t *testing.T) *keleustes {
 	k.kel("config", "node.listen_addr", addr)
 	server := exec.Command(kbin, "--data", k.data, "--headless")
 	server.Env = k.env
-	klog, _ := os.Create(filepath.Join(t.TempDir(), "keleustes.log"))
+	klog, _ := os.OpenFile(filepath.Join(t.TempDir(), "keleustes.log"), os.O_RDWR|os.O_CREATE|os.O_TRUNC, 0o600)
 	server.Stdout, server.Stderr = klog, klog
 	k.log = klog.Name()
 	if err := server.Start(); err != nil {
@@ -120,7 +120,7 @@ func startRC(t *testing.T, k *keleustes, label, modelURL string) rcHost {
 	rc := exec.Command(belaiBin, "rc", "--dir", h.project, "--max", "2", "--web-controls")
 	rc.Env = benv
 	rc.Dir = h.project
-	rlog, _ := os.Create(filepath.Join(t.TempDir(), label+"-rc.log"))
+	rlog, _ := os.OpenFile(filepath.Join(t.TempDir(), label+"-rc.log"), os.O_RDWR|os.O_CREATE|os.O_TRUNC, 0o600)
 	rc.Stdout, rc.Stderr = rlog, rlog
 	if err := rc.Start(); err != nil {
 		t.Fatal(err)

@@ -100,7 +100,7 @@ func writeAtomic(path string, data []byte) error {
 		err = os.Rename(name, path)
 	}
 	if err != nil {
-		os.Remove(name)
+		_ = os.Remove(name)
 	}
 	return err
 }

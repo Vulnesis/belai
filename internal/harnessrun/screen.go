@@ -5,6 +5,7 @@ import (
 	"time"
 
 	"github.com/vulnesis/belai/internal/factorylink/nodev1"
+	"github.com/vulnesis/belai/internal/intconv"
 )
 
 // ScreenStream is one Screen.Stream call (node to Keleustes).
@@ -104,14 +105,14 @@ func (s *Session) screenOnce(ctx context.Context, open ScreenOpener) error {
 		case <-s.r.Done():
 			ex := s.r.Exit()
 			_ = st.Send(&nodev1.ScreenUp{SessionId: s.c.SessionID, Offset: uint64(off),
-				Body: &nodev1.ScreenUp_Exit{Exit: &nodev1.ScreenExit{Code: int32(ex.Code), Signal: ex.Signal}}})
+				Body: &nodev1.ScreenUp_Exit{Exit: &nodev1.ScreenExit{Code: intconv.I32(ex.Code), Signal: ex.Signal}}})
 			return nil
 		case d, ok := <-downs:
 			if !ok {
 				return nil
 			}
 			if d.resize != nil {
-				_ = s.r.Resize(uint16(d.resize.GetCols()), uint16(d.resize.GetRows()))
+				_ = s.r.Resize(intconv.U16(d.resize.GetCols()), intconv.U16(d.resize.GetRows()))
 				size = d.resize
 				_ = st.Send(&nodev1.ScreenUp{SessionId: s.c.SessionID, Offset: uint64(off), Body: &nodev1.ScreenUp_Size{Size: size}})
 			}

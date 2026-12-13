@@ -183,7 +183,7 @@ func TestSubAgentLogMissingArgs(t *testing.T) {
 
 func TestSubAgentLogStreamsLargeLog(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "huge.log")
-	f, err := os.Create(path)
+	f, err := os.OpenFile(path, os.O_RDWR|os.O_CREATE|os.O_TRUNC, 0o600)
 	if err != nil {
 		t.Fatal(err)
 	}

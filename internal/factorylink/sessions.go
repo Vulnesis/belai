@@ -16,6 +16,7 @@ import (
 	"google.golang.org/protobuf/proto"
 
 	"github.com/vulnesis/belai/internal/factorylink/nodev1"
+	"github.com/vulnesis/belai/internal/intconv"
 	"github.com/vulnesis/belai/internal/sessionctl"
 	"github.com/vulnesis/belai/internal/sessionsync"
 )
@@ -169,7 +170,7 @@ func (b *SyncBackend) EndWith(ctx context.Context, sessionID string, info sessio
 	end := &nodev1.SessionEnd{SessionId: sessionID, EndedAtMs: time.Now().UnixMilli(), Reason: reason,
 		Usage: rollupUsage(info.Rollup), Turns: turns, PlanSha256: planSHA}
 	if info.Rollup != nil && info.Rollup.ToolCalls > 0 {
-		end.ToolCalls = uint32(info.Rollup.ToolCalls)
+		end.ToolCalls = intconv.U32(info.Rollup.ToolCalls)
 	}
 	if h := info.Harness; h != nil {
 		end.TerminationVerified, end.EmptyResult, end.AdapterError = h.TerminationVerified, h.EmptyResult, h.AdapterError

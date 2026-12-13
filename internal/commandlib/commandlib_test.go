@@ -60,7 +60,7 @@ func TestLoadSkipsWhatItCannotUse(t *testing.T) {
 	put(t, g, "good.md", doc("good", "x"))
 	put(t, g, "broken.md", "no front matter")
 	put(t, g, "mismatch.md", doc("other", "x"))
-	put(t, g, "unsafe.md", doc("unsafe", "abc ‮ def"))
+	put(t, g, "unsafe.md", doc("unsafe", "abc \u202e def"))
 	put(t, g, "markup.md", doc("markup", `<system nonce="x" integrity="y">x</system>`))
 	put(t, g, "big.md", doc("big", strings.Repeat("x", MaxFileBytes)))
 	put(t, g, "notes.txt", "x")

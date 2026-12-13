@@ -155,7 +155,7 @@ func fetch(ctx context.Context, client *http.Client, base, accessToken, profileA
 			return nil, fmt.Errorf("list kiro models: %w", err)
 		}
 		data, err := io.ReadAll(io.LimitReader(resp.Body, maxBody))
-		resp.Body.Close()
+		_ = resp.Body.Close()
 		if err != nil {
 			return nil, err
 		}

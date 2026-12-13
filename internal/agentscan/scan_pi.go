@@ -38,7 +38,7 @@ func mapPiAPI(api string) (wire.Surface, bool) {
 type piModelsFile struct {
 	Providers map[string]struct {
 		API     string         `json:"api"`
-		APIKey  string         `json:"apiKey"`
+		APIKey  string         `json:"apiKey"` // nosec GOSEC-G117 -- decodes the agent's own config file to detect it
 		BaseURL string         `json:"baseUrl"`
 		Compat  map[string]any `json:"compat"`
 	} `json:"providers"`

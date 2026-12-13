@@ -4,12 +4,12 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
-	"math"
 
 	"github.com/vulnesis/belai/internal/bgagent"
 	"github.com/vulnesis/belai/internal/factorylink"
 	"github.com/vulnesis/belai/internal/factorylink/nodev1"
 	"github.com/vulnesis/belai/internal/httpclient"
+	"github.com/vulnesis/belai/internal/intconv"
 	"github.com/vulnesis/belai/internal/permissions"
 	"github.com/vulnesis/belai/internal/rc"
 	"github.com/vulnesis/belai/internal/review"
@@ -103,11 +103,5 @@ func reviewResultPB(r review.Result) *nodev1.ReviewResult {
 
 // nonNeg clamps a count or line number into the proto's uint32.
 func nonNeg(n int) uint32 {
-	if n < 0 {
-		return 0
-	}
-	if n > math.MaxUint32 {
-		return math.MaxUint32
-	}
-	return uint32(n)
+	return intconv.U32(n)
 }

@@ -157,7 +157,7 @@ func TestValidateHazard(t *testing.T) {
 	if err := ValidateHazard(ok); err != nil {
 		t.Fatal(err)
 	}
-	for _, bad := range []string{"", " x", "a/../b", "a\nb", "a‮b", strings.Repeat("a", MaxProtectedPathBytes+1)} {
+	for _, bad := range []string{"", " x", "a/../b", "a\nb", "a\u202eb", strings.Repeat("a", MaxProtectedPathBytes+1)} {
 		s := Settings{Permissions: PermissionRules{ProtectedPaths: []string{bad}}}
 		if err := ValidateHazard(s); err == nil {
 			t.Errorf("%q was accepted", bad)

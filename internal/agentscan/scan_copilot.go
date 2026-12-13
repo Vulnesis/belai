@@ -12,7 +12,7 @@ func scanCopilot(home string) []Found {
 		return nil
 	}
 	var cfg map[string]struct {
-		OAuthToken string `json:"oauth_token"`
+		OAuthToken string `json:"oauth_token"` // nosec GOSEC-G117 -- decodes the agent's own config file to detect it
 	}
 	if err := json.Unmarshal(data, &cfg); err != nil {
 		return []Found{note("copilot", path, "unparseable config.json")}

@@ -112,8 +112,8 @@ func forceTTY() func() {
 			ok  bool
 		}{v, ok}
 	}
-	os.Setenv("TERM", "xterm-kitty")
-	os.Setenv("COLORTERM", "truecolor")
+	_ = os.Setenv("TERM", "xterm-kitty")
+	_ = os.Setenv("COLORTERM", "truecolor")
 	os.Unsetenv("CI")
 	os.Unsetenv("NO_COLOR")
 
@@ -126,7 +126,7 @@ func forceTTY() func() {
 		os.Stdout = origStdout
 		for k, ev := range restore {
 			if ev.ok {
-				os.Setenv(k, ev.val)
+				_ = os.Setenv(k, ev.val)
 			} else {
 				os.Unsetenv(k)
 			}

@@ -82,7 +82,7 @@ func check(c *http.Client, url string) string {
 				time.Sleep(time.Second)
 				continue
 			}
-			res.Body.Close()
+			_ = res.Body.Close()
 			if res.StatusCode < 400 {
 				return ""
 			}

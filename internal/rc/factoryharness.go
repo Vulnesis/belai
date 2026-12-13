@@ -133,7 +133,7 @@ func (d *Daemon) spawnHarness(r sessionsync.Dispatch, cwd, what string, args fun
 	var logFile *os.File
 	if logPath != "" {
 		if err := os.MkdirAll(filepath.Dir(logPath), 0o700); err == nil {
-			if f, err := os.OpenFile(logPath, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o600); err == nil {
+			if f, err := os.OpenFile(logPath, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o600); err == nil { // nosec GOSEC-G304 -- log and state files in belai's own state dirs
 				logFile = f
 				cmd.Stdout, cmd.Stderr = f, f
 			}
@@ -144,16 +144,16 @@ func (d *Daemon) spawnHarness(r sessionsync.Dispatch, cwd, what string, args fun
 	cmd.Cancel = nil
 	if err := cmd.Start(); err != nil {
 		if logFile != nil {
-			logFile.Close()
+			_ = logFile.Close()
 		}
 		if grantR != nil {
-			grantR.Close()
-			grantW.Close()
+			_ = grantR.Close()
+			_ = grantW.Close()
 		}
 		return "", "could not start Belai: " + err.Error()
 	}
 	if grantR != nil {
-		grantR.Close()
+		_ = grantR.Close()
 		go writeGrant(grantW, grant.Encode())
 	}
 	pid := cmd.Process.Pid
@@ -167,7 +167,7 @@ func (d *Daemon) spawnHarness(r sessionsync.Dispatch, cwd, what string, args fun
 		defer d.wg.Done()
 		err := cmd.Wait()
 		if logFile != nil {
-			logFile.Close()
+			_ = logFile.Close()
 		}
 		d.mu.Lock()
 		delete(d.sessions, sid)

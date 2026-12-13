@@ -563,7 +563,7 @@ func (s *Supervisor) poolStep(run CrewRun) (CrewRun, string) {
 	if why != "" {
 		if l := openCrewLog(run.ID); l != nil {
 			_ = l.AppendFault(crewlog.Fault{Run: run.ID, Crew: run.Crew, Class: FaultPoolExhausted, Outcome: "terminated", Detail: why})
-			l.Close()
+			_ = l.Close()
 		}
 	}
 	return next, why

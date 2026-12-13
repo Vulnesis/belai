@@ -134,12 +134,12 @@ func TestAddDedupesWithinProject(t *testing.T) {
 
 func TestCleaningAndCaps(t *testing.T) {
 	s := testStore(t)
-	title := "evil\x1b[31m‮ title " + strings.Repeat("x", 400)
+	title := "evil\x1b[31m\u202e title " + strings.Repeat("x", 400)
 	it, _, err := s.Add(ItemInput{Title: title, Body: strings.Repeat("é", MaxBodyBytes)}, prov)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if strings.ContainsAny(it.Title, "\x1b‮") {
+	if strings.ContainsAny(it.Title, "\x1b\u202e") {
 		t.Fatalf("control or bidi rune survived: %q", it.Title)
 	}
 	if n := len([]rune(it.Title)); n > MaxTitleRunes {

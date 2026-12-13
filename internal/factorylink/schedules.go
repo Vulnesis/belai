@@ -6,6 +6,7 @@ import (
 	"google.golang.org/grpc"
 
 	"github.com/vulnesis/belai/internal/factorylink/nodev1"
+	"github.com/vulnesis/belai/internal/intconv"
 	"github.com/vulnesis/belai/internal/sessionsync"
 )
 
@@ -62,7 +63,7 @@ func scheduleFromPB(k *nodev1.ScheduleItem) sessionsync.Schedule {
 // ScheduleList returns the schedules Keleustes changed after since.
 func (s *ScheduleRemote) ScheduleList(ctx context.Context, _ string, since int64, limit int) ([]sessionsync.Schedule, int64, bool, error) {
 	page, err := call(ctx, s.c, func(ctx context.Context, conn *grpc.ClientConn) (*nodev1.SchedulePage, error) {
-		return nodev1.NewBoardClient(conn).SchedulePull(ctx, &nodev1.SchedulePullRequest{SinceMs: since, Limit: uint32(max(limit, 0))})
+		return nodev1.NewBoardClient(conn).SchedulePull(ctx, &nodev1.SchedulePullRequest{SinceMs: since, Limit: intconv.U32(limit)})
 	})
 	if err != nil {
 		return nil, since, false, mapErr(err)

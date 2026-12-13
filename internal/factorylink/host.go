@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"github.com/vulnesis/belai/internal/factorylink/nodev1"
+	"github.com/vulnesis/belai/internal/intconv"
 	"github.com/vulnesis/belai/internal/sessionsync"
 	"github.com/vulnesis/belai/internal/version"
 )
@@ -84,7 +85,7 @@ func HostAdvert(ctx context.Context, home string, o HostOptions) *nodev1.HostAdv
 			Terminal:         o.Terminal,
 			RemoteControl:    o.RemoteControl,
 			Providers:        o.Providers,
-			MaxSessions:      uint32(max(o.MaxSessions, 0)),
+			MaxSessions:      intconv.U32(o.MaxSessions),
 			DispatchKinds:    o.DispatchKinds,
 			JobKinds:         o.JobKinds,
 			DispatchFeatures: o.DispatchFeatures,

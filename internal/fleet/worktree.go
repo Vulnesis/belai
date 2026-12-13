@@ -7,8 +7,10 @@ import (
 	"encoding/hex"
 	"errors"
 	"fmt"
+	"io/fs"
 	"os"
 	"os/exec"
+	"path"
 	"path/filepath"
 	"slices"
 	"sort"
@@ -646,35 +648,47 @@ func (w *Workspace) RootEntries() map[string]bool {
 // into the shared one, never overwriting an object there. It copies rather
 // than hard-links: a link would share an inode the model can still write.
 func (w *Workspace) absorbObjects() error {
-	shared := filepath.Join(w.commonDir, "objects")
-	priv := w.privateObjects()
-	err := filepath.WalkDir(priv, func(path string, d os.DirEntry, err error) error {
+	// Both stores are opened as os.Root: the model can write its private
+	// store while this runs, and a symlink swapped in there must not make the
+	// copy read a file outside it, nor write outside the shared store.
+	pr, err := os.OpenRoot(w.privateObjects())
+	if errors.Is(err, os.ErrNotExist) {
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+	defer pr.Close()
+	sr, err := os.OpenRoot(filepath.Join(w.commonDir, "objects"))
+	if err != nil {
+		return err
+	}
+	defer sr.Close()
+	err = fs.WalkDir(pr.FS(), ".", func(rel string, d fs.DirEntry, err error) error {
 		if err != nil || d.IsDir() {
 			return err
 		}
 		if !d.Type().IsRegular() {
 			return nil
 		}
-		rel, err := filepath.Rel(priv, path)
-		if err != nil || rel == filepath.Join("info", "alternates") || strings.HasSuffix(rel, ".lock") {
-			return err
-		}
-		dst := filepath.Join(shared, rel)
-		if _, err := os.Lstat(dst); err == nil {
+		if rel == "info/alternates" || strings.HasSuffix(rel, ".lock") {
 			return nil
 		}
-		data, err := os.ReadFile(path) // nosec GOSEC-G304 -- git metadata files of a fleet worktree
+		if _, err := sr.Lstat(rel); err == nil {
+			return nil
+		}
+		data, err := pr.ReadFile(rel)
 		if err != nil {
 			return err
 		}
-		if err := os.MkdirAll(filepath.Dir(dst), 0o755); err != nil {
+		if err := sr.MkdirAll(path.Dir(rel), 0o755); err != nil {
 			return err
 		}
-		tmp := dst + ".belai-tmp"
-		if err := os.WriteFile(tmp, data, 0o444); err != nil {
+		tmp := rel + ".belai-tmp"
+		if err := sr.WriteFile(tmp, data, 0o444); err != nil {
 			return err
 		}
-		return os.Rename(tmp, dst)
+		return sr.Rename(tmp, rel)
 	})
 	if errors.Is(err, os.ErrNotExist) {
 		return nil

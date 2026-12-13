@@ -393,7 +393,7 @@ func appendLine(path string, n Note) error {
 	if err != nil {
 		return err
 	}
-	f, err := os.OpenFile(path, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o600)
+	f, err := os.OpenFile(path, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o600) // nosec GOSEC-G304 -- state file under a belai-owned directory
 	if err != nil {
 		return err
 	}
@@ -554,7 +554,7 @@ func Apply(root string, notes []Note) (int, error) {
 						}
 					}
 				}
-				f.Close()
+				_ = f.Close()
 			} else if !errors.Is(err, os.ErrNotExist) {
 				return err
 			}

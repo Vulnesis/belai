@@ -191,7 +191,7 @@ func Convert(r Request) (json.RawMessage, string, error) {
 		if err := os.MkdirAll(filepath.Dir(p), 0o700); err != nil {
 			return nil, "", errors.New("could not stage the files")
 		}
-		f, err := os.OpenFile(p, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o600)
+		f, err := os.OpenFile(p, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o600) // nosec GOSEC-G304 -- state file under a belai-owned directory
 		if err != nil {
 			return nil, "", errors.New("could not stage the files")
 		}

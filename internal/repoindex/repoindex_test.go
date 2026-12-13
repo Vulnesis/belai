@@ -163,7 +163,7 @@ func TestScanFindsWorktreeGitFile(t *testing.T) {
 		t.Fatal(err)
 	}
 	initRepo(t, mainRepo, "git@github.com:Vulnetix/belai.git")
-	if _, err := os.Create(filepath.Join(mainRepo, "file.txt")); err != nil {
+	if _, err := os.OpenFile(filepath.Join(mainRepo, "file.txt"), os.O_RDWR|os.O_CREATE|os.O_TRUNC, 0o600); err != nil {
 		t.Fatal(err)
 	}
 	run(t, mainRepo, "git", "add", "file.txt")

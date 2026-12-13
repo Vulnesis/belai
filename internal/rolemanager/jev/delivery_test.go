@@ -133,7 +133,7 @@ func TestDeliveryJobsSendOnlyTitlesAndIdentifiers(t *testing.T) {
 	if _, _, err := j.RateClarity(context.Background(), "title", body); err != nil {
 		t.Fatal(err)
 	}
-	if _, _, err := j.RateAlignment(context.Background(), []GateRef{{ID: "G1", Title: "outcome‮", Suite: "go", Dir: "a/b", Test: "TestX"}}); err != nil {
+	if _, _, err := j.RateAlignment(context.Background(), []GateRef{{ID: "G1", Title: "outcome\u202e", Suite: "go", Dir: "a/b", Test: "TestX"}}); err != nil {
 		t.Fatal(err)
 	}
 	d.mu.Lock()
@@ -143,7 +143,7 @@ func TestDeliveryJobsSendOnlyTitlesAndIdentifiers(t *testing.T) {
 		for _, q := range r.Questions {
 			blob += " " + q.Instructions
 		}
-		if strings.ContainsAny(blob, "\x1b‮") || strings.Contains(blob, "<tools>") {
+		if strings.ContainsAny(blob, "\x1b\u202e") || strings.Contains(blob, "<tools>") {
 			t.Fatalf("a control or delimiter reached the backend: %q", blob)
 		}
 	}

@@ -88,7 +88,7 @@ func (r *Registry) TakeCoord(id string) (CoordSpec, bool, error) {
 		return CoordSpec{}, false, err
 	}
 	data, err := io.ReadAll(io.LimitReader(f, maxCoordBytes+1))
-	f.Close()
+	_ = f.Close()
 	_ = os.Remove(p)
 	if err != nil {
 		return CoordSpec{}, false, err

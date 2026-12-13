@@ -202,8 +202,8 @@ func (h *CloudHub) ensureRole(ctx context.Context, n *Native, env []string, fact
 	var resp struct {
 		Credentials struct {
 			AccessKeyID     string `json:"AccessKeyId"`
-			SecretAccessKey string `json:"SecretAccessKey"`
-			SessionToken    string `json:"SessionToken"`
+			SecretAccessKey string `json:"SecretAccessKey"` // nosec GOSEC-G117 -- decodes aws sts assume-role output
+			SessionToken    string `json:"SessionToken"`    // nosec GOSEC-G117 -- decodes aws sts assume-role output
 			Expiration      string `json:"Expiration"`
 		} `json:"Credentials"`
 	}

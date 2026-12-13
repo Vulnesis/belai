@@ -144,7 +144,7 @@ func licenseCounts(ctx context.Context, arts []Artifact) Counts {
 		if err == nil {
 			lc = lc.Merge(lics)
 		}
-		f.Close()
+		_ = f.Close()
 	}
 	return lc
 }

@@ -434,7 +434,7 @@ func (c *call) exec(ctx context.Context, s Step) error {
 	start := time.Now()
 	c.line(ctx, "run "+strings.Join(displayArgv(c.m.o.UserHome, s.Argv), " "))
 	if err := cmd.Start(); err != nil {
-		pw.Close()
+		_ = pw.Close()
 		cmd.Env = nil
 		return errors.New("the program could not start")
 	}

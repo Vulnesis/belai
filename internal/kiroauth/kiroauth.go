@@ -47,9 +47,9 @@ var ErrReloginRequired = errors.New("kiro login expired; sign in again (belai lo
 // Login is everything needed to mint Kiro access tokens. It is secret as a
 // whole: the refresh token and client secret are inside it.
 type Login struct {
-	RefreshToken          string `json:"refresh_token"`
+	RefreshToken          string `json:"refresh_token"` // nosec GOSEC-G117 -- persisted token cache, written 0600
 	ClientID              string `json:"client_id"`
-	ClientSecret          string `json:"client_secret"`
+	ClientSecret          string `json:"client_secret"` // nosec GOSEC-G117 -- persisted token cache, written 0600
 	ClientSecretExpiresAt int64  `json:"client_secret_expires_at,omitempty"`
 	// Region is the SSO-OIDC region the login was made in.
 	Region string `json:"region"`

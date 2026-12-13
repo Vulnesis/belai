@@ -4,6 +4,7 @@ import (
 	"encoding/binary"
 	"errors"
 	"fmt"
+	"github.com/vulnesis/belai/internal/intconv"
 	"hash/crc32"
 	"io"
 )
@@ -156,13 +157,13 @@ func EncodeEventFrame(keys []string, headers map[string]string, payload []byte) 
 		hb = append(hb, byte(len(k)))
 		hb = append(hb, k...)
 		hb = append(hb, 7)
-		hb = binary.BigEndian.AppendUint16(hb, uint16(len(v)))
+		hb = binary.BigEndian.AppendUint16(hb, intconv.U16(len(v)))
 		hb = append(hb, v...)
 	}
-	total := uint32(eventPreludeLen + len(hb) + len(payload) + 4)
+	total := intconv.U32(eventPreludeLen + len(hb) + len(payload) + 4)
 	out := make([]byte, 0, total)
 	out = binary.BigEndian.AppendUint32(out, total)
-	out = binary.BigEndian.AppendUint32(out, uint32(len(hb)))
+	out = binary.BigEndian.AppendUint32(out, intconv.U32(len(hb)))
 	out = binary.BigEndian.AppendUint32(out, crc32.ChecksumIEEE(out[:8]))
 	out = append(out, hb...)
 	out = append(out, payload...)

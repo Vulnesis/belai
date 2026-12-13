@@ -41,9 +41,9 @@ var ErrNoGatewayCredential = errors.New("logged in with an API token; the Firewa
 // .vulnesis/credentials.json (cli/pkg/auth/auth.go).
 type diskCredential struct {
 	OrgID           string `json:"org_id"`
-	APIKey          string `json:"api_key"`
-	Secret          string `json:"secret"`
-	Token           string `json:"token"`
+	APIKey          string `json:"api_key"` // nosec GOSEC-G117 -- mirrors the CLI credentials.json format
+	Secret          string `json:"secret"`  // nosec GOSEC-G117 -- mirrors the CLI credentials.json format
+	Token           string `json:"token"`   // nosec GOSEC-G117 -- mirrors the CLI credentials.json format
 	Method          string `json:"method"`
 	APIKeyInKeyring bool   `json:"api_key_in_keyring"`
 	HMACInKeyring   bool   `json:"hmac_in_keyring"`
