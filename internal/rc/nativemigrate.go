@@ -74,17 +74,9 @@ func (d *Daemon) migrateNative(ctx context.Context, fd *nodev1.Dispatch, r sessi
 	}
 	home := d.nativeRoots().Home
 	opts := nativeport.Options{SQLite: sqlite3Bin()}
-	dialect, err := nativeport.For(string(e.format))
-	if err != nil {
-		return "", "belai does not convert this harness's sessions", false
-	}
-	p, err := dialect.Export(ctx, nativeport.Source{Harness: source, NativeID: e.pb.GetNativeId(), Path: e.path, Cwd: e.pb.GetCwd(), Title: e.pb.GetTitle()}, opts)
-	if err != nil {
-		return "", "could not read the session: " + sanitize.Line(err.Error(), 200), false
-	}
-	conv, err := nativeconv.Read(p)
-	if err != nil {
-		return "", sanitize.Line(err.Error(), 200), false
+	p, conv, why := readNativeSession(ctx, e, source, opts)
+	if why != "" {
+		return "", why, false
 	}
 	from := source
 	if h, ok := harness.ByID(source); ok {
@@ -157,6 +149,24 @@ func (d *Daemon) migrateNative(ctx context.Context, fd *nodev1.Dispatch, r sessi
 		}
 	}
 	return sid, why, couldNot(why)
+}
+
+// readNativeSession exports the source session with its harness's dialect
+// and reads it as a conversation. It returns the reason it could not.
+func readNativeSession(ctx context.Context, e nativeEntry, source string, opts nativeport.Options) (nativeport.Payload, nativeconv.Conversation, string) {
+	dialect, err := nativeport.For(string(e.format))
+	if err != nil {
+		return nativeport.Payload{}, nativeconv.Conversation{}, "belai does not convert this harness's sessions"
+	}
+	p, err := dialect.Export(ctx, nativeport.Source{Harness: source, NativeID: e.pb.GetNativeId(), Path: e.path, Cwd: e.pb.GetCwd(), Title: e.pb.GetTitle()}, opts)
+	if err != nil {
+		return nativeport.Payload{}, nativeconv.Conversation{}, "could not read the session: " + sanitize.Line(err.Error(), 200)
+	}
+	conv, err := nativeconv.Read(p)
+	if err != nil {
+		return nativeport.Payload{}, nativeconv.Conversation{}, sanitize.Line(err.Error(), 200)
+	}
+	return p, conv, ""
 }
 
 // placeBelai writes the session into belai's own store.

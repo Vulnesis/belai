@@ -6,6 +6,7 @@ import (
 	"errors"
 	"flag"
 	"fmt"
+	"io"
 	"net/http"
 	"os"
 	"os/signal"
@@ -45,7 +46,7 @@ import (
 	"github.com/vulnesis/belai/internal/version"
 )
 
-func main() {
+func main() { // nosec VNX-1048 -- process entry point: global flags, environment setup and the top-level subcommand dispatch
 	// `belai __landlock-exec -- command` is the Landlock sandbox helper: it
 	// restricts itself and execs the command, so nothing else may run first.
 	if len(os.Args) > 1 && os.Args[1] == "__landlock-exec" {
@@ -789,19 +790,12 @@ func runPromptOrTUI(ctx context.Context, prompt, model, providerName string, det
 	// A resumed session replays its stored conversation and appends to the same
 	// transcript (to a copy in this project, when it came from another). With
 	// -no-transcript the history is read and nothing is written.
-	var resumed *headless.Resumed
-	if ho.ResumeID != "" {
-		store, serr := session.NewStore()
-		if serr != nil {
-			return 0, serr
-		}
-		cur, _ := session.KeyFor(workdir)
-		if resumed, err = headless.LoadResume(store, cur, ho.ResumeKey, ho.ResumeID, !noTranscript); err != nil {
-			return 0, err
-		}
-		if resumed.Writer != nil {
-			sessionID = resumed.ID
-		}
+	resumed, err := loadHeadlessResume(workdir, ho)
+	if err != nil {
+		return 0, err
+	}
+	if resumed != nil && resumed.Writer != nil {
+		sessionID = resumed.ID
 	}
 
 	// A headless prompt gets its own session id so its provider requests and
@@ -810,27 +804,14 @@ func runPromptOrTUI(ctx context.Context, prompt, model, providerName string, det
 	// decision it made). -no-transcript opts out; the file is private to the
 	// user, pruned by session_retention_days, and synced only to a joined Keleustes server.
 	ctx = calltrace.WithSession(ctx, sessionID)
-	tlog := turnlog.New(nil)
-	switch {
-	case noTranscript:
-	case resumed != nil:
-		tlog = turnlog.New(resumed.Writer)
-	default:
-		var terr error
-		tlog, terr = turnlog.Open(workdir, sessionID, session.Meta{Cwd: workdir, Mode: string(forceMode)})
-		if terr != nil && verbose {
-			fmt.Fprintf(os.Stderr, "belai: no transcript: %v\n", terr)
-		}
-	}
+	tlog := openHeadlessTranscript(workdir, sessionID, forceMode, resumed, verbose)
 	defer tlog.AttachRoleManager()()
 	tlog.SetModel(cfg.Provider, cfg.Model, nil)
 	tlog.User(prompt, nil)
 	// A host joined to Keleustes mirrors the transcript there, upload only
 	// (headless.Mirror); the website never gets it.
 	if tlog.Writer() != nil {
-		mirror := headless.StartMirror(settings, workdir, sessionID, cfg.Provider, cfg.Model, string(forceMode))
-		defer mirror.Close()
-		mirror.Touch()
+		defer startHeadlessMirror(settings, workdir, sessionID, cfg, forceMode)()
 	}
 	em.Init(sessionID, cfg.Provider, cfg.Model)
 	// A headless prompt spends tokens like any other session: record them so
@@ -879,22 +860,70 @@ func runPromptOrTUI(ctx context.Context, prompt, model, providerName string, det
 		fmt.Fprint(os.Stderr, planReviewHint(res.PlanPath, workdir))
 	}
 	if verbose {
-		fmt.Fprintf(os.Stderr, "security: %s\n", res.SecuritySentinel.Label())
-		if detectMode {
-			fmt.Fprintf(os.Stderr, "mode: %s\n", res.ModeDecision.Mode)
-			if res.ModeDecision.AgentName != "" {
-				fmt.Fprintf(os.Stderr, "agent: %s\n", res.ModeDecision.AgentName)
-			}
-			if res.ModeDecision.Warning != "" {
-				fmt.Fprintf(os.Stderr, "warning: %s\n", res.ModeDecision.Warning)
-			}
-			if res.ModeDecision.Explore {
-				fmt.Fprintln(os.Stderr, "explore: true")
-			}
-		}
+		printHeadlessDecisions(os.Stderr, res, detectMode)
 	}
 	resultSent = true
 	return reportHeadless(em, buildFinal(ho, sessionID, planMode, forceMode, out, nil, sum, time.Since(began)))
+}
+
+// startHeadlessMirror starts mirroring the transcript to a joined Keleustes
+// server and returns the function that closes the mirror.
+func startHeadlessMirror(settings config.Settings, workdir, sessionID string, cfg run.Config, forceMode modes.Mode) (stop func()) {
+	mirror := headless.StartMirror(settings, workdir, sessionID, cfg.Provider, cfg.Model, string(forceMode))
+	mirror.Touch()
+	return func() { mirror.Close() }
+}
+
+// loadHeadlessResume loads the session -resume names, or returns nil when
+// none is named. With -no-transcript the history is read and nothing will be
+// written.
+func loadHeadlessResume(workdir string, ho headlessOptions) (*headless.Resumed, error) {
+	if ho.ResumeID == "" {
+		return nil, nil
+	}
+	store, err := session.NewStore()
+	if err != nil {
+		return nil, err
+	}
+	cur, _ := session.KeyFor(workdir)
+	return headless.LoadResume(store, cur, ho.ResumeKey, ho.ResumeID, !noTranscript)
+}
+
+// openHeadlessTranscript opens the transcript a headless prompt writes: none
+// with -no-transcript, the resumed session's when there is one, else a new
+// file for sessionID. A transcript that cannot be opened is reported with
+// -verbose and the run goes on without one.
+func openHeadlessTranscript(workdir, sessionID string, forceMode modes.Mode, resumed *headless.Resumed, verbose bool) *turnlog.Log {
+	switch {
+	case noTranscript:
+		return turnlog.New(nil)
+	case resumed != nil:
+		return turnlog.New(resumed.Writer)
+	}
+	tlog, err := turnlog.Open(workdir, sessionID, session.Meta{Cwd: workdir, Mode: string(forceMode)})
+	if err != nil && verbose {
+		fmt.Fprintf(os.Stderr, "belai: no transcript: %v\n", err)
+	}
+	return tlog
+}
+
+// printHeadlessDecisions writes the security verdict and, for -detect-mode,
+// the mode decision to w (the -verbose output of a headless prompt).
+func printHeadlessDecisions(w io.Writer, res run.Result, detectMode bool) {
+	fmt.Fprintf(w, "security: %s\n", res.SecuritySentinel.Label())
+	if !detectMode {
+		return
+	}
+	fmt.Fprintf(w, "mode: %s\n", res.ModeDecision.Mode)
+	if res.ModeDecision.AgentName != "" {
+		fmt.Fprintf(w, "agent: %s\n", res.ModeDecision.AgentName)
+	}
+	if res.ModeDecision.Warning != "" {
+		fmt.Fprintf(w, "warning: %s\n", res.ModeDecision.Warning)
+	}
+	if res.ModeDecision.Explore {
+		fmt.Fprintln(w, "explore: true")
+	}
 }
 
 func runAgent(ctx context.Context, cfg run.Config, userPrompt string, client *http.Client, pol posture.Policy, workdir string, settings config.Settings, planMode bool, forceMode modes.Mode, sessionID string, tlog *turnlog.Log, ho headlessOptions, em *headless.Emitter, history []run.Turn) (agentOutcome, error) {

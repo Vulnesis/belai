@@ -65,7 +65,7 @@ const NoticeLineEither = "[belai] A2A peer messages are waiting. Call the belai 
 var noticeLines = []string{NoticeLine, NoticeLineCLI, NoticeLineEither}
 
 // Config is one harness session.
-type Config struct {
+type Config struct { // nosec VNX-1043 -- configuration bag: every input of a harness session, set by name by its callers
 	SessionID, DispatchID string
 	Harness               harness.Harness
 	// Bin is the resolved absolute binary; Version its probed version line.
@@ -161,7 +161,7 @@ type queued struct {
 }
 
 // Session is one running harness session.
-type Session struct {
+type Session struct { // nosec VNX-1043 -- harness session runtime: launch profile, runner, ledger, bridge and turn state the session goroutines share
 	c         Config
 	l         *harness.Launch
 	r         *Runner
@@ -204,7 +204,7 @@ type Session struct {
 
 // Run runs the session until the harness exits, a stop arrives, the kill
 // switch turns on or ctx ends. Every step is audited and mirrored.
-func Run(ctx context.Context, c Config) error {
+func Run(ctx context.Context, c Config) error { // nosec VNX-1048 -- harness session lifecycle: validation, launch, mirroring, A2A and teardown in the order the audit trail records them
 	c.defaults()
 	s := &Session{c: c, l: c.Harness.Launch, started: time.Now(), prompts: make(chan queued, 64), turnEnd: make(chan struct{}, 1),
 		userSeen: make(chan string, 16), located: make(chan struct{})}

@@ -78,20 +78,7 @@ func (d *Daemon) runFactory(ctx context.Context) error {
 	// The daemon's own loops run in factory mode too (WP-C): its audit
 	// stream and the shared memory go to Keleustes, and local schedules keep
 	// firing (which also re-adopts crew runs).
-	if dir, err := config.GlobalDir(); err == nil {
-		if a, err := factorylink.ActiveAudit(dir); err == nil {
-			if s := sessionsync.StartAuditOn(context.Background(), a, d.o.HostID, d.o.Host, dir); s != nil {
-				defer s.Close(5 * time.Second)
-			}
-			defer a.Close()
-		}
-		if m, err := factorylink.ActiveMemory(dir); err == nil {
-			repl := sessionsync.NewMemoryReplicator(m, d.o.HostID, repomemory.Root(dir))
-			repl.UseStateFile(m.StateName())
-			repl.Start(ctx)
-			defer m.Close()
-		}
-	}
+	defer d.startFactoryAuditAndMemory(ctx)()
 	if d.o.Schedules != nil {
 		d.wg.Add(1)
 		go d.scheduler(ctx)
@@ -193,6 +180,35 @@ func (d *Daemon) runFactory(ctx context.Context) error {
 	})
 	d.shutdown()
 	return err
+}
+
+// startFactoryAuditAndMemory starts the audit stream and the shared memory
+// replication against Keleustes, each when its link is active, and returns
+// the function that closes them.
+func (d *Daemon) startFactoryAuditAndMemory(ctx context.Context) (stop func()) {
+	var closers []func()
+	dir, err := config.GlobalDir()
+	if err != nil {
+		return func() {}
+	}
+	if a, err := factorylink.ActiveAudit(dir); err == nil {
+		if s := sessionsync.StartAuditOn(context.Background(), a, d.o.HostID, d.o.Host, dir); s != nil {
+			closers = append(closers, func() { s.Close(5 * time.Second) })
+		}
+		closers = append(closers, func() { a.Close() })
+	}
+	if m, err := factorylink.ActiveMemory(dir); err == nil {
+		repl := sessionsync.NewMemoryReplicator(m, d.o.HostID, repomemory.Root(dir))
+		repl.UseStateFile(m.StateName())
+		repl.Start(ctx)
+		closers = append(closers, func() { m.Close() })
+	}
+	// Last opened, first closed, as deferred calls would run.
+	return func() {
+		for i := len(closers) - 1; i >= 0; i-- {
+			closers[i]()
+		}
+	}
 }
 
 // factoryAdvert is the daemon's part of the host advert.
@@ -321,7 +337,7 @@ var factoryDispatchKinds = []string{"session", "worker", "crew", "stop", "pause"
 // so the same checks run on it. Every field stays untrusted: start,
 // startWorkers, PauseWorker and CrewControl validate what they use, and the
 // trigger is cleaned before it becomes a provenance line.
-func factoryRequest(fd *nodev1.Dispatch) sessionsync.Dispatch {
+func factoryRequest(fd *nodev1.Dispatch) sessionsync.Dispatch { // nosec VNX-1048 -- wire mapping: copies each Keleustes dispatch field onto the website request shape through its generated getter
 	r := sessionsync.Dispatch{ID: fd.GetId(), Kind: fd.GetKind(), Cwd: fd.GetCwd(), Prompt: fd.GetPrompt(),
 		Provider: fd.GetProvider(), Model: fd.GetModel(), Effort: fd.GetEffort(), Profile: fd.GetAgent(),
 		Crew: fd.GetCrew(), Dirs: fd.GetDirs(), Branch: fd.GetBranch(), Workspace: fd.GetWorkspace(),
@@ -425,7 +441,7 @@ func factoryBudget(b *nodev1.WorkerBudget) *sessionsync.WorkerBudget {
 // whether the host failed (rather than refused). grant, when set, is the
 // work's provider keys; a session takes it on an inherited pipe, and workers
 // and crews run on the host's own configuration.
-func (d *Daemon) factoryStart(ctx context.Context, fd *nodev1.Dispatch, grant *factorylink.Grant) (sid, report, why string, failed bool) {
+func (d *Daemon) factoryStart(ctx context.Context, fd *nodev1.Dispatch, grant *factorylink.Grant) (sid, report, why string, failed bool) { // nosec VNX-1048 -- dispatch-kind switch for Keleustes dispatches, behind the shared id, kill switch, drain and deadline checks
 	id := fd.GetId()
 	if id == "" || sanitize.Ident(id, 64) != id {
 		return "", "", "the dispatch id is not an identifier", false

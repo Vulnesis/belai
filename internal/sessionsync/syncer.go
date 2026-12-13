@@ -135,16 +135,9 @@ type Syncer struct {
 	// be is the server: Options.Backend, else Options.Client.
 	be Backend
 
-	activate chan SessionInfo
-	meta     chan metaUpdate
-	nudge    chan struct{}
-	acks     chan ack
-	closing  chan time.Duration
-	stopped  chan struct{}
-	prompts  chan RemotePrompt
-	answers  chan RemoteAnswer
-	drafts   chan RemoteDraft
-	commands chan RemoteCommand
+	loopRequests
+	stopped chan struct{}
+	webInbox
 
 	cancel    context.CancelFunc
 	closeOnce sync.Once
@@ -162,6 +155,25 @@ type Syncer struct {
 	ends map[string]EndInfo
 }
 
+// loopRequests are the channels the non-blocking methods hand work to the
+// mirror loop on.
+type loopRequests struct {
+	activate chan SessionInfo
+	meta     chan metaUpdate
+	nudge    chan struct{}
+	acks     chan ack
+	closing  chan time.Duration
+}
+
+// webInbox are the channels the inbox loop delivers what the website sent
+// on: prompts, answers, drafts and commands.
+type webInbox struct {
+	prompts  chan RemotePrompt
+	answers  chan RemoteAnswer
+	drafts   chan RemoteDraft
+	commands chan RemoteCommand
+}
+
 // New builds a Syncer. Call Start to run it.
 func New(opts Options) *Syncer {
 	if opts.TickEvery <= 0 {
@@ -174,18 +186,22 @@ func New(opts Options) *Syncer {
 		opts.InboxWait = 20 * time.Second
 	}
 	return &Syncer{
-		opts:     opts,
-		be:       opts.backend(),
-		activate: make(chan SessionInfo, 4),
-		meta:     make(chan metaUpdate, 8),
-		nudge:    make(chan struct{}, 1),
-		acks:     make(chan ack, 32),
-		closing:  make(chan time.Duration, 1),
-		stopped:  make(chan struct{}),
-		prompts:  make(chan RemotePrompt, 16),
-		answers:  make(chan RemoteAnswer, 16),
-		drafts:   make(chan RemoteDraft, 4),
-		commands: make(chan RemoteCommand, 16),
+		opts: opts,
+		be:   opts.backend(),
+		loopRequests: loopRequests{
+			activate: make(chan SessionInfo, 4),
+			meta:     make(chan metaUpdate, 8),
+			nudge:    make(chan struct{}, 1),
+			acks:     make(chan ack, 32),
+			closing:  make(chan time.Duration, 1),
+		},
+		stopped: make(chan struct{}),
+		webInbox: webInbox{
+			prompts:  make(chan RemotePrompt, 16),
+			answers:  make(chan RemoteAnswer, 16),
+			drafts:   make(chan RemoteDraft, 4),
+			commands: make(chan RemoteCommand, 16),
+		},
 
 		remoteAnswers: opts.RemoteAnswers,
 	}

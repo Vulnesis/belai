@@ -118,7 +118,7 @@ instead, needs no Vulnetix login, and reports each dispatch through Keleustes.
 `
 
 // runRCCLI implements `belai rc`. It returns the exit code.
-func runRCCLI(ctx context.Context, args []string, stdout, stderr io.Writer) int {
+func runRCCLI(ctx context.Context, args []string, stdout, stderr io.Writer) int { // nosec VNX-1048 -- flag wiring for belai rc: declares, validates and maps every daemon flag onto rc.Options
 	fs := flag.NewFlagSet("rc", flag.ContinueOnError)
 	fs.SetOutput(stderr)
 	fs.Usage = func() { fmt.Fprint(stderr, rcUsage); fs.PrintDefaults() }
@@ -850,7 +850,7 @@ type stringList []string
 func (l *stringList) String() string     { return strings.Join(*l, ",") }
 func (l *stringList) Set(v string) error { *l = append(*l, v); return nil }
 
-func runRCSession(ctx context.Context, dispatch, sessionID string, mode modes.Mode, prompt string, idle time.Duration, pick rcModelPick, stderr io.Writer) error {
+func runRCSession(ctx context.Context, dispatch, sessionID string, mode modes.Mode, prompt string, idle time.Duration, pick rcModelPick, stderr io.Writer) error { // nosec VNX-1048 -- rc session child wiring: trust checks, provider and posture resolution, mirror, controls and A2A, assembled once before rc.RunSession
 	cwd, err := os.Getwd()
 	if err != nil {
 		return err

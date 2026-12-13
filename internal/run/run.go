@@ -2183,6 +2183,41 @@ func SealSystem(cfg Config, pool *nonce.Pool, opts prompt.Options) (string, erro
 	return sealed, nil
 }
 
+// requestProvider exchanges or refreshes the credential a request needs (a
+// Copilot token, a Kiro access token and its profile) and builds the provider
+// that sends it. It runs once per attempt, so each retry gets a fresh token.
+func requestProvider(ctx context.Context, cfg Config) (p *provider.Provider, key, kiroProfile string, err error) {
+	key = cfg.APIKey
+	if cfg.Auth == provider.AuthCopilot {
+		token, err := copilotExchanger.Token(ctx, cfg.APIKey)
+		if err != nil {
+			return nil, "", "", err
+		}
+		key = token.Value
+	}
+	if cfg.Auth == provider.AuthKiro && !cfg.Firewall.MintsKiroToken() {
+		// The access token goes only to a pinned Kiro host (or a
+		// loopback mock), whatever BELAI_BASE_URL says.
+		if !kiroauth.AllowedAPIURL(cfg.BaseURL) {
+			return nil, "", "", fmt.Errorf("refusing to send a kiro token to %q", cfg.BaseURL)
+		}
+		token, err := kiroRefresher.Token(ctx, cfg.APIKey)
+		if err != nil {
+			return nil, "", "", err
+		}
+		key, kiroProfile = token.Value, token.ProfileARN
+	}
+	if cfg.API != "" && !provider.Builtin(cfg.Provider) {
+		p, err = provider.NewFromProfile(cfg.Provider, provider.Profile{BaseURL: cfg.BaseURL, API: cfg.API, Auth: cfg.Auth, Kind: cfg.Kind}, key)
+	} else {
+		p, err = provider.New(cfg.Provider, cfg.BaseURL, key)
+	}
+	if err != nil {
+		return nil, "", "", err
+	}
+	return p, key, kiroProfile, nil
+}
+
 // buildRequest creates the sealed HTTP request for a provider.
 // It is the single place where a chat/completions request is built,
 // guarding against the streaming path drifting from the sealed path.
@@ -2209,33 +2244,7 @@ func newRequestFactory(cfg Config, system string, turns []Turn, stream bool, ope
 	// Copilot token exchange and provider construction live inside the factory
 	// so each retry attempt gets a fresh token and a fresh request.
 	factory := func(ctx context.Context) (*http.Request, error) {
-		key := cfg.APIKey
-		if cfg.Auth == provider.AuthCopilot {
-			token, err := copilotExchanger.Token(ctx, cfg.APIKey)
-			if err != nil {
-				return nil, err
-			}
-			key = token.Value
-		}
-		var kiroProfile string
-		if cfg.Auth == provider.AuthKiro && !cfg.Firewall.MintsKiroToken() {
-			// The access token goes only to a pinned Kiro host (or a
-			// loopback mock), whatever BELAI_BASE_URL says.
-			if !kiroauth.AllowedAPIURL(cfg.BaseURL) {
-				return nil, fmt.Errorf("refusing to send a kiro token to %q", cfg.BaseURL)
-			}
-			token, err := kiroRefresher.Token(ctx, cfg.APIKey)
-			if err != nil {
-				return nil, err
-			}
-			key, kiroProfile = token.Value, token.ProfileARN
-		}
-		var p *provider.Provider
-		if cfg.API != "" && !provider.Builtin(cfg.Provider) {
-			p, err = provider.NewFromProfile(cfg.Provider, provider.Profile{BaseURL: cfg.BaseURL, API: cfg.API, Auth: cfg.Auth, Kind: cfg.Kind}, key)
-		} else {
-			p, err = provider.New(cfg.Provider, cfg.BaseURL, key)
-		}
+		p, key, kiroProfile, err := requestProvider(ctx, cfg)
 		if err != nil {
 			return nil, err
 		}

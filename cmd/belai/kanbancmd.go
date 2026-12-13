@@ -141,7 +141,7 @@ func runKanbanCLI(args []string, stdin io.Reader, stdout, stderr io.Writer) int 
 	return code
 }
 
-func (k *kanbanCLI) run(cmd string, rest []string, stdin io.Reader, stdout, stderr io.Writer) (int, error) {
+func (k *kanbanCLI) run(cmd string, rest []string, stdin io.Reader, stdout, stderr io.Writer) (int, error) { // nosec VNX-1048 -- subcommand dispatcher for belai kanban: one case per verb against the store
 	fs := flag.NewFlagSet("kanban "+cmd, flag.ContinueOnError)
 	fs.SetOutput(stderr)
 	asJSON := fs.Bool("json", false, "print JSON")

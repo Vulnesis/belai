@@ -441,6 +441,20 @@ run:
 		}
 		return nil, &jsonrpc.Error{Code: jsonrpc.CodeInternalError, Message: runErr.Error()}
 	}
+	s.recordTurn(ss, text, userID, res)
+	if res.GoalSentinel == rolemanager.GoalComplete {
+		s.postEnd(turnCtx, ss)
+	}
+	if turnCtx.Err() != nil {
+		return map[string]any{"stopReason": "cancelled"}, nil
+	}
+	return map[string]any{"stopReason": "end_turn"}, nil
+}
+
+// recordTurn appends a finished turn to the session's history (the sanitized
+// prompt when there is one), keeps the snapshot /tree and /fork return to,
+// and tells the client the session's new title and time.
+func (s *Server) recordTurn(ss *acpSession, text, userID string, res run.Result) {
 	ss.mu.Lock()
 	prompt := res.SanitizedPrompt
 	if prompt == "" {
@@ -462,13 +476,6 @@ run:
 		"title":         sessionTitle(client, ss.cwd, turns),
 		"updatedAt":     ss.updated.UTC().Format(time.RFC3339),
 	})
-	if res.GoalSentinel == rolemanager.GoalComplete {
-		s.postEnd(turnCtx, ss)
-	}
-	if turnCtx.Err() != nil {
-		return map[string]any{"stopReason": "cancelled"}, nil
-	}
-	return map[string]any{"stopReason": "end_turn"}, nil
 }
 
 // sendHeader writes the TUI's header into the chat once per session, at the

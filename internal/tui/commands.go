@@ -74,7 +74,7 @@ func (r *Registry) profileNameList() []string {
 }
 
 // NewRegistry returns a Registry with the built-in commands registered.
-func NewRegistry(workdir string) *Registry {
+func NewRegistry(workdir string) *Registry { // nosec VNX-1048 -- slash command table: registers each built-in command with its handler
 	r := &Registry{commands: map[string]Command{}, workdir: workdir}
 
 	r.Register("profile", "switch agent profile", func() []string {

@@ -114,7 +114,7 @@ type Limits struct {
 
 // Hooks are what the rc daemon lends: the parts of the host only it knows,
 // and the paths into rc that host actions reuse rather than copy.
-type Hooks struct {
+type Hooks struct { // nosec VNX-1043 -- callback bag: the rc daemon functions host management borrows, one field per hook
 	// Dirs are the directories the daemon offers (absolute, resolved).
 	Dirs func() []string
 	// Limits are the daemon's caps and counts.
@@ -187,7 +187,7 @@ func (g grpcTransport) Progress(ctx context.Context, in *nodev1.HostActionUpdate
 }
 
 // Options configure a Manager.
-type Options struct {
+type Options struct { // nosec VNX-1043 -- options bag: every input of the host manager, set by name by the rc daemon and tests
 	// Home is the belai home (config.GlobalDir); UserHome the user's home.
 	Home, UserHome string
 	Level          Level
@@ -241,15 +241,22 @@ type Manager struct {
 	running  string // the action id being worked on
 	lastSent string // hash of the last inventory reported
 	t        Transport
-	pre      []*nodev1.Check
-	preAt    time.Time
-	det      map[string]detCache
-	tools    []*nodev1.ToolFact
-	toolsAt  time.Time
+	probeCache
 
 	up     *updater.Updater
 	compMu sync.Mutex
 	comps  map[updater.Component]seen
+}
+
+// probeCache holds what the manager probed recently, so a report does not
+// repeat slow work: the preflight checks, each repository's detections at
+// its HEAD and the tool facts, each with the time it was taken.
+type probeCache struct {
+	pre     []*nodev1.Check
+	preAt   time.Time
+	det     map[string]detCache
+	tools   []*nodev1.ToolFact
+	toolsAt time.Time
 }
 
 // New builds a Manager. It fills defaults and opens the queue, settling an
@@ -321,7 +328,7 @@ func New(o Options) (*Manager, error) {
 	if err != nil {
 		return nil, err
 	}
-	m := &Manager{o: o, q: q, wake: make(chan struct{}, 1), changed: make(chan struct{}, 1), det: map[string]detCache{},
+	m := &Manager{o: o, q: q, wake: make(chan struct{}, 1), changed: make(chan struct{}, 1), probeCache: probeCache{det: map[string]detCache{}},
 		comps: map[updater.Component]seen{},
 		up: &updater.Updater{GOOS: o.GOOS, GOARCH: o.GOARCH, HTTP: o.HTTP, Key: o.ReleaseKey,
 			Releases: map[updater.Component]string{updater.Belai: o.BelaiReleases, updater.CLI: o.CLIReleases}}}

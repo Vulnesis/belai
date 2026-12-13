@@ -127,7 +127,7 @@ func runAgentCLI(ctx context.Context, args []string, stdin io.Reader, stdout, st
 	return code
 }
 
-func agentCommand(ctx context.Context, cmd string, rest []string, stdin io.Reader, stdout, stderr io.Writer) (int, error) {
+func agentCommand(ctx context.Context, cmd string, rest []string, stdin io.Reader, stdout, stderr io.Writer) (int, error) { // nosec VNX-1048 -- subcommand dispatcher for belai agent: one case per verb, each delegating to its own function
 	fs := flag.NewFlagSet("agent "+cmd, flag.ContinueOnError)
 	fs.SetOutput(stderr)
 	asJSON := fs.Bool("json", false, "print JSON")
@@ -336,7 +336,7 @@ func repoPolicy(repo string) (config.Settings, posture.Policy, error) {
 	return fleet.RepoPolicy(repo)
 }
 
-func agentRun(ctx context.Context, fs *flag.FlagSet, rest []string, stdout, stderr io.Writer) (int, error) {
+func agentRun(ctx context.Context, fs *flag.FlagSet, rest []string, stdout, stderr io.Writer) (int, error) { // nosec VNX-1048 -- flag wiring for belai agent run: declares and validates every worker flag, then hands off to fleet.Worker
 	once := fs.Bool("once", false, "work one item (or find none) and exit")
 	item := fs.String("item", "", "work this item")
 	trust := fs.Bool("trust-dir", false, "trust the repository first")
@@ -681,22 +681,8 @@ func agentStart(ctx context.Context, fs *flag.FlagSet, rest []string, stdout, st
 	if *replicas < 1 || *replicas > agentprofile.MaxReplicas {
 		return 2, fmt.Errorf("-replicas runs 1 to %d", agentprofile.MaxReplicas)
 	}
-	name := fs.Arg(0)
-	var p agentprofile.AgentProfile
-	if adhocProfile != nil {
-		name, p = adhocProfile.Name, *adhocProfile
-	} else if p, err = agentprofile.Load(name); err != nil {
-		return 1, err
-	}
-	if err := fleet.Preflight(p, settings, pol); err != nil {
-		return 1, fmt.Errorf("%s: %w", name, err)
-	}
-	if *askOff {
-		if err := fleet.PreflightAskOff(p, settings, pol); err != nil {
-			return 1, fmt.Errorf("%s: %w", name, err)
-		}
-	}
-	if err := fleet.CheckRepo(p, repo); err != nil {
+	name, err := startProfile(fs.Arg(0), adhocProfile, repo, *askOff, settings, pol)
+	if err != nil {
 		return 1, err
 	}
 	store, err := kanban.OpenDefault()
@@ -759,10 +745,44 @@ func agentStart(ctx context.Context, fs *flag.FlagSet, rest []string, stdout, st
 	}); err != nil {
 		return 1, err
 	}
-	// Wait briefly for each worker to register, so a worker that fails its
-	// own start is reported here rather than discovered later.
+	if failed := reportStarted(reg, started, stdout); failed > 0 {
+		return 1, fmt.Errorf("%d of %d workers failed to start", failed, len(started))
+	}
+	return 0, nil
+}
+
+// startProfile loads the named profile (or takes the ad hoc one) for
+// `belai agent start` and runs the preflight checks a worker would fail on.
+// It returns the name the workers are spawned with.
+func startProfile(name string, adhocProfile *agentprofile.AgentProfile, repo string, askOff bool, settings config.Settings, pol posture.Policy) (string, error) {
+	var p agentprofile.AgentProfile
+	if adhocProfile != nil {
+		name, p = adhocProfile.Name, *adhocProfile
+	} else {
+		var err error
+		if p, err = agentprofile.Load(name); err != nil {
+			return "", err
+		}
+	}
+	if err := fleet.Preflight(p, settings, pol); err != nil {
+		return "", fmt.Errorf("%s: %w", name, err)
+	}
+	if askOff {
+		if err := fleet.PreflightAskOff(p, settings, pol); err != nil {
+			return "", fmt.Errorf("%s: %w", name, err)
+		}
+	}
+	if err := fleet.CheckRepo(p, repo); err != nil {
+		return "", err
+	}
+	return name, nil
+}
+
+// reportStarted waits briefly for each started worker to register, so a
+// worker that fails its own start is reported here rather than discovered
+// later, prints each one's state and returns how many failed.
+func reportStarted(reg *fleet.Registry, started []string, stdout io.Writer) (failed int) {
 	reg.WaitStarted(started, 8*time.Second)
-	failed := 0
 	for _, id := range started {
 		rec, err := reg.Get(id)
 		switch {
@@ -775,10 +795,7 @@ func agentStart(ctx context.Context, fs *flag.FlagSet, rest []string, stdout, st
 			fmt.Fprintf(stdout, "%s  %s\n", id, rec.State)
 		}
 	}
-	if failed > 0 {
-		return 1, fmt.Errorf("%d of %d workers failed to start", failed, len(started))
-	}
-	return 0, nil
+	return failed
 }
 
 func agentPS(stdout io.Writer, all, asJSON bool) (int, error) {

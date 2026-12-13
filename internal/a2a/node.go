@@ -66,7 +66,7 @@ type Event struct {
 }
 
 // Node is one process's A2A endpoint for its live session.
-type Node struct {
+type Node struct { // nosec VNX-1043 -- endpoint runtime: bus, audit, mailbox, broadcaster and relay are separate collaborators the node owns, with the state its mutex guards
 	opts    Options
 	bus     *Bus
 	audit   *Audit

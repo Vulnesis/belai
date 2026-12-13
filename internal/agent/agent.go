@@ -53,7 +53,7 @@ import (
 )
 
 // Options configures a new agent session.
-type Options struct {
+type Options struct { // nosec VNX-1043 -- options bag: every optional dependency a session can be built with, set by name at each call site
 	// Knowledge is the retrieval store behind the file tools (docs/knowledge.md):
 	// a profile's documents, the project's .vulnesis output and the session's
 	// @ files. nil leaves Grep, Glob and Read filesystem-only. Subagents built
@@ -243,7 +243,7 @@ func stopReason(set run.StopReason, res run.Result, err error) run.StopReason {
 }
 
 // Session executes the tool loop for a single user prompt.
-type Session struct {
+type Session struct { // nosec VNX-1043 -- session runtime: holds the subsystems wired from Options; regrouping would rename fields across the package for no behaviour change
 	cfg run.Config
 	// prefix notices a cached prefix that changed between two calls of this
 	// session (cache_prefix_changed).
@@ -686,7 +686,7 @@ func toolsPlanSurface(perms permissions.Settings, surface tools.PlanSurface) too
 }
 
 // NewSession builds a session from options.
-func NewSession(o Options) (*Session, error) {
+func NewSession(o Options) (*Session, error) { // nosec VNX-1048 -- session constructor: wires every optional subsystem from Options in one place so construction order stays auditable
 	// The cache lifetime is the user's setting; the keep-alive is whatever the
 	// caller owns, and nil for every session that must not ping.
 	if o.Cfg.CacheTTL == "" && o.Settings.PromptCacheTTL() == config.PromptCacheTTL1h {
@@ -1222,7 +1222,7 @@ func (s *Session) RunObserved(ctx context.Context, userPrompt string, emit func(
 // run is the shared loop body for both transports. Order is identical to the
 // pre-refactor Run: sanitize → Admit → Select → CarrierOptions → SealSystem →
 // bounded loop → CheckToolCalls → executeCall.
-func (s *Session) runTurn(ctx context.Context, history []run.Turn, in TurnInput, streaming bool, emit func(Event)) (run.Result, error) {
+func (s *Session) runTurn(ctx context.Context, history []run.Turn, in TurnInput, streaming bool, emit func(Event)) (run.Result, error) { // nosec VNX-1048 -- turn pipeline: the security-ordered sequence of gates and passes one turn runs through, kept in one body so the order is reviewable
 	turnStart := time.Now()
 	defer func() { s.trace.Event("agent", "turn", time.Since(turnStart)) }()
 	ctx = calltrace.WithSession(ctx, s.sessionID)
@@ -2205,7 +2205,7 @@ func admitImages(res tools.Result, promoted string, eff *callEffect) string {
 
 // executeCall runs one tool call and returns the string the conversation sees.
 // eff, when non-nil, receives the harness-observed disk effect of the call.
-func (s *Session) executeCallInner(ctx context.Context, call rolemanager.ToolCall, emit func(Event), eff *callEffect) string {
+func (s *Session) executeCallInner(ctx context.Context, call rolemanager.ToolCall, emit func(Event), eff *callEffect) string { // nosec VNX-1048 -- tool call gate chain: scope, handoff, schema, permission and sandbox checks run in a fixed order before a call executes
 	tool, refusal := s.resolveCall(ctx, call.Name)
 	if tool == nil {
 		return refusal

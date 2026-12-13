@@ -27,6 +27,26 @@ type Timings struct {
 	ExitWait, TermWait time.Duration
 }
 
+// outputs is what a Runner keeps of the harness's output.
+type outputs struct {
+	// ring is the scrubbed replay a new viewer gets.
+	ring *Ring
+	// scrub writes the output out scrubbed of every concealed value.
+	scrub *vaultenv.Writer
+	// raw is the unscrubbed recent output, read in this process only (dialog
+	// matching); it never leaves it.
+	raw *Ring
+	// screen is the emulated terminal (raw output; this process only).
+	screen *grid
+}
+
+// viewerSet is a Runner's live viewers of the scrubbed output, by id.
+type viewerSet struct {
+	viewersMu sync.Mutex
+	viewers   map[int]func([]byte)
+	nextView  int
+}
+
 // DefaultTimings are the production timings.
 var DefaultTimings = Timings{ReadyQuiet: 800 * time.Millisecond, ReadyMax: 20 * time.Second,
 	ChunkGap: 2 * time.Millisecond, ExitWait: 5 * time.Second, TermWait: 5 * time.Second}
@@ -41,24 +61,16 @@ type Runner struct {
 	t       Timings
 
 	modes  Modes
-	ring   *Ring
 	writeM sync.Mutex
+	outputs
 
-	lastOut   atomic.Int64 // unix ms of the last output
-	firstOut  atomic.Int64
-	outBytes  atomic.Int64
-	done      chan struct{}
-	exit      Exit
-	stopping  atomic.Bool
-	viewersMu sync.Mutex
-	viewers   map[int]func([]byte)
-	nextView  int
-	scrub     *vaultenv.Writer
-	// raw is the unscrubbed recent output, read in this process only (dialog
-	// matching); it never leaves it.
-	raw *Ring
-	// screen is the emulated terminal (raw output; this process only).
-	screen *grid
+	lastOut  atomic.Int64 // unix ms of the last output
+	firstOut atomic.Int64
+	outBytes atomic.Int64
+	done     chan struct{}
+	exit     Exit
+	stopping atomic.Bool
+	viewerSet
 	// asks reports whether the harness asks something now, or may be about
 	// to. Stop types no Enter then. Set before the first Stop.
 	asks func() bool
@@ -73,8 +85,9 @@ func StartRunner(start Starter, s Spawn, profile *harness.Launch, t Timings) (*R
 	if err != nil {
 		return nil, err
 	}
-	r := &Runner{term: term, profile: profile, t: t, ring: NewRing(ScreenBytes), raw: NewRing(16 << 10), screen: newGrid(int(max(s.Cols, 20)), int(max(s.Rows, 5))), done: make(chan struct{}),
-		viewers: map[int]func([]byte){}}
+	r := &Runner{term: term, profile: profile, t: t, done: make(chan struct{}),
+		outputs:   outputs{ring: NewRing(ScreenBytes), raw: NewRing(16 << 10), screen: newGrid(int(max(s.Cols, 20)), int(max(s.Rows, 5)))},
+		viewerSet: viewerSet{viewers: map[int]func([]byte){}}}
 	// Output leaves the process only scrubbed of every concealed value, a
 	// value split across chunks included.
 	r.scrub = vaultenv.NewWriter(writerFunc(r.fanout), vaultenv.Default)

@@ -17,6 +17,7 @@ import (
 	"github.com/vulnesis/belai/internal/knowledge"
 	"github.com/vulnesis/belai/internal/knowledge/kbgate"
 	"github.com/vulnesis/belai/internal/knowledge/tags"
+	"github.com/vulnesis/belai/internal/posture"
 	"github.com/vulnesis/belai/internal/run"
 	"github.com/vulnesis/belai/internal/sanitize"
 	"github.com/vulnesis/belai/internal/tools"
@@ -48,6 +49,36 @@ type knowledgeDoc struct {
 	Language string   `json:"language,omitempty"`
 	Topics   []string `json:"topics,omitempty"`
 	Tagged   string   `json:"tagged_by,omitempty"`
+}
+
+// knowledgeGates trusts the repository (when asked), loads the security
+// classifier and resolves the model, then sets the classifier gates and the
+// tagger an index refresh runs its new text through.
+func knowledgeGates(opts *knowledge.Options, repo string, trust bool, providerName, model string, settings config.Settings, pol posture.Policy) error {
+	if err := trustRepo(repo, trust); err != nil {
+		return err
+	}
+	if err := run.PreloadClassifier(run.ResolveSecurityClassifier(settings.Classifier)); err != nil {
+		return fmt.Errorf("load embedded classifier: %w", err)
+	}
+	resolver, err := newResolver(repo)
+	if err != nil {
+		return err
+	}
+	wantProvider, wantModel := workerModel(providerName, model, settings, config.LoadState)
+	cfg, err := run.ResolveWithSource(wantModel, wantProvider, os.Getenv, resolver)
+	if err != nil {
+		return err
+	}
+	if cfg, err = withClassifier(cfg, settings, resolver); err != nil {
+		return err
+	}
+	client := httpclient.Default()
+	opts.ProfileGate = kbgate.New(cfg, client, nil, pol, tools.KindRead)
+	opts.ProjectGate = kbgate.New(cfg, client, nil, pol, tools.KindRemote)
+	opts.SourceGate = kbgate.New(cfg, client, nil, pol, tools.KindRead)
+	opts.Tagger = kbgate.NewTagger(cfg, settings)
+	return nil
 }
 
 // agentKnowledge implements `belai agent knowledge [-index] [-json] [NAME]`:
@@ -92,29 +123,9 @@ func agentKnowledge(ctx context.Context, fs *flag.FlagSet, rest []string, stdout
 	}
 
 	if *index {
-		if err := trustRepo(repo, *trust); err != nil {
+		if err := knowledgeGates(&opts, repo, *trust, *providerName, *model, settings, pol); err != nil {
 			return 1, err
 		}
-		if err := run.PreloadClassifier(run.ResolveSecurityClassifier(settings.Classifier)); err != nil {
-			return 1, fmt.Errorf("load embedded classifier: %w", err)
-		}
-		resolver, err := newResolver(repo)
-		if err != nil {
-			return 1, err
-		}
-		wantProvider, wantModel := workerModel(*providerName, *model, settings, config.LoadState)
-		cfg, err := run.ResolveWithSource(wantModel, wantProvider, os.Getenv, resolver)
-		if err != nil {
-			return 1, err
-		}
-		if cfg, err = withClassifier(cfg, settings, resolver); err != nil {
-			return 1, err
-		}
-		client := httpclient.Default()
-		opts.ProfileGate = kbgate.New(cfg, client, nil, pol, tools.KindRead)
-		opts.ProjectGate = kbgate.New(cfg, client, nil, pol, tools.KindRemote)
-		opts.SourceGate = kbgate.New(cfg, client, nil, pol, tools.KindRead)
-		opts.Tagger = kbgate.NewTagger(cfg, settings)
 	}
 
 	store := knowledge.Open(opts)
