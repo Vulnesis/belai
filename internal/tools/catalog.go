@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"maps"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -126,10 +127,7 @@ func (n *Native) rebase(args map[string]any) map[string]any {
 	if n.Cwd == nil || n.Cwd.Rel() == "" {
 		return args
 	}
-	out := make(map[string]any, len(args)+1)
-	for k, v := range args {
-		out[k] = v
-	}
+	out := maps.Clone(args)
 	for _, key := range nativePathArgs {
 		if n.cmd.noPathRebase && key == "path" {
 			continue

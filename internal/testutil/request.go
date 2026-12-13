@@ -2,6 +2,7 @@ package testutil
 
 import (
 	"encoding/json"
+	"io"
 	"net/http"
 	"strings"
 )
@@ -74,10 +75,13 @@ func contentText(raw json.RawMessage) string {
 	return strings.Join(texts, "\n")
 }
 
+// maxChatBody caps what DecodeChat reads; a test request is far smaller.
+const maxChatBody = 64 << 20
+
 // DecodeChat reads an OpenAI chat-completion request body.
 func DecodeChat(r *http.Request) (ChatRequest, error) {
 	var req ChatRequest
-	err := json.NewDecoder(r.Body).Decode(&req)
+	err := json.NewDecoder(io.LimitReader(r.Body, maxChatBody)).Decode(&req)
 	return req, err
 }
 

@@ -302,7 +302,9 @@ type capped struct {
 
 func (c *capped) Write(p []byte) (int, error) {
 	if room := c.max - c.Len(); room > 0 {
-		c.Buffer.Write(p[:min(len(p), room)])
+		if _, err := c.Buffer.Write(p[:min(len(p), room)]); err != nil {
+			return 0, err
+		}
 	}
 	return len(p), nil
 }

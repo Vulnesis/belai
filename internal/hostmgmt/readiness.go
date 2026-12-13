@@ -1015,6 +1015,9 @@ func plainWord(w string) bool {
 	return true
 }
 
+// pipelineSeparators split a shell line into the stages that each run a program.
+const pipelineSeparators = "|;&"
+
 // ciCommands mirrors kls-scan ci.rs commands: the programs a shell line runs.
 func ciCommands(line string) []string {
 	line = strings.TrimSpace(line)
@@ -1022,7 +1025,7 @@ func ciCommands(line string) []string {
 		return nil
 	}
 	var out []string
-	stages := strings.FieldsFunc(line, func(r rune) bool { return r == '|' || r == ';' || r == '&' })
+	stages := strings.FieldsFunc(line, func(r rune) bool { return strings.ContainsRune(pipelineSeparators, r) })
 	for _, stage := range stages {
 		words := strings.Fields(stage)
 		i := 0

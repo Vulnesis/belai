@@ -164,6 +164,13 @@ func (t *tree) add(rel string, data []byte, total *int) error {
 }
 
 func (t *tree) readDir(root string) error {
+	// Files are read through the root, so an entry swapped for a link after
+	// the walk reported it cannot lead outside the directory.
+	r, err := os.OpenRoot(root)
+	if err != nil {
+		return err
+	}
+	defer r.Close()
 	total := 0
 	return filepath.WalkDir(root, func(p string, d fs.DirEntry, err error) error {
 		if err != nil {
@@ -203,7 +210,7 @@ func (t *tree) readDir(root string) error {
 			t.oversized = append(t.oversized, rel)
 			return nil
 		}
-		data, err := os.ReadFile(p) // nosec GOSEC-G304 -- a file inside the import source the user chose
+		data, err := r.ReadFile(filepath.FromSlash(rel))
 		if err != nil {
 			t.skipped++
 			return nil

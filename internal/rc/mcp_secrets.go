@@ -146,7 +146,8 @@ func (d *Daemon) installMCPSecrets(ctx context.Context, r sessionsync.Dispatch) 
 	// A server that failed for want of a credential starts now.
 	if m := mcp.Active(); m != nil {
 		go func() {
-			rctx, cancel := context.WithTimeout(context.Background(), 35*time.Second)
+			// The restart outlives this request on purpose; it keeps the caller's values.
+			rctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), 35*time.Second)
 			defer cancel()
 			_ = m.Restart(rctx, server)
 		}()

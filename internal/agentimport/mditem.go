@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"regexp"
 	"sort"
+	"strconv"
 	"strings"
 	"unicode/utf8"
 
@@ -238,7 +239,13 @@ func importMarkdown(t *tree, kind Kind, f Format, o Options) (Result, error) {
 		case "order", "enabled":
 			if kind == KindPrompt {
 				if key == "order" {
-					fmt.Sscanf(fmText(v), "%d", &order)
+					num, perr := strconv.Atoi(strings.TrimSpace(fmText(v)))
+					if perr != nil {
+						n.add(Dropped, k, "not imported: order is not a whole number")
+						changed = true
+						break
+					}
+					order = num
 				} else {
 					enabled = !strings.EqualFold(fmText(v), "false")
 				}

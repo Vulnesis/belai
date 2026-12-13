@@ -72,7 +72,7 @@ func TestMCPSecretsMapsTheServersRefusalsAndNeverEchoesABody(t *testing.T) {
 }
 
 func TestMCPSecretsBoundsWhatItReads(t *testing.T) {
-	long := strings.Repeat("v", MaxMCPSecretBytes+1)
+	long := strings.Repeat("v", MCPSecretMaxBytes+1)
 	many := `{"secrets":[` + strings.Repeat(`{"key":"k","value":"v"},`, MaxMCPSecrets) + `{"key":"k","value":"v"}]}`
 	for name, body := range map[string]string{
 		"a long secret": `{"secrets":[{"key":"k","value":"` + long + `"}]}`,

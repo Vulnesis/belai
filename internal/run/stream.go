@@ -246,7 +246,7 @@ func drainStream(ctx context.Context, ch chan<- Chunk, resp *http.Response, d di
 	defer resp.Body.Close()
 
 	wd := newIdleWatchdog(resp.Body, httpclient.StreamIdleTimeout)
-	wd.start(func() { resp.Body.Close() })
+	wd.start(func() { _ = resp.Body.Close() }) // a forced teardown: the read it interrupts reports the failure
 	defer wd.stop()
 
 	acc := newToolAccumulator()

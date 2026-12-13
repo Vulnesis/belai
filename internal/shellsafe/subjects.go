@@ -46,16 +46,13 @@ func (a *Analysis) DenySubjects() []string {
 	return out
 }
 
+// segmentSeparators are the characters that end one command and start another.
+const segmentSeparators = ";&|\n\r()`{}"
+
 // fallbackSegments splits an unparseable line on the characters that separate
 // commands, so deny matching still sees each segment.
 func fallbackSegments(src string) []string {
-	segs := strings.FieldsFunc(src, func(r rune) bool {
-		switch r {
-		case ';', '&', '|', '\n', '\r', '(', ')', '`', '{', '}':
-			return true
-		}
-		return false
-	})
+	segs := strings.FieldsFunc(src, func(r rune) bool { return strings.ContainsRune(segmentSeparators, r) })
 	out := make([]string, 0, len(segs))
 	for _, s := range segs {
 		if f := strings.Join(strings.Fields(s), " "); f != "" {

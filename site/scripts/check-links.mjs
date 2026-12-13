@@ -40,8 +40,8 @@ let failures = 0;
 for (const file of htmlFiles(dist)) {
   let html = readFileSync(file, 'utf8');
   // Strip script/style bodies: their JS/CSS strings are not links.
-  html = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '<script></script>');
-  html = html.replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '<style></style>');
+  html = html.replace(/<script\b[^>]*>[\s\S]*?<\/script\b[^>]*>/gi, '<script></script>');
+  html = html.replace(/<style\b[^>]*>[\s\S]*?<\/style\b[^>]*>/gi, '<style></style>');
   const ids = anchorsOf(html);
   const rel = file.slice(dist.length);
 
@@ -50,7 +50,7 @@ for (const file of htmlFiles(dist)) {
   let m;
   while ((m = linkRe.exec(html))) {
     const target = m[1];
-    if (/^(https?:|mailto:|data:|javascript:)/.test(target)) continue;
+    if (/^(https?:|mailto:|data:|javascript:)/i.test(target)) continue;
     const clean = target.split('?')[0].split('#')[0];
     if (clean === '') continue; // same-page, already checked by anchor pass
     const abs = resolve(join(dist, decodeURIComponent(clean)));

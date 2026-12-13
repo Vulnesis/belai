@@ -460,7 +460,9 @@ func (b *capped) Write(p []byte) (int, error) {
 	if room := b.max - b.Len(); room < len(p) {
 		b.cut = true
 		if room > 0 {
-			b.Buffer.Write(p[:room])
+			if _, err := b.Buffer.Write(p[:room]); err != nil {
+				return 0, err
+			}
 		}
 		return len(p), nil
 	}

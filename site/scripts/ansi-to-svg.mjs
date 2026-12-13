@@ -44,7 +44,7 @@ export const DEFAULT_BG = palette.ink;
 const SGR_RE = /\x1b\[([0-9;]*)m/g;
 
 function esc(s) {
-  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
 // sgrDeltas walks one SGR parameter list and yields state deltas. Handles the

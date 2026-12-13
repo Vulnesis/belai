@@ -139,7 +139,7 @@ func (c *probeCache) cachedRun(run func(ctx context.Context, name string, args .
 			if usable {
 				// Serve the stale verdict now; refresh it for the next run.
 				go func() {
-					pctx, cancel := context.WithTimeout(context.Background(), detectTimeout)
+					pctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), detectTimeout)
 					defer cancel()
 					nv := run(pctx, name, args...)
 					if pctx.Err() == nil {

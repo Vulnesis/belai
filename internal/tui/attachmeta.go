@@ -19,7 +19,9 @@ import (
 // none), and TypeByExtension then reports a .md attachment as unknown.
 // Register the types the pane reports instead of depending on the host.
 func init() {
-	mime.AddExtensionType(".md", "text/markdown")
+	if err := mime.AddExtensionType(".md", "text/markdown"); err != nil {
+		panic(err) // a constant extension with a leading dot cannot fail
+	}
 }
 
 // attachMeta holds the metadata shown for a resolved @file or @directory.

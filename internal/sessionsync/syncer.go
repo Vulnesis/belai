@@ -523,7 +523,8 @@ func (s *Syncer) run(ctx context.Context) {
 			if cur != nil && cur.registered {
 				prev := cur
 				go func() {
-					fctx, cancel := context.WithTimeout(context.Background(), requestTimeout)
+					// The flush outlives the loop's context on purpose, as a shutdown would cancel it.
+					fctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), requestTimeout)
 					defer cancel()
 					_ = s.upload(fctx, prev)
 					// Another session took this one's place.

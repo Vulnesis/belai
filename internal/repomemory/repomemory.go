@@ -669,11 +669,18 @@ func CompactOutbox(root string, offset int64) bool {
 	path := filepath.Join(root, outboxFile)
 	done := false
 	_ = locked(path, func() error {
-		info, err := os.Stat(path) // nosec GOSEC-G304 -- repo memory files under the belai home dir
+		// One handle for the size check and the truncation, so both act on the
+		// same file.
+		f, err := os.OpenFile(path, os.O_WRONLY, 0) // nosec GOSEC-G304 -- repo memory files under the belai home dir
+		if err != nil {
+			return nil
+		}
+		defer f.Close()
+		info, err := f.Stat()
 		if err != nil || info.Size() != offset || offset < 1<<20 {
 			return nil
 		}
-		done = os.Truncate(path, 0) == nil
+		done = f.Truncate(0) == nil
 		return nil
 	})
 	return done

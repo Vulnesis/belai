@@ -35,8 +35,8 @@ func TestNewGlobalResolverUsesOnlyTheUsersLayers(t *testing.T) {
 	if err := r.Store("openai", "api_key", "sk-user-key", SourceUserFile); err != nil {
 		t.Fatal(err)
 	}
-	if v, origin, ok := r.Lookup("openai", "api_key"); !ok || v != "sk-user-key" || !strings.Contains(origin, "credentials.json") {
-		t.Fatalf("lookup = %q %q %v", v, origin, ok)
+	if v, from, ok := r.Lookup("openai", "api_key"); !ok || v != "sk-user-key" || !strings.Contains(from, "credentials.json") {
+		t.Fatalf("lookup = %q %q %v", v, from, ok)
 	}
 	p := filepath.Join(home, "credentials.json")
 	fi, err := os.Stat(p)

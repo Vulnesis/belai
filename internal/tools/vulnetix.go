@@ -405,8 +405,8 @@ func CleanVulnetixOutput(s string) string {
 // in command position in any of its segments. Arguments that merely mention
 // the word (grep vulnetix, ls ~/Vulnetix) do not count.
 func VulnetixInCommand(cmd string) bool {
-	seps := strings.NewReplacer("&&", "\n", "||", "\n", ";", "\n", "|", "\n", "&", "\n", "$(", "\n", "`", "\n", "(", "\n")
-	for _, seg := range strings.Split(seps.Replace(cmd), "\n") {
+	commandSeparators := strings.NewReplacer("&&", "\n", "||", "\n", ";", "\n", "|", "\n", "&", "\n", "$(", "\n", "`", "\n", "(", "\n")
+	for _, seg := range strings.Split(commandSeparators.Replace(cmd), "\n") {
 		fields := strings.Fields(seg)
 		for len(fields) > 0 {
 			f := fields[0]

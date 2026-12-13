@@ -17,7 +17,7 @@ i=0
 for run in "$@"; do
   i=$((i+1))
   id=$(echo "$ids" | sed -n "${i}p")
-  cp "$S"/results/$run/plans/*.md "$D/$id.md"
+  cp "$S/results/$run/plans/"*.md "$D/$id.md"
   echo "$id $run" >> "$S/blind/$G.map"
   echo "$id: $(cat "$S/results/$run/task.txt")" >> "$D/tasks.txt"
 done

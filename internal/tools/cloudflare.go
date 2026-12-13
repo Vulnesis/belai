@@ -5,6 +5,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
@@ -131,12 +132,11 @@ func cloudflareURL(raw string) (string, error) {
 		return "", fmt.Errorf("path must name an API resource, e.g. zones")
 	}
 	// A dot-dot segment in any spelling (raw, percent-encoded, encoded twice)
-	// is refused, so the request cannot leave /client/v4/.
+	// is refused, so the request cannot leave /client/v4/. The path is decoded
+	// first and checked after: decoding never removes a literal "..", so the
+	// fully decoded form holds every spelling at once.
 	dec := rel
 	for i := 0; i < 4; i++ {
-		if strings.Contains(dec, "..") {
-			return "", fmt.Errorf("path must not contain ..")
-		}
 		next, err := url.PathUnescape(dec)
 		if err != nil {
 			return "", fmt.Errorf("path has a malformed escape")
@@ -247,7 +247,8 @@ func (c *Cloudflare) Execute(ctx context.Context, args map[string]any) (Result, 
 	if err != nil {
 		// The error names the URL and the transport's reason; the token is
 		// in a header, never in either, but redact it anyway.
-		return Result{}, fmt.Errorf("%s", redact(fmt.Sprintf("GET %s: %v", full, err), []string{token}))
+		msg := redact(fmt.Sprintf("GET %s: %v", full, err), []string{token})
+		return Result{}, errors.New(msg)
 	}
 	content := fmt.Sprintf("GET %s\nHTTP %d\n%s", full, status, body)
 	if cut {

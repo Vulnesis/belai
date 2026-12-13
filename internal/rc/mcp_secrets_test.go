@@ -181,7 +181,7 @@ func manyKeys(n int) []string {
 func TestMCPSecretsAnOversizedSecretRefusesTheResponse(t *testing.T) {
 	h := newMCPSecretsHarness(t)
 	h.install("Acme", boundServer())
-	h.body = `{"secrets":[{"key":"token","value":"fine"},{"key":"region","value":"` + strings.Repeat("k", sessionsync.MaxMCPSecretBytes+1) + `"}]}`
+	h.body = `{"secrets":[{"key":"token","value":"fine"},{"key":"region","value":"` + strings.Repeat("k", sessionsync.MCPSecretMaxBytes+1) + `"}]}`
 	report, why := h.request("Acme")
 	if report != "" || !strings.Contains(why, "longer than 4096 bytes") || len(h.store.stored) != 0 {
 		t.Fatalf("report %q why %q stored %v", report, why, h.store.stored)
