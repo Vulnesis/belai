@@ -40,7 +40,8 @@ type HostHooks struct {
 	// DeletePlan and Rescan back session_delete and native_rescan (nativedelete.go).
 	DeletePlan func(ctx context.Context, nativeKey, sessionID string, confirmed bool) ([]nativeport.Deletion, string)
 	Rescan     func(ctx context.Context) (int, error)
-	Reexec     func() error
+	// Reexec takes the new argv after "rc"; nil keeps this process's own.
+	Reexec func(args []string) error
 }
 
 // restartingReason is the refusal while the daemon drains for a restart.
@@ -152,11 +153,17 @@ var drainPoll = time.Second
 // reexec replaces this process with a fresh copy of itself (reexec_*.go). It
 // runs Options.Exe, the path found at start: os.Executable names the version
 // this process runs, which a package manager may have replaced or removed.
-func (d *Daemon) reexec() error {
+// args, when not nil, is the new argv after "rc" (an rc_restart relaunch
+// with new flags); nil keeps this process's own.
+func (d *Daemon) reexec(args []string) error {
 	if d.o.Exe == "" {
 		return errors.New("this daemon does not know its own binary")
 	}
-	return execSelf(d.o.Exe, os.Args, os.Environ())
+	argv := os.Args
+	if args != nil {
+		argv = append([]string{os.Args[0], "rc"}, args...)
+	}
+	return execSelf(d.o.Exe, argv, os.Environ())
 }
 
 var errNoReexec = errors.New("this platform cannot re-exec")

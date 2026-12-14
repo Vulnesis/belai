@@ -92,8 +92,10 @@ type env struct {
 	drains   int
 	undrains int
 	busy     bool
-	rec      *audit.Recorder
-	n        int
+	// reexecArgs is the argv after "rc" the last re-exec was given.
+	reexecArgs []string
+	rec        *audit.Recorder
+	n          int
 }
 
 func newEnv(t *testing.T, level Level, mut ...func(*Options)) *env {
@@ -170,7 +172,7 @@ func newEnv(t *testing.T, level Level, mut ...func(*Options)) *env {
 			Drain:    func(_ context.Context, d time.Duration) bool { e.drained = d; return false },
 			DrainOwn: func(context.Context, time.Duration) bool { e.drains++; return !e.busy },
 			Undrain:  func() { e.undrains++ },
-			Reexec:   func() error { e.reexec++; return nil },
+			Reexec:   func(args []string) error { e.reexec++; e.reexecArgs = args; return nil },
 		},
 	}
 	for _, f := range mut {

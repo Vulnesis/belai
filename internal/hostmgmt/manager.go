@@ -101,7 +101,8 @@ func (l Level) String() string {
 	return "off"
 }
 
-// Gates are the daemon's rc flags, reported and obeyed, never changed.
+// Gates are the daemon's rc flags, reported and obeyed. Only rc_restart
+// changes them, by relaunching the daemon with new flags (relaunch.go).
 type Gates struct {
 	WebControls, WebShell, WebProjectSettings, AllowGuardrailsOff, NoClone, AllowPrivateCIDR bool
 }
@@ -136,9 +137,9 @@ type Hooks struct { // nosec VNX-1043 -- callback bag: the rc daemon functions h
 	// fleet workers, which are processes of their own. It reports whether they
 	// ended within wait.
 	DrainOwn func(ctx context.Context, wait time.Duration) bool
-	// Reexec replaces the daemon with a fresh copy of itself. It returns only
-	// on failure.
-	Reexec func() error
+	// Reexec replaces the daemon with a fresh copy of itself, with args as its
+	// argv after "rc" (nil keeps the current one). It returns only on failure.
+	Reexec func(args []string) error
 	// PlanSessionDelete finds what one session keeps on this host, from a scan
 	// made now. It returns the refusal reason when it cannot be deleted.
 	PlanSessionDelete func(ctx context.Context, r SessionRef) (SessionDeletion, string)

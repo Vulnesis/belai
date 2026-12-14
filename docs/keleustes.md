@@ -849,6 +849,34 @@ the broker as this user's systemd unit or launchd agent. A preview carries no
 token, and no other action's grant is read. Steps that need root are handed to
 a person with the exact command; belai never runs `sudo`.
 
+### Relaunch with new flags
+
+`rc_restart` can also change the daemon's own flags. It is a provision action,
+so it needs the provision gate, a dry run and the host name typed to confirm.
+Each parameter it is given replaces that flag. A flag it is not given keeps its
+current value.
+
+| Parameter | Flag |
+|---|---|
+| `web_controls` (`true`/`false`) | `--web-controls` |
+| `web_allow_guardrails_off` (`true`/`false`) | `--web-allow-guardrails-off` (needs `--web-controls` after the relaunch) |
+| `web_project_settings` (`true`/`false`) | `--web-project-settings` |
+| `web_shell` (`true`/`false`) | `--web-shell` |
+| `no_clone` (`true`/`false`) | `--no-clone` |
+| `max` (1 to 256) | `--max` |
+| `max_workers` (1 to 256) | `--max-workers` |
+| `factory_reserved_workers` (0 to 256) | `--factory-reserved-workers` |
+| `idle_s` (60 to 604800) | `--idle` |
+
+The preview shows the new argv and each change. A relaunch never touches
+`--keleustes-manage`, `--keleustes-shell`, `--dir` or `--allow-private-cidr`.
+
+The daemon drains first, then re-execs with the rewritten argv. The new flags
+last only as long as this daemon runs: a service unit that restarts it, or a
+person who runs `belai rc` again, starts it with that unit's or person's own
+flags. Relaunch a host with `--web-controls` before a workflow that drives its
+sessions' controls, such as a factory's `tests_on_fail`.
+
 ### Updates
 
 Keleustes keeps Belai and the Vulnesis CLI on a joined host up to date

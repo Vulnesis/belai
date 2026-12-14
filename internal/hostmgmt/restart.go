@@ -86,7 +86,7 @@ func (m *Manager) checkRestart(id string) bool {
 	m.settleOffline(id, stateFailed, why+"; rolled back to belai.prev")
 	if m.o.Hooks.Reexec != nil {
 		// Into the restored binary. On success this does not return.
-		if err := m.o.Hooks.Reexec(); err != nil {
+		if err := m.o.Hooks.Reexec(nil); err != nil {
 			m.o.Logf("host management: re-exec after rollback: %v", err)
 		}
 	}
