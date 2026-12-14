@@ -267,5 +267,5 @@ func runComponentRelaunch(ctx context.Context, c *call, _ *Plan) result {
 		m.o.Hooks.Undrain()
 		return failed(err.Error())
 	}
-	return m.reexec(ctx, c, updater.Plain(v))
+	return m.reexec(ctx, c, updater.Plain(v), nil)
 }

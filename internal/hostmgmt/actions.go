@@ -107,7 +107,9 @@ func init() {
 			"remove_credentials", pBool, "scope", pEnum("user", "project"), "path", pOfferedDir), plan: planProductConfigure, run: runSteps},
 		"product_auth":  {class: ClassProvision, params: ps("product!", pEnum(products.CLI)), plan: planProductAuth, run: runProductAuth},
 		"belai_upgrade": {class: ClassProvision, params: ps("version", pVersion), plan: planBelaiUpgrade, run: runSteps},
-		"rc_restart":    {class: ClassProvision, params: ps("force_after_s", pInt(0, 3600), "expect_version", pVersion), plan: planRCRestart, run: runRCRestart},
+		// rc_restart may also relaunch with new rc flags (relaunch.go).
+		"rc_restart": {class: ClassProvision, params: relaunchParamSpecs(ps("force_after_s", pInt(0, 3600), "expect_version", pVersion)),
+			plan: planRCRestart, run: runRCRestart},
 		"repo_clone": {class: ClassProvision, params: ps("forge_host!", pHost, "owner!", pOwner, "name!", pIdent, "depth", pInt(1, 100000)),
 			plan: planRepoClone, run: runRepoClone},
 

@@ -82,13 +82,25 @@ func planRCRestart(_ context.Context, c *call) (*Plan, string) {
 	if force == "" {
 		force = "300"
 	}
-	argv := append([]string{c.m.o.Exe}, c.m.o.Args...)
+	set := relaunchSet(c.p)
+	changes, why := relaunchNotes(c.m.o.Gates, set)
+	if why != "" {
+		return nil, why
+	}
+	args := c.m.o.Args
+	if len(set) > 0 {
+		args = rewriteRCArgs(args, set)
+	}
+	argv := append([]string{c.m.o.Exe, "rc"}, args...)
 	params := map[string]string{"force_after_s": force}
 	if v := c.p["expect_version"]; v != "" {
 		params["expect_version"] = v
 	}
-	return &Plan{Params: params, Steps: []Step{{Argv: argv}},
-		Notes: []string{"new dispatches are refused while it drains; it re-execs once sessions and workers reach 0 or force_after_s passes"}}, ""
+	for k, v := range set {
+		params[k] = v
+	}
+	notes := append([]string{"new dispatches are refused while it drains; it re-execs once sessions and workers reach 0 or force_after_s passes"}, changes...)
+	return &Plan{Params: params, Steps: []Step{{Argv: argv}}, Notes: notes}, ""
 }
 
 // runRCRestart drains, then re-execs. The update before the re-exec leaves
@@ -102,13 +114,24 @@ func runRCRestart(ctx context.Context, c *call, pl *Plan) result {
 	if forced {
 		c.line(ctx, "force_after_s passed with work still running")
 	}
-	return c.m.reexec(ctx, c, pl.Params["expect_version"])
+	// The new argv after "rc" when the restart changes flags; nil keeps the
+	// daemon's own.
+	var args []string
+	if len(relaunchSet(pl.Params)) > 0 {
+		args = pl.Steps[0].Argv[2:]
+	}
+	return c.m.reexec(ctx, c, pl.Params["expect_version"], args)
 }
 
-// reexec replaces this process with the binary on disk. It returns only when
-// that failed, with the daemon taking work again.
-func (m *Manager) reexec(ctx context.Context, c *call, expect string) result {
-	c.line(ctx, "re-exec "+strings.Join(displayArgv(m.o.UserHome, append([]string{m.o.Exe}, m.o.Args...)), " "))
+// reexec replaces this process with the binary on disk, with args as its argv
+// after "rc" (nil keeps the daemon's own). It returns only when that failed,
+// with the daemon taking work again.
+func (m *Manager) reexec(ctx context.Context, c *call, expect string, args []string) result {
+	shown := m.o.Args
+	if args != nil {
+		shown = args
+	}
+	c.line(ctx, "re-exec "+strings.Join(displayArgv(m.o.UserHome, append([]string{m.o.Exe, "rc"}, shown...)), " "))
 	c.m.update(ctx, c, &nodev1.HostActionUpdate{State: stateRunning, Step: "reexec", Pct: 90}, "")
 	mk := restartMarker{ActionID: c.a.GetId(), Expect: expect, Exe: c.m.o.Exe}
 	if prev := filepath.Join(filepath.Dir(c.m.o.Exe), "belai.prev"); fileExists(prev) {
@@ -120,7 +143,7 @@ func (m *Manager) reexec(ctx context.Context, c *call, expect string) result {
 		}
 		return failed("the restart marker could not be written; not restarting")
 	}
-	err := c.m.o.Hooks.Reexec()
+	err := c.m.o.Hooks.Reexec(args)
 	if err != nil {
 		_ = os.Remove(c.m.markerPath())
 	}
