@@ -957,6 +957,11 @@ belai is the lowest-priority reporter for a machine:
   `$COMPUTERNAME`.
 - It sends paths home-relative, strips credentials from remote URLs, and
   never sends file contents or tool output.
+- It resolves SSH host aliases. For a remote such as
+  `git@github-work:acme/api.git` it runs `ssh -G github-work` (local config
+  only, no network, 5 s limit, answers kept 10 minutes) and reports the
+  `hostname` it gives, such as `github.com`, as the remote's host. The URL is
+  sent unchanged. Keleustes can then link the clone to its forge repository.
 - It runs no readiness fixes. A fix Keleustes asks for is answered with a
   note to run the command on the machine.
 

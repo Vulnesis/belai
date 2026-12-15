@@ -344,6 +344,7 @@ func (m *Manager) readinessScan(ctx context.Context, st *readinessState, only []
 			rep.Repos = append(rep.Repos, m.readRepo(ctx, git, d, window))
 		}
 		rep.GitGlobal = m.gitConfig(ctx, git, "", true)
+		resolveSSHAliases(ctx, rep.Repos)
 	}
 	rep.Tools = probeTools(cfg.GetTools())
 	rep.Keys = m.sshKeys()
@@ -783,7 +784,7 @@ func forgeCLIs(ctx context.Context, repos []*nodev1.ReadinessRepo, extra []strin
 	}
 	for _, r := range repos {
 		for _, rm := range r.GetRemotes() {
-			h := remoteHost(rm.GetUrl())
+			h := remoteHostOf(rm)
 			add(forgeOfHost(h), h)
 		}
 	}
