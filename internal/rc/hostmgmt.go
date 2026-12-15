@@ -35,7 +35,7 @@ type HostHooks struct {
 	Clone           func(ctx context.Context, forgeHost, owner, name, parent, dir string, depth int) (string, string)
 	Drain           func(ctx context.Context, forceAfter time.Duration) bool
 	Undrain         func()
-	Reexec          func() error
+	Reexec          func(args []string) error
 }
 
 // restartingReason is the refusal while the daemon drains for a restart.
@@ -126,13 +126,18 @@ func (d *Daemon) drain(ctx context.Context, forceAfter time.Duration) bool {
 // drainPoll is how often drain looks.
 var drainPoll = time.Second
 
-// reexec replaces this process with a fresh copy of itself (reexec_*.go).
-var reexec = func() error {
+// reexec replaces this process with a fresh copy of itself (reexec_*.go),
+// with args as its argv after "rc"; nil keeps this process's own.
+var reexec = func(args []string) error {
 	exe, err := os.Executable()
 	if err != nil {
 		return err
 	}
-	return execSelf(exe, os.Args, os.Environ())
+	argv := os.Args
+	if args != nil {
+		argv = append([]string{os.Args[0], "rc"}, args...)
+	}
+	return execSelf(exe, argv, os.Environ())
 }
 
 var errNoReexec = errors.New("this platform cannot re-exec")

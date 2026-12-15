@@ -82,13 +82,25 @@ func planRCRestart(_ context.Context, c *call) (*Plan, string) {
 	if force == "" {
 		force = "300"
 	}
-	argv := append([]string{c.m.o.Exe}, c.m.o.Args...)
+	set := relaunchSet(c.p)
+	changes, why := relaunchNotes(c.m.o.Gates, set)
+	if why != "" {
+		return nil, why
+	}
+	args := c.m.o.Args
+	if len(set) > 0 {
+		args = rewriteRCArgs(args, set)
+	}
+	argv := append([]string{c.m.o.Exe, "rc"}, args...)
 	params := map[string]string{"force_after_s": force}
 	if v := c.p["expect_version"]; v != "" {
 		params["expect_version"] = v
 	}
-	return &Plan{Params: params, Steps: []Step{{Argv: argv}},
-		Notes: []string{"new dispatches are refused while it drains; it re-execs once sessions and workers reach 0 or force_after_s passes"}}, ""
+	for k, v := range set {
+		params[k] = v
+	}
+	notes := append([]string{"new dispatches are refused while it drains; it re-execs once sessions and workers reach 0 or force_after_s passes"}, changes...)
+	return &Plan{Params: params, Steps: []Step{{Argv: argv}}, Notes: notes}, ""
 }
 
 // runRCRestart drains, then re-execs. The update before the re-exec leaves
@@ -111,7 +123,13 @@ func runRCRestart(ctx context.Context, c *call, pl *Plan) result {
 	if err := c.m.writeMarker(mk); err != nil {
 		return failed("the restart marker could not be written; not restarting")
 	}
-	err := c.m.o.Hooks.Reexec()
+	// The new argv after "rc" when the restart changes flags; nil keeps the
+	// daemon's own.
+	var args []string
+	if len(relaunchSet(pl.Params)) > 0 {
+		args = pl.Steps[0].Argv[2:]
+	}
+	err := c.m.o.Hooks.Reexec(args)
 	if err != nil {
 		_ = os.Remove(c.m.markerPath())
 	}

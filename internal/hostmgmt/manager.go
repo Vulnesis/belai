@@ -97,7 +97,8 @@ func (l Level) String() string {
 	return "off"
 }
 
-// Gates are the daemon's rc flags, reported and obeyed, never changed.
+// Gates are the daemon's rc flags, reported and obeyed. Only rc_restart
+// changes them, by relaunching the daemon with new flags (relaunch.go).
 type Gates struct {
 	WebControls, WebShell, WebProjectSettings, AllowGuardrailsOff, NoClone, AllowPrivateCIDR bool
 }
@@ -127,9 +128,9 @@ type Hooks struct {
 	// Drain stops the daemon taking new work and waits until its sessions and
 	// workers end or forceAfter passes. It reports whether it gave up waiting.
 	Drain func(ctx context.Context, forceAfter time.Duration) (forced bool)
-	// Reexec replaces the daemon with a fresh copy of itself. It returns only
-	// on failure.
-	Reexec func() error
+	// Reexec replaces the daemon with a fresh copy of itself, with args as its
+	// argv after "rc" (nil keeps the current one). It returns only on failure.
+	Reexec func(args []string) error
 	// Undrain lets the daemon take work again after a failed restart.
 	Undrain func()
 }
@@ -312,6 +313,12 @@ func (m *Manager) Run(ctx context.Context, t Transport) error {
 	go func() { defer wg.Done(); m.reportLoop(ctx) }()
 	go func() { defer wg.Done(); m.streamLoop(ctx) }()
 	go func() { defer wg.Done(); m.workLoop(ctx) }()
+	// Readiness (readiness.go): heartbeats, and a scan only when Keleustes
+	// says belai owns the machine. Needs at least the read gate.
+	if rt, ok := t.(ReadinessTransport); ok && m.o.Level >= LevelRead {
+		wg.Add(1)
+		go func() { defer wg.Done(); m.readinessLoop(ctx, rt) }()
+	}
 	wg.Wait()
 	return nil
 }

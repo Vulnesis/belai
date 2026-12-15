@@ -36,9 +36,10 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	Host_Report_FullMethodName   = "/keleustes.node.v1.Host/Report"
-	Host_Actions_FullMethodName  = "/keleustes.node.v1.Host/Actions"
-	Host_Progress_FullMethodName = "/keleustes.node.v1.Host/Progress"
+	Host_Report_FullMethodName    = "/keleustes.node.v1.Host/Report"
+	Host_Actions_FullMethodName   = "/keleustes.node.v1.Host/Actions"
+	Host_Progress_FullMethodName  = "/keleustes.node.v1.Host/Progress"
+	Host_Readiness_FullMethodName = "/keleustes.node.v1.Host/Readiness"
 )
 
 // HostClient is the client API for Host service.
@@ -52,6 +53,11 @@ type HostClient interface {
 	// Progress and results of a HostAction, in seq order per action. The
 	// first update for an action acks it.
 	Progress(ctx context.Context, in *HostActionUpdate, opts ...grpc.CallOption) (*Ok, error)
+	// A readiness report (or a digest-only heartbeat) from the reporter on a
+	// machine: kls-broker, a satellite Keleustes, or belai when asked. The ack
+	// says whether this reporter owns the machine, whether a full report is
+	// wanted, the scan settings to use, and any rescans asked for.
+	Readiness(ctx context.Context, in *ReadinessReport, opts ...grpc.CallOption) (*ReadinessAck, error)
 }
 
 type hostClient struct {
@@ -101,6 +107,16 @@ func (c *hostClient) Progress(ctx context.Context, in *HostActionUpdate, opts ..
 	return out, nil
 }
 
+func (c *hostClient) Readiness(ctx context.Context, in *ReadinessReport, opts ...grpc.CallOption) (*ReadinessAck, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ReadinessAck)
+	err := c.cc.Invoke(ctx, Host_Readiness_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // HostServer is the server API for Host service.
 // All implementations must embed UnimplementedHostServer
 // for forward compatibility.
@@ -112,6 +128,11 @@ type HostServer interface {
 	// Progress and results of a HostAction, in seq order per action. The
 	// first update for an action acks it.
 	Progress(context.Context, *HostActionUpdate) (*Ok, error)
+	// A readiness report (or a digest-only heartbeat) from the reporter on a
+	// machine: kls-broker, a satellite Keleustes, or belai when asked. The ack
+	// says whether this reporter owns the machine, whether a full report is
+	// wanted, the scan settings to use, and any rescans asked for.
+	Readiness(context.Context, *ReadinessReport) (*ReadinessAck, error)
 	mustEmbedUnimplementedHostServer()
 }
 
@@ -130,6 +151,9 @@ func (UnimplementedHostServer) Actions(*HostActionsRequest, grpc.ServerStreaming
 }
 func (UnimplementedHostServer) Progress(context.Context, *HostActionUpdate) (*Ok, error) {
 	return nil, status.Error(codes.Unimplemented, "method Progress not implemented")
+}
+func (UnimplementedHostServer) Readiness(context.Context, *ReadinessReport) (*ReadinessAck, error) {
+	return nil, status.Error(codes.Unimplemented, "method Readiness not implemented")
 }
 func (UnimplementedHostServer) mustEmbedUnimplementedHostServer() {}
 func (UnimplementedHostServer) testEmbeddedByValue()              {}
@@ -199,6 +223,24 @@ func _Host_Progress_Handler(srv interface{}, ctx context.Context, dec func(inter
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Host_Readiness_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReadinessReport)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(HostServer).Readiness(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Host_Readiness_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(HostServer).Readiness(ctx, req.(*ReadinessReport))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // Host_ServiceDesc is the grpc.ServiceDesc for Host service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -213,6 +255,10 @@ var Host_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "Progress",
 			Handler:    _Host_Progress_Handler,
+		},
+		{
+			MethodName: "Readiness",
+			Handler:    _Host_Readiness_Handler,
 		},
 	},
 	Streams: []grpc.StreamDesc{

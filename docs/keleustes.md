@@ -732,6 +732,58 @@ never run twice. `product_auth` passes `VULNETIX_API_KEY` and
 only. Steps that need root are handed to a person with the exact command;
 belai never runs `sudo`.
 
+### Relaunch with new flags
+
+`rc_restart` can also change the daemon's own flags. It is a provision action,
+so it needs the provision gate, a dry run and the host name typed to confirm.
+Each parameter it is given replaces that flag. A flag it is not given keeps its
+current value.
+
+| Parameter | Flag |
+|---|---|
+| `web_controls` (`true`/`false`) | `--web-controls` |
+| `web_allow_guardrails_off` (`true`/`false`) | `--web-allow-guardrails-off` (needs `--web-controls` after the relaunch) |
+| `web_project_settings` (`true`/`false`) | `--web-project-settings` |
+| `web_shell` (`true`/`false`) | `--web-shell` |
+| `no_clone` (`true`/`false`) | `--no-clone` |
+| `max` (1 to 256) | `--max` |
+| `max_workers` (1 to 256) | `--max-workers` |
+| `factory_reserved_workers` (0 to 256) | `--factory-reserved-workers` |
+| `idle_s` (60 to 604800) | `--idle` |
+
+The preview shows the new argv and each change. A relaunch never touches
+`--keleustes-manage`, `--keleustes-shell`, `--dir` or `--allow-private-cidr`.
+
+The daemon drains first, then re-execs with the rewritten argv. The new flags
+last only as long as this daemon runs: a service unit that restarts it, or a
+person who runs `belai rc` again, starts it with that unit's or person's own
+flags. Relaunch a host with `--web-controls` before a workflow that drives its
+sessions' controls, such as a factory's `tests_on_fail`.
+
+### Readiness
+
+With the gate at `read` or above, `belai rc` also reports readiness on
+`Host.Readiness` (`internal/hostmgmt/readiness.go`; see the Keleustes
+readiness guide). This report covers the machine's git repositories, the
+tools their CI names, forge CLI sign-in, and git identity and signing.
+
+belai is the lowest-priority reporter for a machine:
+
+- It starts with a heartbeat every 20 s. It walks folders only when
+  Keleustes says belai owns the machine, that is, when no Keleustes,
+  satellite or `kls-broker` reports for it.
+- When Keleustes asks, it sends a full or targeted report. Keleustes gives
+  the folders to walk, their depth and time budget, and the programs to
+  look for.
+- It identifies the machine by the same key Keleustes computes:
+  `/etc/machine-id` or the platform UUID, plus `$USER` (`$USERNAME` on
+  Windows). It reads the hostname from `$HOSTNAME`, `/etc/hostname` or
+  `$COMPUTERNAME`.
+- It sends paths home-relative, strips credentials from remote URLs, and
+  never sends file contents or tool output.
+- It runs no readiness fixes. A fix Keleustes asks for is answered with a
+  note to run the command on the machine.
+
 ## Commands
 
 | Command | What it does |
