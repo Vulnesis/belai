@@ -16,7 +16,7 @@ import (
 // block.
 func fleetMockAnthropic(t *testing.T) *httptest.Server {
 	t.Helper()
-	return fleetServer(func(r *http.Request) (system, lastUser string, wrote bool, err error) {
+	return fleetServer(t, func(r *http.Request) (system, lastUser string, results int, err error) {
 		if !strings.HasSuffix(r.URL.Path, "/v1/messages") {
 			err = fmt.Errorf("not the Anthropic messages endpoint: %s", r.URL.Path)
 			return
@@ -28,7 +28,9 @@ func fleetMockAnthropic(t *testing.T) *httptest.Server {
 		system, _ = anthropicText(req.System)
 		for _, m := range req.Messages {
 			text, result := anthropicText(m.Content)
-			wrote = wrote || result
+			if result {
+				results++
+			}
 			if m.Role == "user" && text != "" {
 				lastUser = text
 			}
@@ -96,7 +98,7 @@ func TestFleetFlowIsTheSameOnEveryWireSurface(t *testing.T) {
 			run("-prompt=WRITER-PERSONA. Implement the attached item.", "-tools=Read,Write,update_plan", "-claim=backlog:docs", "-to=review")
 			it = e.item(promptOnly)
 			if it.List != kanban.Review || !strings.HasPrefix(it.Branch, "belai/"+promptOnly) {
-				t.Fatalf("after the prompt-only worker: %s %q", it.List, it.Branch)
+				t.Fatalf("after the prompt-only worker: %s %q\n%s", it.List, it.Branch, strings.Join(historyNotes(it), "\n"))
 			}
 			if got := e.git("show", it.Branch+":hello.txt"); got != "hello" {
 				t.Fatalf("prompt-only branch content %q", got)
