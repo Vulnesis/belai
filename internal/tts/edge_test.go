@@ -186,7 +186,11 @@ func TestEdgeRefusesABadVoiceAndEmptyText(t *testing.T) {
 
 func TestEdgeCorrectsClockSkewFromTheDateHeaderAndRetries(t *testing.T) {
 	f := newFakeEdge(t)
+	// The token changes every 300 s, and the corrected clock is only good to
+	// about a second (Date has whole seconds), so put the server's clock in
+	// the middle of a window: near an edge the test would flake.
 	ahead := time.Now().Add(2 * time.Hour).UTC()
+	ahead = time.Unix(ahead.Unix()-ahead.Unix()%300+150, 0).UTC()
 	f.date = ahead.Format(http.TimeFormat)
 	f.status = func(n int32) int {
 		if n == 1 {
