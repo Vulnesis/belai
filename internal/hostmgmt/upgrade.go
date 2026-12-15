@@ -83,7 +83,7 @@ func planRCRestart(_ context.Context, c *call) (*Plan, string) {
 		force = "300"
 	}
 	set := relaunchSet(c.p)
-	changes, why := relaunchNotes(c.m.o.Gates, set)
+	changes, why := relaunchNotes(c.m.o.Gates, set, persists(c.p))
 	if why != "" {
 		return nil, why
 	}
@@ -98,6 +98,9 @@ func planRCRestart(_ context.Context, c *call) (*Plan, string) {
 	}
 	for k, v := range set {
 		params[k] = v
+	}
+	if !persists(c.p) {
+		params["persist"] = "false"
 	}
 	notes := append([]string{"new dispatches are refused while it drains; it re-execs once sessions and workers reach 0 or force_after_s passes"}, changes...)
 	return &Plan{Params: params, Steps: []Step{{Argv: argv}}, Notes: notes}, ""
@@ -117,8 +120,15 @@ func runRCRestart(ctx context.Context, c *call, pl *Plan) result {
 	// The new argv after "rc" when the restart changes flags; nil keeps the
 	// daemon's own.
 	var args []string
-	if len(relaunchSet(pl.Params)) > 0 {
+	if set := relaunchSet(pl.Params); len(set) > 0 {
 		args = pl.Steps[0].Argv[2:]
+		if persists(pl.Params) && c.m.o.Home != "" {
+			if err := saveRCFlags(c.m.o.Home, set); err != nil {
+				c.line(ctx, "the new flags could not be saved for the next start: "+err.Error())
+			} else {
+				c.line(ctx, "saved the new flags for the next start ("+RCFlagsFile+")")
+			}
+		}
 	}
 	return c.m.reexec(ctx, c, pl.Params["expect_version"], args)
 }

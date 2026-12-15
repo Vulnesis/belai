@@ -871,11 +871,24 @@ current value.
 The preview shows the new argv and each change. A relaunch never touches
 `--keleustes-manage`, `--keleustes-shell`, `--dir` or `--allow-private-cidr`.
 
-The daemon drains first, then re-execs with the rewritten argv. The new flags
-last only as long as this daemon runs: a service unit that restarts it, or a
-person who runs `belai rc` again, starts it with that unit's or person's own
-flags. Relaunch a host with `--web-controls` before a workflow that drives its
-sessions' controls, such as a factory's `tests_on_fail`.
+The daemon drains first, then re-execs with the rewritten argv. Relaunch a
+host with `--web-controls` before a workflow that drives its sessions'
+controls, such as a factory's `tests_on_fail`.
+
+Before the re-exec, the flags the relaunch changed are saved in
+`~/.vulnesis/belai/rc/rc-flags.json`, merged with any saved earlier. Every
+later `belai rc` start applies each saved flag that its own command line does
+not set: a start by hand, at login, from a service unit or by Keleustes keeps
+what the console chose, and a flag typed on the command line still wins. The
+start prints the saved flags it applied. The inventory reports the saved flags
+(`RcGates.saved_flags`) and that this belai keeps them (`keeps_flags`).
+
+| Parameter | Effect |
+|---|---|
+| `persist` (`true`/`false`, default `true`) | `false`: the new flags last only as long as this daemon, and nothing is saved |
+
+`belai rc --reset-flags` deletes the saved flags, so `belai rc` starts with its
+command-line flags only.
 
 ### Updates
 

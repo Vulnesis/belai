@@ -141,11 +141,18 @@ func runRCCLI(ctx context.Context, args []string, stdout, stderr io.Writer) int 
 	keleustesUpdates := fs.Bool("keleustes-updates", true, "let a Keleustes console keep Belai and the Vulnesis CLI on this host on their latest signed release, unless --keleustes-manage=off; Belai restarts into a new version only when a person clicks Relaunch")
 	var allowCIDRs cidrList
 	fs.Var(&allowCIDRs, "allow-private-cidr", "let WebFetch reach this private-use range (repeatable); loopback and link-local are never allowed, and every other private address stays refused")
+	resetFlags := fs.Bool("reset-flags", false, "forget the flags a Keleustes relaunch saved for rc's next start, then exit")
 	if err := fs.Parse(args); err != nil {
 		if err == flag.ErrHelp {
 			return 0
 		}
 		return 2
+	}
+	if *resetFlags {
+		return rcResetFlags(stdout, stderr)
+	}
+	if !*status && !*stop {
+		rcApplySavedFlags(fs, stderr)
 	}
 	// Remote control is for a host nobody sits at, so it never opens a browser
 	// here: a person who is needed is told through the website. The daemon, the
@@ -423,6 +430,49 @@ func flagGiven(fs *flag.FlagSet, name string) bool {
 		}
 	})
 	return given
+}
+
+// rcApplySavedFlags sets each flag a Keleustes relaunch saved
+// (hostmgmt.RCFlagsFile) that the command line did not: a flag typed there
+// wins. A saved flag counts as given afterwards, as if it was typed.
+func rcApplySavedFlags(fs *flag.FlagSet, stderr io.Writer) {
+	home, err := config.GlobalDir()
+	if err != nil {
+		return
+	}
+	saved, err := hostmgmt.LoadRCFlags(home)
+	if err != nil {
+		fmt.Fprintf(stderr, "belai rc: ignoring %s: %v\n", hostmgmt.RCFlagsPath(home), err)
+		return
+	}
+	var used []string
+	for _, f := range hostmgmt.RCFlagArgs(saved) {
+		if flagGiven(fs, f.Name) {
+			continue
+		}
+		if err := fs.Set(f.Name, f.Value); err != nil {
+			fmt.Fprintf(stderr, "belai rc: saved --%s=%s: %v\n", f.Name, f.Value, err)
+			continue
+		}
+		used = append(used, "--"+f.Name+"="+f.Value)
+	}
+	if len(used) > 0 {
+		fmt.Fprintf(stderr, "Flags a relaunch saved: %s (belai rc --reset-flags forgets them)\n", strings.Join(used, " "))
+	}
+}
+
+// rcResetFlags removes the flags a relaunch saved.
+func rcResetFlags(stdout, stderr io.Writer) int {
+	home, err := config.GlobalDir()
+	if err == nil {
+		err = hostmgmt.ResetRCFlags(home)
+	}
+	if err != nil {
+		fmt.Fprintln(stderr, "belai rc:", err)
+		return 1
+	}
+	fmt.Fprintln(stdout, "belai rc starts with its command-line flags only")
+	return 0
 }
 
 // rcClient builds the sync client with the Vulnetix CLI credential, re-read
