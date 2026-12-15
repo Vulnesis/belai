@@ -241,7 +241,9 @@ type Manager struct {
 	changed  chan struct{}
 	running  string // the action id being worked on
 	lastSent string // hash of the last inventory reported
-	t        Transport
+	// reportErr is why the last Host.Report failed; "" once one is sent.
+	reportErr string
+	t         Transport
 	probeCache
 
 	up     *updater.Updater
@@ -470,13 +472,32 @@ func (m *Manager) report(ctx context.Context, always bool) error {
 	}
 	rctx, cancel := context.WithTimeout(ctx, 20*time.Second)
 	defer cancel()
-	if err := m.transport().Report(rctx, inv); err != nil {
-		return err
-	}
+	err := m.transport().Report(rctx, inv)
 	m.mu.Lock()
-	m.lastSent = h
+	was := m.reportErr
+	if err != nil {
+		m.reportErr = err.Error()
+	} else {
+		m.lastSent, m.reportErr = h, ""
+	}
+	now := m.reportErr
 	m.mu.Unlock()
-	return nil
+	// Keleustes shows "not reported" for a host whose reports fail, so say
+	// why here, once per new reason, and when reports go through again.
+	switch {
+	case err != nil && now != was && !errors.Is(err, errNoTransport):
+		m.o.Logf("host management: inventory report failed: %v", err)
+	case err == nil && was != "":
+		m.o.Logf("host management: inventory reported again")
+	}
+	return err
+}
+
+// ReportError is why the last inventory report failed; "" when it was sent.
+func (m *Manager) ReportError() string {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	return m.reportErr
 }
 
 // inventoryHash hashes a snapshot without its timestamps.

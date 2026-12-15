@@ -16,6 +16,7 @@ belai rc --web-project-settings  # the website edits project preferences here
 belai rc --web-shell          # web sessions run a shell line here, under the TUI's sandbox
 belai rc --status
 belai rc --stop
+belai rc --reset-flags       # forget the flags a Keleustes relaunch saved (docs/keleustes.md)
 ```
 
 ## What it needs

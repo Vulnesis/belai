@@ -13,8 +13,9 @@ import (
 // --keleustes-shell), the offered directories (--dir) and the WebFetch allow
 // list (--allow-private-cidr) are never rewritten.
 //
-// The change lasts as long as this daemon: a service unit or a person who
-// starts `belai rc` again starts it with their own flags.
+// The change is saved for rc's next start too (rc-flags.json, rcflags.go),
+// unless the action's persist param is "false": then it lasts as long as
+// this daemon.
 
 // relaunchFlag is one rc flag an rc_restart parameter sets.
 type relaunchFlag struct {
@@ -48,7 +49,14 @@ func relaunchParamSpecs(base map[string]param) map[string]param {
 	for _, f := range relaunchFlags {
 		base[f.param] = param{check: f.check}
 	}
+	// "false": the new flags are for this relaunch only (rcflags.go).
+	base["persist"] = param{check: pBool}
 	return base
+}
+
+// persists reports whether a relaunch saves its flags for rc's next start.
+func persists(p map[string]string) bool {
+	return p["persist"] != "false"
 }
 
 // flagName reads a flag token: its name and whether it carries "=value".
@@ -124,7 +132,7 @@ func rewriteRCArgs(args []string, set map[string]string) []string {
 
 // relaunchNotes checks the gates the relaunch leaves and says what changes.
 // It returns the refusal reason when the result could not start.
-func relaunchNotes(g Gates, set map[string]string) ([]string, string) {
+func relaunchNotes(g Gates, set map[string]string, persist bool) ([]string, string) {
 	after := func(param string, now bool) bool {
 		if v, ok := set[param]; ok {
 			return v == "true"
@@ -159,8 +167,12 @@ func relaunchNotes(g Gates, set map[string]string) ([]string, string) {
 		}
 		notes = append(notes, fmt.Sprintf("--%s=%s", f.flag, v))
 	}
-	if len(notes) > 0 {
-		notes = append(notes, "the new flags last as long as this daemon: a service unit or `belai rc` started again uses its own")
+	switch {
+	case len(notes) == 0:
+	case persist:
+		notes = append(notes, "the new flags are saved for rc's next start ("+RCFlagsFile+"); flags on its command line win, and `belai rc --reset-flags` forgets them")
+	default:
+		notes = append(notes, "the new flags last as long as this daemon: `belai rc` started again uses its saved and command-line flags")
 	}
 	return notes, ""
 }

@@ -119,7 +119,8 @@ func (m *Manager) limits() *nodev1.HostLimits {
 func (m *Manager) gates() *nodev1.RcGates {
 	g := m.o.Gates
 	return &nodev1.RcGates{WebControls: g.WebControls, WebShell: g.WebShell, WebProjectSettings: g.WebProjectSettings,
-		AllowGuardrailsOff: g.AllowGuardrailsOff, NoClone: g.NoClone, AllowPrivateCidr: g.AllowPrivateCIDR}
+		AllowGuardrailsOff: g.AllowGuardrailsOff, NoClone: g.NoClone, AllowPrivateCidr: g.AllowPrivateCIDR,
+		SavedFlags: m.savedFlags(), KeepsFlags: true}
 }
 
 // repos lists the offered directories and the trusted projects.
