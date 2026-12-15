@@ -76,6 +76,9 @@ type Config struct { // nosec VNX-1043 -- configuration bag: every input of a ha
 	// harness.ThreadNameShape falls back to kls-<sid8>.
 	ThreadName  string
 	Mode, Model string
+	// Args are extra launch arguments from the dispatch, appended to the
+	// argv and checked against the profile's never flags.
+	Args []string
 	// Resume is a native session id to resume.
 	Resume string
 	// Prompt is the first prompt (from the dispatch), "" for none.
@@ -287,7 +290,7 @@ func Run(ctx context.Context, c Config) error { // nosec VNX-1048 -- harness ses
 	}
 	thread := threadName(c)
 	argv, err := s.l.Build(harness.Values{Bin: c.Bin, NativeID: s.native, Model: c.Model, Cwd: c.Cwd, Sid: c.SessionID, ThreadName: thread,
-		Mode: c.Mode, Resume: c.Resume != "", MCPFile: w.MCPFile, MCPJSON: w.MCPJSON, MCPCmd: w.MCPCmd, SettingsFile: w.SettingsFile})
+		Mode: c.Mode, Resume: c.Resume != "", Extra: c.Args, MCPFile: w.MCPFile, MCPJSON: w.MCPJSON, MCPCmd: w.MCPCmd, SettingsFile: w.SettingsFile})
 	if err != nil {
 		return s.refuse(ctx, err.Error())
 	}

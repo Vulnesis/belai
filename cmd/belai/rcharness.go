@@ -54,6 +54,8 @@ func runRCHarnessCLI(ctx context.Context, args []string, stdin io.Reader, stderr
 	nativeID := fs.String("native-id", "", "with -follow: the native session id")
 	nativePath := fs.String("native-path", "", "with -follow: the session's store, as the daemon listed it")
 	livePid := fs.Int("live-pid", 0, "with -follow: the process running the session (0: unknown)")
+	var extra stringList
+	fs.Var(&extra, "arg", "an extra launch argument the person set in Keleustes (repeatable; checked against the profile's never flags)")
 	if err := fs.Parse(args); err != nil {
 		return 2
 	}
@@ -91,7 +93,7 @@ func runRCHarnessCLI(ctx context.Context, args []string, stdin io.Reader, stderr
 		g = grant
 	}
 	if err := runRCHarness(ctx, rcHarnessArgs{dispatch: *dispatch, sid: *sid, id: *id, mode: *mode, model: *model,
-		resume: *resume, keys: *keys, controls: *controls, prompt: sessionsync.CleanPrompt(string(prompt)), grant: g}, stderr); err != nil {
+		resume: *resume, keys: *keys, controls: *controls, prompt: sessionsync.CleanPrompt(string(prompt)), grant: g, args: extra}, stderr); err != nil {
 		fmt.Fprintln(stderr, "belai rc-harness:", err)
 		return 1
 	}
@@ -102,6 +104,7 @@ type rcHarnessArgs struct {
 	dispatch, sid, id, mode, model, resume, keys, prompt string
 	controls                                             bool
 	grant                                                harnessrun.Grant
+	args                                                 []string
 }
 
 func runRCHarness(ctx context.Context, a rcHarnessArgs, stderr io.Writer) error {
@@ -149,7 +152,7 @@ func runRCHarness(ctx context.Context, a rcHarnessArgs, stderr io.Writer) error 
 	sqlite, _ := exec.LookPath("sqlite3")
 	cfg := harnessrun.Config{
 		SessionID: a.sid, DispatchID: a.dispatch, Harness: h, Bin: found[0].Path, Version: found[0].Version,
-		Cwd: cwd, Home: userHome, Mode: a.mode, Model: a.model, Resume: a.resume, Prompt: a.prompt,
+		Cwd: cwd, Home: userHome, Mode: a.mode, Model: a.model, Resume: a.resume, Prompt: a.prompt, Args: a.args,
 		HostID: headless.HostID(), Mirror: be, Controls: a.controls, RemotePrompts: settings.SyncRemotePromptsEnabled(),
 		Stopped: func() (bool, string) { return factorylink.FactoryStopped(home) },
 		KeyMode: a.keys, Grant: a.grant, SQLite: sqlite, Log: stderr,

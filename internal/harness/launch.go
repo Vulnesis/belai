@@ -483,6 +483,10 @@ func (l *Launch) Validate() error {
 	return nil
 }
 
+// NeverPassed reports whether el is, or sets, one of the profile's never
+// flags.
+func (l *Launch) NeverPassed(el string) bool { return l.never(el) }
+
 // never reports whether el is, or sets, a never flag ("--flag" or "--flag=v").
 func (l *Launch) never(el string) bool {
 	for _, f := range l.NeverFlags {
@@ -505,6 +509,9 @@ type Values struct {
 	// MCPFile, MCPJSON and MCPCmd carry the bridge wiring; SettingsFile the
 	// hook settings. Empty leaves the wiring out.
 	MCPFile, MCPJSON, MCPCmd, SettingsFile string
+	// Extra are arguments appended last (a Keleustes dispatch's launch
+	// options), checked against NeverFlags with the rest.
+	Extra []string
 }
 
 // CwdSlug is Claude Code's project directory name for cwd: every "/" and "."
@@ -602,6 +609,7 @@ func (l *Launch) Build(v Values) ([]string, error) {
 	if w := l.Hooks; w != nil && w.How == "flag-file" && v.SettingsFile != "" {
 		out = append(out, w.Flag, v.SettingsFile)
 	}
+	out = append(out, v.Extra...)
 	for _, el := range out {
 		if l.never(el) {
 			return nil, fmt.Errorf("%q may never be passed to this harness", el)
