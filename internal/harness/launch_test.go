@@ -304,3 +304,25 @@ func TestUnverifiedMCPWiringFallsBackToCLI(t *testing.T) {
 		t.Fatal("a bad wire conf validated")
 	}
 }
+
+func TestBuildAppendsExtraArgsAndRefusesNeverFlagsAmongThem(t *testing.T) {
+	l := claude(t)
+	v := Values{Bin: "/bin/claude", NativeID: "0b6f9a3e-1111-4222-8333-444455556666", Cwd: "/w", Sid: "s1",
+		Extra: []string{"--effort", "high", "--append-system-prompt", "Follow CONTRIBUTING.md."}}
+	got, err := l.Build(v)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !slices.Equal(got[len(got)-4:], v.Extra) {
+		t.Fatalf("argv = %q", got)
+	}
+	for _, bad := range []string{"--dangerously-skip-permissions", "--output-format=json", "bypassPermissions"} {
+		v.Extra = []string{bad}
+		if _, err := l.Build(v); err == nil {
+			t.Errorf("%s was passed", bad)
+		}
+		if !l.NeverPassed(bad) {
+			t.Errorf("NeverPassed(%s) = false", bad)
+		}
+	}
+}

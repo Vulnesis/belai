@@ -2,6 +2,7 @@ package rc
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"os"
 	"os/exec"
@@ -28,9 +29,53 @@ import (
 )
 
 // HarnessStart is a Keleustes dispatch's third-party harness fields
-// (Dispatch.harness, harness_mode, harness_resume, harness_keys).
+// (Dispatch.harness, harness_mode, harness_resume, harness_keys), plus the
+// launch options the person set in Keleustes's New session dialog
+// (Args, from the dispatch option OptHarnessArgs).
 type HarnessStart struct {
 	ID, Mode, Resume, Keys string
+	Args                   []string
+}
+
+// OptHarnessArgs is the dispatch option carrying a harness's extra launch
+// arguments: a JSON array of strings, appended to its argv and checked
+// against the profile's never flags like every other argument.
+const OptHarnessArgs = "harness_args"
+
+const (
+	// maxHarnessArgs bounds how many extra arguments one start carries.
+	maxHarnessArgs = 32
+	// maxHarnessArgBytes bounds one argument (an appended system prompt).
+	maxHarnessArgBytes = 16 << 10
+)
+
+// harnessArgs reads OptHarnessArgs; a value that is not a JSON array of
+// strings is refused with the reason.
+func harnessArgs(opts map[string]string) ([]string, string) {
+	raw, ok := opts[OptHarnessArgs]
+	if !ok || raw == "" {
+		return nil, ""
+	}
+	var args []string
+	if err := json.Unmarshal([]byte(raw), &args); err != nil {
+		return nil, "the harness options are not a list of arguments"
+	}
+	return args, ""
+}
+
+// checkHarnessArgs refuses extra arguments of the wrong shape: too many,
+// too long, empty or holding a NUL. The never flags are checked when the
+// argv is built (harness.Launch.Build).
+func checkHarnessArgs(args []string) string {
+	if len(args) > maxHarnessArgs {
+		return "too many harness options"
+	}
+	for _, a := range args {
+		if a == "" || len(a) > maxHarnessArgBytes || strings.ContainsRune(a, 0) {
+			return "a harness option has the wrong shape"
+		}
+	}
+	return ""
 }
 
 // checkHarness validates a harness start against what this host advertises:
@@ -62,6 +107,16 @@ func checkHarness(h HarnessStart, model string, cat *harnessdetect.Catalog) stri
 	if !harnessrun.ValidKeyMode(h.Keys) {
 		return "unknown key mode"
 	}
+	if why := checkHarnessArgs(h.Args); why != "" {
+		return why
+	}
+	if reg, ok := harness.ByID(h.ID); ok && reg.Launch != nil {
+		for _, a := range h.Args {
+			if reg.Launch.NeverPassed(a) {
+				return fmt.Sprintf("%q may never be passed to %s", a, d.Name)
+			}
+		}
+	}
 	return ""
 }
 
@@ -76,6 +131,9 @@ func harnessChildArgs(dispatch, sid string, h HarnessStart, model string, contro
 	}
 	if controls {
 		args = append(args, "-controls")
+	}
+	for _, a := range h.Args {
+		args = append(args, "-arg", a)
 	}
 	return args
 }

@@ -576,8 +576,12 @@ func (d *Daemon) factoryStart(ctx context.Context, fd *nodev1.Dispatch, grant *f
 		return sid, "", why, failed
 	}
 	if h := fd.GetHarness(); h != "" {
+		args, why := harnessArgs(fd.GetOptions())
+		if why != "" {
+			return "", "", why, false
+		}
 		sid, why = d.startHarness(r, HarnessStart{ID: h, Mode: fd.GetHarnessMode(),
-			Resume: fd.GetHarnessResume(), Keys: fd.GetHarnessKeys()}, grant)
+			Resume: fd.GetHarnessResume(), Keys: fd.GetHarnessKeys(), Args: args}, grant)
 		return sid, "", why, strings.HasPrefix(why, "could not start Belai")
 	}
 	switch r.Mode = fd.GetMode(); r.Mode {

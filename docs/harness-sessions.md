@@ -24,14 +24,20 @@ harness's own native transcript. Nothing runs the harness in a print or
 ## Running a session
 
 The rc daemon starts `belai rc-harness -dispatch ID -session-id SID -harness
-ID [-mode M] [-model M] [-resume NATIVE_ID] [-keys MODE] [-controls]` in the
-offered directory. The first prompt is on stdin; a vault grant is on an
+ID [-mode M] [-model M] [-resume NATIVE_ID] [-keys MODE] [-controls]
+[-arg A ...]` in the offered directory. The first prompt is on stdin; a vault grant is on an
 inherited descriptor, as for `belai rc-session`.
 
-- The argv comes only from the profile. Every element is a literal or a
+- Apart from `-arg`, the argv comes only from the profile. Every element is a literal or a
   closed placeholder; a model must match `^[A-Za-z0-9][A-Za-z0-9._:/@-]{0,127}$`;
   a profile's `never_flags` (skip permissions, yolo, print, exec) can never be
   produced.
+- `-arg` (repeatable) carries the launch options the person set in Keleustes's
+  New session dialog, from the dispatch option `harness_args` (a JSON array
+  of strings, at most 32, each at most 16 KiB, no NUL). They are appended
+  after the profile's own arguments and checked against `never_flags` with
+  the rest: the daemon refuses the dispatch before it starts anything, and
+  the argv is checked again when it is built.
 - The harness runs as the leader of its own session and process group with
   `TERM=xterm-256color`, belai's scrubbed tool environment and none of
   belai's own variables.

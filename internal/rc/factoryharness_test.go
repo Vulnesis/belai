@@ -2,6 +2,7 @@ package rc
 
 import (
 	"slices"
+	"strings"
 	"testing"
 
 	"github.com/vulnesis/belai/internal/harnessdetect"
@@ -38,5 +39,42 @@ func TestHarnessChildArgs(t *testing.T) {
 	want := []string{"rc-harness", "-dispatch", "d1", "-session-id", "s1", "-harness", "claude-code", "-mode", "plan", "-keys", "own_login", "-controls"}
 	if !slices.Equal(got, want) {
 		t.Fatal(got)
+	}
+}
+
+func TestHarnessChildArgsCarryExtraArgs(t *testing.T) {
+	got := harnessChildArgs("d1", "s1", HarnessStart{ID: "claude-code", Args: []string{"--effort", "high"}}, "", false)
+	want := []string{"rc-harness", "-dispatch", "d1", "-session-id", "s1", "-harness", "claude-code", "-arg", "--effort", "-arg", "high"}
+	if !slices.Equal(got, want) {
+		t.Fatal(got)
+	}
+}
+
+func TestHarnessArgsReadTheDispatchOption(t *testing.T) {
+	args, why := harnessArgs(map[string]string{OptHarnessArgs: `["--effort","high"]`})
+	if why != "" || !slices.Equal(args, []string{"--effort", "high"}) {
+		t.Fatalf("%q %q", args, why)
+	}
+	if args, why := harnessArgs(map[string]string{}); why != "" || args != nil {
+		t.Fatalf("none: %q %q", args, why)
+	}
+	if _, why := harnessArgs(map[string]string{OptHarnessArgs: `{"a":1}`}); why == "" {
+		t.Fatal("not a list, yet accepted")
+	}
+}
+
+func TestCheckHarnessArgsRefusesTheWrongShape(t *testing.T) {
+	for name, args := range map[string][]string{
+		"empty":    {""},
+		"nul":      {"a\x00b"},
+		"too long": {strings.Repeat("x", maxHarnessArgBytes+1)},
+		"too many": slices.Repeat([]string{"--x"}, maxHarnessArgs+1),
+	} {
+		if checkHarnessArgs(args) == "" {
+			t.Errorf("%s: accepted", name)
+		}
+	}
+	if why := checkHarnessArgs([]string{"--effort", "high"}); why != "" {
+		t.Fatal(why)
 	}
 }
