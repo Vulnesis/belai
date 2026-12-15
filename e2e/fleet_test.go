@@ -33,10 +33,17 @@ type fleetAnswer struct {
 // fleetRoute is the scripted model, independent of the wire format a provider
 // speaks. It answers every call a worker makes: the security classifier, the goal
 // evaluator (always GOAL_COMPLETE; the verification gate makes it ask twice), the
-// reflection turn, and the main model, which writes hello.txt on its first pass
-// and reads it on every later one. wrote is true once a tool result is in the
-// conversation, and call counts the main model's calls.
-func fleetRoute(system, lastUser string, wrote bool, call int) fleetAnswer {
+// reflection turn, and the main model, which writes hello.txt on its first
+// pass, reads it back on the next, and then ends its turn as a model that has
+// finished would. results counts the tool results in the conversation, and
+// call counts the calls.
+//
+// A model that called a tool on every turn would keep a worker without an
+// iteration cap (a prompt-only one) running until a goal evaluator or a budget
+// stopped it, and on a slow machine the budget came first: the card went back
+// to its list as "continued" instead of on to review.
+func fleetRoute(system, lastUser string, results, call int) fleetAnswer {
+	wrote := results > 0
 	switch {
 	case strings.Contains(system, "security classifier"):
 		return fleetAnswer{text: "SAFE"}
@@ -52,17 +59,20 @@ func fleetRoute(system, lastUser string, wrote bool, call int) fleetAnswer {
 		return fleetAnswer{text: "Rejecting the branch.\n", tool: "KanbanOutcome", args: map[string]any{"outcome": "failure", "reason": "hello.txt has no trailing newline"}}
 	case !wrote && strings.Contains(system, "WRITER-PERSONA"):
 		return fleetAnswer{text: "Plan:\n1. Add hello.txt\n[DONE:1]\n", tool: "Write", args: map[string]any{"file_path": "hello.txt", "content": "hello\n"}}
+	case results >= 2:
+		return fleetAnswer{text: "Plan:\n1. Check hello.txt\n[DONE:1]\nhello.txt is at the repository root and reads hello.\n"}
 	}
 	return fleetAnswer{text: "Plan:\n1. Check hello.txt\n[DONE:1]\n", tool: "Read", args: map[string]any{"file_path": "hello.txt", "limit": 10 + call}}
 }
 
 // fleetServer serves fleetRoute in one wire format: decode reads the request,
-// reply writes the answer.
-func fleetServer(decode func(*http.Request) (system, lastUser string, wrote bool, err error), reply func(http.ResponseWriter, fleetAnswer)) *httptest.Server {
+// reply writes the answer. Each call is logged, so a failing test shows how
+// the model was asked and what it said.
+func fleetServer(t *testing.T, decode func(*http.Request) (system, lastUser string, results int, err error), reply func(http.ResponseWriter, fleetAnswer)) *httptest.Server {
 	var mu sync.Mutex
 	calls := 0
 	return httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		system, lastUser, wrote, err := decode(r)
+		system, lastUser, results, err := decode(r)
 		if err != nil {
 			http.Error(w, err.Error(), http.StatusBadRequest)
 			return
@@ -71,7 +81,9 @@ func fleetServer(decode func(*http.Request) (system, lastUser string, wrote bool
 		calls++
 		n := calls
 		mu.Unlock()
-		reply(w, fleetRoute(system, lastUser, wrote, n))
+		a := fleetRoute(system, lastUser, results, n)
+		t.Logf("model call %d: results=%d system=%.80q user=%.120q -> tool=%q text=%.40q", n, results, system, lastUser, a.tool, a.text)
+		reply(w, a)
 	}))
 }
 
@@ -142,7 +154,7 @@ func writeAnthropic(w http.ResponseWriter, a fleetAnswer) {
 // fleetMock is the scripted model in the OpenAI chat shape.
 func fleetMock(t *testing.T) *httptest.Server {
 	t.Helper()
-	return fleetServer(func(r *http.Request) (system, lastUser string, wrote bool, err error) {
+	return fleetServer(t, func(r *http.Request) (system, lastUser string, results int, err error) {
 		var req testutil.ChatRequest
 		if req, err = testutil.DecodeChat(r); err != nil {
 			return
@@ -154,7 +166,7 @@ func fleetMock(t *testing.T) *httptest.Server {
 			case "user":
 				lastUser = m.Content
 			case "tool":
-				wrote = true
+				results++
 			}
 		}
 		return
