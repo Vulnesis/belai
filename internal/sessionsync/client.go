@@ -213,14 +213,14 @@ type RCInfo struct {
 // native session can be resumed, and the names (never values) of the
 // environment variables a key may be handed over in.
 type RCHarness struct {
-	ID         string   `json:"id"`
-	Name       string   `json:"name"`
-	Version    string   `json:"version,omitempty"`
-	Conf       string   `json:"conf,omitempty"`
-	Modes      []string `json:"modes,omitempty"`
-	Resume     bool     `json:"resume,omitempty"`
-	LoggedIn   bool     `json:"loggedIn,omitempty"`
-	Keys       []string `json:"keys,omitempty"`
+	ID       string   `json:"id"`
+	Name     string   `json:"name"`
+	Version  string   `json:"version,omitempty"`
+	Conf     string   `json:"conf,omitempty"`
+	Modes    []string `json:"modes,omitempty"`
+	Resume   bool     `json:"resume,omitempty"`
+	LoggedIn bool     `json:"loggedIn,omitempty"`
+	Keys     []string `json:"keys,omitempty"`
 	// AllowKeys are the key names the session takes as commands (enter, esc,
 	// up, ...): the ones the agent's profile allows.
 	AllowKeys  []string `json:"allowKeys,omitempty"`
