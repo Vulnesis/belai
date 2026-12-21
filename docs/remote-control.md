@@ -624,6 +624,61 @@ whole prompt or start, with the reason, and no turn runs. A pix-assistant
 session takes none, and attachments on a request that is not a session start
 are refused.
 
+### Third-party agents from the web
+
+A host that lists `harness` in its `features` also sends `harnesses`: the
+third-party agents it detected as launchable, each with its registry `id`,
+`name`, `version`, `conf`, its own permission `modes`, whether a native session
+can be resumed (`resume`), whether its own login was found (`loggedIn`),
+`keys`, the names of the environment variables a key may be handed over in,
+and `allowKeys`, the key names the session takes as commands.
+No path, hash or value is sent. The list is detected at start and every ten
+minutes, and the host advertises again when it changes.
+
+A start request that names one runs it in place of a Belai session:
+
+| Field | Meaning |
+| --- | --- |
+| `harness` | the agent's id from `harnesses` |
+| `harnessMode` | one of that agent's `modes` (empty for its default) |
+| `harnessResume` | a native session id to continue, where `resume` is true |
+| `harnessKeys` | `own_login` (default) or `handoff` |
+| `model` | a model id passed to the agent |
+
+It is the harness session Keleustes starts ([harness-sessions.md](harness-sessions.md)):
+the agent's own TUI on a pseudo-terminal, prompts typed into it after the
+host's classifier admits them, its native transcript mirrored. The same checks
+apply (`checkHarness`). A harness start is refused when it also carries a
+Belai `mode`, `profile`, `provider`, `effort`, `resumeSession`, `forkEntry`,
+attachments, extra directories, a branch or a workspace, and the harness
+fields are refused on any request that is not a start.
+
+No key travels from the website. `handoff` hands the agent the keys this host
+already holds for its provider (the ones a `provider_keys_install` stored, or
+the owner's own), only under a name in the profile's `grant_env` and only in
+the agent's own process environment. A host that holds no such key starts the
+agent without one, and the agent reports that it is not signed in. `always` is
+a Keleustes vault setting and is refused from the website.
+
+Stop, interrupt and the agent's own keys are taken from the website as session
+commands (`signal`, `key`), the last two only with `--web-controls`.
+
+### The terminal on the web
+
+A host that lists `screen` posts a harness session's terminal to the website
+while someone watches it: `POST /hosts/{hostId}/sessions/{sessionId}/screen`
+with `{offset, open, cols, rows, data, exit, code, signal}`. `data` is base64
+and already scrubbed of concealed values. A frame with `open` restarts the
+picture at `offset` with up to 256 KiB of replay; a frame without it is output
+that follows `offset`, at most 32 KiB, gathered so that at most two are sent a
+second. The answer is `{viewer, cols, rows}`.
+
+With no viewer the host sends no terminal bytes: it asks for the viewer state
+every five seconds with an empty frame. When a viewer arrives it sends the
+replay, and when the view's size changes it resizes the terminal. Output that
+waits past 1 MiB fails the stream, and the next open sends the replay again.
+The view takes no input: keys go through session commands.
+
 ## Slash commands from the web
 
 A host that holds [custom slash commands](library-items.md#slash-commands) lists them in

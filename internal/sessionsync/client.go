@@ -202,6 +202,29 @@ type RCInfo struct {
 	// (a start request's Branch and Workspace) and "checkout" (a session's
 	// RemoteCommand.Checkout). Nil from an older daemon.
 	Features []string `json:"features,omitempty"`
+	// Harnesses are the third-party agents this host can start in a session
+	// (FeatureHarness): the ones detected as launchable, by registry id.
+	// Facts only. Nil from an older daemon and from a host that has none.
+	Harnesses []RCHarness `json:"harnesses,omitempty"`
+}
+
+// RCHarness is one third-party agent a host offers: its registry id and
+// name, the version found, the permission modes its profile maps, whether a
+// native session can be resumed, and the names (never values) of the
+// environment variables a key may be handed over in.
+type RCHarness struct {
+	ID       string   `json:"id"`
+	Name     string   `json:"name"`
+	Version  string   `json:"version,omitempty"`
+	Conf     string   `json:"conf,omitempty"`
+	Modes    []string `json:"modes,omitempty"`
+	Resume   bool     `json:"resume,omitempty"`
+	LoggedIn bool     `json:"loggedIn,omitempty"`
+	Keys     []string `json:"keys,omitempty"`
+	// AllowKeys are the key names the session takes as commands (enter, esc,
+	// up, ...): the ones the agent's profile allows.
+	AllowKeys  []string `json:"allowKeys,omitempty"`
+	Transcript string   `json:"transcript,omitempty"`
 }
 
 // DispatchClone is the repository a worker or crew request asks the host to
@@ -241,6 +264,11 @@ const (
 	// FeatureAttachments is files and images on a prompt or a session start
 	// (RemotePrompt.Refs, Dispatch.Refs), named by hash and fetched by the host.
 	FeatureAttachments = "attachments"
+	// FeatureHarness is a session start that runs a third-party agent
+	// (Dispatch.Harness) from RCInfo.Harnesses, and FeatureScreen that
+	// session's terminal, posted while someone watches (Client.PostScreen).
+	FeatureHarness = "harness"
+	FeatureScreen  = "screen"
 )
 
 // RCControl is one session control as the website offers it.
@@ -758,6 +786,16 @@ type Dispatch struct {
 	// (Client.SessionFile), checks it against its size and hash, and fills
 	// Attachments, which then take the same admission as a Keleustes one.
 	Refs []AttachmentRef `json:"attachments,omitempty"`
+	// Harness names a third-party agent from RCInfo.Harnesses that a start
+	// runs in place of a Belai session, to a host that lists FeatureHarness:
+	// HarnessMode is one of its own permission modes, HarnessResume a native
+	// session id to continue, and HarnessKeys the key mode ("own_login", or
+	// "handoff" for the keys this host already holds for that agent's
+	// provider). No key travels.
+	Harness       string `json:"harness,omitempty"`
+	HarnessMode   string `json:"harnessMode,omitempty"`
+	HarnessResume string `json:"harnessResume,omitempty"`
+	HarnessKeys   string `json:"harnessKeys,omitempty"`
 }
 
 // AttachmentRef names one file or image the website holds for a prompt or a
@@ -1487,6 +1525,37 @@ func (c *Client) SessionFile(ctx context.Context, hostID, sha string, max int64)
 		return nil, err
 	}
 	return data, nil
+}
+
+// ScreenFrame is one frame of a harness session's terminal for the website:
+// Open starts or restarts the picture at Offset with the replay in Data and
+// the size, otherwise Data is output that follows Offset. Exit ends it.
+// The bytes are already scrubbed of concealed values (harnessrun.Runner).
+type ScreenFrame struct {
+	Offset int64  `json:"offset"`
+	Open   bool   `json:"open,omitempty"`
+	Cols   int    `json:"cols,omitempty"`
+	Rows   int    `json:"rows,omitempty"`
+	Data   []byte `json:"data,omitempty"`
+	Exit   bool   `json:"exit,omitempty"`
+	Code   int    `json:"code,omitempty"`
+	Signal string `json:"signal,omitempty"`
+}
+
+// ScreenState is the website's answer to a frame: whether someone is
+// watching the terminal, and the size their view asks for (0 for none).
+type ScreenState struct {
+	Viewer bool `json:"viewer"`
+	Cols   int  `json:"cols,omitempty"`
+	Rows   int  `json:"rows,omitempty"`
+}
+
+// PostScreen sends one terminal frame of a harness session and returns the
+// viewer state. A frame with no Data, Open or Exit only asks for the state.
+func (c *Client) PostScreen(ctx context.Context, hostID, sessionID string, f ScreenFrame) (ScreenState, error) {
+	var st ScreenState
+	err := c.do(ctx, http.MethodPost, "/hosts/"+url.PathEscape(hostID)+"/sessions/"+url.PathEscape(sessionID)+"/screen", f, &st, requestTimeout)
+	return st, err
 }
 
 // AckDispatch reports what the daemon did with a request: started (with the

@@ -141,3 +141,37 @@ func grantedMCP(server, key string) (string, bool) {
 	}
 	return v, true
 }
+
+// SecretsFor returns the provider secrets this resolver holds whose field
+// reads one of envs, each named by the first such variable: what a host
+// hands to a third-party agent that reads those variables, when its owner
+// asks for the host's own keys. A provider with no value is skipped; one
+// variable is answered once, by the first provider that has it.
+func (r *Resolver) SecretsFor(envs []string) []GrantedSecret {
+	var out []GrantedSecret
+	seen := map[string]bool{}
+	for _, p := range r.providerNames() {
+		for _, f := range r.spec(p) {
+			if !f.Secret {
+				continue
+			}
+			env := ""
+			for _, ev := range f.EnvVars {
+				if slices.Contains(envs, ev) && !seen[ev] {
+					env = ev
+					break
+				}
+			}
+			if env == "" {
+				continue
+			}
+			v, _, ok := r.Lookup(p, f.Name)
+			if !ok || v == "" {
+				continue
+			}
+			seen[env] = true
+			out = append(out, GrantedSecret{Provider: p, Env: env, Value: v})
+		}
+	}
+	return out
+}
