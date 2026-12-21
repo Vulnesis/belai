@@ -400,6 +400,8 @@ func checkStartExtras(r sessionsync.Dispatch) string {
 		return "resume and fork apply to a session start"
 	case r.Fork != "" && r.Resume == "":
 		return "a fork names the session it forks"
+	case len(r.Refs) > 0 && r.Kind != "start":
+		return "attachments apply to a session start"
 	case r.Adhoc != nil && r.Kind != "worker":
 		return "a one-off worker is a worker request"
 	case r.Adhoc != nil && strings.Contains(strings.SplitN(r.Adhoc.Claim, ":", 2)[0], ","):

@@ -125,6 +125,10 @@ type SessionOptions struct { // nosec VNX-1043 -- options bag: every input of a 
 	// (AdmitAttachments with the session's classifier). nil refuses every
 	// prompt that carries any.
 	AdmitAttachments func(ctx context.Context, raw []sessionsync.RemoteAttachment) ([]run.Attachment, error)
+	// FetchAttachments reads the files a website prompt names by hash
+	// (FetchAttachmentRefs with the session's client). nil refuses every
+	// prompt that names any.
+	FetchAttachments func(ctx context.Context, refs []sessionsync.AttachmentRef) ([]sessionsync.RemoteAttachment, error)
 }
 
 // CheckoutRunner switches a session's checkout to branch (gitsync
@@ -367,6 +371,23 @@ func RunSession(ctx context.Context, o SessionOptions) error { // nosec VNX-1048
 			// A Keleustes prompt's attachments (row 53) are admitted before the
 			// prompt is recorded; one refusal refuses the prompt.
 			var admitted []run.Attachment
+			if len(p.Refs) > 0 && len(p.Attachments) == 0 {
+				// A website prompt names its attachments by hash: fetch and
+				// check the bytes, then admit them as below.
+				var err error
+				if o.FetchAttachments == nil {
+					err = fmt.Errorf("this session takes no attachments")
+				} else {
+					p.Attachments, err = o.FetchAttachments(ctx, p.Refs)
+				}
+				if err != nil {
+					auditPromptAttachments(o.Dispatch, p, err)
+					if p.ID != "" {
+						o.Mirror.Ack(p.ID, sessionsync.AckRefused, "an attachment was refused: "+clip(err.Error()), "")
+					}
+					continue
+				}
+			}
 			if len(p.Attachments) > 0 {
 				var err error
 				if o.AdmitAttachments == nil {

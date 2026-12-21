@@ -606,6 +606,24 @@ Any of these fields on a request of another kind is refused, not dropped.
 Keleustes sends the same fields over the node link and they reach the same
 checks.
 
+### Attachments from the web
+
+A host that lists `attachments` in its `features` takes files and images on a
+prompt and on a start request, as `attachments: [{"name", "mediaType",
+"sha256", "size"}]`. The request carries identifiers only. The host reads each
+file from the website by its hash (`GET /hosts/{hostId}/session-files/{sha256}`,
+served only while a prompt or request naming it is delivered to that host),
+and refuses it unless the bytes match the size and SHA-256 listed.
+
+The limits are the ones a Keleustes attachment has: at most 8 per prompt, PNG
+and JPEG images up to 8 MiB each, UTF-8 text files (`text/plain`) up to 64 KiB
+each, 16 MiB in all, a plain file name, and no file listed twice. What was
+fetched is then admitted as a local `@` attachment is: an image is decoded and
+re-encoded, text goes through the host's classifier. One refusal refuses the
+whole prompt or start, with the reason, and no turn runs. A pix-assistant
+session takes none, and attachments on a request that is not a session start
+are refused.
+
 ## Slash commands from the web
 
 A host that holds [custom slash commands](library-items.md#slash-commands) lists them in

@@ -699,7 +699,8 @@ func (d *Daemon) register(ctx context.Context, inv Inventory) {
 		Controls: d.o.Controls, GuardrailsOff: d.o.Controls && d.o.GuardrailsOff, ProjectSettings: d.o.ProjectSettings,
 		Features: []string{sessionsync.FeatureWorktree, sessionsync.FeatureCheckout,
 			sessionsync.FeatureActions, sessionsync.FeatureSignal, sessionsync.FeatureShellStop,
-			sessionsync.FeatureResume, sessionsync.FeatureFork, sessionsync.FeatureTitle, sessionsync.FeatureAdhoc}}
+			sessionsync.FeatureResume, sessionsync.FeatureFork, sessionsync.FeatureTitle, sessionsync.FeatureAdhoc,
+			sessionsync.FeatureAttachments}}
 	canClone := d.canClone()
 	h.RC.CanClone = canClone
 	if d.o.Controls {
@@ -1095,6 +1096,24 @@ func (d *Daemon) admitStartInputs(r sessionsync.Dispatch, cwd string, pix bool) 
 	return answers, atts, ""
 }
 
+// fetchStartRefs reads a website start's attachments from the website, or
+// says why they are refused.
+func (d *Daemon) fetchStartRefs(r sessionsync.Dispatch, pix bool) ([]sessionsync.RemoteAttachment, string) {
+	switch {
+	case pix:
+		return nil, "a pix-assistant session takes no attachments"
+	case d.o.Client == nil:
+		return nil, "this host cannot fetch attachments"
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
+	defer cancel()
+	raw, err := FetchAttachmentRefs(ctx, d.o.Client, d.o.HostID, r.Refs)
+	if err != nil {
+		return nil, "an attachment was refused: " + clip(err.Error())
+	}
+	return raw, ""
+}
+
 // startWorkspace moves a session that names a branch or a workspace into a
 // worktree of cwd's repository (workspace.go). It returns the directory the
 // session runs in, or the reason it could not.
@@ -1144,6 +1163,15 @@ func (d *Daemon) startGrant(r sessionsync.Dispatch, grant *factorylink.Grant) (s
 	// host holds for cwd's project, and answers are admitted note by note.
 	if why := d.checkResume(r, cwd); why != "" {
 		return "", why
+	}
+	// A website start names its attachments by hash: fetch and check the
+	// bytes, which then take the admission a Keleustes attachment takes.
+	if len(r.Refs) > 0 && len(r.Attachments) == 0 {
+		raw, why := d.fetchStartRefs(r, pix)
+		if why != "" {
+			return "", why
+		}
+		r.Attachments = raw
 	}
 	answers, atts, why := d.admitStartInputs(r, cwd, pix)
 	if why != "" {

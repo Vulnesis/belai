@@ -1163,13 +1163,19 @@ func runRCSession(ctx context.Context, dispatch, sessionID string, mode modes.Mo
 	}
 	if keleustes != nil {
 		opts.PlanFile = func(name, path string) { rcPlanFile(tlog, name, path) }
-		// Row 53: a Keleustes prompt's attachments are admitted here with the
-		// host's classifier for this directory; the dispatched prompt's were
-		// admitted by the daemon.
-		opts.AdmitAttachments = func(ctx context.Context, raw []sessionsync.RemoteAttachment) ([]run.Attachment, error) {
-			return rc.AdmitAttachments(ctx, raw, func(ctx context.Context, subject, text string) (string, error) {
-				return rcAdmitText(ctx, cwd, subject, text)
-			})
+	}
+	// Row 53: a later prompt's attachments are admitted here with the host's
+	// classifier for this directory; the dispatched prompt's were admitted by
+	// the daemon. Keleustes sends the bytes; a website prompt names them by
+	// hash and they are fetched from the website first.
+	opts.AdmitAttachments = func(ctx context.Context, raw []sessionsync.RemoteAttachment) ([]run.Attachment, error) {
+		return rc.AdmitAttachments(ctx, raw, func(ctx context.Context, subject, text string) (string, error) {
+			return rcAdmitText(ctx, cwd, subject, text)
+		})
+	}
+	if keleustes == nil && client != nil && pick.Pix == nil {
+		opts.FetchAttachments = func(ctx context.Context, refs []sessionsync.AttachmentRef) ([]sessionsync.RemoteAttachment, error) {
+			return rc.FetchAttachmentRefs(ctx, client, headless.HostID(), refs)
 		}
 	}
 	// File checkpoints back the console's undo and rewind: kept in a session
