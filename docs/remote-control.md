@@ -1004,6 +1004,15 @@ uncommitted and unpushed code (see [teleport.md](teleport.md)):
   binaries, large files, links and ignored files never leave. See the Code section
   of [teleport.md](teleport.md#code).
 
+- **`teleport_in`** is a person's action: "Continue on another host" on the
+  website, sent to the host that should take the session. It names the session
+  (`teleportSession`), one of this host's directories, the first prompt and the
+  push agreement. The daemon runs the teleport in that directory with no
+  terminal and starts a session that continues it, answering in the background
+  with that session's id. A host advertises the `teleport_in` feature only
+  while it serves the website. See
+  [teleport.md](teleport.md#into-a-host-from-the-web).
+
 - **`profile_install`** names a library profile and one of its versions, and
   whether it may replace a profile here. The daemon reads that version from the
   library, and the server serves that one version only while the request is

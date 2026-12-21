@@ -371,12 +371,18 @@ func runRCCLI(ctx context.Context, args []string, stdout, stderr io.Writer) int 
 		}
 	}
 	updatesOff := rcUpdatesOff(*keleustesUpdates, settings.UpdateCheckEnabled())
+	// A host that serves the website takes a teleport from it; a host joined to
+	// Keleustes teleports through Keleustes (docs/teleport.md).
+	var teleportIn func(context.Context, string, string, bool, func(string)) (rc.TeleportedIn, error)
+	if client != nil && hostID != "" {
+		teleportIn = rcTeleportIn(client, hostID)
+	}
 	d, err := rc.New(rc.Options{
 		Exe: exe, Client: client, Factory: factory, HostID: hostID, Host: host, Dirs: offered,
 		HarnessDetect: true, NativeSessions: true,
 		Max: *max, MaxWorkers: workerOverride(fs, *max, *maxWorkers), ReservedWorkers: reservedOverride(fs, *reservedWorkers), Idle: *idle, URL: url, Out: stderr, LogPath: logPath,
 		ScheduleRemote: scheduleRemote,
-		Schedules:      schedules, DrawAvatar: rcDrawAvatar(wd), Distill: rcDistill(wd), Summarise: rcSummarise(wd), TeleportPush: teleportPushPolicy(wd),
+		Schedules:      schedules, DrawAvatar: rcDrawAvatar(wd), Distill: rcDistill(wd), Summarise: rcSummarise(wd), TeleportPush: teleportPushPolicy(wd), TeleportIn: teleportIn,
 		ModelJob: rcModelJob(wd), InitDraft: rcInitDraft, ReviewJob: rcReviewJob,
 		AdmitText: rcAdmitText,
 		Controls:  *webControls, GuardrailsOff: *webGuardrailsOff, ProjectSettings: *webProjectSettings,

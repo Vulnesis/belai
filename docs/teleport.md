@@ -45,9 +45,51 @@ that provider's credentials, and otherwise keeps its own default. A profile in
 
 ## Direction
 
-A teleport always lands on a host, because the target is a terminal. The origin
-can be a host, a Pix Sandbox or a web session. Nothing teleports to a sandbox or
-to the web, and the backend refuses a target that is a sandbox.
+`belai -teleport` lands on the host you run it at, in its terminal. The origin
+can be a host, a Keleustes Sandbox or a web session.
+
+A host with no terminal can be a target too, when the website asks it
+([Into a host from the web](#into-a-host-from-the-web)). That is how a session
+moves into a sandbox. Nothing teleports to the web itself.
+
+## Into a host from the web
+
+A host that runs `belai rc` for the website advertises the `teleport_in`
+feature. The session page and the session card on the website then offer
+"Continue on another host" for a session of your account: you pick the host,
+one of the directories it offers and what the continued session should do
+first. The website sends that host a `teleport_in` request, and the daemon does
+what `belai -teleport` does, without a terminal:
+
+1. It checks the request against its own facts: the directory must be one it
+   offers and one you trusted, the session id must be a whole id, the prompt
+   must survive cleaning, and the host must have a free session.
+2. It runs the teleport in that directory: the request to the backend, the
+   wait for the origin host, the transcript checks, the repository match and
+   the worktree, the profile and crews, and the code as a branch or a replay
+   ([The sequence](#the-sequence), [Code](#code)). The replay's model runs here
+   with file tools only, as in a terminal teleport.
+3. It starts a session of the daemon that resumes what the teleport wrote, in
+   the directory or the worktree, with your prompt as its first message. That
+   session is the one the website shows. It has its own id, and the backend
+   records it as the session the teleport opened.
+4. It answers the request with that session's id and the teleport's notices
+   (a worktree was made, files left out of a replay, a profile that could not
+   be installed). The notices also go to the daemon's log.
+
+When the session cannot be started (the host filled up meanwhile, the session
+did not pass a resume's checks), the daemon closes the teleport with the
+reason and removes the worktree and the session it wrote. A teleport that
+failed earlier leaves nothing either.
+
+The push agreement is the checkbox on the website, or `teleport.push: allow`
+in the target host's own settings; the origin host still decides by its own
+`teleport.push`. The daemon takes two of these requests at a time and gives
+one twelve minutes.
+
+A host joined to Keleustes does not advertise the feature: it teleports
+through Keleustes. A session that ran a third-party agent is not offered,
+because its transcript is that agent's own.
 
 ## The sequence
 

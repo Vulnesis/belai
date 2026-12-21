@@ -72,6 +72,11 @@ type Options struct {
 	Trust func(dir string) error
 	// Progress receives one line at each step. Nil is silent.
 	Progress func(string)
+	// DeferAck leaves the backend untold: Run returns with Result.Ack and
+	// Result.Refuse set, and the caller reports the session that really runs
+	// (a host with no terminal starts one that continues the session written
+	// here, under its own id) or that none could be started.
+	DeferAck bool
 
 	// The rest default to the real thing and exist so tests need no network,
 	// clock or git.
@@ -99,6 +104,11 @@ type Result struct {
 	// caller to replay in Dir before the session opens (internal/teleport/replay).
 	// Run has already told the user why, and has not applied any of it.
 	Replay *Replay
+	// Ack and Refuse are set when Options.DeferAck was: Ack records the
+	// teleport as completed with the session that continues it, and Refuse
+	// closes it with a reason and removes what the teleport created.
+	Ack    func(ctx context.Context, sessionID string) error
+	Refuse func(ctx context.Context, why string)
 }
 
 // Replay is the code half of a teleport that goes through a replay.
@@ -205,7 +215,15 @@ func Run(ctx context.Context, o Options) (res Result, err error) {
 			return res, fmt.Errorf("trust the worktree: %w", err)
 		}
 	}
-	if err := o.ack(ctx, tp.ID, newID); err != nil {
+	if o.DeferAck {
+		res.Ack = func(ctx context.Context, sessionID string) error { return o.ack(ctx, tp.ID, sessionID) }
+		res.Refuse = func(ctx context.Context, why string) {
+			o.undo(&made, p)
+			actx, cancel := context.WithTimeout(context.WithoutCancel(ctx), 10*time.Second)
+			defer cancel()
+			_ = o.API.TeleportAck(actx, o.HostID, tp.ID, "refused", "", why)
+		}
+	} else if err := o.ack(ctx, tp.ID, newID); err != nil {
 		return res, err
 	}
 	say("opened session " + newID[:8])
