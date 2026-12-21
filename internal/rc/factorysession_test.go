@@ -42,13 +42,13 @@ func TestCheckFactoryExtras(t *testing.T) {
 	if r.Resume != "s" || r.Fork != "e" || r.Answers != "[]" || r.Adhoc == nil || r.Adhoc.Claim != "todo:bug,ui" || !r.Adhoc.ReadOnly {
 		t.Fatalf("factoryRequest extras = %+v %+v", r, r.Adhoc)
 	}
-	// None of them is read from a website request.
+	// Answers are never read from a website request, under any name.
 	var web sessionsync.Dispatch
-	if err := json.Unmarshal([]byte(`{"Resume":"s","resume":"s","Answers":"[]","Adhoc":{"Prompt":"p"}}`), &web); err != nil {
+	if err := json.Unmarshal([]byte(`{"Answers":"[]","answers":"[]","answersJson":"[]"}`), &web); err != nil {
 		t.Fatal(err)
 	}
-	if web.Resume != "" || web.Answers != "" || web.Adhoc != nil {
-		t.Fatalf("a website request set Keleustes fields: %+v", web)
+	if web.Answers != "" {
+		t.Fatalf("a website request set answers: %+v", web)
 	}
 }
 
@@ -194,5 +194,48 @@ func TestChildArgsResumeAndAnswers(t *testing.T) {
 	}
 	if !slices.Contains(factoryDispatchFeatures, "resume") || !slices.Contains(factoryDispatchFeatures, "session_actions") {
 		t.Fatal("features not advertised")
+	}
+}
+
+// A website request carries resume, fork, title and a one-off worker under
+// the names vdb-site serves; answers never ride the website wire.
+func TestDispatchWebStartFields(t *testing.T) {
+	var r sessionsync.Dispatch
+	body := `{"id":"d1","kind":"worker","resumeSession":"s1","forkEntry":"e1","title":"Fix login","answers":"[]",
+		"adhoc":{"prompt":"p","tools":["Read"],"claim":"Todo:bug","to":"Review","publish":"draft_pr","readOnly":true}}`
+	if err := json.Unmarshal([]byte(body), &r); err != nil {
+		t.Fatal(err)
+	}
+	if r.Resume != "s1" || r.Fork != "e1" || r.Title != "Fix login" || r.Answers != "" {
+		t.Fatalf("decoded %+v", r)
+	}
+	a := r.Adhoc
+	if a == nil || a.Prompt != "p" || len(a.Tools) != 1 || a.Claim != "Todo:bug" || a.To != "Review" || a.Publish != "draft_pr" || !a.ReadOnly {
+		t.Fatalf("adhoc %+v", a)
+	}
+}
+
+func TestCheckStartExtras(t *testing.T) {
+	adhoc := &sessionsync.AdhocSpec{Prompt: "p"}
+	for _, c := range []struct {
+		name string
+		r    sessionsync.Dispatch
+		ok   bool
+	}{
+		{"plain start", sessionsync.Dispatch{Kind: "start"}, true},
+		{"resume", sessionsync.Dispatch{Kind: "start", Resume: "s1"}, true},
+		{"resume and fork", sessionsync.Dispatch{Kind: "start", Resume: "s1", Fork: "e1"}, true},
+		{"fork alone", sessionsync.Dispatch{Kind: "start", Fork: "e1"}, false},
+		{"resume on a worker", sessionsync.Dispatch{Kind: "worker", Resume: "s1"}, false},
+		{"resume on a crew", sessionsync.Dispatch{Kind: "crew", Resume: "s1"}, false},
+		{"one-off worker", sessionsync.Dispatch{Kind: "worker", Adhoc: adhoc}, true},
+		{"one-off on a start", sessionsync.Dispatch{Kind: "start", Adhoc: adhoc}, false},
+		{"one-off on a crew", sessionsync.Dispatch{Kind: "crew", Adhoc: adhoc}, false},
+		{"one list with labels", sessionsync.Dispatch{Kind: "worker", Adhoc: &sessionsync.AdhocSpec{Prompt: "p", Claim: "Todo:a,b"}}, true},
+		{"two lists", sessionsync.Dispatch{Kind: "worker", Adhoc: &sessionsync.AdhocSpec{Prompt: "p", Claim: "Todo,Doing"}}, false},
+	} {
+		if why := checkStartExtras(c.r); (why == "") != c.ok {
+			t.Errorf("%s: %q", c.name, why)
+		}
 	}
 }

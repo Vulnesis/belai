@@ -229,6 +229,15 @@ const (
 	FeatureActions   = "actions"
 	FeatureSignal    = "signal"
 	FeatureShellStop = "shell_stop"
+	// FeatureResume is a start that continues a stored session
+	// (Dispatch.Resume), FeatureFork one that continues it from an entry
+	// (Dispatch.Fork), FeatureTitle a start that names its session
+	// (Dispatch.Title) and FeatureAdhoc a worker with no stored profile
+	// (Dispatch.Adhoc).
+	FeatureResume = "resume"
+	FeatureFork   = "fork"
+	FeatureTitle  = "title"
+	FeatureAdhoc  = "adhoc"
 )
 
 // RCControl is one session control as the website offers it.
@@ -725,16 +734,18 @@ type Dispatch struct {
 	Until     int64  `json:"until,omitempty"`
 	Reason    string `json:"reason,omitempty"`
 	CreatedAt int64  `json:"createdAt"`
-	// Keleustes-only start fields (belai-counterparts #46, #52, #55). They
-	// are never read from a website request (no JSON name): rc.factoryRequest
-	// fills them from the node link, and the daemon checks each before use.
+	// Start fields Keleustes sends over the node link (belai-counterparts #46,
+	// #52, #55; rc.factoryRequest fills them) and, but for Answers, the website
+	// sends to a host that lists FeatureResume, FeatureFork or FeatureAdhoc.
+	// The daemon checks each before use (rc.checkStartExtras, checkResume,
+	// checkAdhoc), whichever sent it.
 	// Resume is a session of this host whose conversation a new session
 	// continues, Fork the entry it continues from; Answers is the -answers
 	// list for the session's questions; Adhoc a worker with no stored profile.
-	Resume  string     `json:"-"`
-	Fork    string     `json:"-"`
+	Resume  string     `json:"resumeSession,omitempty"`
+	Fork    string     `json:"forkEntry,omitempty"`
 	Answers string     `json:"-"`
-	Adhoc   *AdhocSpec `json:"-"`
+	Adhoc   *AdhocSpec `json:"adhoc,omitempty"`
 	// Attachments (#53) are the files and images a Keleustes session dispatch
 	// carries for its first prompt: bytes read from Keleustes and checked
 	// against their hash, not yet admitted (rc.AdmitAttachments does that).
@@ -762,12 +773,12 @@ type RemoteAttachment struct {
 const AdhocPromptEnv = "BELAI_ADHOC_PROMPT"
 
 type AdhocSpec struct {
-	Prompt   string
-	Tools    []string
-	Claim    string // LIST[:LABEL,LABEL]
-	To       string
-	Publish  string
-	ReadOnly bool
+	Prompt   string   `json:"prompt"`
+	Tools    []string `json:"tools,omitempty"`
+	Claim    string   `json:"claim,omitempty"` // LIST[:LABEL,LABEL]
+	To       string   `json:"to,omitempty"`
+	Publish  string   `json:"publish,omitempty"`
+	ReadOnly bool     `json:"readOnly,omitempty"`
 }
 
 // ForgeRequest is what a worker files when it cannot publish its branch itself
