@@ -269,6 +269,10 @@ const (
 	// session's terminal, posted while someone watches (Client.PostScreen).
 	FeatureHarness = "harness"
 	FeatureScreen  = "screen"
+	// FeatureTeleportIn is a "teleport_in" request: the website asks this host
+	// to continue a session of the account here, with no terminal
+	// (Dispatch.TeleportSession; docs/teleport.md "Into a host from the web").
+	FeatureTeleportIn = "teleport_in"
 )
 
 // RCControl is one session control as the website offers it.
@@ -670,6 +674,11 @@ type Dispatch struct {
 	// forge is not to be tried (the target could not fetch the branch).
 	Push   bool `json:"push,omitempty"`
 	Replay bool `json:"replay,omitempty"`
+	// A "teleport_in" request names the session of the account to continue on
+	// this host in TeleportSession, the offered directory in Cwd, what the
+	// continued session is asked first in Prompt, and the user's agreement to a
+	// teleport branch in Push.
+	TeleportSession string `json:"teleportSession,omitempty"`
 	// An "avatar" request names the agent creator whose avatar to draw.
 	Creator string `json:"creator,omitempty"`
 	// A "crew_install" request names a library crew and version in Library and

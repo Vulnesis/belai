@@ -588,3 +588,46 @@ func TestRunAgainMakesAnotherSessionAndKeepsTheFirst(t *testing.T) {
 		}
 	}
 }
+
+// A host with no terminal starts its own session to continue the one written
+// here, so Run leaves the backend untold and hands back the two ways to tell it.
+func TestRunWithDeferAckLeavesTheBackendToTheCaller(t *testing.T) {
+	dir, shas := repo(t, remote)
+	api := readyAPI(5, `{"remote":"acme/app","host":"github.com","branch":"main","head":"`+shas[1][:12]+`"}`)
+	o, store := opts(t, api, dir, newID1)
+	o.DeferAck = true
+
+	res, err := Run(context.Background(), o)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if res.Ack == nil || res.Refuse == nil || len(api.acks) != 0 {
+		t.Fatalf("ack = %v refuse = %v acks = %+v", res.Ack != nil, res.Refuse != nil, api.acks)
+	}
+	const running = "99999999-9999-4999-8999-999999999999"
+	if err := res.Ack(context.Background(), running); err != nil {
+		t.Fatal(err)
+	}
+	if got := api.last(); got.status != "completed" || got.session != running {
+		t.Fatalf("ack = %+v", got)
+	}
+	if es, err := store.ReadFrom(res.Key, res.SessionID); err != nil || len(es) != 5 {
+		t.Fatalf("session = %d entries, %v", len(es), err)
+	}
+
+	// Refuse closes the teleport with the reason and keeps no session.
+	api2 := readyAPI(5, `{"remote":"acme/app","host":"github.com","branch":"main","head":"`+shas[1][:12]+`"}`)
+	o2, store2 := opts(t, api2, dir, newID1)
+	o2.DeferAck = true
+	res2, err := Run(context.Background(), o2)
+	if err != nil {
+		t.Fatal(err)
+	}
+	res2.Refuse(context.Background(), "this host is already running its limit of sessions")
+	if got := api2.last(); got.status != "refused" || got.reason != "this host is already running its limit of sessions" {
+		t.Fatalf("ack = %+v", got)
+	}
+	if es, _ := store2.ReadFrom(res2.Key, res2.SessionID); len(es) != 0 {
+		t.Fatalf("the refused teleport kept %d entries", len(es))
+	}
+}

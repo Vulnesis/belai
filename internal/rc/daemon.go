@@ -168,6 +168,11 @@ type Options struct { // nosec VNX-1043 -- options bag: every flag and dependenc
 	// TeleportGit builds the git runners a teleport_code request reads and pushes
 	// with; nil is the hardened default (changes.Hardened). Tests replace it.
 	TeleportGit changes.Runners
+	// TeleportIn continues a session of the account on this host for a
+	// teleport_in request (teleportin.go): the whole of `belai -teleport` up to
+	// the point a terminal would open, in dir, an offered directory. nil means
+	// this host does not take the request and does not advertise the feature.
+	TeleportIn func(ctx context.Context, dir, session string, push bool, progress func(string)) (TeleportedIn, error)
 	// Distill writes the hand-over of a replay's changes with this host's model
 	// (the teleport_distill role). nil, or a model that gives nothing usable, is the
 	// harness's file list.
@@ -384,6 +389,8 @@ type Daemon struct { // nosec VNX-1043 -- daemon runtime: sessions, slots, locks
 	avatarSlot chan struct{}
 	// codeSlot holds a token for each teleport_code request being answered.
 	codeSlot chan struct{}
+	// inSlot holds a token for each teleport_in request being answered.
+	inSlot chan struct{}
 	// libsync is the automatic sync's memory of what it has settled (autosync.go).
 	libsync *libSyncState
 	// scanSlot holds a token while a library scan runs; importMu serialises the
@@ -591,7 +598,7 @@ func New(o Options) (*Daemon, error) {
 		o.Clone = cloneRepo
 	}
 	d = &Daemon{o: o, sessions: map[string]*child{}, started: time.Now(), avatarSlot: make(chan struct{}, 1), jobSlot: make(chan struct{}, maxFactoryJobs),
-		codeSlot: make(chan struct{}, 2), scanSlot: make(chan struct{}, 1), cloneSlot: make(chan struct{}, 1),
+		codeSlot: make(chan struct{}, 2), inSlot: make(chan struct{}, 2), scanSlot: make(chan struct{}, 1), cloneSlot: make(chan struct{}, 1),
 		libsync: &libSyncState{records: map[string]syncRecord{}}}
 	d.adopt = newAdopter(o.Clone)
 	return d, nil
@@ -709,6 +716,9 @@ func (d *Daemon) register(ctx context.Context, inv Inventory) {
 			sessionsync.FeatureResume, sessionsync.FeatureFork, sessionsync.FeatureTitle, sessionsync.FeatureAdhoc,
 			sessionsync.FeatureAttachments, sessionsync.FeatureHarness, sessionsync.FeatureScreen},
 		Harnesses: webHarnesses()}
+	if d.o.TeleportIn != nil {
+		h.RC.Features = append(h.RC.Features, sessionsync.FeatureTeleportIn)
+	}
 	canClone := d.canClone()
 	h.RC.CanClone = canClone
 	if d.o.Controls {
@@ -835,7 +845,7 @@ func (d *Daemon) handle(ctx context.Context, r sessionsync.Dispatch) { // nosec 
 		switch r.Kind {
 		case "start", "stop", "worker", "crew", "pause", "resume", "profile_backup", "profile_install", "crew_backup", "crew_install", "avatar",
 			"item_backup", "item_install", "provider_keys_install", "provider_keys_remove", "mcp_secrets_install", "mcp_secrets_remove", "library_sync", "library_scan", "library_import",
-			"project_prefs", "teleport_backup", "teleport_code", "steer", "crew_control":
+			"project_prefs", "teleport_backup", "teleport_code", "teleport_in", "steer", "crew_control":
 			kind = r.Kind
 		}
 		audit.Emit(audit.Fact{Kind: audit.HostDispatch, ActorKind: audit.ActorWeb,
@@ -979,6 +989,9 @@ func (d *Daemon) handle(ctx context.Context, r sessionsync.Dispatch) { // nosec 
 	case "teleport_code":
 		// Answered in the background, so a model's hand-over never holds the queue.
 		d.startTeleportCode(ctx, r, ack)
+	case "teleport_in":
+		// Answered in the background: the origin host may take minutes.
+		d.startTeleportIn(ctx, r, ack)
 	case "item_backup", "item_install":
 		var report, why string
 		if r.Kind == "item_backup" {
@@ -1153,9 +1166,20 @@ func (d *Daemon) startWorkspace(cwd string, r sessionsync.Dispatch) (dir, why st
 // startGrant is start with a Keleustes vault grant for the session (nil for
 // none), handed to the child on its own pipe.
 func (d *Daemon) startGrant(r sessionsync.Dispatch, grant *factorylink.Grant) (string, string) {
+	return d.startIn(r, grant, "")
+}
+
+// startIn is startGrant for a session that runs in dir, a directory the
+// harness itself made inside the repository of the offered directory r.Cwd
+// (a teleport's worktree, teleportin.go). "" runs in r.Cwd. The request is
+// never the source of dir.
+func (d *Daemon) startIn(r sessionsync.Dispatch, grant *factorylink.Grant, dir string) (string, string) {
 	cwd, ok := Allowed(d.dirs(), r.Cwd)
 	if !ok {
 		return "", "this host does not offer that directory"
+	}
+	if dir != "" {
+		cwd = dir
 	}
 	pix := IsPixMode(r.Mode)
 	switch r.Mode {
