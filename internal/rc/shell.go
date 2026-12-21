@@ -75,6 +75,66 @@ type ShellRunner func(ctx context.Context, req ShellRequest) ShellOutcome
 type shellQueue struct {
 	mu    sync.Mutex
 	items []run.Attachment
+	// running holds the cancel of each line still running, by command id, and
+	// stopped the ids a person stopped from the web.
+	running map[string]context.CancelFunc
+	stopped map[string]bool
+}
+
+// track records a running line so stop can end it.
+func (q *shellQueue) track(id string, cancel context.CancelFunc) {
+	q.mu.Lock()
+	if q.running == nil {
+		q.running = map[string]context.CancelFunc{}
+	}
+	q.running[id] = cancel
+	q.mu.Unlock()
+}
+
+// done forgets a line that ended and reports whether a person stopped it.
+func (q *shellQueue) done(id string) bool {
+	q.mu.Lock()
+	defer q.mu.Unlock()
+	delete(q.running, id)
+	was := q.stopped[id]
+	delete(q.stopped, id)
+	return was
+}
+
+// stop ends the running line id and reports whether one was running.
+func (q *shellQueue) stop(id string) bool {
+	q.mu.Lock()
+	defer q.mu.Unlock()
+	cancel, ok := q.running[id]
+	if !ok {
+		return false
+	}
+	if q.stopped == nil {
+		q.stopped = map[string]bool{}
+	}
+	q.stopped[id] = true
+	cancel()
+	return true
+}
+
+// stopShell answers a RemoteCommand.ShellStop: it stops the running line the
+// command names. The line itself writes its final entry and its own ack.
+func stopShell(o SessionOptions, c sessionsync.RemoteCommand, q *shellQueue) {
+	ack := func(status, reason string) {
+		if o.AckCommand != nil {
+			o.AckCommand(c.ID, status, reason, nil)
+		}
+	}
+	switch {
+	case c.Line != "" || c.Key != "" || c.Command != "" || c.Shell != "" || c.Checkout != "":
+		ack(sessionsync.AckRefused, "a shell stop carries nothing else")
+	case o.Shell == nil:
+		ack(sessionsync.AckRefused, "this session does not run shell lines from the web")
+	case !q.stop(c.ShellStop):
+		ack(sessionsync.AckRefused, "that shell line is not running")
+	default:
+		ack(sessionsync.AckAccepted, "")
+	}
 }
 
 func (q *shellQueue) add(a run.Attachment) {
@@ -211,7 +271,10 @@ func analysisPrompt(command string, out ShellOutcome, attached bool) string {
 // composer line that failed also raises a turn (analyse) so the model reads the
 // error and proposes a fix.
 func startShell(ctx context.Context, o SessionOptions, c sessionsync.RemoteCommand, q *shellQueue, planMode bool, analyse func(sessionsync.RemotePrompt)) {
+	ctx, cancel := context.WithCancel(ctx)
+	q.track(c.ID, cancel)
 	go func() {
+		defer cancel()
 		ack := func(status, reason string) {
 			if o.AckCommand != nil {
 				o.AckCommand(c.ID, status, reason, nil)
@@ -236,6 +299,7 @@ func startShell(ctx context.Context, o SessionOptions, c sessionsync.RemoteComma
 		}
 		out := o.Shell(ctx, req)
 		stream.close()
+		stopped := q.done(c.ID)
 		if out.Refused != "" {
 			o.Log.System(fmt.Sprintf("web: shell line refused: %s: %s", out.Refused, c.Shell))
 			o.Mirror.Nudge()
@@ -256,6 +320,9 @@ func startShell(ctx context.Context, o SessionOptions, c sessionsync.RemoteComma
 			"source":      source,
 			"attached":    false,
 		}
+		if stopped {
+			meta["status"], meta["stopped"] = "stopped", true
+		}
 		if out.Verdict != "" {
 			meta["verdict"] = out.Verdict
 		}
@@ -267,7 +334,7 @@ func startShell(ctx context.Context, o SessionOptions, c sessionsync.RemoteComma
 			meta["attached"] = true
 		}
 		failed := out.Err != nil || out.ExitCode != 0
-		raise := c.Attach && failed && analyse != nil
+		raise := c.Attach && failed && !stopped && analyse != nil
 		if raise {
 			meta["analysing"] = true
 		}

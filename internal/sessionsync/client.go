@@ -223,6 +223,12 @@ type DispatchClone struct {
 const (
 	FeatureWorktree = "worktree"
 	FeatureCheckout = "checkout"
+	// FeatureActions is the console session actions (RemoteCommand.Action),
+	// FeatureSignal the session signals (RemoteCommand.Signal) and
+	// FeatureShellStop stopping a running shell line (RemoteCommand.ShellStop).
+	FeatureActions   = "actions"
+	FeatureSignal    = "signal"
+	FeatureShellStop = "shell_stop"
 )
 
 // RCControl is one session control as the website offers it.
@@ -964,17 +970,22 @@ type RemoteCommand struct {
 	Interrupt bool   `json:"interrupt,omitempty"`
 	// Signal is a session signal: "stop" ends the session (a running turn is
 	// stopped first) and "interrupt" stops the running turn and leaves the
-	// session waiting for the next prompt. Keleustes sends them; they take the
-	// same RemoteCommands gate as a control.
+	// session waiting for the next prompt. Keleustes sends them, and so does
+	// the website to a host that lists FeatureSignal; they take the same
+	// RemoteCommands gate as a control.
 	Signal string `json:"signal,omitempty"`
 	// Action is a console session action from Keleustes (compact, relay,
 	// undo, rewind, commit, btw, rename; belai-counterparts #45) and
 	// ActionArg its words, joined by spaces. It takes the same RemoteCommands gate as a
 	// control; the host runs its own code for each, and any text it carries
-	// is admitted like a prompt where a model reads it. Not read from a
-	// website request (no JSON name).
-	Action    string `json:"-"`
-	ActionArg string `json:"-"`
+	// is admitted like a prompt where a model reads it. The website sends
+	// them too, to a host that lists FeatureActions.
+	Action    string `json:"action,omitempty"`
+	ActionArg string `json:"actionArg,omitempty"`
+	// ShellStop is the id of a running shell line of this session to stop (a
+	// host that lists FeatureShellStop). It takes the same gate as the line it
+	// stops; a line that has already ended is refused.
+	ShellStop string `json:"shellStop,omitempty"`
 	CreatedAt int64  `json:"createdAt"`
 }
 

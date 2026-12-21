@@ -638,6 +638,10 @@ const maxTurnPaths = 1000
 // applyCommand applies one web control and reports it: a harness line in the
 // transcript, the ack with the new state, and the re-registration.
 func applyCommand(ctx context.Context, o SessionOptions, c sessionsync.RemoteCommand, idle bool, bridge *askBridge, shells *shellQueue, analyse func(sessionsync.RemotePrompt), enqueue func(sessionsync.RemotePrompt) bool) {
+	if c.ShellStop != "" {
+		stopShell(o, c, shells)
+		return
+	}
 	if c.Command != "" {
 		runSlashCommand(o, c, enqueue)
 		return

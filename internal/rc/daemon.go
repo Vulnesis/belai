@@ -697,7 +697,8 @@ func (d *Daemon) register(ctx context.Context, inv Inventory) {
 	h.RC = &sessionsync.RCInfo{MaxSessions: d.o.Max, MaxWorkers: inv.MaxWorkers, ReservedWorkers: config.ReservedUnder(inv.ReservedWorkers, inv.MaxWorkers),
 		Profiles: inv.Profiles, Crews: inv.Crews, Agents: inv.Agents, Items: inv.Items, Commands: inv.Commands, Models: inv.Models, Knowledge: inv.Knowledge,
 		Controls: d.o.Controls, GuardrailsOff: d.o.Controls && d.o.GuardrailsOff, ProjectSettings: d.o.ProjectSettings,
-		Features: []string{sessionsync.FeatureWorktree, sessionsync.FeatureCheckout}}
+		Features: []string{sessionsync.FeatureWorktree, sessionsync.FeatureCheckout,
+			sessionsync.FeatureActions, sessionsync.FeatureSignal, sessionsync.FeatureShellStop}}
 	canClone := d.canClone()
 	h.RC.CanClone = canClone
 	if d.o.Controls {
