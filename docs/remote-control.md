@@ -629,8 +629,9 @@ are refused.
 A host that lists `harness` in its `features` also sends `harnesses`: the
 third-party agents it detected as launchable, each with its registry `id`,
 `name`, `version`, `conf`, its own permission `modes`, whether a native session
-can be resumed (`resume`), whether its own login was found (`loggedIn`) and
-`keys`, the names of the environment variables a key may be handed over in.
+can be resumed (`resume`), whether its own login was found (`loggedIn`),
+`keys`, the names of the environment variables a key may be handed over in,
+and `allowKeys`, the key names the session takes as commands.
 No path, hash or value is sent. The list is detected at start and every ten
 minutes, and the host advertises again when it changes.
 

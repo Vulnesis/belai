@@ -68,11 +68,14 @@ func TestCheckWebHarness(t *testing.T) {
 func TestWebHarnessList(t *testing.T) {
 	got := webHarnessList([]harnessdetect.Harness{
 		{ID: "claude-code", Name: "Claude Code", Version: "2.1.0\n\x1b[31m", State: harnessdetect.StateLaunch, Modes: []string{"default", "plan"},
-			Resume: true, Conf: "H", Path: "/nix/store/x/bin/claude", VersionHash: "abc", Transcript: "claude-jsonl"},
+			Resume: true, Conf: "H", AllowKeys: []string{"enter", "esc"}, Path: "/nix/store/x/bin/claude", VersionHash: "abc", Transcript: "claude-jsonl"},
 		{ID: "cursor", Name: "Cursor", State: harnessdetect.StateGUI},
 	})
 	if len(got) != 1 || got[0].ID != "claude-code" || !got[0].Resume || !slices.Equal(got[0].Modes, []string{"default", "plan"}) {
 		t.Fatalf("got %+v", got)
+	}
+	if !slices.Equal(got[0].AllowKeys, []string{"enter", "esc"}) {
+		t.Errorf("allow keys: %v", got[0].AllowKeys)
 	}
 	if !slices.Contains(got[0].Keys, "ANTHROPIC_API_KEY") {
 		t.Errorf("keys: %v", got[0].Keys)

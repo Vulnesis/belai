@@ -43,7 +43,7 @@ func webHarnessList(found []harnessdetect.Harness) []sessionsync.RCHarness {
 			continue
 		}
 		e := sessionsync.RCHarness{ID: h.ID, Name: sanitize.Line(h.Name, 64), Version: sanitize.Line(h.Version, 64),
-			Conf: h.Conf, Modes: h.Modes, Resume: h.Resume, LoggedIn: h.LoggedIn, Transcript: h.Transcript}
+			Conf: h.Conf, Modes: h.Modes, Resume: h.Resume, LoggedIn: h.LoggedIn, Transcript: h.Transcript, AllowKeys: h.AllowKeys}
 		if r, ok := harness.ByID(h.ID); ok && r.Launch != nil {
 			e.Keys = r.Launch.GrantEnv
 		}

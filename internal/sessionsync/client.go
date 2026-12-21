@@ -221,6 +221,9 @@ type RCHarness struct {
 	Resume     bool     `json:"resume,omitempty"`
 	LoggedIn   bool     `json:"loggedIn,omitempty"`
 	Keys       []string `json:"keys,omitempty"`
+	// AllowKeys are the key names the session takes as commands (enter, esc,
+	// up, ...): the ones the agent's profile allows.
+	AllowKeys  []string `json:"allowKeys,omitempty"`
 	Transcript string   `json:"transcript,omitempty"`
 }
 
