@@ -238,6 +238,9 @@ const (
 	FeatureFork   = "fork"
 	FeatureTitle  = "title"
 	FeatureAdhoc  = "adhoc"
+	// FeatureAttachments is files and images on a prompt or a session start
+	// (RemotePrompt.Refs, Dispatch.Refs), named by hash and fetched by the host.
+	FeatureAttachments = "attachments"
 )
 
 // RCControl is one session control as the website offers it.
@@ -750,6 +753,21 @@ type Dispatch struct {
 	// carries for its first prompt: bytes read from Keleustes and checked
 	// against their hash, not yet admitted (rc.AdmitAttachments does that).
 	Attachments []RemoteAttachment `json:"-"`
+	// Refs name the files and images a website start carries, to a host that
+	// lists FeatureAttachments: identifiers only. The daemon fetches each one
+	// (Client.SessionFile), checks it against its size and hash, and fills
+	// Attachments, which then take the same admission as a Keleustes one.
+	Refs []AttachmentRef `json:"attachments,omitempty"`
+}
+
+// AttachmentRef names one file or image the website holds for a prompt or a
+// start: its name, media type, SHA-256 (lowercase hex) and size in bytes.
+// Untrusted, and never the bytes: the host fetches those and checks them.
+type AttachmentRef struct {
+	Name      string `json:"name"`
+	MediaType string `json:"mediaType"`
+	SHA256    string `json:"sha256"`
+	Size      int64  `json:"size"`
 }
 
 // RemoteAttachment is a file or an image a Keleustes prompt or dispatch
@@ -913,9 +931,11 @@ type RemotePrompt struct {
 	// Command names the custom slash command the host expanded this prompt from,
 	// for the transcript. It is never on the wire.
 	Command string `json:"-"`
-	// Attachments are the files and images a Keleustes prompt carries (#53),
-	// not yet admitted. Never on the website wire.
+	// Attachments are the files and images a prompt carries (#53), not yet
+	// admitted. Never on the website wire: a website prompt names them in Refs
+	// and the session fetches the bytes.
 	Attachments []RemoteAttachment `json:"-"`
+	Refs        []AttachmentRef    `json:"attachments,omitempty"`
 }
 
 // RemoteAnswer is a web answer to a question the host asked, claimed from the
@@ -1451,6 +1471,22 @@ func (c *Client) Dispatches(ctx context.Context, hostID string, wait time.Durati
 	path := fmt.Sprintf("/hosts/%s/dispatch?wait=%d", url.PathEscape(hostID), int(wait/time.Second))
 	err := c.do(ctx, http.MethodGet, path, nil, &out, wait+requestTimeout)
 	return out.Dispatches, err
+}
+
+// SessionFile reads one file the website holds for a prompt or a start this
+// host was handed, by its SHA-256, reading at most max bytes and one more
+// (so the caller sees an oversize body). The website serves it only while a
+// prompt or a request naming it is delivered to this host.
+func (c *Client) SessionFile(ctx context.Context, hostID, sha string, max int64) ([]byte, error) {
+	path := "/hosts/" + url.PathEscape(hostID) + "/session-files/" + url.PathEscape(sha)
+	status, data, err := c.roundTrip(ctx, http.MethodGet, path, nil, 2*time.Minute, false, max+1)
+	if err != nil {
+		return nil, err
+	}
+	if err := statusErr(http.MethodGet, path, status); err != nil {
+		return nil, err
+	}
+	return data, nil
 }
 
 // AckDispatch reports what the daemon did with a request: started (with the

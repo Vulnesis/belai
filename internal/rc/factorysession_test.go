@@ -229,6 +229,8 @@ func TestCheckStartExtras(t *testing.T) {
 		{"resume on a worker", sessionsync.Dispatch{Kind: "worker", Resume: "s1"}, false},
 		{"resume on a crew", sessionsync.Dispatch{Kind: "crew", Resume: "s1"}, false},
 		{"one-off worker", sessionsync.Dispatch{Kind: "worker", Adhoc: adhoc}, true},
+		{"attachments on a start", sessionsync.Dispatch{Kind: "start", Refs: []sessionsync.AttachmentRef{{Name: "n.md"}}}, true},
+		{"attachments on a worker", sessionsync.Dispatch{Kind: "worker", Refs: []sessionsync.AttachmentRef{{Name: "n.md"}}}, false},
 		{"one-off on a start", sessionsync.Dispatch{Kind: "start", Adhoc: adhoc}, false},
 		{"one-off on a crew", sessionsync.Dispatch{Kind: "crew", Adhoc: adhoc}, false},
 		{"one list with labels", sessionsync.Dispatch{Kind: "worker", Adhoc: &sessionsync.AdhocSpec{Prompt: "p", Claim: "Todo:a,b"}}, true},
