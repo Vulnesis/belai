@@ -650,6 +650,13 @@ func (d *Daemon) Run(ctx context.Context) error {
 		sessionsync.NewMemoryReplicator(d.o.Client, d.o.HostID, repomemory.Root(dir)).Start(ctx)
 	}
 
+	// The third-party agents on this host: detected now and every ten
+	// minutes, and advertised again when the list changes.
+	go d.watchHarnesses(ctx, func() {
+		d.mu.Lock()
+		d.worktreesChanged = true
+		d.mu.Unlock()
+	})
 	inv := d.o.Inventory()
 	d.register(ctx, inv)
 	audit.Emit(audit.Fact{Kind: audit.HostRCOnline, ActorKind: audit.ActorHarness,
@@ -700,7 +707,8 @@ func (d *Daemon) register(ctx context.Context, inv Inventory) {
 		Features: []string{sessionsync.FeatureWorktree, sessionsync.FeatureCheckout,
 			sessionsync.FeatureActions, sessionsync.FeatureSignal, sessionsync.FeatureShellStop,
 			sessionsync.FeatureResume, sessionsync.FeatureFork, sessionsync.FeatureTitle, sessionsync.FeatureAdhoc,
-			sessionsync.FeatureAttachments}}
+			sessionsync.FeatureAttachments, sessionsync.FeatureHarness, sessionsync.FeatureScreen},
+		Harnesses: webHarnesses()}
 	canClone := d.canClone()
 	h.RC.CanClone = canClone
 	if d.o.Controls {
@@ -835,6 +843,11 @@ func (d *Daemon) handle(ctx context.Context, r sessionsync.Dispatch) { // nosec 
 		d.ack(ctx, id, status, sid, reason)
 	}
 	// Fields of one kind are refused on another, whoever sent the request.
+	if why := checkWebHarness(r); why != "" {
+		d.logf("refused %s: %s", sanitizeName(r.Kind), why)
+		ack(ctx, r.ID, sessionsync.DispatchRefused, "", why)
+		return
+	}
 	if why := checkStartExtras(r); why != "" {
 		d.logf("refused %s: %s", sanitizeName(r.Kind), why)
 		ack(ctx, r.ID, sessionsync.DispatchRefused, "", why)
@@ -842,7 +855,12 @@ func (d *Daemon) handle(ctx context.Context, r sessionsync.Dispatch) { // nosec 
 	}
 	switch r.Kind {
 	case "start":
-		sid, reason := d.start(r)
+		var sid, reason string
+		if r.Harness != "" {
+			sid, reason = d.startWebHarness(r)
+		} else {
+			sid, reason = d.start(r)
+		}
 		if reason != "" {
 			d.logf("refused session in %s: %s", r.Cwd, reason)
 			ack(ctx, r.ID, sessionsync.DispatchRefused, "", reason)

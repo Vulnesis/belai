@@ -142,6 +142,11 @@ key; the dispatch carries the resolved mode in `-keys`:
 | `handoff` | the vault key the owner chose for this session |
 | `always` | the provider's vault key, for every session of that harness |
 
+A start from the website ([remote-control.md](remote-control.md#third-party-agents-from-the-web))
+carries no vault grant: `handoff` there means the keys the host already holds
+for the agent's provider, under the same `grant_env` rule, and `always` is
+refused.
+
 A handed-off key is set only in the harness child's environment, only under a
 name in the profile's `grant_env` (never a URL, endpoint, proxy or host
 variable), and is concealed by the vault scrubber in everything belai records

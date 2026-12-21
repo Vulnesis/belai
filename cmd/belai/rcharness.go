@@ -15,6 +15,7 @@ import (
 	"github.com/vulnesis/belai/internal/a2a"
 	"github.com/vulnesis/belai/internal/a2alink"
 	"github.com/vulnesis/belai/internal/config"
+	"github.com/vulnesis/belai/internal/credentials"
 	"github.com/vulnesis/belai/internal/factorylink"
 	"github.com/vulnesis/belai/internal/factorylink/nodev1"
 	"github.com/vulnesis/belai/internal/harness"
@@ -133,17 +134,36 @@ func runRCHarness(ctx context.Context, a rcHarnessArgs, stderr io.Writer) error 
 	// vendor-docs profile, the installed binary's help named its flags.
 	h.Launch = found[0].Launch
 	home, prof := rcKeleustes()
-	if prof == nil {
-		return errors.New("this host has not joined a Keleustes server")
+	if home == "" {
+		return errors.New("belai has no state directory on this host")
 	}
-	be, err := factorylink.ActiveBackend(home, "harness")
-	if err != nil {
-		return err
+	// The session mirrors to the Keleustes server this host joined, else to
+	// the website (a host run by belai rc against it, like a sandbox).
+	var mirror harnessrun.Mirror
+	var web *sessionsync.Client
+	stopped := func() (bool, string) { return factorylink.FactoryStopped(home) }
+	if prof != nil {
+		be, err := factorylink.ActiveBackend(home, "harness")
+		if err != nil {
+			return err
+		}
+		defer be.Close()
+		mirror = be
+		// Every harness start, prompt, key, hand-off and stop is a host audit fact,
+		// uploaded to Keleustes's ledger like the daemon's own.
+		defer startHarnessAudit(home)()
+	} else {
+		if web, err = rcClient(cwd); err != nil {
+			return err
+		}
+		mirror = web
+		// The website has no factory kill switch; the daemon's own audit
+		// stream uploads this session's facts.
+		stopped = func() (bool, string) { return false, "" }
+		if a.grant == nil {
+			a.grant = webHarnessGrant(a.keys, h.Launch, credentials.NewGlobalResolver)
+		}
 	}
-	defer be.Close()
-	// Every harness start, prompt, key, hand-off and stop is a host audit fact,
-	// uploaded to Keleustes's ledger like the daemon's own.
-	defer startHarnessAudit(home)()
 	eff, err := config.Resolve(cwd, os.Getenv, config.Settings{})
 	if err != nil {
 		return fmt.Errorf("load settings: %w", err)
@@ -153,8 +173,8 @@ func runRCHarness(ctx context.Context, a rcHarnessArgs, stderr io.Writer) error 
 	cfg := harnessrun.Config{
 		SessionID: a.sid, DispatchID: a.dispatch, Harness: h, Bin: found[0].Path, Version: found[0].Version,
 		Cwd: cwd, Home: userHome, Mode: a.mode, Model: a.model, Resume: a.resume, Prompt: a.prompt, Args: a.args,
-		HostID: headless.HostID(), Mirror: be, Controls: a.controls, RemotePrompts: settings.SyncRemotePromptsEnabled(),
-		Stopped: func() (bool, string) { return factorylink.FactoryStopped(home) },
+		HostID: headless.HostID(), Mirror: mirror, Controls: a.controls, RemotePrompts: settings.SyncRemotePromptsEnabled(),
+		Stopped: stopped,
 		KeyMode: a.keys, Grant: a.grant, SQLite: sqlite, Log: stderr,
 		ThreadName: rc.TakeTitle(),
 		Admit:      rcHarnessAdmit(cwd, settings, stderr),
@@ -172,6 +192,9 @@ func runRCHarness(ctx context.Context, a rcHarnessArgs, stderr io.Writer) error 
 	// belai a2a (BELAI_A2A_SOCK).
 	if settings.A2AEnabled() && cfg.Exe != "" {
 		defer wireHarnessA2A(ctx, &cfg, home, settings, stderr)()
+	}
+	if web != nil {
+		cfg.Screen = harnessrun.WebScreen(web, cfg.HostID, a.sid)
 	}
 	if c, err := factorylink.ActiveClient(home); err == nil {
 		defer c.Close()
