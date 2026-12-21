@@ -253,7 +253,8 @@ machine's checkout of the same repository; see [kanban.md](kanban.md).
 
 ### Starting on a branch or in a worktree
 
-The advertisement says `features: ["worktree", "checkout"]`, and each directory
+The advertisement lists `worktree` and `checkout` in `features` (with
+`actions`, `signal` and `shell_stop`, described below), and each directory
 lists the linked `worktrees` of its repository that live under the worktrees
 directory (`config.WorktreesDir`, `~/.vulnesis/worktrees` unless
 `BELAI_WORKTREES_DIR` says otherwise): `{path, branch, workspace}`, at most 32,
@@ -560,6 +561,24 @@ a control rather than a prompt, and the keys work while the page has focus.
   reason. The Crews tab sends such a line to every chosen worker of a crew. See
   [fleet.md](fleet.md#session-controls).
 
+### Session actions and signals
+
+A host that lists `actions` in its `features` takes a command
+`{"action": "<name>", "actionArg": "<words>"}` for a session that takes
+controls from the web. The names are `compact`, `relay`, `undo`, `rewind`,
+`commit`, `btw` and `rename`, and each runs the host's own code for the TUI
+command of that name ([keleustes.md](keleustes.md) describes them; the website
+and Keleustes reach the same functions). Text a model reads (a compaction
+focus, a relay direction, a side question) is admitted like a prompt. A relay
+raises a `relay_review` ask, answered `approve`, `edit` or `drop`, and replaces
+the conversation only after a person approves it. Every action but `rename`
+is refused while a turn runs.
+
+A host that lists `signal` takes `{"signal": "interrupt"}`, which stops the
+running turn and leaves the session waiting for the next prompt, and
+`{"signal": "stop"}`, which ends the session. Both are refused in a session
+that takes no controls from the web.
+
 ## Slash commands from the web
 
 A host that holds [custom slash commands](library-items.md#slash-commands) lists them in
@@ -636,6 +655,12 @@ Two surfaces send one, and they differ only in what happens to the output:
   cleared it (withheld, with the verdict, when it did not), and an instruction
   to find the cause, fix it with the session's tools where permissions allow,
   or say what only the user can do. The console's lines never raise a turn.
+- **A running line can be stopped.** A host that lists `shell_stop` in its
+  `features` takes a command `{"shellStop": "<id of the running line>"}`. The
+  line is killed, its `shell` entry carries `status: stopped` and
+  `stopped: true`, and a stopped composer line raises no turn. The stop is
+  refused when that line is not running, when the session runs no shell
+  lines, or when the command carries anything else.
 
 ## Project settings from the web
 

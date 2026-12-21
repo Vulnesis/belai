@@ -352,3 +352,67 @@ func TestShellStreamerBatchesAndCaps(t *testing.T) {
 		t.Fatalf("flushes = %v, want one batch and nothing after close", got)
 	}
 }
+
+// A running line stops when the web names it, its final entry says so, and a
+// stopped composer line raises no analysis turn.
+func TestShellStopEndsRunningLine(t *testing.T) {
+	started := make(chan struct{})
+	blocking := func(ctx context.Context, req ShellRequest) ShellOutcome {
+		close(started)
+		<-ctx.Done()
+		return ShellOutcome{Err: ctx.Err(), Cwd: req.Cwd}
+	}
+	acks := &shellAcks{}
+	m := &fakeMirror{prompts: make(chan sessionsync.RemotePrompt, 1)}
+	o := SessionOptions{Log: turnlog.New(nil), Mirror: m, AckCommand: acks.ack, Shell: blocking}
+	q := &shellQueue{}
+	raised := make(chan struct{}, 1)
+	startShell(context.Background(), o, sessionsync.RemoteCommand{ID: "s1", Shell: "sleep 600", Attach: true}, q, false,
+		func(sessionsync.RemotePrompt) { raised <- struct{}{} })
+	<-started
+	stopShell(o, sessionsync.RemoteCommand{ID: "x1", ShellStop: "s1"}, q)
+	if got := acks.wait(t, "x1"); got != sessionsync.AckAccepted+":" {
+		t.Fatalf("stop ack = %q", got)
+	}
+	if got := acks.wait(t, "s1"); got != sessionsync.AckAccepted+":" {
+		t.Fatalf("line ack = %q", got)
+	}
+	select {
+	case <-raised:
+		t.Fatal("a stopped line raised an analysis turn")
+	default:
+	}
+	// The line has ended, so a second stop finds nothing to stop.
+	stopShell(o, sessionsync.RemoteCommand{ID: "x2", ShellStop: "s1"}, q)
+	if got := acks.wait(t, "x2"); !strings.HasPrefix(got, sessionsync.AckRefused+":") {
+		t.Fatalf("second stop ack = %q", got)
+	}
+}
+
+// A stop is refused in a session that runs no shell lines, and when it
+// carries anything else.
+func TestShellStopRefusals(t *testing.T) {
+	acks := &shellAcks{}
+	m := &fakeMirror{prompts: make(chan sessionsync.RemotePrompt, 1)}
+	o := SessionOptions{Log: turnlog.New(nil), Mirror: m, AckCommand: acks.ack}
+	stopShell(o, sessionsync.RemoteCommand{ID: "a", ShellStop: "s1"}, &shellQueue{})
+	if got := acks.wait(t, "a"); !strings.Contains(got, "does not run shell lines") {
+		t.Fatalf("no runner: %q", got)
+	}
+	o.Shell = safeShell("x")
+	stopShell(o, sessionsync.RemoteCommand{ID: "b", ShellStop: "s1", Line: "/mode plan"}, &shellQueue{})
+	if got := acks.wait(t, "b"); !strings.Contains(got, "carries nothing else") {
+		t.Fatalf("mixed: %q", got)
+	}
+}
+
+// The website's request names an action and a shell stop in JSON.
+func TestRemoteCommandWebFields(t *testing.T) {
+	var c sessionsync.RemoteCommand
+	if err := json.Unmarshal([]byte(`{"id":"c1","action":"rename","actionArg":"New title","shellStop":"s9"}`), &c); err != nil {
+		t.Fatal(err)
+	}
+	if c.Action != "rename" || c.ActionArg != "New title" || c.ShellStop != "s9" {
+		t.Fatalf("decoded %+v", c)
+	}
+}
