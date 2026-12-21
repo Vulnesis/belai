@@ -698,7 +698,8 @@ func (d *Daemon) register(ctx context.Context, inv Inventory) {
 		Profiles: inv.Profiles, Crews: inv.Crews, Agents: inv.Agents, Items: inv.Items, Commands: inv.Commands, Models: inv.Models, Knowledge: inv.Knowledge,
 		Controls: d.o.Controls, GuardrailsOff: d.o.Controls && d.o.GuardrailsOff, ProjectSettings: d.o.ProjectSettings,
 		Features: []string{sessionsync.FeatureWorktree, sessionsync.FeatureCheckout,
-			sessionsync.FeatureActions, sessionsync.FeatureSignal, sessionsync.FeatureShellStop}}
+			sessionsync.FeatureActions, sessionsync.FeatureSignal, sessionsync.FeatureShellStop,
+			sessionsync.FeatureResume, sessionsync.FeatureFork, sessionsync.FeatureTitle, sessionsync.FeatureAdhoc}}
 	canClone := d.canClone()
 	h.RC.CanClone = canClone
 	if d.o.Controls {
@@ -831,6 +832,12 @@ func (d *Daemon) handle(ctx context.Context, r sessionsync.Dispatch) { // nosec 
 		audit.Emit(audit.Fact{Kind: audit.HostDispatch, ActorKind: audit.ActorWeb,
 			Data: map[string]string{"dispatch": kind, "status": status}})
 		d.ack(ctx, id, status, sid, reason)
+	}
+	// Fields of one kind are refused on another, whoever sent the request.
+	if why := checkStartExtras(r); why != "" {
+		d.logf("refused %s: %s", sanitizeName(r.Kind), why)
+		ack(ctx, r.ID, sessionsync.DispatchRefused, "", why)
+		return
 	}
 	switch r.Kind {
 	case "start":

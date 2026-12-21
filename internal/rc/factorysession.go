@@ -389,3 +389,21 @@ func answersDigest(b []byte) string {
 	sum := sha256.Sum256(bytes.TrimSpace(b))
 	return hex.EncodeToString(sum[:8])
 }
+
+// checkStartExtras says why a request's resume, fork or one-off worker fields
+// do not fit its kind, or "". The website and Keleustes both reach it
+// (checkFactoryExtras refuses the same on the node link first): a field that
+// rides the wrong kind is refused, never dropped.
+func checkStartExtras(r sessionsync.Dispatch) string {
+	switch {
+	case (r.Resume != "" || r.Fork != "") && r.Kind != "start":
+		return "resume and fork apply to a session start"
+	case r.Fork != "" && r.Resume == "":
+		return "a fork names the session it forks"
+	case r.Adhoc != nil && r.Kind != "worker":
+		return "a one-off worker is a worker request"
+	case r.Adhoc != nil && strings.Contains(strings.SplitN(r.Adhoc.Claim, ":", 2)[0], ","):
+		return "a one-off worker claims from one list"
+	}
+	return ""
+}

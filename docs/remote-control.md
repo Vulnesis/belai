@@ -579,6 +579,33 @@ running turn and leaves the session waiting for the next prompt, and
 `{"signal": "stop"}`, which ends the session. Both are refused in a session
 that takes no controls from the web.
 
+### Resume, fork, title and one-off workers
+
+A start request can carry three more fields, each taken only by a host that
+lists the matching word in its `features`:
+
+- `resumeSession` (`resume`): the id of a session this host holds for the same
+  project. The new session continues that conversation in the directory it ran
+  in, so the request takes no `branch` or `workspace`. A session the host does
+  not hold, one of another project, or a pix-assistant session is refused.
+- `forkEntry` (`fork`): an entry id of the resumed session. The new session
+  continues from that entry and leaves the original as it was. A fork without
+  `resumeSession` is refused.
+- `title` (`title`): the session's name, up to 64 letters, digits, spaces and
+  `._:-`, starting with a letter or digit.
+
+A host that lists `adhoc` takes a `worker` request with an `adhoc` object in
+place of a profile: `{"prompt", "tools", "claim", "to", "publish",
+"readOnly"}`. It is the same one-off worker `belai agent start -prompt`
+starts. The prompt (up to 16 KiB) is admitted through the host's classifier,
+`tools` lists up to 64 tool names, `claim` is one board list with optional
+labels (`LIST` or `LIST:LABEL,LABEL`), and `readOnly` runs it in a read-only
+worktree. A request that names both a profile and `adhoc` is refused.
+
+Any of these fields on a request of another kind is refused, not dropped.
+Keleustes sends the same fields over the node link and they reach the same
+checks.
+
 ## Slash commands from the web
 
 A host that holds [custom slash commands](library-items.md#slash-commands) lists them in
