@@ -163,7 +163,12 @@ func TestRemotePromptWebAttachments(t *testing.T) {
 			return strings.Join(m.acks, "|")
 		}
 		last := prompts[len(prompts)-1].ID
-		eventuallyRC(t, "prompts settled", func() bool { return strings.Contains(acks(), last+":") })
+		// "queued" comes first for every prompt, so settled is the last prompt's
+		// own outcome, not its first ack.
+		eventuallyRC(t, "prompts settled", func() bool {
+			a := acks()
+			return strings.Contains(a, last+":accepted") || strings.Contains(a, last+":refused")
+		})
 		cancel()
 		<-done
 		return ag, acks()
