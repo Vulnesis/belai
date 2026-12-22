@@ -356,3 +356,35 @@ func (s *Store) CloseAbsent(prov Provenance, prefix string, present map[string]b
 // and returns its canonical form. A document outside the closed shape is
 // refused whole.
 func CleanCliResult(doc string) (string, bool) { return clijobs.Clean(doc) }
+
+// findingFactKeys are the body lines a finding card's facts are read from
+// (the duplicate guard's lane and the VEX the verifier writes).
+var findingFactKeys = []string{"package", "ecosystem", "version", "severity"}
+
+// inheritFinding gives a card filed under parent the finding parent stands
+// for. A scout that triages a finding card and hands the fix to a patcher
+// files a new card; without the id the verifier cannot write the VEX for it
+// and sends it back for ever. The parent's fact lines are copied to the top
+// of the body: readers take the first line of a key, so the harness's facts
+// win over a line of the same name in text the filing agent wrote. A parent
+// with no finding changes nothing.
+func inheritFinding(parent Item, body string) (finding, out string) {
+	if parent.Finding == "" {
+		return "", body
+	}
+	seen := map[string]bool{}
+	var facts []string
+	for _, ln := range strings.Split(parent.Body, "\n") {
+		k, v, ok := strings.Cut(ln, ":")
+		k = strings.TrimSpace(k)
+		if !ok || seen[k] || !slices.Contains(findingFactKeys, k) || strings.TrimSpace(v) == "" {
+			continue
+		}
+		seen[k] = true
+		facts = append(facts, k+": "+strings.TrimSpace(v))
+	}
+	if len(facts) == 0 {
+		return parent.Finding, body
+	}
+	return parent.Finding, strings.Join(facts, "\n") + "\n\n" + body
+}

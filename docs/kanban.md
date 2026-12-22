@@ -57,6 +57,9 @@ Belai offers the model different kanban tools at different points in a turn:
   another agent, linked to the claimed item and routed by the labels and
   profiles the worker's profile allows. A worker may file at most five per
   item, and a chain of handoffs stops after six hops.
+  A handoff filed from a card that stands for a finding takes that finding id,
+  and the parent's `package`, `ecosystem`, `version` and `severity` lines lead
+  its body, so the verifier can write the VEX for it.
   A worker whose profile has a `kanban.gates` block also gives each handoff
   acceptance gates, references to test suites the harness detected; see
   [acceptance gates](fleet.md#acceptance-gates).

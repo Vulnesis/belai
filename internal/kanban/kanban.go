@@ -707,6 +707,7 @@ func (s *Store) Add(in ItemInput, prov Provenance) (Item, bool, error) {
 			return err
 		}
 		var covers []string
+		finding := ""
 		parent := ""
 		if strings.TrimSpace(in.Parent) != "" {
 			i, err := find(b, in.Parent)
@@ -714,6 +715,10 @@ func (s *Store) Add(in ItemInput, prov Provenance) (Item, bool, error) {
 				return fmt.Errorf("parent %s: %w", in.Parent, err)
 			}
 			parent = b.Items[i].ID
+			// A card filed from a finding card is work on that finding: it takes
+			// the id and the parent's fact lines, which go first so they win over
+			// anything the filing agent wrote (inheritFinding).
+			finding, body = inheritFinding(b.Items[i], body)
 			if len(in.Covers) > 0 {
 				if covers, err = NormCovers(in.Covers, b.Items[i].Clauses); err != nil {
 					return err
@@ -749,6 +754,7 @@ func (s *Store) Add(in ItemInput, prov Provenance) (Item, bool, error) {
 			Created: now, Updated: now, Dirty: true,
 			Labels: NormLabels(in.Labels), Priority: ClampPriority(in.Priority), Assignee: assignee,
 			Parent: parent, DependsOn: deps, Hops: max(in.Hops, 0), Gates: gates, Covers: covers,
+			Finding: finding,
 		}
 		appendHistory(&out, Move{ID: session.MustID(), To: list, At: now, SessionID: prov.SessionID})
 		b.Items = append(b.Items, out)
