@@ -213,6 +213,12 @@ func TestVerifyRefusesAnythingButTheFrozenTranscript(t *testing.T) {
 	if err := verify(good, 3); err != nil {
 		t.Fatalf("a whole transcript: %v", err)
 	}
+	// A session that exchanged A2A messages holds lines with the role "a2a".
+	a2a := lines(4)
+	a2a[2].Type, a2a[2].Role = "a2a_state", "a2a"
+	if err := verify(a2a, 3); err != nil {
+		t.Fatalf("a transcript with an a2a line: %v", err)
+	}
 	cases := map[string]func() ([]sessionsync.Entry, int64){
 		"a short page": func() ([]sessionsync.Entry, int64) { return good[:3], 3 },
 		"a gap": func() ([]sessionsync.Entry, int64) {
