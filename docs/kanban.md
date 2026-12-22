@@ -45,7 +45,6 @@ Belai offers the model different kanban tools at different points in a turn:
 | After the report of a work turn (the wrap-up) | the turn's own tools, plus `KanbanAdd` (to `review`) and `KanbanMove` (to `done`) |
 | Explore, Task and fan-out subagents | `KanbanSearch` only |
 | A [fleet worker](fleet.md) working its claimed item | `KanbanSearch`, `KanbanUpdate` (notes on its own item and its handoffs only) and `KanbanHandoff` (plus `KanbanGate` for a reviewer); no `KanbanMove`, no wrap-up |
-| A [fleet worker](fleet.md) working its claimed item | `KanbanSearch`, `KanbanUpdate` (notes on its own item and handoffs only) and `KanbanHandoff` (plus `KanbanGate` for a reviewer); no `KanbanMove`, no wrap-up |
 
 - **`KanbanSearch`** lists items by text, lists and project (`current` by
   default, `all`, or a name). A single match also shows its body and history.
@@ -57,6 +56,9 @@ Belai offers the model different kanban tools at different points in a turn:
   another agent, linked to the claimed item and routed by the labels and
   profiles the worker's profile allows. A worker may file at most five per
   item, and a chain of handoffs stops after six hops.
+  A handoff assigned to a profile also gets the labels that profile claims by,
+  even when the model leaves them out, because a worker only takes a card that
+  carries all of them. `belai kanban assign` does the same.
   A handoff filed from a card that stands for a finding takes that finding id,
   and the parent's `package`, `ecosystem`, `version` and `severity` lines lead
   its body, so the verifier can write the VEX for it.
@@ -81,14 +83,6 @@ Belai offers the model different kanban tools at different points in a turn:
 In every session, `KanbanMove` and `KanbanUpdate` refuse an item another
 worker has claimed. `KanbanMove` is also a compare-and-set: it refuses the
 move if the item changed list since the model read it.
-- **`KanbanHandoff`** (fleet workers only) files a follow-on item for
-  another agent, linked to the claimed item, routed by the labels and
-  profiles the worker's profile allows (at most five per item, and a chain
-  of handoffs stops after six hops).
-
-In every session, `KanbanMove` and `KanbanUpdate` refuse an item another
-worker has claimed. `KanbanMove` is also a compare-and-set: it refuses a move
-if the item changed list since the model read it.
 
 While the loop runs, the turn's instructions include the board's counts for
 the project and the ids of its in_progress and blocked items, plus any

@@ -83,6 +83,11 @@ type WorkerClaim struct {
 	// HandoffLabels the labels it may carry. Both empty disables handoffs.
 	HandoffTo     []string
 	HandoffLabels []string
+	// AssigneeLabels holds, for each profile in HandoffTo, the labels it claims
+	// by. A handoff assigned to that profile carries them whether or not the model
+	// named them, because a profile never claims a card that lacks one. The
+	// harness reads them from the profiles.
+	AssigneeLabels map[string][]string
 	// Tickets is true for a profile that files cards for people in the ticket
 	// standard (metadata "tickets": "standard"): the directive carries the
 	// standard and a handoff that misses part of it is sent back with the gaps.
@@ -634,6 +639,11 @@ func (t KanbanHandoff) Execute(ctx context.Context, args map[string]any) (Result
 			return Result{}, fmt.Errorf("label %q is not one this agent may hand off with (%s)", l, strings.Join(c.HandoffLabels, ", "))
 		}
 		in.Labels = append(in.Labels, l)
+	}
+	for _, l := range kanban.NormLabels(c.AssigneeLabels[in.Assignee]) {
+		if !slices.Contains(in.Labels, l) {
+			in.Labels = append(in.Labels, l)
+		}
 	}
 	if in.Assignee == "" && len(in.Labels) == 0 {
 		return Result{}, errors.New("a handoff needs an assignee or labels, or no agent will ever take it")
