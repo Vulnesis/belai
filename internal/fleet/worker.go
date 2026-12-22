@@ -1219,6 +1219,7 @@ func (w *Worker) newClaim(itemCtx context.Context, it kanban.Item) *tools.Worker
 	claim.Tickets = p.Metadata["tickets"] == "standard"
 	if k := p.Kanban; k != nil {
 		claim.HandoffTo, claim.HandoffLabels = slices.Clone(k.HandoffTo), slices.Clone(k.HandoffLabels)
+		claim.AssigneeLabels = assigneeLabels(k.HandoffTo)
 		claim.HandoffRepos = k.HandoffRepos
 		claim.HandoffCheckpoint = k.HandoffCheckpoint
 		if s := k.Security; s != nil {
@@ -1245,6 +1246,18 @@ func (w *Worker) newClaim(itemCtx context.Context, it kanban.Item) *tools.Worker
 		claim.Relevance = jevRelevance{jobs}
 	}
 	return claim
+}
+
+// assigneeLabels reads the labels each named profile claims by. A profile that
+// does not load or claims by no label has no entry.
+func assigneeLabels(profiles []string) map[string][]string {
+	out := map[string][]string{}
+	for _, name := range profiles {
+		if p, err := agentprofile.Load(name); err == nil && p.Kanban != nil && len(p.Kanban.Labels) > 0 {
+			out[name] = slices.Clone(p.Kanban.Labels)
+		}
+	}
+	return out
 }
 
 // setupFailureNote is the release note for a workspace that could not be
