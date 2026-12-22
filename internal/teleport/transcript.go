@@ -30,7 +30,8 @@ var (
 	// to 64 characters of identifier.
 	entryIDShape = regexp.MustCompile(`^[A-Za-z0-9._:-]{1,64}$`)
 	typeShape    = regexp.MustCompile(`^[a-z][a-z0-9_.:-]{0,47}$`)
-	roleShape    = regexp.MustCompile(`^[a-z_]{0,32}$`)
+	// A role may hold digits: Belai writes "a2a" on its agent-to-agent lines.
+	roleShape = regexp.MustCompile(`^[a-z0-9_]{0,32}$`)
 )
 
 // verify checks that entries are the transcript the teleport froze: every line
