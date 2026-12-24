@@ -17,7 +17,7 @@ terraform {
     bucket                      = "vulnesis-terraform-state"
     key                         = "belai-site/terraform.tfstate"
     region                      = "auto"
-    endpoints                   = { s3 = "https://e302589106b4c4287aebe65763eb4f80.r2.cloudflarestorage.com" }
+    endpoints                   = { s3 = "https://90297a13d5010a4657f2f4106ca95dac.r2.cloudflarestorage.com" }
     use_path_style              = true
     use_lockfile                = true
     skip_credentials_validation = true
