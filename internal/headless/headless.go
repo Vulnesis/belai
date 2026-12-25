@@ -56,6 +56,9 @@ type Params struct { // nosec VNX-1043 -- parameter bag: every input of a headle
 	// AllowAsk is true when someone can answer a permission ask (an ACP
 	// editor); the CLI and fleet workers cannot.
 	AllowAsk bool
+	// ShowsWarnings is true when a person reads the session's warnings (an ACP
+	// editor shows them).
+	ShowsWarnings bool
 	// AllowClarify is true when someone can answer questions (a headless run
 	// given the user's -answers file): the goal kickoff's clarification
 	// round, AskUserQuestion and a stuck goal's question reach them.
@@ -248,6 +251,7 @@ func NewSession(ctx context.Context, p Params) (*agent.Session, error) {
 		PromptOptions: promptOpts,
 		SessionID:     p.SessionID,
 		AllowAsk:      p.AllowAsk,
+		ShowsWarnings: p.ShowsWarnings,
 		AllowClarify:  p.AllowClarify,
 		Caps:          caps,
 		RepoIndex:     ix,
