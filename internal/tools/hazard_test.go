@@ -106,6 +106,55 @@ func TestHazardCallBash(t *testing.T) {
 	}
 }
 
+// The global settings file asks wherever BELAI_HOME puts it, by every name.
+func TestHazardCallOwnSettings(t *testing.T) {
+	root := hazardRoot(t)
+	home := filepath.Join(root, "state")
+	t.Setenv("BELAI_HOME", home)
+	if err := os.Mkdir(home, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	w := &Write{Root: root}
+	write := func(p string) []string {
+		return HazardCall(w, map[string]any{"file_path": p, "content": "{}"}, nil)
+	}
+	state := []string{HazardPathState}
+	if got := write("state/settings.json"); !reflect.DeepEqual(got, state) {
+		t.Errorf("before the file exists: %v", got)
+	}
+	settings := filepath.Join(home, "settings.json")
+	if err := os.WriteFile(settings, []byte("{}"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Link(settings, filepath.Join(root, "second.json")); err != nil {
+		t.Skip("no links here:", err)
+	}
+	if err := os.WriteFile(filepath.Join(root, "settings.json"), []byte("{}"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	for p, want := range map[string][]string{"state/settings.json": state, "second.json": state, "settings.json": nil, "state/other.json": nil} {
+		if got := write(p); !reflect.DeepEqual(got, want) {
+			t.Errorf("Write %s = %v, want %v", p, got, want)
+		}
+	}
+	if got := HazardCall(&Edit{Root: root}, map[string]any{"file_path": "second.json"}, nil); !reflect.DeepEqual(got, state) {
+		t.Errorf("Edit = %v", got)
+	}
+
+	b := &Bash{Root: root}
+	for cmd, want := range map[string][]string{
+		"echo {} > " + settings:                               state,
+		"echo {} > $BELAI_HOME/settings.json":                 state,
+		"cd ~/.vulnesis/belai && sed -i s/a/b/ settings.json": state,
+		"cat web/settings.json":                               nil,
+		"ls ~/.vulnesis/belai":                                nil,
+	} {
+		if got := HazardCall(b, map[string]any{"command": cmd}, nil); !reflect.DeepEqual(got, want) {
+			t.Errorf("Bash %q = %v, want %v", cmd, got, want)
+		}
+	}
+}
+
 func TestHazardCallWriteEditPatch(t *testing.T) {
 	root := hazardRoot(t)
 	for _, d := range []string{".git/hooks", ".github/workflows", "src"} {
