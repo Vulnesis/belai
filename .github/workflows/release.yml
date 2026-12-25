@@ -27,7 +27,7 @@ env:
 
 jobs:
   version:
-    runs-on: [self-hosted, Linux, X64, vulnesis-cf]
+    runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
       version: ${{ steps.version.outputs.VERSION }}
@@ -48,7 +48,7 @@ jobs:
   # rather than per variant.
   models:
     needs: version
-    runs-on: [self-hosted, vulnesis-cf-large]
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
       contents: read
@@ -60,8 +60,8 @@ jobs:
           go-version-file: go.mod
           cache: true
 
-      # setup-python cannot install on the self-hosted Amazon Linux pool; uv
-      # can, and activate-environment puts a venv's python and uv pip on PATH.
+      # uv rather than setup-python:
+      # activate-environment puts a venv's python and uv pip on PATH.
       - uses: astral-sh/setup-uv@v10.4.2
         with:
           python-version: '3.12'
@@ -99,7 +99,7 @@ jobs:
   build:
     needs: [version, models]
     # standard-4: cli's cross builds took 40 of 45 minutes on the standard-2 container.
-    runs-on: [self-hosted, vulnesis-cf-large]
+    runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
       contents: read
@@ -194,7 +194,7 @@ jobs:
 
   release:
     needs: [version, build]
-    runs-on: [self-hosted, Linux, X64, vulnesis-cf]
+    runs-on: ubuntu-latest
     # The binaries are about 3.4 GB; on a local podman runner their download alone ran past 20
     # minutes and v0.109.0's release was cancelled.
     timeout-minutes: 60
@@ -306,7 +306,7 @@ jobs:
     # A provenance failure publishes the release without the bundle, with a
     # warning below, rather than leaving the transparency log silent about it.
     if: ${{ !cancelled() && needs.release.result == 'success' }}
-    runs-on: [self-hosted, Linux, X64, vulnesis-cf]
+    runs-on: ubuntu-latest
     timeout-minutes: 20
     # id-token lets this job get an OIDC token from GitHub, the identity public
     # Fulcio issues a short-lived certificate against: keyless signing.

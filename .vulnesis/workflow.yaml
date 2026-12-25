@@ -1,5 +1,5 @@
 version: 1
-runner: vulnesis-cf
+runner: ""
 rules:
   secrets:
     - Vulnesis/community-rules

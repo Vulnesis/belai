@@ -16,7 +16,7 @@ permissions:
 jobs:
   secrets:
     name: Secrets
-    runs-on: ${{ github.event_name == 'pull_request' && fromJSON('["ubuntu-latest"]') || fromJSON('["self-hosted","Linux","X64","vulnesis-cf"]') }}
+    runs-on: ubuntu-latest
     permissions:
       contents: read
       security-events: write
@@ -44,7 +44,7 @@ jobs:
 
   sast-go:
     name: SAST go
-    runs-on: ${{ github.event_name == 'pull_request' && fromJSON('["ubuntu-latest"]') || fromJSON('["self-hosted","Linux","X64","vulnesis-cf"]') }}
+    runs-on: ubuntu-latest
     permissions:
       contents: read
       security-events: write
@@ -87,7 +87,7 @@ jobs:
 
   sast-javascript:
     name: SAST javascript
-    runs-on: ${{ github.event_name == 'pull_request' && fromJSON('["ubuntu-latest"]') || fromJSON('["self-hosted","Linux","X64","vulnesis-cf"]') }}
+    runs-on: ubuntu-latest
     permissions:
       contents: read
       security-events: write
@@ -112,7 +112,7 @@ jobs:
 
   sca:
     name: SCA
-    runs-on: ${{ github.event_name == 'pull_request' && fromJSON('["ubuntu-latest"]') || fromJSON('["self-hosted","Linux","X64","vulnesis-cf"]') }}
+    runs-on: ubuntu-latest
     permissions:
       contents: read
       security-events: write
@@ -130,7 +130,7 @@ jobs:
 
   iac:
     name: IaC
-    runs-on: ${{ github.event_name == 'pull_request' && fromJSON('["ubuntu-latest"]') || fromJSON('["self-hosted","Linux","X64","vulnesis-cf"]') }}
+    runs-on: ubuntu-latest
     permissions:
       contents: read
       security-events: write
@@ -156,7 +156,7 @@ jobs:
 
   license:
     name: License
-    runs-on: ${{ github.event_name == 'pull_request' && fromJSON('["ubuntu-latest"]') || fromJSON('["self-hosted","Linux","X64","vulnesis-cf"]') }}
+    runs-on: ubuntu-latest
     permissions:
       contents: read
       security-events: write
@@ -181,7 +181,7 @@ jobs:
 
   cbom:
     name: CBOM
-    runs-on: ${{ github.event_name == 'pull_request' && fromJSON('["ubuntu-latest"]') || fromJSON('["self-hosted","Linux","X64","vulnesis-cf"]') }}
+    runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7.0.1
@@ -195,7 +195,7 @@ jobs:
 
   aibom:
     name: AIBOM
-    runs-on: ${{ github.event_name == 'pull_request' && fromJSON('["ubuntu-latest"]') || fromJSON('["self-hosted","Linux","X64","vulnesis-cf"]') }}
+    runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7.0.1
@@ -212,7 +212,7 @@ jobs:
 
   analyze:
     name: Analyze
-    runs-on: ${{ github.event_name == 'pull_request' && fromJSON('["ubuntu-latest"]') || fromJSON('["self-hosted","Linux","X64","vulnesis-cf"]') }}
+    runs-on: ubuntu-latest
     permissions:
       contents: read
       issues: read
@@ -233,7 +233,7 @@ jobs:
 
   sbom:
     name: SBOM
-    runs-on: ${{ github.event_name == 'pull_request' && fromJSON('["ubuntu-latest"]') || fromJSON('["self-hosted","Linux","X64","vulnesis-cf"]') }}
+    runs-on: ubuntu-latest
     permissions:
       attestations: write
       contents: write
@@ -253,7 +253,7 @@ jobs:
 
   gha-actions:
     name: gha-actions
-    runs-on: ${{ github.event_name == 'pull_request' && fromJSON('["ubuntu-latest"]') || fromJSON('["self-hosted","Linux","X64","vulnesis-cf"]') }}
+    runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7.0.1
@@ -265,7 +265,7 @@ jobs:
 
   bom-merge:
     name: bom-merge
-    runs-on: ${{ github.event_name == 'pull_request' && fromJSON('["ubuntu-latest"]') || fromJSON('["self-hosted","Linux","X64","vulnesis-cf"]') }}
+    runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7.0.1
@@ -292,7 +292,7 @@ jobs:
 
   attest:
     name: attest
-    runs-on: ${{ github.event_name == 'pull_request' && fromJSON('["ubuntu-latest"]') || fromJSON('["self-hosted","Linux","X64","vulnesis-cf"]') }}
+    runs-on: ubuntu-latest
     permissions:
       contents: read
       id-token: write
@@ -310,7 +310,7 @@ jobs:
 
   publish:
     name: Publish
-    runs-on: ${{ github.event_name == 'pull_request' && fromJSON('["ubuntu-latest"]') || fromJSON('["self-hosted","Linux","X64","vulnesis-cf"]') }}
+    runs-on: ubuntu-latest
     if: ${{ !cancelled() }}
     needs: [secrets, sast-go, sast-javascript, sca, iac, license, cbom, aibom, analyze, sbom, gha-actions, bom-merge, attest]
     permissions:
@@ -327,7 +327,7 @@ jobs:
 
   tea:
     name: TEA
-    runs-on: ${{ github.event_name == 'pull_request' && fromJSON('["ubuntu-latest"]') || fromJSON('["self-hosted","Linux","X64","vulnesis-cf"]') }}
+    runs-on: ubuntu-latest
     if: ${{ !cancelled() }}
     needs: [cbom, aibom, sbom]
     permissions:

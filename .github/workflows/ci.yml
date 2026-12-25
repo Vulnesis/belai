@@ -19,7 +19,7 @@ env:
 
 jobs:
   test:
-    runs-on: [self-hosted, vulnesis-cf-large]
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
@@ -57,7 +57,7 @@ jobs:
   # -timeout 20m as in the race job: the e2e package alone took 637 to 820 seconds
   # under coverage on 2026-11-28 and hit go test's default 10 minute limit.
   coverage:
-    runs-on: [self-hosted, vulnesis-cf-large]
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
@@ -91,7 +91,7 @@ jobs:
   # The embedded-model path is exercised here so a drift in the modelprep tool,
   # the attack-label orientation, or the tagged build fails CI before a release.
   models:
-    runs-on: [self-hosted, Linux, X64, vulnesis-cf]
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
@@ -103,8 +103,8 @@ jobs:
           cache: true
 
       - name: Set up Python
-        # setup-python cannot install on the self-hosted Amazon Linux pool; uv
-        # can, and activate-environment puts a venv's python and uv pip on PATH.
+        # uv rather than setup-python:
+        # activate-environment puts a venv's python and uv pip on PATH.
         uses: astral-sh/setup-uv@v10.4.2
         with:
           python-version: '3.12'
@@ -140,7 +140,7 @@ jobs:
   # pinned checksum still matches what Hugging Face serves, that the tagged
   # build compiles with the 32 MB file inside, and that the embedded model loads.
   voice:
-    runs-on: [self-hosted, Linux, X64, vulnesis-cf]
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
