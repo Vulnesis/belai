@@ -16,7 +16,6 @@ metadata:
     https://docs.vulnes.is/cli/commands/scan/
     https://docs.vulnes.is/sca/autofix/fix/
     https://docs.vulnes.is/vdb-api/cli/commands/
-    https://docs.vulnes.is/cli/commands/scan/
     https://api-vdb.vulnes.is/v1/spec
     https://ossf.github.io/osv-schema/
     https://github.com/package-url/purl-spec
