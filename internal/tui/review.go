@@ -171,7 +171,7 @@ func (a *App) startReview() tea.Cmd {
 
 // noteNotPassed names the variables the CLI does not get.
 func (a *App) noteNotPassed() {
-	if line := vulnetixcli.NotPassedNotice(); line != "" {
+	if line := vulnetixcli.NotPassedNotice(true); line != "" {
 		a.addSystem(line)
 	}
 }

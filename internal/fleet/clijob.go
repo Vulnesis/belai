@@ -45,9 +45,10 @@ func (w *Worker) cliBinary() (string, error) {
 	return c.Path, vulnetixcli.CheckScanVersion(context.Background(), c.Path)
 }
 
-// noteNotPassed logs the variables the CLI does not get.
+// noteNotPassed logs the variables the CLI does not get. The user is still told
+// in a session of their own.
 func (w *Worker) noteNotPassed() {
-	if line := vulnetixcli.NotPassedNotice(); line != "" {
+	if line := vulnetixcli.NotPassedNotice(false); line != "" {
 		w.logf("%s", line)
 	}
 }

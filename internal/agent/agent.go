@@ -2325,14 +2325,14 @@ func (s *Session) executeCallInner(ctx context.Context, call rolemanager.ToolCal
 	// that also moves is covered without teaching this function about it.
 	cwdBefore := s.registry.Cwd().Rel()
 
-	// Retrieval rides only on a model's own call: the harness's Read of an @
-	// attachment or a prefetched file gets the filesystem alone.
 	if _, ok := tool.(*tools.Vulnetix); ok {
-		if line := vulnetixcli.NotPassedNotice(); line != "" {
+		if line := vulnetixcli.NotPassedNotice(s.allowAsk || s.allowClarify); line != "" {
 			emit(Event{Kind: EventWarningKind, Warning: line})
 		}
 	}
 
+	// Retrieval rides only on a model's own call: the harness's Read of an @
+	// attachment or a prefetched file gets the filesystem alone.
 	runCtx := ctx
 	if tool.Kind() == tools.KindCode && !tools.IsNested(ctx) {
 		// The script's nested calls fold their file effects into this call's.

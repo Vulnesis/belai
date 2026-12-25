@@ -154,7 +154,8 @@ To pass another variable, name it in `vulnetix.pass_env` in your own
 agent. When `SSH_AUTH_SOCK`, `GIT_SSH_COMMAND`, `GITHUB_TOKEN`, `GH_TOKEN`,
 `NPM_TOKEN` or a `CARGO_REGISTRIES_*_TOKEN` is set and not passed, Belai says so
 once on this machine, by name, when it runs the CLI, and again only when another of
-them is added.
+them is added. A crew writes the line to its log, and you are still told in your
+own session.
 
 Belai reads only `VULNESIS_*` variables. The names from before v0.6.0, which
 started `VULNETIX_`, are ignored without a message, so rename them wherever they

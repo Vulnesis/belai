@@ -42,19 +42,26 @@ func notPassed(env, keep []string) []string {
 // notPassedFile holds the names the user has been told about on this machine.
 const notPassedFile = "vulnetix-not-passed.json"
 
-var notPassedMu sync.Mutex
+var (
+	notPassedMu sync.Mutex
+	// notPassedLogged holds the names this process has logged with nobody there.
+	notPassedLogged []string
+)
 
 // NotPassedNotice is the line for the user about variables that are set and that
 // the CLI does not get: their names, never their values. It is empty unless one of
 // them is new to this machine, so the user reads it once.
-func NotPassedNotice() string {
+//
+// seen says that a person reads the line. Without one, as in a crew, the line is
+// for the log: each process says it once, and the names stay new to the user.
+func NotPassedNotice(seen bool) string {
 	names := notPassed(os.Environ(), config.PassEnv())
 	if len(names) == 0 {
 		return ""
 	}
 	notPassedMu.Lock()
 	defer notPassedMu.Unlock()
-	if !rememberNames(names) {
+	if seen && !rememberNames(names) || !seen && !newToLog(names) {
 		return ""
 	}
 	path, err := config.GlobalSettingsPath()
@@ -63,6 +70,31 @@ func NotPassedNotice() string {
 	}
 
 	return fmt.Sprintf("Not passed to the Vulnesis CLI: %s. To pass them, list them in vulnetix.pass_env in %s.", strings.Join(names, ", "), path)
+}
+
+// newToLog reports whether a name is new both to the user and to this process's
+// log, and keeps the names for the process only.
+func newToLog(names []string) bool {
+	told := notPassedLogged
+	if dir, err := config.GlobalDir(); err == nil {
+		told = append(toldNames(filepath.Join(dir, notPassedFile)), told...)
+	}
+	if !slices.ContainsFunc(names, func(n string) bool { return !slices.Contains(told, n) }) {
+		return false
+	}
+	notPassedLogged = append(notPassedLogged, names...)
+
+	return true
+}
+
+// toldNames reads the names the user has been told about.
+func toldNames(path string) []string {
+	var told []string
+	if data, err := os.ReadFile(path); err == nil { // nosec GOSEC-G304 -- a fixed file in Belai's own state directory
+		_ = json.Unmarshal(data, &told)
+	}
+
+	return told
 }
 
 // rememberNames adds names to the ones the user has been told about and reports
@@ -74,10 +106,7 @@ func rememberNames(names []string) bool {
 		return false
 	}
 	path := filepath.Join(dir, notPassedFile)
-	var told []string
-	if data, err := os.ReadFile(path); err == nil { // nosec GOSEC-G304 -- a fixed file in Belai's own state directory
-		_ = json.Unmarshal(data, &told)
-	}
+	told := toldNames(path)
 	before := len(told)
 	for _, n := range names {
 		if !slices.Contains(told, n) {
