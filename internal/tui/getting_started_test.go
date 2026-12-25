@@ -399,7 +399,7 @@ func TestGettingStartedLoginSaysWhatHappensAfterApproval(t *testing.T) {
 	a := openWelcome(t, 110)
 	st := &a.gsState
 	st.step, st.loginBusy = gsLogin, true
-	st.grant = &vulnetixcli.DeviceGrant{UserCode: "ABCD-EFGH", VerificationURI: "https://www.vulnetix.com/cli/device"}
+	st.grant = &vulnetixcli.DeviceGrant{UserCode: "ABCD-EFGH", VerificationURI: "https://www.vulnes.is/cli/device"}
 
 	if page := gsPlain(a.gettingStartedView()); !strings.Contains(page, "Waiting for approval") {
 		t.Fatalf("before a poll, the view should wait for approval:\n%s", page)

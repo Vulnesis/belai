@@ -25,8 +25,8 @@ Examples:
 | -------------------------------------------------- | --------------------------------------------------------------- |
 | `https://api.openai.com/v1`                        | `https://api.openai.com/v1/nonces`                              |
 | `https://api.anthropic.com`                        | `https://api.anthropic.com/v1/nonces`                           |
-| `https://guardrails.vulnetix.com/openai/<org>/v1`  | `https://guardrails.vulnetix.com/openai/<org>/v1/nonces`        |
-| `https://guardrails.vulnetix.com/anthropic/<org>`  | `https://guardrails.vulnetix.com/anthropic/<org>/v1/nonces`     |
+| `https://guardrails.vulnes.is/openai/<org>/v1`  | `https://guardrails.vulnes.is/openai/<org>/v1/nonces`        |
+| `https://guardrails.vulnes.is/anthropic/<org>`  | `https://guardrails.vulnes.is/anthropic/<org>/v1/nonces`     |
 
 ## Probe order
 

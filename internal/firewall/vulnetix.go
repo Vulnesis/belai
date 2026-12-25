@@ -81,7 +81,7 @@ func IsGatewayURL(gatewayURL, baseURL string) bool {
 	if gatewayURL == "" {
 		gatewayURL = brand.URL(DefaultGateway)
 	}
-	return HostOf(baseURL) == HostOf(gatewayURL)
+	return HostOf(brand.URL(baseURL)) == HostOf(brand.URL(gatewayURL))
 }
 
 // HostOf returns the host component of raw, or "" if raw is not a URL.
@@ -148,7 +148,7 @@ func (vulnetixAdapter) Route(in RouteInput) (Route, error) {
 	if in.Account == "" || in.Secret == "" {
 		return Route{}, fmt.Errorf("no Vulnetix API key: run `vulnesis auth login` with an API key")
 	}
-	gw := in.Instance.URL
+	gw := brand.URL(in.Instance.URL) // a saved entry can hold a former host
 	if gw == "" {
 		gw = brand.URL(DefaultGateway)
 	}
@@ -163,7 +163,7 @@ func (vulnetixAdapter) Instructions() []string {
 		"Sign in with `vulnesis auth login` using an API key; Belai reads the key and organisation from the Vulnetix CLI.",
 		"Provider keys you save in /providers are pushed to the firewall (BYOK) with `vulnesis ai-firewall key set`, so they are no longer sent from this machine.",
 		"Kiro is signed in once for the organisation with `vulnesis ai-firewall kiro login`; the firewall mints Kiro's tokens, so this machine's Kiro sign-in is not used while routed.",
-		brand.Text("Guardrails are managed with `vulnesis ai-firewall guardrails` or at https://www.vulnetix.com/vdb-ai-firewall."),
+		brand.Text("Guardrails are managed with `vulnesis ai-firewall guardrails` or at https://www.vulnes.is/vdb-ai-firewall."),
 	}
 }
 

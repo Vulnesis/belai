@@ -109,7 +109,7 @@ func TestPlanVulnetix(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if r.BaseURL != "https://guardrails.vulnetix.com/anthropic/org-1" || r.APIKey != "vxkey" || r.KeepProviderKey || r.DropProviderAuth {
+	if r.BaseURL != "https://guardrails.vulnes.is/anthropic/org-1" || r.APIKey != "vxkey" || r.KeepProviderKey || r.DropProviderAuth {
 		t.Fatalf("route = %+v", r)
 	}
 	if !CapabilitiesOf(vulnetixAdapter{}).KeySync || NeedsSecret(config.FirewallInstance{Adapter: "vulnetix"}) {
@@ -127,7 +127,7 @@ func TestPlanKiroOnlyThroughVulnetix(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if r.BaseURL != "https://guardrails.vulnetix.com/kiro/org-1/v1" || r.APIKey != "vxkey" || r.KeepProviderKey {
+	if r.BaseURL != "https://guardrails.vulnes.is/kiro/org-1/v1" || r.APIKey != "vxkey" || r.KeepProviderKey {
 		t.Fatalf("route = %+v", r)
 	}
 	if !r.MintsKiroToken() {

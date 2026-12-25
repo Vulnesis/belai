@@ -10,7 +10,7 @@ import (
 )
 
 // tagline is the brand line the TUI's compact header carries.
-func tagline() string { return "a safer LLM harness · " + brand.Host("vulnetix.com") }
+func tagline() string { return "a safer LLM harness · " + brand.Domain() }
 
 // headerText is the TUI's compact header as plain markdown for an editor's
 // chat: the wordmark and tagline, then the build facts and the model the

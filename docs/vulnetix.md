@@ -105,7 +105,7 @@ rules behind it.
 
 The capability screen and `/vulnetix status` report the CLI's version, whether
 a newer one exists, and whether the API is reachable at `$VULNESIS_API_URL`
-(default `https://api.vdb.vulnetix.com/v1`), and whether the credential is
+(default `https://api-vdb.vulnes.is/v1`), and whether the credential is
 accepted when the CLI is logged in.
 
 Every run Belai starts itself gets a fixed list of environment variables, the
@@ -163,12 +163,13 @@ are set. Until CLI v0.2.0 is the oldest CLI Belai runs, Belai repeats each
 `VULNESIS_*` variable under its old name for the commands it starts, because
 CLI v0.1.0 reads only those. Keys stay out of the agent's shell under both names.
 
-`VULNESIS_BRAND` selects the hosts Belai talks to: `vulnesis` (the default,
-`vulnes.is`) or the retired `vulnetix` (`vulnetix.com`, which only redirects), in
-any case; any other value is `vulnesis`. Under `vulnesis` the Vulnesis credential
-may also be sent to `https://*.vulnes.is`. Explicit settings such as
-`$VULNESIS_API_URL`, `$VULNESIS_WEB_URL` or a configured gateway URL still win.
-The variable passes through to the CLI, which honours it the same way.
+`VULNESIS_BRAND` selects the name Belai shows: `vulnesis` (the default) or the
+former `vulnetix`, in any case; any other value is `vulnesis`. The hosts are on
+`vulnes.is` under both, and the Vulnesis credential is sent only to
+`https://*.vulnes.is`. An address from before the domain changed, in
+`settings.json`, `$VULNESIS_API_URL` or `$VULNESIS_WEB_URL`, is read as its
+`vulnes.is` address. Other explicit settings still win. The variable passes
+through to the CLI.
 
 ## Review settings
 
@@ -182,7 +183,7 @@ Belai runs with its default settings until the file is fixed.
 | `vulnetix.subcommands` | every scanner | The scanners a review runs, from `sca`, `containers`, `sast`, `secrets`, `iac`, `malscan`, `sbom`, `aibom`, `cbom` and `fix`. They run in the fixed table order whatever order you list them, so `sca` still precedes `containers` in the `sbom` lane. `fix` is always reported: it is the post-scan activity, not a scanner. A name outside this list is refused. |
 | `vulnetix.timeout` | none | A Go duration such as `10m` or `1h30m`, longer than zero and at most `24h`. Each scan gets that long. `0s`, a negative value, a value over a day and text that is not a duration are refused. |
 | `vulnetix.autofix` | `false` | When true, the review runs `vulnesis fix --yes` after the SCA scan. When false it attaches the `--dry-run` plan to the triage turn and changes nothing. |
-| `vulnetix.gateway_url` | `https://guardrails.vulnetix.com` | The AI Firewall host for a self-hosted deployment. Your own layers only. |
+| `vulnetix.gateway_url` | `https://guardrails.vulnes.is` | The AI Firewall host for a self-hosted deployment. Your own layers only. |
 | `vulnetix.firewall_enabled` | off | The legacy firewall switch, read as `firewall.enabled` when that key is unset. Writers use `firewall.enabled`. |
 | `vulnetix.dep_watch` | `true` | The [dependency hook](#dependency-hook). |
 | `vulnetix.pass_env` | none | Names of up to 32 further environment variables that runs of the CLI get, without their values. Your global `settings.json` only. |
@@ -252,7 +253,7 @@ reopen it.
      verification-email stage asks you to open the link; a stage the terminal
      cannot run offers the web page (`o`).
    - *Log in* runs the CLI's RFC 8628 device flow against
-     `www.vulnetix.com` (`vulnetixcli.DeviceLogin`), shows the code and opens
+     `www.vulnes.is` (`vulnetixcli.DeviceLogin`), shows the code and opens
      the verification page. The resulting org id and API key go to
      `vulnesis auth login --noninteractive --store home` through that child's
      environment only (never its argv), so the CLI stays the only writer of
@@ -290,7 +291,7 @@ in the running session:
 ```json
 {"mcp": {"servers": {"vulnetix": {
   "transport": "http",
-  "url": "https://mcp.vulnetix.com/mcp",
+  "url": "https://mcp.vulnes.is/mcp",
   "headers": {"Authorization": "vulnetix:cli"}
 }}}}
 ```
@@ -300,7 +301,7 @@ time the server is dialled (`vulnetixcreds.AuthHeader`: `ApiKey <org>:<key>`
 for an API-key or SigV4 login, `Bearer <token>` for a token login), so a later
 `vulnesis auth login` takes effect on `/mcp restart vulnetix`. The secret is
 never written to settings. The reference expands only in the `Authorization`
-header of an `https` URL on `vulnetix.com` or a subdomain; anywhere else the
+header of an `https` URL on `vulnes.is` or a subdomain; anywhere else the
 server fails to start with the reason. The server's tools are ordinary MCP
 tools (`mcp__vulnetix__*`), classified like every other MCP result.
 
@@ -385,9 +386,9 @@ looks idle while the scanners work (`internal/tui/review.go`).
   the classifier withheld, and the background agent reviewing it. An
   activity without a template falls back to a finding count.
 - **Snapshot links.** When the CLI is logged in to an organisation (not the
-  shared [community](https://www.vulnetix.com/features/community) credentials) it prints a link to each scan's snapshot on
+  shared [community](https://www.vulnes.is/features/community) credentials) it prints a link to each scan's snapshot on
   the Vulnetix website. The review keeps every such link that is https on
-  `vulnetix.com` and lists it on the scanner's card as `snapshot · <url>`.
+  `vulnes.is` and lists it on the scanner's card as `snapshot · <url>`.
   Hover the line (or anywhere on a card with one link) and press `ctrl+y` to
   open it in your browser; `ctrl+c` still copies the card. In the activity
   output view (`v` from the runs panel) `ctrl+y` opens the snapshot on

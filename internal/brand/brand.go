@@ -1,14 +1,13 @@
-// Package brand selects which brand belai speaks for: Vulnesis
-// (vulnes.is, the default) or Vulnetix (vulnetix.com, retired).
+// Package brand selects the name belai speaks under, Vulnesis (the default) or
+// the former Vulnetix, and knows the project's hosts.
 //
-// The brand is chosen at run time by the VULNESIS_BRAND environment variable:
-// "vulnetix" or "vulnesis", in any case. Anything else, or nothing, is Vulnesis:
-// the vulnetix.com hosts are retired (they redirect, and a redirect drops
-// credentials), so Vulnetix is opt-in.
+// The name is chosen at run time by the VULNESIS_BRAND environment variable:
+// "vulnetix" or "vulnesis", in any case. Anything else, or nothing, is Vulnesis.
 //
-// Code that builds or shows a vulnetix.com endpoint or link passes it through
-// URL (or Host for a bare hostname). Under Vulnetix both are the identity.
-// Under Vulnesis a vulnetix.com host maps onto vulnes.is:
+// The hosts do not depend on it: they are on vulnes.is. An address from before
+// the domain changed can still be in a settings file or an environment variable,
+// so code that reads one passes it through URL (or Host for a bare hostname),
+// which maps the former host to its present one:
 //
 //	vulnetix.com          -> vulnes.is
 //	www.vulnetix.com      -> www.vulnes.is
@@ -28,9 +27,9 @@ import (
 type Brand int
 
 const (
-	// Vulnetix is vulnetix.com (retired; opt in with VULNESIS_BRAND=vulnetix).
+	// Vulnetix is the former name (opt in with VULNESIS_BRAND=vulnetix).
 	Vulnetix Brand = iota
-	// Vulnesis is vulnes.is.
+	// Vulnesis is the default.
 	Vulnesis
 )
 
@@ -105,27 +104,13 @@ func (b Brand) String() string {
 	return strings.ToLower(b.Name())
 }
 
-// Domain is the brand's apex domain.
-func (b Brand) Domain() string {
-	if b == Vulnesis {
-		return vulnesisDomain
-	}
-	return vulnetixDomain
-}
+// Domain is the apex domain of the project's hosts.
+func Domain() string { return vulnesisDomain }
 
-// Host maps a hostname, optionally with a port, for the current brand.
-func Host(h string) string { return Current().Host(h) }
-
-// URL maps the host of an absolute URL for the current brand.
-func URL(raw string) string { return Current().URL(raw) }
-
-// Text maps every http(s) URL in free text for the current brand.
-func Text(s string) string { return Current().Text(s) }
-
-// Host maps a hostname, optionally with a port, for b. Under Vulnetix, and for
-// any host that is not vulnetix.com or below it, h is returned unchanged.
-func (b Brand) Host(h string) string {
-	if b != Vulnesis || h == "" {
+// Host maps a hostname, optionally with a port. Any host that is not
+// vulnetix.com or below it is returned unchanged.
+func Host(h string) string {
+	if h == "" {
 		return h
 	}
 	if strings.ContainsAny(h, "[]") || strings.Count(h, ":") > 1 {
@@ -153,14 +138,11 @@ func (b Brand) Host(h string) string {
 	return h
 }
 
-// URL maps the host of an absolute (or scheme-relative) URL for b. Scheme,
+// URL maps the host of an absolute (or scheme-relative) URL. Scheme,
 // userinfo, port, path, query and fragment are kept byte for byte; only the
 // host changes, and only when it is vulnetix.com or below it. Anything that is
 // not such a URL is returned unchanged.
-func (b Brand) URL(raw string) string {
-	if b != Vulnesis {
-		return raw
-	}
+func URL(raw string) string {
 	start := authorityStart(raw)
 	if start < 0 {
 		return raw
@@ -178,7 +160,7 @@ func (b Brand) URL(raw string) string {
 	if !validHostPort(hostport) {
 		return raw
 	}
-	mapped := b.Host(hostport)
+	mapped := Host(hostport)
 	if mapped == hostport {
 		return raw
 	}
@@ -237,27 +219,16 @@ func validHostPort(hp string) bool {
 // enough, since only the host is rewritten.
 var urlInText = regexp.MustCompile(`(?i)\bhttps?://[^\s/?#"'<>(),;\x60]+`)
 
-// Text maps the host of every http(s) URL in s for b. Bare hostnames and
+// Text maps the host of every http(s) URL in s. Bare hostnames and
 // non-URL identifiers (urn:tei:..., apiVersion vulnetix.com/v1) are untouched.
-func (b Brand) Text(s string) string {
-	if b != Vulnesis {
-		return s
-	}
-	return urlInText.ReplaceAllStringFunc(s, b.URL)
+func Text(s string) string {
+	return urlInText.ReplaceAllStringFunc(s, URL)
 }
 
-// OwnsHost reports whether h (a hostname without port, any case) is one of
-// the brand's own hosts: vulnetix.com or below it always, and under Vulnesis
-// also vulnes.is or below it. Allowlists that guard a credential use it, so
-// the default brand accepts exactly what it always has.
-func OwnsHost(h string) bool { return Current().OwnsHost(h) }
-
-// OwnsHost reports whether h is vulnetix.com or below it, or, for Vulnesis,
-// vulnes.is or below it.
-func (b Brand) OwnsHost(h string) bool {
+// OwnsHost reports whether h (a hostname without port, any case) is vulnes.is or
+// below it. Allowlists that guard a credential use it. A former host is not one
+// of ours: a saved address is mapped with URL before it is checked.
+func OwnsHost(h string) bool {
 	h = strings.ToLower(h)
-	if h == vulnetixDomain || strings.HasSuffix(h, "."+vulnetixDomain) {
-		return true
-	}
-	return b == Vulnesis && (h == vulnesisDomain || strings.HasSuffix(h, "."+vulnesisDomain))
+	return h == vulnesisDomain || strings.HasSuffix(h, "."+vulnesisDomain)
 }

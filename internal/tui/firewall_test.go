@@ -150,7 +150,7 @@ func TestVulnetixFirewallCommandActivatesVulnetix(t *testing.T) {
 	if !a.firewallEnabled() {
 		t.Fatal("firewall not on")
 	}
-	if a.cfg.Firewall == nil || !strings.Contains(a.cfg.BaseURL, "guardrails.vulnetix.com/openai/") {
+	if a.cfg.Firewall == nil || !strings.Contains(a.cfg.BaseURL, "guardrails.vulnes.is/openai/") {
 		t.Fatalf("cfg = %v", a.cfg)
 	}
 }

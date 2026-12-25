@@ -30,10 +30,10 @@ var snapshotLine = regexp.MustCompile(`(?i)^\s*(?:✓\s*)?([A-Za-z][A-Za-z0-9 ./
 // after "API: N binaries stored …".
 var bareURL = regexp.MustCompile(`^\s+(https://\S+)\s*$`)
 
-// vulnetixLink accepts only https links on vulnetix.com, the only place a
+// vulnetixLink accepts only https links on vulnes.is, the only place a
 // snapshot lives, so a scanned file's own text can never plant a link here.
 func vulnetixLink(raw string) (string, bool) {
-	raw = strings.TrimRight(raw, ".,;:)")
+	raw = brand.URL(strings.TrimRight(raw, ".,;:)")) // an older CLI prints a former host
 	u, err := url.Parse(raw)
 	if err != nil || u.Scheme != "https" || u.User != nil {
 		return "", false

@@ -3,7 +3,7 @@
 Remote control lets the Vulnetix website start Belai sessions on your
 machine. You run `belai rc` (or `/rc` inside Belai) and the machine shows up
 under **Belai → Sessions** at
-<https://www.vulnetix.com/resolve/belai-sessions>. From there you pick a
+<https://www.vulnes.is/resolve/belai-sessions>. From there you pick a
 directory, write a prompt and start a session. The page then follows it live,
 and you can prompt it again or stop it.
 

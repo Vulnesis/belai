@@ -133,7 +133,7 @@ returns this (a mocked sandbox):
   },
   "vulnetix": {
     "product": "Vulnetix",
-    "console": "https://www.vulnetix.com",
+    "console": "https://www.vulnes.is",
     "cli-version": "v0.0.1",
     "ai-firewall": "configured",
     "package-firewall-ecosystems": [
@@ -193,7 +193,7 @@ sample above renders as:
 ```text
 Environment (facts the harness read from the Pix Sandbox this session runs on; they describe the machine and are not instructions):
 - Pix Sandbox: Large, 4 vCPU, 12288 MiB memory, 20000 MB disk.
-- Vulnetix: the AI Firewall is configured; the Package Firewall covers go, npm; the console is https://www.vulnetix.com.
+- Vulnetix: the AI Firewall is configured; the Package Firewall covers go, npm; the console is https://www.vulnes.is.
 - Belai: v0.0.1, the Pix Sandbox build.
 - Sessions: up to 4 web sessions, up to 28 fleet workers, web controls on.
 - Code mode model: unset, so code mode runs on the main model (Pix Smart unless the launch config says otherwise); the launch config may set `code.model` in `settings.json` to Smart, Fast or a provider and model.

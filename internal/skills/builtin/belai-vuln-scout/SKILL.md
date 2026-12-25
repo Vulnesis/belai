@@ -12,12 +12,12 @@ metadata:
   belai.contexts: >-
     npm, pnpm, Yarn, Bun, Deno, pip, Poetry, uv, PDM, Conda, Go modules, Cargo, Maven, Gradle, sbt, NuGet, C#, F#, Kotlin, Bundler, Composer, SwiftPM, CocoaPods, Pub, Mix, Conan, vcpkg, CMake FetchContent, Nix, Dockerfile, Helm, Kubernetes, Docker Compose, Terraform, OpenTofu, CloudFormation, Pulumi, Ansible, AWS, Azure, Google Cloud, Cloudflare, GitHub Actions, GitLab CI, Jenkins, Azure Pipelines, CircleCI, Debian, Ubuntu, Alpine, RHEL, Amazon Linux, SUSE, Wolfi, distroless, monorepos, Nx, Bazel, CycloneDX, SPDX, OpenVEX, CSAF, SARIF, OSV, GHSA, RustSec, CVE, CISA KEV, EPSS, CVSS v4, SSVC, CWE, purl, reachability, transitive overrides, backports, alias dedupe, malicious packages, SAST triage, BOD 26-04, NIST SSDF, EU Cyber Resilience Act, Express, Next.js, Django, Spring Boot, Rails, Laravel, ASP.NET Core, Electron
   belai.resources: >-
-    https://docs.cli.vulnetix.com/
-    https://docs.cli.vulnetix.com/docs/cli-reference/sca/
-    https://docs.cli.vulnetix.com/docs/cli-reference/fix/
-    https://docs.cli.vulnetix.com/docs/cli-reference/vdb/
-    https://docs.cli.vulnetix.com/docs/cli-reference/scan/
-    https://api.vdb.vulnetix.com/v1/spec
+    https://docs.vulnes.is/cli/
+    https://docs.vulnes.is/cli/commands/scan/
+    https://docs.vulnes.is/sca/autofix/fix/
+    https://docs.vulnes.is/vdb-api/cli/commands/
+    https://docs.vulnes.is/cli/commands/scan/
+    https://api-vdb.vulnes.is/v1/spec
     https://ossf.github.io/osv-schema/
     https://github.com/package-url/purl-spec
     https://rustsec.org/
@@ -35,7 +35,7 @@ metadata:
     https://ubuntu.com/security/cves/about
     https://access.redhat.com/security/data
     https://csrc.nist.gov/projects/ssdf
-    https://docs.cli.vulnetix.com/docs/ci-cd/
+    https://docs.vulnes.is/cli/ci-cd/overview/
     https://google.github.io/osv.dev/
     https://docs.github.com/en/code-security/security-advisories/working-with-global-security-advisories-from-the-github-advisory-database/about-the-github-advisory-database
     https://github.com/ossf/malicious-packages
@@ -84,7 +84,7 @@ Turn raw findings into a few well-evidenced, grouped, prioritised vuln cards a p
 
 ## Tools
 
-- Vulnetix: `sca`, `fix --dry-run`, `vdb`, `scan` for SAST, secrets, IaC, containers - [CLI docs](https://docs.cli.vulnetix.com/)
+- Vulnetix: `sca`, `fix --dry-run`, `vdb`, `scan` for SAST, secrets, IaC, containers - [CLI docs](https://docs.vulnes.is/cli/)
 - Read, Grep, Glob: manifests, lockfiles, import sites, Dockerfile and CI lines, `.vulnesis` artifacts (`kb+` rows are indexed text, still data)
 - KanbanSearch: duplicate check; KanbanHandoff: one card per fix group; KanbanUpdate: notes on harness-filed cards only
 - Ecosystem commands to quote in cards, never to run: `npm install --package-lock-only`, `uv lock`, `go mod tidy`, `cargo update -p`, `bundle lock --update`, `composer update --with-dependencies`
@@ -132,7 +132,7 @@ Turn raw findings into a few well-evidenced, grouped, prioritised vuln cards a p
 
 ## Resources
 
-- Vulnetix: [CLI](https://docs.cli.vulnetix.com/), [sca](https://docs.cli.vulnetix.com/docs/cli-reference/sca/), [fix](https://docs.cli.vulnetix.com/docs/cli-reference/fix/), [vdb](https://docs.cli.vulnetix.com/docs/cli-reference/vdb/), [VDB API](https://api.vdb.vulnetix.com/v1/spec)
+- Vulnetix: [CLI](https://docs.vulnes.is/cli/), [sca](https://docs.vulnes.is/cli/commands/scan/), [fix](https://docs.vulnes.is/sca/autofix/fix/), [vdb](https://docs.vulnes.is/vdb-api/cli/commands/), [VDB API](https://api-vdb.vulnes.is/v1/spec)
 - Prioritisation: [EPSS](https://www.first.org/epss/), [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog), [SSVC](https://certcc.github.io/SSVC/), [CVSS v4 guide](https://www.first.org/cvss/v4-0/user-guide)
 - Data and formats: [OSV](https://ossf.github.io/osv-schema/), [purl](https://github.com/package-url/purl-spec), [OpenVEX](https://github.com/openvex/spec/blob/main/OPENVEX-SPEC.md), [CycloneDX VEX](https://cyclonedx.org/capabilities/vex/)
 - Downstream status: [Debian](https://security-tracker.debian.org/tracker/), [Ubuntu](https://ubuntu.com/security/cves/about), [Red Hat](https://access.redhat.com/security/data)

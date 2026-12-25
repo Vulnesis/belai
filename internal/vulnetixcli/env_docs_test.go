@@ -13,7 +13,7 @@ import (
 func TestVulnetixPageStatesTheCLIEnvironment(t *testing.T) {
 	doc := strings.Join(strings.Fields(docparity.Read(t, "docs/vulnetix.md")), " ")
 	for _, want := range []string{
-		"whether the API is reachable at `$VULNESIS_API_URL` (default `https://api.vdb.vulnetix.com/v1`)",
+		"whether the API is reachable at `$VULNESIS_API_URL` (default `https://api-vdb.vulnes.is/v1`)",
 		"Every run Belai starts itself gets a fixed list of environment variables",
 		"`vulnetix.pass_env`",
 		"`NO_COLOR=1`, `TERM=dumb` and `HOMEBREW_NO_AUTO_UPDATE=1` are set",

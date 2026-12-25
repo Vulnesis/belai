@@ -20,6 +20,7 @@ import (
 	"time"
 	"unicode/utf8"
 
+	"github.com/vulnesis/belai/internal/brand"
 	"github.com/vulnesis/belai/internal/budget"
 	"github.com/vulnesis/belai/internal/calltrace"
 	"github.com/vulnesis/belai/internal/clarify"
@@ -1428,6 +1429,8 @@ func Prepare(model, providerName string, src CredentialSource) (Config, Status) 
 		cfg.BaseURL = override
 		status.Origins["base_url"] = "$BELAI_BASE_URL"
 	}
+	// A saved profile or variable can hold a host from before the domain changed.
+	cfg.BaseURL = brand.URL(cfg.BaseURL)
 
 	return cfg, status
 }

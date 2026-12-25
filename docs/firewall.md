@@ -59,7 +59,7 @@ Instances live in the **global** settings file under `firewall`:
 
 - The `vulnetix` instance always exists. Its URL comes from its own entry,
   then the legacy `vulnetix.gateway_url`, then
-  `https://guardrails.vulnetix.com`.
+  `https://guardrails.vulnes.is`.
 - An empty `active` means `vulnetix`.
 - `providers` limits a firewall to those providers; the rest go direct.
 - The legacy `vulnetix.firewall_enabled` key is still read as
@@ -133,7 +133,7 @@ What each firewall reports:
 
 | Firewall | Read from |
 | --- | --- |
-| Vulnetix | The `X-Vulnetix-Firewall-Decision`, `-Rules`, `-Redactions`, `-Stripped`, `-Request-Id` and `-Nonce` response headers (see [Response headers](https://docs.cli.vulnetix.com/docs/ai-firewall/responses/)). Also the 403 refusal body in the OpenAI or Anthropic envelope (`code`, `blocked_by`, `violations[].policy_name`), and gateway refusals such as `provider_key_missing` or `model_denied`, each with a hint. |
+| Vulnetix | The `X-Vulnetix-Firewall-Decision`, `-Rules`, `-Redactions`, `-Stripped`, `-Request-Id` and `-Nonce` response headers (see [Response headers](https://docs.vulnes.is/ai-firewall/reference/headers/)). Also the 403 refusal body in the OpenAI or Anthropic envelope (`code`, `blocked_by`, `violations[].policy_name`), and gateway refusals such as `provider_key_missing` or `model_denied`, each with a hint. |
 | AI Security Gateway | A 400 `pii_policy_violation` (entity types as rules), 402/403/500 credential and DLP-engine refusals, `x-request-id`, and on non-streamed calls the `aisg_metadata` of a success body (redact or detect). |
 | Kong | The opaque 400 `bad request` of `ai-prompt-guard` (reported as a probable prompt-guard block), 403 from the semantic guard and content-safety plugins, and `X-Kong-Request-Id`. |
 | Fastly, custom | Any of the shapes above, plus OpenAI- or Anthropic-shaped refusals whose type, code or message names a policy. |

@@ -9,13 +9,14 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"strings"
+	"sync"
 	"testing"
 
 	"github.com/vulnesis/belai/internal/config"
 )
 
 // vulnetixServer serves the fake MCP server over TLS and returns a client
-// that dials it for any host, so a real https://mcp.vulnetix.com URL reaches it.
+// that dials it for any host, so a real https://mcp.vulnes.is URL reaches it.
 func vulnetixServer(t *testing.T) *http.Client {
 	t.Helper()
 	plain := serveHTTP(t, false)
@@ -38,7 +39,7 @@ func TestVulnetixRefResolvesForVulnetixHost(t *testing.T) {
 	hc := vulnetixServer(t)
 	calls := 0
 	m := Start(context.Background(), &config.MCPSettings{Servers: map[string]config.MCPServer{
-		"fake": {Transport: "http", URL: "https://mcp.vulnetix.com/mcp", Headers: map[string]string{"Authorization": VulnetixCLIRef}},
+		"fake": {Transport: "http", URL: "https://mcp.vulnes.is/mcp", Headers: map[string]string{"Authorization": VulnetixCLIRef}},
 	}}, Options{HTTPClient: hc, VulnetixAuth: func() (string, error) { calls++; return "Bearer tok", nil }})
 	defer m.Close()
 	checkEcho(t, m)
@@ -54,17 +55,17 @@ func TestVulnetixRefGuard(t *testing.T) {
 		url, header string
 	}{
 		{"https://evil.example.com/mcp", "Authorization"},
-		{"http://mcp.vulnetix.com/mcp", "Authorization"},
-		{"https://mcp.vulnetix.com.evil.com/mcp", "Authorization"},
-		{"https://notvulnetix.com/mcp", "Authorization"},
-		{"https://user@mcp.vulnetix.com/mcp", "Authorization"},
-		{"https://mcp.vulnetix.com/mcp", "X-Leak"},
+		{"http://mcp.vulnes.is/mcp", "Authorization"},
+		{"https://mcp.vulnes.is.evil.com/mcp", "Authorization"},
+		{"https://notvulnes.is/mcp", "Authorization"},
+		{"https://user@mcp.vulnes.is/mcp", "Authorization"},
+		{"https://mcp.vulnes.is/mcp", "X-Leak"},
 	} {
 		if h, err := m.resolveHeaders("v", tc.url, map[string]string{tc.header: VulnetixCLIRef}); err == nil {
 			t.Errorf("%s %s: resolved to %v", tc.url, tc.header, h)
 		}
 	}
-	h, err := m.resolveHeaders("v", "https://mcp.vulnetix.com/mcp", map[string]string{"authorization": VulnetixCLIRef, "X-Other": "v"})
+	h, err := m.resolveHeaders("v", "https://mcp.vulnes.is/mcp", map[string]string{"authorization": VulnetixCLIRef, "X-Other": "v"})
 	if err != nil || h["authorization"] != "ApiKey org:secret" || h["X-Other"] != "v" {
 		t.Fatalf("h = %v err = %v", h, err)
 	}
@@ -72,7 +73,7 @@ func TestVulnetixRefGuard(t *testing.T) {
 
 func TestVulnetixRefMissingCredentialFails(t *testing.T) {
 	m := Start(context.Background(), &config.MCPSettings{Servers: map[string]config.MCPServer{
-		"vulnetix": {Transport: "http", URL: "https://mcp.vulnetix.com/mcp", Headers: map[string]string{"Authorization": VulnetixCLIRef}},
+		"vulnetix": {Transport: "http", URL: "https://mcp.vulnes.is/mcp", Headers: map[string]string{"Authorization": VulnetixCLIRef}},
 	}}, Options{VulnetixAuth: func() (string, error) { return "", errors.New("no Vulnetix credential found") }})
 	defer m.Close()
 	st := m.Status()
@@ -86,7 +87,7 @@ func TestUpsertAndRemove(t *testing.T) {
 	m := Start(context.Background(), nil, Options{HTTPClient: hc, VulnetixAuth: func() (string, error) { return "Bearer tok", nil }})
 	defer m.Close()
 	err := m.Upsert(context.Background(), "fake", config.MCPServer{
-		Transport: "http", URL: "https://mcp.vulnetix.com/mcp", Headers: map[string]string{"Authorization": VulnetixCLIRef},
+		Transport: "http", URL: "https://mcp.vulnes.is/mcp", Headers: map[string]string{"Authorization": VulnetixCLIRef},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -97,3 +98,34 @@ func TestUpsertAndRemove(t *testing.T) {
 		t.Fatal("removed server still listed")
 	}
 }
+
+// A server saved before the domain changed is dialled at its present host, and
+// the credential goes nowhere else.
+func TestVulnetixSavedFormerHost(t *testing.T) {
+	var mu sync.Mutex
+	var hosts []string
+	hc := &http.Client{Transport: roundTrip(func(r *http.Request) (*http.Response, error) {
+		mu.Lock()
+		defer mu.Unlock()
+		hosts = append(hosts, r.URL.Host+" "+r.Header.Get("Authorization"))
+		return nil, errors.New("offline")
+	})}
+	m := Start(context.Background(), &config.MCPSettings{Servers: map[string]config.MCPServer{
+		"vulnetix": {Transport: "http", URL: "https://mcp.vulnetix.com/mcp", Headers: map[string]string{"Authorization": VulnetixCLIRef}},
+		"other":    {Transport: "http", URL: "https://mcp.vulnetix.app/mcp", Headers: map[string]string{"Authorization": VulnetixCLIRef}},
+	}}, Options{HTTPClient: hc, VulnetixAuth: func() (string, error) { return "Bearer tok", nil }})
+	m.ready.Wait()
+	m.Close()
+	if len(hosts) == 0 {
+		t.Fatal("the saved server was not dialled")
+	}
+	for _, h := range hosts {
+		if h != "mcp.vulnes.is Bearer tok" {
+			t.Errorf("request to %q", h)
+		}
+	}
+}
+
+type roundTrip func(*http.Request) (*http.Response, error)
+
+func (f roundTrip) RoundTrip(r *http.Request) (*http.Response, error) { return f(r) }

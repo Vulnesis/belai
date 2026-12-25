@@ -35,7 +35,7 @@ const MaxLen = 40
 
 // ConsoleBase is the fixed https origin and path under which the Vulnetix
 // console publishes one page per identifier.
-const ConsoleBase = "https://www.vulnetix.com/vuln/"
+const ConsoleBase = "https://www.vulnes.is/vuln/"
 
 // shapes is the table of recognised identifiers. Each entry is a whole
 // identifier; the caller anchors or bounds it.

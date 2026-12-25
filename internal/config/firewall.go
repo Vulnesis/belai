@@ -82,7 +82,7 @@ const (
 const DefaultFirewall = "vulnetix"
 
 // DefaultVulnetixGateway is the production Vulnetix AI Firewall host.
-const DefaultVulnetixGateway = "https://guardrails.vulnetix.com"
+const DefaultVulnetixGateway = "https://guardrails.vulnes.is"
 
 // FirewallAdapterIDs are the adapters an instance may name. The
 // provider-native entries (OpenRouter, Cloudflare AI Gateway) are read-only

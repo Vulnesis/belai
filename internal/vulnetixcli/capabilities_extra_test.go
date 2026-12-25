@@ -319,10 +319,10 @@ func TestResolveURLsDefaultAndRejections(t *testing.T) {
 	if err != nil {
 		t.Fatalf("ResolveURLs(default): %v", err)
 	}
-	if w.Root != "https://www.vulnetix.com/" {
+	if w.Root != "https://www.vulnes.is/" {
 		t.Fatalf("default Root = %q", w.Root)
 	}
-	if w.VDB != "https://www.vulnetix.com/vdb" {
+	if w.VDB != "https://www.vulnes.is/vdb" {
 		t.Fatalf("VDB = %q", w.VDB)
 	}
 	if w.Register == "" {
