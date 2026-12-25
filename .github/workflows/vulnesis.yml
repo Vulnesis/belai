@@ -23,7 +23,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: Vulnesis/cli/secrets@v0.2.11
+      - uses: Vulnesis/cli/secrets@v0.5.0
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}
@@ -51,7 +51,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: Vulnesis/cli/sast/go@v0.2.11
+      - uses: Vulnesis/cli/sast/go@v0.5.0
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}
@@ -67,7 +67,7 @@ jobs:
             Vulnesis/opa-gosec
           github-code-scanning: ${{ github.event_name == 'push' }}
           github-token: ${{ github.event_name != 'pull_request' && github.token || '' }}
-      - uses: Vulnesis/cli/sast@v0.2.11
+      - uses: Vulnesis/cli/sast@v0.5.0
         if: ${{ !cancelled() }}
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
@@ -94,7 +94,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: Vulnesis/cli/sast/javascript@v0.2.11
+      - uses: Vulnesis/cli/sast/javascript@v0.5.0
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}
@@ -119,7 +119,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: Vulnesis/cli/sca@v0.2.11
+      - uses: Vulnesis/cli/sca@v0.5.0
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}
@@ -137,7 +137,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: Vulnesis/cli/iac@v0.2.11
+      - uses: Vulnesis/cli/iac@v0.5.0
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}
@@ -170,7 +170,7 @@ jobs:
           go-version-file: go.mod
           cache: false
       - run: go mod download
-      - uses: Vulnesis/cli/license@v0.2.11
+      - uses: Vulnesis/cli/license@v0.5.0
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}
@@ -185,7 +185,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: Vulnesis/cli/cbom@v0.2.11
+      - uses: Vulnesis/cli/cbom@v0.5.0
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}
@@ -199,7 +199,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: Vulnesis/cli/aibom@v0.2.11
+      - uses: Vulnesis/cli/aibom@v0.5.0
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}
@@ -222,7 +222,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
-      - uses: Vulnesis/cli/analyze@v0.2.11
+      - uses: Vulnesis/cli/analyze@v0.5.0
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}
@@ -241,7 +241,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: Vulnesis/cli/sbom@v0.2.11
+      - uses: Vulnesis/cli/sbom@v0.5.0
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}
@@ -257,7 +257,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: Vulnesis/cli/gha-actions@v0.2.11
+      - uses: Vulnesis/cli/gha-actions@v0.5.0
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}
@@ -269,19 +269,19 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: Vulnesis/cli/sca/yarn@v0.2.11
+      - uses: Vulnesis/cli/sca/yarn@v0.5.0
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}
           fail-on-findings: false
           github-token: ""
-      - uses: Vulnesis/cli/sbom@v0.2.11
+      - uses: Vulnesis/cli/sbom@v0.5.0
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}
           fail-on-findings: false
           github-token: ""
-      - uses: Vulnesis/cli/bom-merge@v0.2.11
+      - uses: Vulnesis/cli/bom-merge@v0.5.0
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}
@@ -299,9 +299,9 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: Vulnesis/cli/setup@v0.2.11
+      - uses: Vulnesis/cli/setup@v0.5.0
       - run: vulnesis cdx --sign --no-banner
-      - uses: Vulnesis/cli/attest@v0.2.11
+      - uses: Vulnesis/cli/attest@v0.5.0
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}
@@ -319,7 +319,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: Vulnesis/cli/gha-upload@v0.2.11
+      - uses: Vulnesis/cli/gha-upload@v0.5.0
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}
@@ -344,7 +344,7 @@ jobs:
           pattern: "{sca,cbom,aibom}"
           merge-multiple: true
           path: boms
-      - uses: Vulnesis/cli/tea-release@v0.2.11
+      - uses: Vulnesis/cli/tea-release@v0.5.0
         with:
           org-id: ${{ secrets.VULNESIS_ORG_ID }}
           api-key: ${{ secrets.VULNESIS_API_KEY }}
