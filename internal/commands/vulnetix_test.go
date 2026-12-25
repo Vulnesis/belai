@@ -37,23 +37,23 @@ while [ $# -gt 0 ]; do
 done
 sub="$1"
 
-if [ "$FAKE_FAIL_SCA" = "1" ] && [ "$sub" = "sca" ]; then
+if [ "$VULNESIS_FAKE_FAIL_SCA" = "1" ] && [ "$sub" = "sca" ]; then
 	echo "sca failed"
 	exit 1
 fi
 
-if [ "$FAKE_SLEEP" = "1" ]; then
+if [ "$VULNESIS_FAKE_SLEEP" = "1" ]; then
 	sleep 0.12
 fi
 
 mkdir -p .vulnesis
 printf '%s\n' "$*" > ".vulnesis/ran-$sub"
 
-if [ "$FAKE_SARIF" = "1" ] && [ "$sub" = "sast" ]; then
+if [ "$VULNESIS_FAKE_SARIF" = "1" ] && [ "$sub" = "sast" ]; then
 	printf '%s' '{"runs":[{"tool":{"driver":{"name":"sast","rules":[]}},"results":[{"ruleId":"S1","level":"error","locations":[{"physicalLocation":{"artifactLocation":{"uri":"a.go"},"region":{"startLine":3}}}]}]}]}' > .vulnesis/sast.sarif
 fi
 
-if [ "$FAKE_LANE" = "1" ] && [ "$sub" = "containers" ]; then
+if [ "$VULNESIS_FAKE_LANE" = "1" ] && [ "$sub" = "containers" ]; then
 	if [ -f .vulnesis/ran-sca ]; then
 		printf 'after-sca\n' > .vulnesis/containers-after-sca
 	fi
@@ -145,7 +145,7 @@ func TestVulnetixSecretsSkipsGitHistory(t *testing.T) {
 func TestVulnetixOnScanDoneReportsEachScanner(t *testing.T) {
 	bin := writeReviewVulnetix(t)
 	cli := detectFake(t, bin)
-	t.Setenv("FAKE_SARIF", "1")
+	t.Setenv("VULNESIS_FAKE_SARIF", "1")
 
 	var mu sync.Mutex
 	got := map[string]ScanOutcome{}
@@ -215,7 +215,7 @@ func TestVulnetixRejectsUnknownSubcommand(t *testing.T) {
 func TestVulnetixFailureDoesNotStopSiblings(t *testing.T) {
 	bin := writeReviewVulnetix(t)
 	cli := detectFake(t, bin)
-	t.Setenv("FAKE_FAIL_SCA", "1")
+	t.Setenv("VULNESIS_FAKE_FAIL_SCA", "1")
 
 	workdir := t.TempDir()
 	rep, err := (Vulnetix{CLI: cli, Workdir: workdir}).Run(context.Background())
@@ -237,7 +237,7 @@ func TestVulnetixFailureDoesNotStopSiblings(t *testing.T) {
 func TestVulnetixFreeScannersRunInParallel(t *testing.T) {
 	bin := writeReviewVulnetix(t)
 	cli := detectFake(t, bin)
-	t.Setenv("FAKE_SLEEP", "1")
+	t.Setenv("VULNESIS_FAKE_SLEEP", "1")
 
 	workdir := t.TempDir()
 	start := time.Now()
@@ -257,7 +257,7 @@ func TestVulnetixFreeScannersRunInParallel(t *testing.T) {
 func TestVulnetixContainersWaitsForSca(t *testing.T) {
 	bin := writeReviewVulnetix(t)
 	cli := detectFake(t, bin)
-	t.Setenv("FAKE_LANE", "1")
+	t.Setenv("VULNESIS_FAKE_LANE", "1")
 
 	workdir := t.TempDir()
 	if _, err := (Vulnetix{CLI: cli, Workdir: workdir}).Run(context.Background()); err != nil {
@@ -315,7 +315,7 @@ func TestVulnetixKilledScannerDoesNotAbortSiblings(t *testing.T) {
 func TestVulnetixParentCancellationStopsAll(t *testing.T) {
 	bin := writeReviewVulnetix(t)
 	cli := detectFake(t, bin)
-	t.Setenv("FAKE_SLEEP", "1")
+	t.Setenv("VULNESIS_FAKE_SLEEP", "1")
 
 	ctx, cancel := context.WithCancel(context.Background())
 	go func() {

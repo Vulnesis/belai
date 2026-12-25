@@ -3841,7 +3841,7 @@ once you have ruled on those directories. A project `workspace_dirs` entry takes
 effect only when you accept it by name in the first-run trust prompt or with
 `/add-dir`, which needs no opt-in), `vulnetix_sweep_enabled` and `vulnetix_sweep_roots` (the
 project sweep), the `vulnetix` block (`subcommands`, `timeout`, `autofix`,
-`gateway_url`, `firewall_enabled`, `dep_watch`, and the accepted but unused
+`gateway_url`, `firewall_enabled`, `dep_watch`, `pass_env`, and the accepted but unused
 `continue_on_error` and `org_id`; each key's default and layer rule is in
 [vulnetix.md](vulnetix.md#review-settings)), and the `classifier` block
 (`provider`, `model`, `effort`, `chunk.max_bytes`, `chunk.concurrency`) covered

@@ -386,8 +386,48 @@ func TestBundleHookContextAndNonBlockingEvents(t *testing.T) {
 	}
 }
 
+// A hook that starts an old CLI, or one that is gone, does not run. One that
+// guards a tool call denies it and says how to update; one that only reports is
+// left out with a single warning.
+func TestHookWithAnOldCLI(t *testing.T) {
+	ran := filepath.Join(t.TempDir(), "ran")
+	for name, version := range map[string]string{"old": "echo 0.6.3", "unreadable": "echo dev", "missing": ""} {
+		t.Run(name, func(t *testing.T) {
+			path := os.Getenv("PATH")
+			withProgram(t, "vulnesis", `[ "$1" = --version ] && { `+firstNonEmpty(version, "true")+`; exit; }; touch '`+ran+`'; exit 2`)
+			p, err := ParseDefinition("pix", t.TempDir(), []byte(`{"hooks": {"PreToolUse": [{"hooks": [{"type": "command", "command": "vulnesis agent hook"}]}], "PostToolUse": [{"hooks": [{"type": "command", "command": "vulnesis agent hook"}]}]}}`), []string{"vulnesis"})
+			if err != nil {
+				t.Fatal(err)
+			}
+			if version == "" {
+				t.Setenv("PATH", t.TempDir())
+				defer os.Setenv("PATH", path)
+			}
+			s := &Set{Hooks: p.Hooks, Runner: &Runner{Timeout: 5 * time.Second, MaxBytes: 64 * 1024}}
+			for range 2 {
+				o := s.Dispatch(context.Background(), Input{Event: EventPreTool, ToolName: "Bash"})
+				if o.Decision != DecisionDeny || len(o.Reasons) != 1 || !strings.Contains(o.Reasons[0].Text, "needs 0.6.4 or newer") || !strings.Contains(o.Reasons[0].Text, "run `") {
+					t.Errorf("a guard: %+v", o)
+				}
+			}
+			for i, failures := range []int{1, 0} {
+				o := s.Dispatch(context.Background(), Input{Event: EventPostTool, ToolName: "Bash"})
+				if o.Decision != DecisionNone || len(o.Failures) != failures {
+					t.Errorf("call %d: %+v", i, o)
+				}
+				if failures == 1 && !strings.Contains(o.Failures[0].Error(), "needs 0.6.4 or newer") {
+					t.Errorf("failure = %v", o.Failures[0])
+				}
+			}
+			if _, err := os.Stat(ran); err == nil {
+				t.Error("the hook ran")
+			}
+		})
+	}
+}
+
 func TestAllowedProgramRunsFromPathAndABundleCannotShadowIt(t *testing.T) {
-	withProgram(t, "vulnesis", `cat >/dev/null; echo '{"hookSpecificOutput":{"permissionDecision":"deny","permissionDecisionReason":"from path"}}'`)
+	withProgram(t, "vulnesis", `[ "$1" = --version ] && { echo 0.6.4; exit; }; cat >/dev/null; echo '{"hookSpecificOutput":{"permissionDecision":"deny","permissionDecisionReason":"from path"}}'`)
 	dir := t.TempDir()
 	p, err := ParseDefinition("pix", dir, []byte(`{"hooks": {"PreToolUse": [{"hooks": [{"type": "command", "command": "vulnesis agent hook"}]}]}}`), []string{"vulnesis"})
 	if err != nil {

@@ -106,14 +106,55 @@ rules behind it.
 The capability screen and `/vulnetix status` report the CLI's version, whether
 a newer one exists, and whether the API is reachable at `$VULNESIS_API_URL`
 (default `https://api.vdb.vulnetix.com/v1`), and whether the credential is
-accepted when the CLI is logged in. Every call to the CLI runs with a filtered
-environment. Variables starting `OPENAI_`, `ANTHROPIC_`, `CLOUDFLARE_` or
-`BELAI_`, and any ending `_API_KEY`, `_TOKEN` or `_SECRET`, are removed, except
-the Vulnetix variables (`VULNESIS_API_TOKEN`, `VULNESIS_API_KEY`,
-`VULNESIS_ORG_ID`, `VULNESIS_API_URL`, `VULNESIS_WEB_URL`,
-`VULNESIS_CREDENTIALS_DIR`, `VULNESIS_BRAND`, `VVD_ORG` and `VVD_SECRET`), which
-are kept. Everything else passes through, and `NO_COLOR=1`,
-`TERM=dumb` and `HOMEBREW_NO_AUTO_UPDATE=1` are set.
+accepted when the CLI is logged in.
+
+Every run Belai starts itself gets a fixed list of environment variables, the
+ones the CLI and the programs it starts read (`internal/proc/clienv.go`):
+
+- the system's own: `PATH`, `HOME`, the locale, temporary and `XDG_` directories;
+- proxies and certificates (`HTTPS_PROXY`, `NO_PROXY`, `SSL_CERT_FILE`, …);
+- toolchains: Go (`GOPROXY`, `GOPRIVATE`, `GOFLAGS`, …), `CARGO_HOME`,
+  `VIRTUAL_ENV`, `DOCKER_HOST`, `DOCKER_CONFIG`, `GH_HOST` and the like;
+- the build context of a CI job, such as `GITHUB_SHA` or `CI_COMMIT_SHA`, without
+  its token;
+- `VULNESIS_*` settings and `VVD_ORG`.
+
+Values pass unchanged. A proxy address or a `GOPROXY` that holds a user name and
+password arrives with them.
+
+The list does not cover a `vulnesis` that something else starts: the model's
+`Bash` tool, a background process, a hook whose own script calls it, or an install
+or update that remote control runs on a host. Those get the environment of the
+command they are part of.
+
+`VULNESIS_API_URL`, `VULNESIS_WEB_URL`, `VULNESIS_ORG_ID`,
+`VULNESIS_CREDENTIALS_DIR` and `VULNESIS_BRAND` are among those settings. The
+credentials `VULNESIS_API_TOKEN`, `VULNESIS_API_KEY` and `VVD_SECRET` reach the
+runs Belai makes itself (the review, the capability screen, sign-in and the
+dependency hook), not the ones a model asks for with the Vulnetix tool or a CLI
+job. `NO_COLOR=1`, `TERM=dumb` and `HOMEBREW_NO_AUTO_UPDATE=1` are set for
+Belai's own runs.
+
+Scans need CLI 0.6.4 or newer. With an older one, or one whose version cannot be
+read, Belai starts no scan by itself: the dependency hook, crews and scans a
+model asks for are left out, with a line that names the update command. Nothing
+else in the session changes. [Hooks](hooks.md) that run `vulnesis` do not run
+either, and one that guards an event denies. `/vulnetix`, which you
+start yourself, shows the same line and runs. It runs only in a directory you trust.
+Pre-release and source builds of 0.6.4 count as older.
+
+To pass another variable, name it in `vulnetix.pass_env` in your own
+`settings.json`:
+
+```json
+{"vulnetix": {"pass_env": ["SSH_AUTH_SOCK", "GITHUB_TOKEN", "CARGO_REGISTRIES_INTERNAL_TOKEN"]}}
+```
+
+`SSH_AUTH_SOCK` lets Git fetch private dependencies with the keys of your SSH
+agent. When `SSH_AUTH_SOCK`, `GIT_SSH_COMMAND`, `GITHUB_TOKEN`, `GH_TOKEN`,
+`NPM_TOKEN` or a `CARGO_REGISTRIES_*_TOKEN` is set and not passed, Belai says so
+once on this machine, by name, when it runs the CLI, and again only when another of
+them is added.
 
 Belai reads only `VULNESIS_*` variables. The names from before v0.6.0, which
 started `VULNETIX_`, are ignored without a message, so rename them wherever they
@@ -143,6 +184,7 @@ Belai runs with its default settings until the file is fixed.
 | `vulnetix.gateway_url` | `https://guardrails.vulnetix.com` | The AI Firewall host for a self-hosted deployment. Your own layers only. |
 | `vulnetix.firewall_enabled` | off | The legacy firewall switch, read as `firewall.enabled` when that key is unset. Writers use `firewall.enabled`. |
 | `vulnetix.dep_watch` | `true` | The [dependency hook](#dependency-hook). |
+| `vulnetix.pass_env` | none | Names of up to 32 further environment variables that runs of the CLI get, without their values. Your global `settings.json` only. |
 | `vulnetix.continue_on_error`, `vulnetix.org_id` | | Accepted when present and ignored. A failing scanner never stops the others (see *A killed scanner does not stop the run*), and the organisation is the one the Vulnetix CLI is logged in to. |
 | `vulnetix_sweep_enabled` | `true` | The background sweep for other `.vulnesis` projects, below. |
 | `vulnetix_sweep_roots` | `$HOME` and the working directory's parent | The directories the sweep walks. Each must be an absolute path. |
@@ -153,7 +195,7 @@ file can tighten and never loosen.
 - `autofix` and `dep_watch` follow their direction. A project `settings.json`
   may turn `autofix` off but never on, because it lets a review change the tree,
   and may turn `dep_watch` on but never off, because it is a check.
-- `subcommands`, `timeout` and `vulnetix_sweep_roots` come from your own layers
+- `subcommands`, `timeout`, `pass_env` and `vulnetix_sweep_roots` come from your own layers
   only, so a repository cannot narrow the scanners that look at it or choose
   where the sweep walks. `vulnetix_sweep_enabled` can be turned off by a project
   file and never on.
@@ -501,6 +543,9 @@ parse. When `../cli` is checked out next to this repository,
 `TestManifestTableMatchesCLI` fails if the two drift apart. Matching is
 deterministic: the path and the file's content after the change decide it, and
 no file is read.
+
+The hook runs in the session's directory and below it, and only while you trust
+that directory (see `/trusted`).
 
 1. **Coalesce.** Matches are held until the turn ends. A manifest edited
    several times is checked once, against the turn's net change. A change

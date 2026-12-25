@@ -56,12 +56,45 @@ func addCLICard(t *testing.T, store *kanban.Store, labels ...string) kanban.Item
 	return it
 }
 
+// Crews start no scan with an old CLI: the card says how to update.
+func TestCrewsDoNotScanWithAnOldCLI(t *testing.T) {
+	bin, ran := t.TempDir(), filepath.Join(t.TempDir(), "ran")
+	if err := os.WriteFile(filepath.Join(bin, "vulnesis"), []byte("#!/bin/sh\n[ \"$1\" = --version ] && { echo 0.6.3; exit; }\necho x > '"+ran+"'\n"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	w, store := cliWorker(t, cliProfile("cbom", "scout"))
+	t.Setenv("PATH", bin+string(os.PathListSeparator)+os.Getenv("PATH"))
+	w.CLIPath = nil
+	w.RunTests = func(context.Context, testrun.Plan) []testrun.Result {
+		t.Error("the job ran")
+		return nil
+	}
+	o, _ := w.runCLIJob(context.Background(), addCLICard(t, store, "cli-job:cbom"))
+	if !o.blocked || !strings.Contains(o.note, "needs 0.6.4 or newer") {
+		t.Errorf("outcome = %+v", o)
+	}
+	if err := w.runReview(context.Background()); err == nil || !strings.Contains(err.Error(), "needs 0.6.4 or newer") {
+		t.Errorf("review: %v", err)
+	}
+	if _, ok := w.scanForFinding(context.Background(), &Workspace{Dir: t.TempDir()}, kanban.Item{}, 1, 1); ok {
+		t.Error("a feedback scan ran")
+	}
+	if _, err := os.Stat(ran); err == nil {
+		t.Error("the CLI was started for more than its version")
+	}
+}
+
 func TestCLIJobRunsTheFixedArgvAndRecordsIdsOnly(t *testing.T) {
 	w, store := cliWorker(t, cliProfile("cbom", "scout"))
 	it := addCLICard(t, store, "cli-job:cbom")
+	t.Setenv("SOME_OTHER_VARIABLE", "x")
+	t.Setenv("DATABASE_URL", "x")
 	var plans []testrun.Plan
 	w.RunTests = func(_ context.Context, plan testrun.Plan) []testrun.Result {
 		plans = append(plans, plan)
+		if env := strings.Join(plan.Env, "\n"); !strings.Contains(env, "PATH=") || strings.Contains(env, "SOME_OTHER_VARIABLE") || strings.Contains(env, "DATABASE_URL") {
+			t.Errorf("the job's environment is not the CLI's list: %q", plan.Env)
+		}
 		dir := filepath.Join(w.Repo, ".vulnesis")
 		_ = os.MkdirAll(dir, 0o755)
 		cbom := `{"components":[{"type":"cryptographic-asset","name":"RSA-2048","properties":[{"name":"vulnetix:crypto/pqc-status","value":"quantum-vulnerable"}]}]}`

@@ -3,9 +3,12 @@ package hooks
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"path/filepath"
 	"strings"
+
+	"github.com/vulnesis/belai/internal/vulnetixcli"
 )
 
 // Input is the JSON object a hook receives on stdin.
@@ -174,6 +177,15 @@ func (s *Set) Dispatch(ctx context.Context, in Input) Outcome {
 		}
 		o.Ran++
 		out, err := runHook(h)
+		var old *vulnetixcli.VersionError
+		if !blocking && errors.As(err, &old) {
+			// Left out and said once. A hook that guards something fails below like
+			// any other, so that it never stops guarding unnoticed.
+			if !s.Runner.toldVersion.Swap(true) {
+				o.Failures = append(o.Failures, fmt.Errorf("hook %q did not run: %w", h.Name, old))
+			}
+			continue
+		}
 		if err != nil {
 			o.Failures = append(o.Failures, err)
 			if blocking {

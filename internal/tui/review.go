@@ -19,6 +19,7 @@ import (
 	"github.com/vulnesis/belai/internal/sanitize"
 	"github.com/vulnesis/belai/internal/scanartifacts"
 	"github.com/vulnesis/belai/internal/tools"
+	"github.com/vulnesis/belai/internal/trustgate"
 	"github.com/vulnesis/belai/internal/tui/components"
 	"github.com/vulnesis/belai/internal/vulnetixcli"
 )
@@ -105,6 +106,10 @@ func (a *App) startReview() tea.Cmd {
 		a.addSystem("a vulnetix review is already running · f9 for output")
 		return nil
 	}
+	if st, err := trustgate.Check(a.workdir); err != nil || !st.Trusted {
+		a.addSystem("the review did not start: this directory is not trusted (/trusted)")
+		return nil
+	}
 	cli, err := vulnetixcli.Detect()
 	if err != nil {
 		a.addSystem("vulnetix failed: " + err.Error())
@@ -148,6 +153,7 @@ func (a *App) startReview() tea.Cmd {
 		events:       events,
 	}
 	a.addSystem(fmt.Sprintf("▸ vulnetix review started · %d scanners + fix · f9 for output", len(names)-1))
+	a.noteNotPassed()
 	a.refreshFooter()
 	scan := func() tea.Msg {
 		rep, err := v.Run(ctx)
@@ -160,7 +166,27 @@ func (a *App) startReview() tea.Cmd {
 	if a.phase == phaseIdle {
 		spin = a.workSpin.Tick
 	}
-	return tea.Batch(scan, watchReviewEvents(events), a.armAgentPulse(), spin)
+	return tea.Batch(scan, watchReviewEvents(events), a.armAgentPulse(), spin, cliNotice(cli.Path))
+}
+
+// noteNotPassed names the variables the CLI does not get.
+func (a *App) noteNotPassed() {
+	if line := vulnetixcli.NotPassedNotice(); line != "" {
+		a.addSystem(line)
+	}
+}
+
+// cliNoticeMsg is a line about the CLI for the main thread.
+type cliNoticeMsg string
+
+// cliNotice tells the user who started a scan when the CLI should be updated.
+func cliNotice(path string) tea.Cmd {
+	return func() tea.Msg {
+		if err := vulnetixcli.CheckScanVersion(context.Background(), path); err != nil {
+			return cliNoticeMsg(err.Error())
+		}
+		return nil
+	}
 }
 
 // watchReviewEvents delivers a review's next event. Every scanner outcome and

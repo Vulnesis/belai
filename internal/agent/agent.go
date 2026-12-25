@@ -49,6 +49,7 @@ import (
 	"github.com/vulnesis/belai/internal/todos"
 	"github.com/vulnesis/belai/internal/tools"
 	"github.com/vulnesis/belai/internal/trace"
+	"github.com/vulnesis/belai/internal/vulnetixcli"
 	"github.com/vulnesis/belai/internal/wire"
 )
 
@@ -2326,6 +2327,12 @@ func (s *Session) executeCallInner(ctx context.Context, call rolemanager.ToolCal
 
 	// Retrieval rides only on a model's own call: the harness's Read of an @
 	// attachment or a prefetched file gets the filesystem alone.
+	if _, ok := tool.(*tools.Vulnetix); ok {
+		if line := vulnetixcli.NotPassedNotice(); line != "" {
+			emit(Event{Kind: EventWarningKind, Warning: line})
+		}
+	}
+
 	runCtx := ctx
 	if tool.Kind() == tools.KindCode && !tools.IsNested(ctx) {
 		// The script's nested calls fold their file effects into this call's.

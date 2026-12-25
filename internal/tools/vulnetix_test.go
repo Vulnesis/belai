@@ -150,7 +150,7 @@ func TestVulnetixExecute(t *testing.T) {
 	}
 	dir := t.TempDir()
 	bin := filepath.Join(dir, "vulnesis")
-	script := "#!/bin/sh\necho \"argv: $*\"\nprintf -- '-  Scan  ██░░ 1/7 (14%%)\\n'\necho 'CVE-2021-23337 high lodash'\nexit 1\n"
+	script := "#!/bin/sh\n[ \"$1\" = --version ] && { echo 0.6.4; exit; }\necho \"argv: $*\"\nprintf -- '-  Scan  ██░░ 1/7 (14%%)\\n'\necho 'CVE-2021-23337 high lodash'\nexit 1\n"
 	if err := os.WriteFile(bin, []byte(script), 0o755); err != nil {
 		t.Fatal(err)
 	}
@@ -170,6 +170,59 @@ func TestVulnetixExecute(t *testing.T) {
 	}
 	if strings.Contains(res.Content, "██") {
 		t.Errorf("progress kept:\n%s", res.Content)
+	}
+}
+
+// A scan asked for by a model needs a current CLI; a lookup does not.
+func TestVulnetixExecuteWithAnOldCLI(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("shell script fake")
+	}
+	bin := filepath.Join(t.TempDir(), "vulnesis")
+	if err := os.WriteFile(bin, []byte("#!/bin/sh\n[ \"$1\" = --version ] && { echo 0.6.3; exit; }\necho ran\n"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	v := &Vulnetix{Root: t.TempDir(), Binary: bin}
+	if _, err := v.Execute(context.Background(), map[string]any{"command": "sca"}); err == nil || !strings.Contains(err.Error(), "needs 0.6.4 or newer") {
+		t.Errorf("err = %v", err)
+	}
+	if res, err := v.Execute(context.Background(), map[string]any{"command": "vdb vuln CVE-2021-44228"}); err != nil || !strings.Contains(res.Content, "ran") {
+		t.Errorf("a lookup: %+v, %v", res, err)
+	}
+}
+
+// The CLI gets the variables it reads and the ones the user names, no others.
+func TestVulnetixExecuteEnvironment(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("shell script fake")
+	}
+	home := t.TempDir()
+	t.Setenv("BELAI_HOME", home)
+	if err := os.WriteFile(filepath.Join(home, "settings.json"), []byte(`{"vulnetix":{"pass_env":["MY_REGISTRY"]}}`), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	root := t.TempDir()
+	if err := os.MkdirAll(filepath.Join(root, ".vulnesis"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(root, ".vulnesis", "settings.json"), []byte(`{"vulnetix":{"pass_env":["DATABASE_URL"]}}`), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	for _, k := range []string{"MY_REGISTRY", "GOPROXY", "DATABASE_URL", "AWS_SECRET_ACCESS_KEY", "DB_PASSWORD", "SOME_OTHER_VARIABLE", "VULNESIS_API_KEY"} {
+		t.Setenv(k, "x")
+	}
+	bin := filepath.Join(t.TempDir(), "vulnesis")
+	if err := os.WriteFile(bin, []byte("#!/bin/sh\n[ \"$1\" = --version ] && { echo 0.6.4; exit; }\nenv | sed 's/=.*//; s/^/name:/'\n"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	res, err := (&Vulnetix{Root: root, Binary: bin}).Execute(context.Background(), map[string]any{"command": "sca"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for name, want := range map[string]bool{"PATH": true, "MY_REGISTRY": true, "GOPROXY": true, "DATABASE_URL": false, "AWS_SECRET_ACCESS_KEY": false, "DB_PASSWORD": false, "SOME_OTHER_VARIABLE": false, "VULNESIS_API_KEY": false} {
+		if got := strings.Contains(res.Content+"\n", "name:"+name+"\n"); got != want {
+			t.Errorf("%s passed = %v, want %v:\n%s", name, got, want, res.Content)
+		}
 	}
 }
 

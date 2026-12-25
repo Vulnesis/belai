@@ -558,6 +558,10 @@ type VulnetixSettings struct {
 	// changes is checked with the Vulnetix CLI when the change added or
 	// updated dependencies. Default true; false turns the hook off.
 	DepWatch *bool `json:"dep_watch,omitempty"`
+	// PassEnv names further environment variables that runs of the Vulnesis CLI
+	// get, for example the one a private registry's configuration refers to. User
+	// settings file only: a repository can never name one. See PassEnv.
+	PassEnv []string `json:"pass_env,omitempty"`
 }
 
 // HooksSettings configures user hook commands.
@@ -924,6 +928,14 @@ func ValidateVulnetix(s Settings) error {
 			return fmt.Errorf("vulnetix.timeout %q is not a duration such as 10m or 1h30m", v.Timeout)
 		case d <= 0 || d > MaxVulnetixTimeout:
 			return fmt.Errorf("vulnetix.timeout %q must be longer than zero and at most %s", v.Timeout, MaxVulnetixTimeout)
+		}
+	}
+	if n := len(v.PassEnv); n > MaxPassEnv {
+		return fmt.Errorf("vulnetix.pass_env lists %d names; the most is %d", n, MaxPassEnv)
+	}
+	for _, name := range v.PassEnv {
+		if !envNameRE.MatchString(name) {
+			return fmt.Errorf("vulnetix.pass_env entry %q must be the name of an environment variable, without its value", name)
 		}
 	}
 	return nil

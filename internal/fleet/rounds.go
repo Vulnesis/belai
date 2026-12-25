@@ -129,6 +129,11 @@ func (w *Worker) scanForFinding(ctx context.Context, ws *Workspace, it kanban.It
 	if err != nil {
 		return scanFeedback{}, false
 	}
+	w.noteNotPassed()
+	if err := vulnetixcli.CheckScanVersion(ctx, cli.Path); err != nil {
+		w.logf("%s: no feedback scan: %v", it.Short(), err)
+		return scanFeedback{}, false
+	}
 	defer removeScanArtefacts(art)
 	sctx, cancel := context.WithTimeout(ctx, 10*time.Minute)
 	defer cancel()

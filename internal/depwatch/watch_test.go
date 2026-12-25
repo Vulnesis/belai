@@ -97,13 +97,24 @@ func (f *fakeExec) run(_ context.Context, _ string, args ...string) (ExecResult,
 
 const cdxWithVuln = `{"bomFormat":"CycloneDX","vulnerabilities":[{"id":"CVE-2021-23337","ratings":[{"severity":"high"}],"affects":[{"ref":"pkg:npm/lodash@4.17.20"}]}]}`
 
+// workdir is a session directory with the manifest's directory in it.
+func workdir(t *testing.T) string {
+	t.Helper()
+	wd := t.TempDir()
+	if err := os.Mkdir(filepath.Join(wd, "web"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+
+	return wd
+}
+
 func change() Change {
 	return Change{Path: "web/package.json", Info: Info{Type: "package.json", Ecosystem: "npm"}, Old: "{}", New: `{"dependencies":{"lodash":"4.17.20"}}`}
 }
 
 func TestCheckSkipsWhenNoDependencyChanged(t *testing.T) {
 	f := &fakeExec{}
-	c := Checker{Workdir: t.TempDir(), Exec: f.run, Decide: func(context.Context, string) (rolemanager.DepSentinel, error) {
+	c := Checker{Workdir: workdir(t), Exec: f.run, Decide: func(context.Context, string) (rolemanager.DepSentinel, error) {
 		return rolemanager.DepsUnchanged, nil
 	}}
 	r := c.Check(context.Background(), change())
@@ -118,7 +129,7 @@ func TestCheckRunsWhenTheEvaluatorCannotAnswer(t *testing.T) {
 	for name, ch := range map[string]Change{"error": change(), "truncated": func() Change { c := change(); c.Truncated = true; return c }()} {
 		f := &fakeExec{}
 		asked := false
-		c := Checker{Workdir: t.TempDir(), Exec: f.run, Decide: func(context.Context, string) (rolemanager.DepSentinel, error) {
+		c := Checker{Workdir: workdir(t), Exec: f.run, Decide: func(context.Context, string) (rolemanager.DepSentinel, error) {
 			asked = true
 			return "", errors.New("offline")
 		}}
@@ -133,7 +144,7 @@ func TestCheckRunsWhenTheEvaluatorCannotAnswer(t *testing.T) {
 }
 
 func TestCheckFindingsAndSafeHarbour(t *testing.T) {
-	wd := t.TempDir()
+	wd := workdir(t)
 	f := &fakeExec{scan: ExecResult{Stdout: "lodash 4.17.20 CVE-2021-23337 high", ExitCode: 1}, cdx: cdxWithVuln, fix: ExecResult{Stdout: "lodash 4.17.20 -> 4.17.21 (Safe Harbour)"}}
 	c := Checker{Workdir: wd, Exec: f.run, Plan: vulnetixcli.PlanPro}
 	r := c.Check(context.Background(), change())
@@ -176,9 +187,25 @@ func TestFixArgsLockfile(t *testing.T) {
 	}
 }
 
+// The check runs in the session's directory and below it, whichever way a path leads out.
+func TestCheckStaysInTheSessionsDirectory(t *testing.T) {
+	wd, other := workdir(t), workdir(t)
+	if err := os.Symlink(filepath.Join(other, "web"), filepath.Join(wd, "link")); err != nil {
+		t.Skip("no symbolic links here:", err)
+	}
+	for _, p := range []string{filepath.ToSlash(other) + "/web/package.json", "../" + filepath.Base(other) + "/web/package.json", "link/package.json"} {
+		f := &fakeExec{}
+		ch := change()
+		ch.Path = p
+		if r := (Checker{Workdir: wd, Exec: f.run}).Check(context.Background(), ch); r.Err == nil || len(f.calls) != 0 {
+			t.Errorf("%s: err %v, calls %v", p, r.Err, f.calls)
+		}
+	}
+}
+
 func TestCheckCLIError(t *testing.T) {
 	f := &fakeExec{scan: ExecResult{ExitCode: 2}}
-	r := Checker{Workdir: t.TempDir(), Exec: f.run}.Check(context.Background(), change())
+	r := Checker{Workdir: workdir(t), Exec: f.run}.Check(context.Background(), change())
 	if r.Err == nil || r.Clean() {
 		t.Fatalf("exit 2 must be an error: %+v", r)
 	}

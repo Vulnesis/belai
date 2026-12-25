@@ -140,8 +140,8 @@ harness-composed note; an error or timeout counts as a failed attempt.
    a card that goes to review. A profile that routes to `done` is published by the
    harness as any worker is.
 4. The argv runs through `internal/testrun`: no shell, the user's permission rules
-   (a deny or ask rule blocks the card), the OS sandbox, the scrubbed environment
-   and the `tests.timeout_seconds` bound. A read-only job runs in the trusted
+   (a deny or ask rule blocks the card), the OS sandbox, the CLI's
+   [list of environment variables](vulnetix.md#command-surface) and the `tests.timeout_seconds` bound. A read-only job runs in the trusted
    repository root.
    Before the steps run, the job's declared artifacts are removed (a link is
    removed, never followed; `memory.yaml` stays because the review reader counts

@@ -14,6 +14,7 @@ import (
 	"time"
 
 	"github.com/charmbracelet/x/ansi"
+	"github.com/vulnesis/belai/internal/config"
 	"github.com/vulnesis/belai/internal/proc"
 )
 
@@ -221,50 +222,16 @@ func exitCode(err error) int {
 	return 1
 }
 
-// probeEnv returns the process environment with Belai provider secrets removed
-// and the Vulnetix credential variables preserved.
+// probeEnv is the environment for a run of the CLI: what it reads, by name
+// (proc.CLIEnv), its own credentials, and the user's vulnetix.pass_env.
 func probeEnv() []string {
-	keep := map[string]bool{
-		"VULNESIS_API_TOKEN":       true,
-		"VULNESIS_API_KEY":         true,
-		"VULNESIS_ORG_ID":          true,
-		"VULNESIS_API_URL":         true,
-		"VULNESIS_WEB_URL":         true,
-		"VULNESIS_CREDENTIALS_DIR": true,
-		"VULNESIS_BRAND":           true,
-		"VVD_ORG":                  true,
-		"VVD_SECRET":               true,
-	}
+	keep := append([]string{"VULNESIS_API_TOKEN", "VULNESIS_API_KEY", "VVD_SECRET"}, config.PassEnv()...)
 
-	var out []string
-	for _, e := range os.Environ() {
-		key, _, _ := strings.Cut(e, "=")
-		upper := strings.ToUpper(key)
-		if strings.HasPrefix(upper, "VULNETIX_") {
-			continue // retired names are not read, so they do not reach the CLI either
-		}
-		if keep[upper] {
-			out = append(out, e)
-			continue
-		}
-		if strings.HasPrefix(upper, "OPENAI_") ||
-			strings.HasPrefix(upper, "ANTHROPIC_") ||
-			strings.HasPrefix(upper, "CLOUDFLARE_") ||
-			strings.HasPrefix(upper, "BELAI_") ||
-			strings.HasSuffix(upper, "_API_KEY") ||
-			strings.HasSuffix(upper, "_TOKEN") ||
-			strings.HasSuffix(upper, "_SECRET") {
-			continue
-		}
-		out = append(out, e)
-	}
-
-	out = append(out,
+	return append(proc.CLIEnv(os.Environ(), keep...),
 		"HOMEBREW_NO_AUTO_UPDATE=1",
 		"NO_COLOR=1",
 		"TERM=dumb",
 	)
-	return proc.WithRetiredNames(out)
 }
 
 // stripANSI removes ANSI escape sequences from CLI output before parsing.

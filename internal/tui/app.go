@@ -2760,6 +2760,10 @@ func (a *App) update(msg tea.Msg) (tea.Model, tea.Cmd) { // nosec VNX-1048 -- Bu
 	case vulnetixDoneMsg:
 		return a, a.handleVulnetixDone(m)
 
+	case cliNoticeMsg:
+		a.addSystem(string(m))
+		return a, nil
+
 	case reviewScanMsg:
 		return a, a.handleReviewScan(m)
 

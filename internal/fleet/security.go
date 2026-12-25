@@ -53,6 +53,10 @@ func (w *Worker) runReview(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
+	w.noteNotPassed()
+	if err := vulnetixcli.CheckScanVersion(ctx, cli.Path); err != nil {
+		return err
+	}
 	_, err = commands.Vulnetix{CLI: cli, Workdir: w.Repo}.Run(ctx)
 	return err
 }

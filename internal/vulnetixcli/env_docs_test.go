@@ -14,7 +14,8 @@ func TestVulnetixPageStatesTheCLIEnvironment(t *testing.T) {
 	doc := strings.Join(strings.Fields(docparity.Read(t, "docs/vulnetix.md")), " ")
 	for _, want := range []string{
 		"whether the API is reachable at `$VULNESIS_API_URL` (default `https://api.vdb.vulnetix.com/v1`)",
-		"Variables starting `OPENAI_`, `ANTHROPIC_`, `CLOUDFLARE_` or `BELAI_`, and any ending `_API_KEY`, `_TOKEN` or `_SECRET`, are removed",
+		"Every run Belai starts itself gets a fixed list of environment variables",
+		"`vulnetix.pass_env`",
 		"`NO_COLOR=1`, `TERM=dumb` and `HOMEBREW_NO_AUTO_UPDATE=1` are set",
 	} {
 		if !strings.Contains(doc, want) {
@@ -22,8 +23,9 @@ func TestVulnetixPageStatesTheCLIEnvironment(t *testing.T) {
 		}
 	}
 	kept := []string{"VULNESIS_API_TOKEN", "VULNESIS_API_KEY", "VULNESIS_ORG_ID", "VULNESIS_API_URL", "VULNESIS_WEB_URL", "VULNESIS_CREDENTIALS_DIR", "VULNESIS_BRAND", "VVD_ORG", "VVD_SECRET"}
-	removed := []string{"OPENAI_BASE", "ANTHROPIC_VERSION", "CLOUDFLARE_ZONE", "BELAI_HOME", "GITHUB_TOKEN", "STRIPE_API_KEY", "DB_SECRET"}
-	passed := []string{"PATH_EXTRA_FOR_TEST", "HOME_FOR_TEST"}
+	removed := []string{"OPENAI_BASE", "ANTHROPIC_VERSION", "CLOUDFLARE_ZONE", "BELAI_THEME", "GITHUB_TOKEN", "STRIPE_API_KEY", "DB_SECRET", "SOME_OTHER_VARIABLE"}
+	passed := []string{"HTTPS_PROXY", "GOPROXY", "DOCKER_HOST", "GITHUB_SHA", "VULNESIS_SCA_TIMEOUT"}
+	t.Setenv("BELAI_HOME", t.TempDir())
 	for _, k := range append(append(slices.Clone(kept), removed...), passed...) {
 		t.Setenv(k, "v")
 	}
@@ -51,7 +53,7 @@ func TestVulnetixPageStatesTheCLIEnvironment(t *testing.T) {
 	}
 	for _, k := range passed {
 		if !has(k) {
-			t.Errorf("%s was removed; the page says everything else passes through", k)
+			t.Errorf("%s was removed; the page says it is passed", k)
 		}
 	}
 	for _, want := range []string{"HOMEBREW_NO_AUTO_UPDATE=1", "NO_COLOR=1", "TERM=dumb"} {
