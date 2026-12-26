@@ -55,19 +55,27 @@ func (r *ackRecorder) ServeHTTP(w http.ResponseWriter, req *http.Request) {
 	_, _ = w.Write([]byte(`{"lastSeq":-1}`))
 }
 
+// ack waits for the first answer to id.
 func (r *ackRecorder) ack(t *testing.T, id string) map[string]string {
+	t.Helper()
+	return r.ackWith(t, id, "")
+}
+
+// ackWith waits until the last answer to id has the given status; an empty one
+// takes any. A later answer replaces an earlier one, so nothing is cleared between.
+func (r *ackRecorder) ackWith(t *testing.T, id, status string) map[string]string {
 	t.Helper()
 	deadline := time.Now().Add(5 * time.Second)
 	for time.Now().Before(deadline) {
 		r.mu.Lock()
 		got, ok := r.acks[id]
 		r.mu.Unlock()
-		if ok {
+		if ok && (status == "" || got["status"] == status) {
 			return got
 		}
 		time.Sleep(10 * time.Millisecond)
 	}
-	t.Fatalf("no ack for %s", id)
+	t.Fatalf("no ack %s for %s", status, id)
 	return nil
 }
 
@@ -121,10 +129,7 @@ func TestRemotePromptQueuesThenRunsAsUserLine(t *testing.T) {
 	if u.Type != "user" || u.Content != "run the tests" || u.Meta["remote_prompt_id"] != "p1" || u.Meta["source"] != "web" {
 		t.Fatalf("user entry = %+v", u)
 	}
-	rec.mu.Lock()
-	delete(rec.acks, "p1")
-	rec.mu.Unlock()
-	if got := rec.ack(t, "p1"); got["status"] != sessionsync.AckAccepted || got["entryId"] != u.ID {
+	if got := rec.ackWith(t, "p1", sessionsync.AckAccepted); got["entryId"] != u.ID {
 		t.Fatalf("ack = %v, want accepted with entry %s", got, u.ID)
 	}
 	// The TUI shows it as a web prompt.

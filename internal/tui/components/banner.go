@@ -116,7 +116,7 @@ func (b Banner) View() string {
 
 // Tagline is the brand line both banners carry: the owl's subtitle and the
 // compact header.
-func Tagline() string { return "a safer LLM harness · " + brand.Host("vulnetix.com") }
+func Tagline() string { return "a safer LLM harness · " + brand.Domain() }
 
 // compactView is the header past a first run: the wordmark and tagline (plus
 // the resumed note) on one line, the full build facts on the next, each cut

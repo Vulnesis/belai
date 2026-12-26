@@ -49,6 +49,7 @@ import (
 	"github.com/vulnesis/belai/internal/todos"
 	"github.com/vulnesis/belai/internal/tools"
 	"github.com/vulnesis/belai/internal/trace"
+	"github.com/vulnesis/belai/internal/vulnetixcli"
 	"github.com/vulnesis/belai/internal/wire"
 )
 
@@ -97,6 +98,9 @@ type Options struct { // nosec VNX-1043 -- options bag: every optional dependenc
 	// It is a distinct authority from AllowClarify: only the interactive TUI
 	// sets it true, and it is never inherited by subagents.
 	AllowAsk bool
+	// ShowsWarnings is true where a person reads the session's warnings: the TUI
+	// and an editor. A crew, a headless run and a web session leave it false.
+	ShowsWarnings bool
 	// AskDisabled disables the permission-ask gate entirely: an "ask" decision
 	// resolves to allow and mutating calls run without a prompt. It is the
 	// operator's explicit ask-off choice (guardrails/ask controls).
@@ -256,6 +260,7 @@ type Session struct { // nosec VNX-1043 -- session runtime: holds the subsystems
 	allowExplore  bool
 	allowClarify  bool
 	allowAsk      bool
+	showsWarnings bool
 	allowPassLoop bool
 	maxIter       int
 	// stuckRepeat and stuckWindow size the in-pass stuck-loop detector
@@ -856,6 +861,7 @@ func NewSession(o Options) (*Session, error) { // nosec VNX-1048 -- session cons
 		allowExplore:       o.AllowExplore,
 		allowClarify:       o.AllowClarify,
 		allowAsk:           o.AllowAsk,
+		showsWarnings:      o.ShowsWarnings,
 		runCaps:            o.RunCaps,
 		allowPassLoop:      o.AllowPassLoop,
 		maxIter:            maxIter,
@@ -2323,6 +2329,12 @@ func (s *Session) executeCallInner(ctx context.Context, call rolemanager.ToolCal
 	// observed around the call rather than reported by it, so a future tool
 	// that also moves is covered without teaching this function about it.
 	cwdBefore := s.registry.Cwd().Rel()
+
+	if _, ok := tool.(*tools.Vulnetix); ok {
+		if line := vulnetixcli.NotPassedNotice(s.showsWarnings); line != "" {
+			emit(Event{Kind: EventWarningKind, Warning: line})
+		}
+	}
 
 	// Retrieval rides only on a model's own call: the harness's Read of an @
 	// attachment or a prefetched file gets the filesystem alone.

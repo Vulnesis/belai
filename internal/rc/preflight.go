@@ -27,14 +27,14 @@ import (
 )
 
 // SessionsURL is the website page that lists hosts and starts sessions on them.
-const SessionsURL = "https://www.vulnetix.com/resolve/belai-sessions"
+const SessionsURL = "https://www.vulnes.is/resolve/belai-sessions"
 
 // ManageURL is SessionsURL on the configured origin ($VULNESIS_WEB_URL).
 func ManageURL(webURL string) string {
 	if webURL == "" {
 		return brand.URL(SessionsURL)
 	}
-	return strings.TrimRight(webURL, "/") + "/resolve/belai-sessions"
+	return strings.TrimRight(brand.URL(webURL), "/") + "/resolve/belai-sessions"
 }
 
 // Level grades a Check.

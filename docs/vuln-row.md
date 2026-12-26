@@ -10,7 +10,7 @@ identifier. The website shows the same row for a synced session.
 
 ```
 ─ vulnerability  CVE-2021-44228                                drag to copy ─
-  console  https://www.vulnetix.com/vuln/CVE-2021-44228
+  console  https://www.vulnes.is/vuln/CVE-2021-44228
   vdb      vulnesis vdb vuln CVE-2021-44228
            vulnesis vdb --help lists the remediation lookups
            [ remediate ]  [ launch belai:triage ]
@@ -61,7 +61,7 @@ prefixed advisory identifier is in `vulnid`.
 The row is added when the turn ends, so it never lands inside a streaming
 reply. It is built from the canonical identifier and nothing around it:
 
-- **Link.** `https://www.vulnetix.com/vuln/` plus the identifier as one escaped
+- **Link.** `https://www.vulnes.is/vuln/` plus the identifier as one escaped
   path component (`vulnid.URL`). It is plain text: drag across it to select and
   copy it (a release copies, as everywhere in the thread). Click `[ open link ]`,
   or hover the row and press `ctrl+y`, to open it in your browser; only `https`

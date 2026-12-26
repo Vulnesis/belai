@@ -280,7 +280,7 @@ func ValidateMCPServer(name string, s MCPServer, strict bool) error {
 		case !ok:
 			return bad("header %s: %q is not a legal reference", k, v)
 		case kind == MCPRefVulnetix && (!strings.EqualFold(k, "Authorization") || !mcpVulnetixURL(s.URL)):
-			return bad("header %s: %s is only for Authorization on an https %s URL", k, VulnetixCLIRef, brand.Current().Domain())
+			return bad("header %s: %s is only for Authorization on an https %s URL", k, VulnetixCLIRef, brand.Domain())
 		case kind == MCPRefCred:
 			used[ref] = true
 		case kind == MCPRefNone && strict && MCPLooksSecret(k):
@@ -339,9 +339,10 @@ func mcpLoopback(host string) bool {
 	return ip != nil && ip.IsLoopback()
 }
 
-// mcpVulnetixURL reports whether raw is https on vulnetix.com or a subdomain.
+// mcpVulnetixURL reports whether raw is https on vulnes.is or a subdomain, or on
+// a former host, which the MCP manager maps before it dials.
 func mcpVulnetixURL(raw string) bool {
-	u, err := url.Parse(raw)
+	u, err := url.Parse(brand.URL(raw))
 	if err != nil || u.Scheme != "https" || u.User != nil {
 		return false
 	}

@@ -97,7 +97,7 @@ const VulnetixCLIRef = config.VulnetixCLIRef
 
 // resolveHeaders expands every VulnetixCLIRef in an http server's headers.
 // The credential is sent only as an Authorization header, only over https,
-// and only to vulnetix.com or one of its subdomains, so a hand-edited entry
+// and only to vulnes.is or one of its subdomains, so a hand-edited entry
 // cannot hand it to another host.
 func (m *Manager) resolveHeaders(server, rawURL string, headers map[string]string) (map[string]string, error) {
 	out := make(map[string]string, len(headers))
@@ -114,7 +114,7 @@ func (m *Manager) resolveHeaders(server, rawURL string, headers map[string]strin
 			return nil, fmt.Errorf("%s is only accepted in the Authorization header", VulnetixCLIRef)
 		}
 		if !vulnetixHost(rawURL) {
-			return nil, fmt.Errorf("%s is only sent to https://*.%s", VulnetixCLIRef, brand.Current().Domain())
+			return nil, fmt.Errorf("%s is only sent to https://*.%s", VulnetixCLIRef, brand.Domain())
 		}
 		if m.opts.VulnetixAuth == nil {
 			return nil, fmt.Errorf("%s is not available in this session", VulnetixCLIRef)
@@ -185,7 +185,7 @@ func (m *Manager) resolveEnv(server string, env map[string]string) (map[string]s
 	return out, nil
 }
 
-// vulnetixHost reports whether rawURL is https on vulnetix.com or a subdomain.
+// vulnetixHost reports whether rawURL is https on vulnes.is or a subdomain.
 func vulnetixHost(rawURL string) bool {
 	u, err := url.Parse(rawURL)
 	if err != nil || u.Scheme != "https" || u.User != nil {
@@ -333,6 +333,7 @@ func (m *Manager) dialRemote(server string, sc config.MCPServer) (transport, err
 		if hc == nil {
 			hc = http.DefaultClient
 		}
+		sc.URL = brand.URL(sc.URL) // a saved entry can hold a former host
 		headers, err := m.resolveHeaders(server, sc.URL, sc.Headers)
 		if err != nil {
 			return nil, err

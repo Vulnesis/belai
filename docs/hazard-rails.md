@@ -37,6 +37,10 @@ a script's own contents (`bash run.sh`), a file that is downloaded and run in a
 later command, and a dynamic argument to `git push` are not hazards by
 themselves. They stay under the ordinary rules, the sandbox and the classifier.
 
+A command that names your global `settings.json` by its path, through `BELAI_HOME`
+or in `.vulnesis/belai`, returns `path.state` from the table below, whether it
+reads the file or changes it.
+
 A read-only `Bash` (plan mode, `read_only`) cannot run any of these, so it has no
 hazards.
 
@@ -50,7 +54,7 @@ before. Each file is matched against a fixed table and your own additions:
 | Id | Class | Matches |
 | --- | --- | --- |
 | `path.vcs` | repository control | any `.git` or `.husky` segment; `.gitmodules` |
-| `path.state` | Belai's own state | any `.belai` segment; `.vulnesis/belai` |
+| `path.state` | Belai's own state | any `.belai` segment; `.vulnesis/belai`; your global `settings.json`, also under `BELAI_HOME` or through a link |
 | `path.credential` | credentials and keys | under your home: `.ssh`, `.gnupg`, `.aws`, `.kube`, `.docker/config.json`, `.config/gcloud`; by file name anywhere: `.env` and `.env.*` (not `.example`, `.sample`, `.template`, `.dist`), `.netrc`, `.npmrc`, `.pypirc`, `.htpasswd`, `.pgpass`, `credentials`, `credentials.json`, `secrets.json`, `secrets.yaml`, `secrets.yml`, `secrets.env`, `id_rsa*`, `id_ed25519*`, `id_ecdsa*`, `id_dsa*`, and `.pem`, `.key`, `.p12`, `.pfx`, `.jks`, `.keystore`, `.kdbx`, `.ppk` files |
 | `path.shell` | shell start-up files | in your home: `.bashrc`, `.bash_profile`, `.bash_login`, `.profile`, `.zshrc`, `.zshenv`, `.zprofile`, `.config/fish/config.fish` |
 | `path.lockfile` | dependency lockfiles | `package-lock.json`, `npm-shrinkwrap.json`, `yarn.lock`, `pnpm-lock.yaml`, `bun.lock`, `bun.lockb`, `Cargo.lock`, `go.sum`, `poetry.lock`, `Pipfile.lock`, `uv.lock`, `Gemfile.lock`, `composer.lock`, `Package.resolved` |

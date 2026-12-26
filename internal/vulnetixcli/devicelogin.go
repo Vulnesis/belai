@@ -23,11 +23,11 @@ import (
 )
 
 // The RFC 8628 device authorization grant the Vulnetix CLI uses for
-// `vulnesis auth login`, served by www.vulnetix.com (cli/cmd/auth.go). Belai
+// `vulnesis auth login`, served by www.vulnes.is (cli/cmd/auth.go). Belai
 // runs the grant itself so the TUI can show the code, then hands the result
 // to the CLI, which stays the only writer of its credential store.
 const (
-	defaultWebURL      = "https://www.vulnetix.com"
+	defaultWebURL      = "https://www.vulnes.is"
 	devicePath         = "/api/site/v1/cli/device"
 	devicePollInterval = 5 * time.Second
 	devicePollTimeout  = 5 * time.Minute
@@ -64,7 +64,7 @@ func (g DeviceGrant) BrowseURL() string {
 // DeviceLogin runs the device grant against BaseURL (the Vulnetix console).
 type DeviceLogin struct {
 	// BaseURL is the console origin. Empty means $VULNESIS_WEB_URL, else
-	// https://www.vulnetix.com, as for the CLI.
+	// https://www.vulnes.is, as for the CLI.
 	BaseURL string
 	// Client makes the requests. Nil means a client with a short timeout.
 	Client *http.Client
@@ -74,10 +74,10 @@ type DeviceLogin struct {
 
 func (d DeviceLogin) base() string {
 	if d.BaseURL != "" {
-		return strings.TrimRight(d.BaseURL, "/")
+		return strings.TrimRight(brand.URL(d.BaseURL), "/")
 	}
 	if u := strings.TrimSpace(os.Getenv("VULNESIS_WEB_URL")); u != "" {
-		return strings.TrimRight(u, "/")
+		return strings.TrimRight(brand.URL(u), "/")
 	}
 	return brand.URL(defaultWebURL)
 }

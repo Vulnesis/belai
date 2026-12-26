@@ -160,9 +160,9 @@ website, and `factorylink.SyncBackend` maps the same calls onto the
     registration and heartbeat responses. It reaches only a live session that
     takes web prompts, and the host applies it and confirms it in its next
     repository state.
-- **Destination:** requests go to `https://www.vulnetix.com/api/site/v1/belai/*`.
+- **Destination:** requests go to `https://www.vulnes.is/api/site/v1/belai/*`.
   - `$VULNESIS_WEB_URL` overrides the origin.
-  - The credential is only sent to `https://*.vulnetix.com` or a loopback
+  - The credential is only sent to `https://*.vulnes.is` or a loopback
     origin for local development.
 - **Credential:** the Vulnetix CLI's own credential in the `Authorization`
   header. That is `ApiKey <org>:<hmac>` from `vulnesis auth login`, read the

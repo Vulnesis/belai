@@ -104,6 +104,7 @@ func (w *Worker) testResultsAt(ctx context.Context, dir string, plan testrun.Pla
 	}
 	opts := testrun.Options{
 		Dir:     dir,
+		Env:     plan.Env,
 		Timeout: time.Duration(w.Settings.TestsTimeoutSeconds()) * time.Second,
 		Perms:   permissions.From(w.Settings.Permissions.Allow, w.Settings.Permissions.Ask, w.Settings.Permissions.Deny),
 	}

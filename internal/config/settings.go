@@ -545,7 +545,7 @@ type VulnetixSettings struct {
 	ContinueOnError *bool    `json:"continue_on_error,omitempty"`
 	OrgID           string   `json:"org_id,omitempty"`
 	// GatewayURL overrides the default Vulnetix AI Firewall host for self-hosted
-	// deployments. Empty means https://guardrails.vulnetix.com.
+	// deployments. Empty means https://guardrails.vulnes.is.
 	GatewayURL string `json:"gateway_url,omitempty"`
 	// AutoFix opts `/vulnetix review` into `vulnesis fix --yes` after the SCA
 	// scan. Default false: the review attaches a --dry-run plan instead of
@@ -558,6 +558,10 @@ type VulnetixSettings struct {
 	// changes is checked with the Vulnetix CLI when the change added or
 	// updated dependencies. Default true; false turns the hook off.
 	DepWatch *bool `json:"dep_watch,omitempty"`
+	// PassEnv names further environment variables that runs of the Vulnesis CLI
+	// get, for example the one a private registry's configuration refers to. User
+	// settings file only: a repository can never name one. See PassEnv.
+	PassEnv []string `json:"pass_env,omitempty"`
 }
 
 // HooksSettings configures user hook commands.
@@ -680,10 +684,10 @@ const (
 	// VulnetixMCPName is the mcp.servers key /vulnetix mcp manages.
 	VulnetixMCPName = "vulnetix"
 	// VulnetixMCPURL is the hosted Vulnetix MCP server (streamable HTTP).
-	VulnetixMCPURL = "https://mcp.vulnetix.com/mcp"
+	VulnetixMCPURL = "https://mcp.vulnes.is/mcp"
 	// VulnetixCLIRef is a header value that stands for the Vulnetix CLI's
 	// Authorization credential. It is resolved when the server is dialled,
-	// only for https://*.vulnetix.com, and never written out resolved.
+	// only for https://*.vulnes.is, and never written out resolved.
 	VulnetixCLIRef = "vulnetix:cli"
 )
 
@@ -709,7 +713,7 @@ type MCPServer struct {
 	Env map[string]string `json:"env,omitempty"`
 	// URL and Headers reach an http server. A header value "env:NAME" is
 	// read from the environment; an Authorization value VulnetixCLIRef is
-	// the Vulnetix CLI's credential, sent only to https://*.vulnetix.com.
+	// the Vulnetix CLI's credential, sent only to https://*.vulnes.is.
 	URL     string            `json:"url,omitempty"`
 	Headers map[string]string `json:"headers,omitempty"`
 	// Tools, when set, offers only these server tools.
@@ -924,6 +928,14 @@ func ValidateVulnetix(s Settings) error {
 			return fmt.Errorf("vulnetix.timeout %q is not a duration such as 10m or 1h30m", v.Timeout)
 		case d <= 0 || d > MaxVulnetixTimeout:
 			return fmt.Errorf("vulnetix.timeout %q must be longer than zero and at most %s", v.Timeout, MaxVulnetixTimeout)
+		}
+	}
+	if n := len(v.PassEnv); n > MaxPassEnv {
+		return fmt.Errorf("vulnetix.pass_env lists %d names; the most is %d", n, MaxPassEnv)
+	}
+	for _, name := range v.PassEnv {
+		if !envNameRE.MatchString(name) {
+			return fmt.Errorf("vulnetix.pass_env entry %q must be the name of an environment variable, without its value", name)
 		}
 	}
 	return nil

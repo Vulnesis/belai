@@ -85,7 +85,14 @@ func (c Checker) Check(ctx context.Context, ch Change) Report {
 	}
 
 	dir := path.Dir(ch.Path)
-	scanDir := filepath.Join(c.Workdir, filepath.FromSlash(dir))
+	scanDir := filepath.FromSlash(dir)
+	if !filepath.IsAbs(scanDir) { // the recorder names a file outside the workdir in full
+		scanDir = filepath.Join(c.Workdir, scanDir)
+	}
+	if !within(c.Workdir, scanDir) {
+		r.Err = errors.New("the manifest is outside the session's directory")
+		return r
+	}
 	out := OutputPath(c.Workdir, ch.Path)
 	if err := os.MkdirAll(filepath.Dir(out), 0o755); err != nil {
 		r.Err = err
@@ -115,6 +122,22 @@ func (c Checker) Check(ctx context.Context, ch Change) Report {
 		}
 	}
 	return r
+}
+
+// within reports whether dir, with links resolved, is workdir or below it. The
+// user trusts the session's directory; the check runs nowhere else.
+func within(workdir, dir string) bool {
+	root, err := filepath.EvalSymlinks(workdir)
+	if err != nil {
+		return false
+	}
+	real, err := filepath.EvalSymlinks(dir)
+	if err != nil {
+		return false
+	}
+	rel, err := filepath.Rel(root, real)
+
+	return err == nil && filepath.IsLocal(rel)
 }
 
 // ScanArgs is the fixed `vulnesis sca` argv for one manifest's directory. The

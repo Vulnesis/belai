@@ -6,6 +6,7 @@ import (
 	"path/filepath"
 	"strings"
 
+	"github.com/vulnesis/belai/internal/config"
 	"github.com/vulnesis/belai/internal/shellsafe"
 )
 
@@ -109,8 +110,9 @@ type HazardTargeter interface {
 // HazardCall reports the hazard identifiers of one call of t, or nil. A Bash
 // call is read by the shell parser (shellsafe.Hazards); a call of a tool that
 // implements [HazardTargeter] is read by the protected-path table plus the
-// user's extra paths. Any other tool has none. It never touches the disk beyond
-// what the tool's own resolver does.
+// user's extra paths. The user's own settings file counts as Belai's state
+// wherever it is, for the file tools and for a Bash command that names it. Any
+// other tool has none. The disk is touched only to resolve paths.
 func HazardCall(t Tool, args map[string]any, extra []string) []string {
 	if b, ok := t.(*Bash); ok {
 		if b.ReadOnly {
@@ -120,6 +122,9 @@ func HazardCall(t Tool, args map[string]any, extra []string) []string {
 		var ids []string
 		for _, h := range shellsafe.Hazards(shellsafe.Analyze(cmd)) {
 			ids = append(ids, h.ID)
+		}
+		if namesOwnSettings(cmd) {
+			ids = append(ids, HazardPathState)
 		}
 		return ids
 	}
@@ -137,6 +142,9 @@ func HazardCall(t Tool, args map[string]any, extra []string) []string {
 		for _, c := range ProtectedClasses(abs, extra, home) {
 			hit[c] = true
 		}
+		if isOwnSettings(abs) {
+			hit[HazardPathState] = true
+		}
 	}
 	var out []string
 	for _, c := range HazardPathClasses {
@@ -145,6 +153,38 @@ func HazardCall(t Tool, args map[string]any, extra []string) []string {
 		}
 	}
 	return out
+}
+
+// isOwnSettings reports whether abs is the global settings file, under
+// $BELAI_HOME too, reached by its own path, a link or a second name.
+func isOwnSettings(abs string) bool {
+	p, err := config.GlobalSettingsPath()
+	if err != nil {
+		return false
+	}
+	if a, err := os.Stat(abs); err == nil {
+		b, err := os.Stat(p)
+		return err == nil && os.SameFile(a, b)
+	}
+	// Not there yet: compare the directory.
+	if filepath.Base(abs) != filepath.Base(p) {
+		return false
+	}
+	a, aerr := os.Stat(filepath.Dir(abs))
+	b, berr := os.Stat(filepath.Dir(p))
+
+	return aerr == nil && berr == nil && os.SameFile(a, b)
+}
+
+// namesOwnSettings reports whether a shell command names the global settings
+// file by a usual spelling.
+func namesOwnSettings(cmd string) bool {
+	p, err := config.GlobalSettingsPath()
+	if err != nil || !strings.Contains(cmd, filepath.Base(p)) {
+		return false
+	}
+
+	return strings.Contains(cmd, ".vulnesis/belai") || strings.Contains(cmd, "BELAI_HOME") || strings.Contains(cmd, filepath.Dir(p))
 }
 
 // ProtectedClasses names the classes the absolute path abs falls in. home is

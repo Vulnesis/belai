@@ -6,19 +6,17 @@ import (
 	"github.com/vulnesis/belai/internal/brand"
 )
 
-// TestURLFollowsBrand: the console link is vulnetix.com by default and moves
-// to vulnes.is only when the Vulnesis brand is selected.
-func TestURLFollowsBrand(t *testing.T) {
+// TestURLUnderBothBrands: the console link is on vulnes.is whatever name Belai
+// shows.
+func TestURLUnderBothBrands(t *testing.T) {
 	t.Cleanup(brand.Reset)
-	brand.Set(brand.Vulnetix)
-	if got := URL("CVE-2021-44228"); got != "https://www.vulnetix.com/vuln/CVE-2021-44228" {
-		t.Fatalf("vulnetix URL = %q", got)
-	}
-	brand.Set(brand.Vulnesis)
-	if got := URL("CVE-2021-44228"); got != "https://www.vulnes.is/vuln/CVE-2021-44228" {
-		t.Fatalf("vulnesis URL = %q", got)
+	for _, b := range []brand.Brand{brand.Vulnetix, brand.Vulnesis} {
+		brand.Set(b)
+		if got := URL("CVE-2021-44228"); got != "https://www.vulnes.is/vuln/CVE-2021-44228" {
+			t.Fatalf("%v URL = %q", b, got)
+		}
 	}
 	if !IsRemediation(URL("CVE-2021-44228")) {
-		t.Fatal("a vulnes.is console link should still name its identifier")
+		t.Fatal("a console link should still name its identifier")
 	}
 }

@@ -5,13 +5,17 @@ import (
 	"context"
 	"fmt"
 	"io"
+	"os"
 	"os/exec"
 	"path/filepath"
 	"strings"
+	"sync/atomic"
 	"time"
 
 	"github.com/vulnesis/belai/internal/calltrace"
+	"github.com/vulnesis/belai/internal/config"
 	"github.com/vulnesis/belai/internal/proc"
+	"github.com/vulnesis/belai/internal/vulnetixcli"
 )
 
 // Runner executes a validated hook command under its directory. Commands run
@@ -23,6 +27,9 @@ type Runner struct {
 	Root     string
 	Timeout  time.Duration
 	MaxBytes int
+
+	// toldVersion is set once a hook was left out because of the CLI's version.
+	toldVersion atomic.Bool
 }
 
 // Run executes h.Command with no stdin and returns its combined output. A
@@ -60,8 +67,17 @@ func (r *Runner) exec(ctx context.Context, h Hook, stdin []byte) (string, string
 	} else {
 		resolved, err = resolveIn(dir, fields[0])
 	}
+	runsCLI := strings.TrimSuffix(filepath.Base(fields[0]), ".exe") == vulnetixcli.Binary
 	if err != nil {
+		if _, lerr := exec.LookPath(vulnetixcli.Binary); lerr != nil && runsCLI && h.AllowedProgram {
+			err = vulnetixcli.CheckScanVersion(ctx, "") // it is gone: say how to install it
+		}
 		return "", "", err
+	}
+	if runsCLI && h.AllowedProgram {
+		if err := vulnetixcli.CheckScanVersion(ctx, resolved); err != nil {
+			return "", "", err
+		}
 	}
 	timeout := r.Timeout
 	if h.TimeoutMS > 0 {
@@ -74,7 +90,11 @@ func (r *Runner) exec(ctx context.Context, h Hook, stdin []byte) (string, string
 	}
 	ec := exec.CommandContext(ctx, resolved, fields[1:]...) // nosec GOSEC-G204 -- runs the hook command the user configured, resolved and split into argv, no shell
 	ec.Dir = dir
-	ec.Env = append(append(proc.ScrubbedEnv(), calltrace.Env(ctx)...), h.Env...)
+	env := proc.ScrubbedEnv()
+	if runsCLI && h.AllowedProgram {
+		env = proc.CLIEnv(os.Environ(), config.PassEnv()...)
+	}
+	ec.Env = append(append(env, calltrace.Env(ctx)...), h.Env...)
 	proc.SetProcessGroup(ec)
 	ec.WaitDelay = time.Second
 	if stdin != nil {

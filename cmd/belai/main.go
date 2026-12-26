@@ -1018,8 +1018,9 @@ func newCLISessionLinked(ctx context.Context, cfg run.Config, client *http.Clien
 		RunCaps: caps,
 		Cfg:     cfg, Client: client, Posture: pol, Workdir: workdir, Settings: settings,
 		PlanMode: planMode, SessionID: sessionID, AllowAsk: allowAsk, AllowClarify: allowClarify,
-		AskDecider: cliAskDecider(allowAsk, settings, workdir),
-		MCP:        mcp.Active(), Kanban: store, KanbanSource: src, GitSync: gs, A2A: link,
+		ShowsWarnings: allowAsk, // only an editor's session has it
+		AskDecider:    cliAskDecider(allowAsk, settings, workdir),
+		MCP:           mcp.Active(), Kanban: store, KanbanSource: src, GitSync: gs, A2A: link,
 	})
 }
 

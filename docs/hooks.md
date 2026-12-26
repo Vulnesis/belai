@@ -235,6 +235,11 @@ parsed and counts as `deny`.
   with a trigger ([remote-control.md](remote-control.md#ask-and-trigger-on-a-start-request)). A
   command path that resolves outside the hooks directory, including through
   a symlink, is refused.
+- A hook that runs the Vulnesis CLI (`vulnesis` as an allowed program) gets the
+  [CLI's list of variables](vulnetix.md#command-surface) instead. It does not
+  run when the CLI is missing or older than 0.6.4: on an event that can block it
+  then counts as failed, so it denies, and on any other event it is left out with
+  one warning. Both name the command that updates the CLI.
 - Hooks are your configuration, so they run with guardrails on or off. Only
   the classification of their output follows the guardrails switch.
 

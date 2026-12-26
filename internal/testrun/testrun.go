@@ -57,6 +57,8 @@ type Options struct {
 	Perms permissions.Settings
 	// MaxBytes caps the kept output. Zero means DefaultMaxBytes.
 	MaxBytes int
+	// Env is the environment of the runs. Nil means proc.ScrubbedEnv.
+	Env []string
 }
 
 // Result is one suite's outcome. Output is raw process text and is never
@@ -113,7 +115,10 @@ func Run(ctx context.Context, opts Options, name string, argv []string) Result {
 
 	ec := exec.CommandContext(runCtx, argv[0], argv[1:]...) // nosec GOSEC-G204 -- runs the test command argv the user or model asked for; that is this tool's purpose
 	ec.Dir = opts.Dir
-	ec.Env = proc.ScrubbedEnv()
+	ec.Env = opts.Env
+	if ec.Env == nil {
+		ec.Env = proc.ScrubbedEnv()
+	}
 	tw := proc.NewLineTee(max, nil).KeepTail()
 	ec.Stdout = tw
 	ec.Stderr = tw
@@ -172,6 +177,8 @@ func errClass(err error) string {
 type Plan struct {
 	Names []string
 	Argvs [][]string
+	// Env is the environment of every step. Nil means proc.ScrubbedEnv.
+	Env []string
 }
 
 // BuildPlan picks what to run. A non-empty override runs alone. Otherwise the

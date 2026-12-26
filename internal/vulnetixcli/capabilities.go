@@ -175,9 +175,9 @@ func Probe(ctx context.Context, c CLI, opts ProbeOptions) Capabilities {
 	}
 
 	// API reachability and web URLs.
-	baseURL := opts.Getenv("VULNESIS_API_URL")
+	baseURL := brand.URL(opts.Getenv("VULNESIS_API_URL"))
 	if baseURL == "" {
-		baseURL = brand.URL("https://api.vdb.vulnetix.com/v1")
+		baseURL = brand.URL("https://api-vdb.vulnes.is/v1")
 	}
 	cap.API.URL = baseURL
 	if !opts.SkipNetwork {

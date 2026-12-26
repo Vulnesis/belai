@@ -3,6 +3,7 @@ package tools
 import (
 	"context"
 	"fmt"
+	"os"
 	"os/exec"
 	"path/filepath"
 	"regexp"
@@ -11,8 +12,10 @@ import (
 	"time"
 
 	"github.com/vulnesis/belai/internal/calltrace"
+	"github.com/vulnesis/belai/internal/config"
 	"github.com/vulnesis/belai/internal/factspec"
 	"github.com/vulnesis/belai/internal/proc"
+	"github.com/vulnesis/belai/internal/vulnetixcli"
 )
 
 // Vulnetix is the first-class Vulnetix CLI tool. Driving the CLI through Bash
@@ -137,6 +140,9 @@ func (v *Vulnetix) Execute(ctx context.Context, args map[string]any) (Result, er
 		return Result{}, err
 	}
 	if scan {
+		if err := vulnetixcli.CheckScanVersion(ctx, v.Binary); err != nil {
+			return Result{}, err
+		}
 		vulnetixScanLock.Lock()
 		defer vulnetixScanLock.Unlock()
 	}
@@ -157,7 +163,7 @@ func (v *Vulnetix) Execute(ctx context.Context, args map[string]any) (Result, er
 	if err != nil {
 		return Result{}, err
 	}
-	ec.Env = append(proc.WithRetiredNames(append(proc.ScrubbedEnv(), applied.Env...)), calltrace.Env(ctx)...)
+	ec.Env = append(proc.WithRetiredNames(append(proc.CLIEnv(os.Environ(), config.PassEnv()...), applied.Env...)), calltrace.Env(ctx)...)
 	ec.WaitDelay = 2 * time.Second
 	proc.SetProcessGroup(ec)
 	maxBytes := v.MaxBytes

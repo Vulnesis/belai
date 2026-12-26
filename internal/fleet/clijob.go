@@ -2,6 +2,7 @@ package fleet
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -9,7 +10,9 @@ import (
 	"strings"
 
 	"github.com/vulnesis/belai/internal/clijobs"
+	"github.com/vulnesis/belai/internal/config"
 	"github.com/vulnesis/belai/internal/kanban"
+	"github.com/vulnesis/belai/internal/proc"
 	"github.com/vulnesis/belai/internal/sanitize"
 	"github.com/vulnesis/belai/internal/testrun"
 	"github.com/vulnesis/belai/internal/vulnetixcli"
@@ -19,7 +22,7 @@ import (
 // cli-job:<id> is claimed by a worker whose profile lists the id. The harness,
 // not a model, runs the job's fixed argv (internal/clijobs) through the same
 // runner as the test suites (no shell, the user's permission rules, the OS
-// sandbox and the scrubbed environment), reads the artifacts it leaves and
+// sandbox and the CLI's own list of variables), reads the artifacts it leaves and
 // records a result of ids, counts and enums on the card. No model turn runs,
 // no scanner text reaches the card or a model, and the card's text reaches no
 // argument.
@@ -38,7 +41,16 @@ func (w *Worker) cliBinary() (string, error) {
 	if err != nil {
 		return "", err
 	}
-	return c.Path, nil
+	w.noteNotPassed()
+	return c.Path, vulnetixcli.CheckScanVersion(context.Background(), c.Path)
+}
+
+// noteNotPassed logs the variables the CLI does not get. The user is still told
+// in a session of their own.
+func (w *Worker) noteNotPassed() {
+	if line := vulnetixcli.NotPassedNotice(false); line != "" {
+		w.logf("%s", line)
+	}
 }
 
 // gatesAllMet reports whether the card carries gates and every one is met. A
@@ -134,6 +146,10 @@ func (w *Worker) runCLIJob(ctx context.Context, it kanban.Item) (outcome, *Works
 		return cliBlocked("CLI job %s is mutating and needs the card to carry acceptance gates that are all met; they are not", id), nil
 	}
 	bin, err := w.cliBinary()
+	var old *vulnetixcli.VersionError
+	if errors.As(err, &old) {
+		return cliBlocked("%s", old.Error()), nil
+	}
 	if err != nil {
 		return cliBlocked("the vulnetix CLI is not available on this host"), nil
 	}
@@ -164,7 +180,7 @@ func (w *Worker) runCLIJob(ctx context.Context, it kanban.Item) (outcome, *Works
 	}
 
 	job.ClearArtifacts(dir)
-	plan := testrun.Plan{}
+	plan := testrun.Plan{Env: proc.CLIEnv(os.Environ(), config.PassEnv()...)}
 	for i, argv := range job.Argvs(bin) {
 		plan.Names = append(plan.Names, fmt.Sprintf("%s#%d", id, i+1))
 		plan.Argvs = append(plan.Argvs, argv)

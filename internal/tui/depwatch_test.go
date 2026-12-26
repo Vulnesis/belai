@@ -3,13 +3,19 @@ package tui
 import (
 	"context"
 	"errors"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 
 	"github.com/vulnesis/belai/internal/config"
 	"github.com/vulnesis/belai/internal/depwatch"
 	"github.com/vulnesis/belai/internal/filediff"
+	"github.com/vulnesis/belai/internal/projectregistry"
 	"github.com/vulnesis/belai/internal/rolemanager"
+	"github.com/vulnesis/belai/internal/session"
+	"github.com/vulnesis/belai/internal/trustgate"
+	"github.com/vulnesis/belai/internal/vulnetixcli"
 )
 
 func depChange(path string) depwatch.Change {
@@ -38,6 +44,47 @@ func TestObserveDepDiff(t *testing.T) {
 	}
 	if cmd := a.flushDepWatch(); cmd != nil {
 		t.Fatal("nothing queued must start nothing")
+	}
+}
+
+// A check starts only while the user trusts the session's directory.
+func TestDepWatchFollowsTheTrustOfTheDirectory(t *testing.T) {
+	t.Setenv("BELAI_HOME", t.TempDir())
+	bin := t.TempDir()
+	if err := os.WriteFile(filepath.Join(bin, vulnetixcli.Binary), []byte("#!/bin/sh\n"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("PATH", bin)
+	a := New(Options{Workdir: t.TempDir()})
+	flush := func() bool {
+		a.observeDepDiff(&filediff.Change{Files: []filediff.FileChange{{Path: "go.mod", New: "module x", Created: true}}})
+		return a.flushDepWatch() != nil
+	}
+	if flush() {
+		t.Error("a check started in a directory nobody trusted")
+	}
+	if last := a.messages[len(a.messages)-1].Content; !strings.Contains(last, "not trusted") {
+		t.Errorf("last line = %q", last)
+	}
+	if err := trustgate.Grant(a.workdir, nil); err != nil {
+		t.Fatal(err)
+	}
+	if !flush() {
+		t.Error("no check in a trusted directory")
+	}
+	// The fake tells no version, so the check itself does not start.
+	a.observeDepDiff(&filediff.Change{Files: []filediff.FileChange{{Path: "go.mod", New: "module x", Created: true}}})
+	if d, ok := runBatchFor[depCheckMsg](t, a.flushDepWatch()); ok {
+		a.handleDepCheck(d)
+	}
+	if last := a.messages[len(a.messages)-1].Content; !strings.Contains(last, "not checked: the Vulnesis CLI needs 0.6.4 or newer") {
+		t.Errorf("last line = %q", last)
+	}
+	if _, err := projectregistry.Untrust(session.WorkdirKey(a.workdir)); err != nil {
+		t.Fatal(err)
+	}
+	if flush() {
+		t.Error("a check started after trust was taken back")
 	}
 }
 

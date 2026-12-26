@@ -28,7 +28,7 @@ func deviceServer(t *testing.T, replies []map[string]string) (*httptest.Server, 
 		case devicePath + "/authorize":
 			json.NewEncoder(w).Encode(map[string]any{
 				"device_code": "dev-secret", "user_code": "ABCD-EFGH",
-				"verification_uri": "https://www.vulnetix.com/device", "interval": 0,
+				"verification_uri": "https://www.vulnes.is/device", "interval": 0,
 			})
 		case devicePath + "/token":
 			var body map[string]string
@@ -58,7 +58,7 @@ func fastGrant(t *testing.T, d DeviceLogin) DeviceGrant {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if g.UserCode != "ABCD-EFGH" || g.BrowseURL() != "https://www.vulnetix.com/device" {
+	if g.UserCode != "ABCD-EFGH" || g.BrowseURL() != "https://www.vulnes.is/device" {
 		t.Fatalf("grant = %+v", g)
 	}
 	g.Interval = 0

@@ -319,10 +319,10 @@ func TestResolveURLsDefaultAndRejections(t *testing.T) {
 	if err != nil {
 		t.Fatalf("ResolveURLs(default): %v", err)
 	}
-	if w.Root != "https://www.vulnetix.com/" {
+	if w.Root != "https://www.vulnes.is/" {
 		t.Fatalf("default Root = %q", w.Root)
 	}
-	if w.VDB != "https://www.vulnetix.com/vdb" {
+	if w.VDB != "https://www.vulnes.is/vdb" {
 		t.Fatalf("VDB = %q", w.VDB)
 	}
 	if w.Register == "" {
@@ -341,17 +341,19 @@ func TestProbeEnvStripsSecrets(t *testing.T) {
 	t.Setenv("OPENAI_API_KEY", "secret")
 	t.Setenv("BELAI_PROVIDER", "secret")
 	t.Setenv("VULNESIS_API_TOKEN", "keepme")
-	t.Setenv("NORMAL_VAR", "keepnormal")
+	t.Setenv("BELAI_HOME", t.TempDir())
+	t.Setenv("NORMAL_VAR", "x")
+	t.Setenv("GOPROXY", "keepnormal")
 	env := probeEnv()
 	joined := strings.Join(env, "\n")
-	if strings.Contains(joined, "OPENAI_API_KEY") || strings.Contains(joined, "BELAI_PROVIDER") {
+	if strings.Contains(joined, "OPENAI_API_KEY") || strings.Contains(joined, "BELAI_") {
 		t.Fatal("secret variables leaked into probeEnv")
 	}
 	if !strings.Contains(joined, "VULNESIS_API_TOKEN=keepme") {
 		t.Fatal("vulnetix credential should be preserved")
 	}
-	if !strings.Contains(joined, "NORMAL_VAR=keepnormal") {
-		t.Fatal("normal variable should be preserved")
+	if strings.Contains(joined, "NORMAL_VAR") || !strings.Contains(joined, "GOPROXY=keepnormal") {
+		t.Fatal("only the variables the CLI reads should pass")
 	}
 	if !strings.Contains(joined, "NO_COLOR=1") {
 		t.Fatal("hardening defaults missing")

@@ -2,6 +2,8 @@ package tui
 
 import (
 	"errors"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 	"time"
@@ -15,7 +17,9 @@ import (
 	"github.com/vulnesis/belai/internal/run"
 	"github.com/vulnesis/belai/internal/scanartifacts"
 	"github.com/vulnesis/belai/internal/session"
+	"github.com/vulnesis/belai/internal/trustgate"
 	"github.com/vulnesis/belai/internal/tui/components"
+	"github.com/vulnesis/belai/internal/vulnetixcli"
 )
 
 // reviewTestApp builds the App the review tests drive. It gets its own
@@ -163,6 +167,39 @@ func TestReviewRefusesASecondRun(t *testing.T) {
 	}
 	if last := a.messages[len(a.messages)-1]; !strings.Contains(last.Content, "already running") {
 		t.Fatalf("last line = %q", last.Content)
+	}
+}
+
+// The user's own review runs in a trusted directory only, and with an old CLI it
+// runs and says how to update.
+func TestReviewNeedsTrustAndSaysWhenTheCLIIsOld(t *testing.T) {
+	a := reviewTestApp(t)
+	a.workdir = t.TempDir()
+	bin := t.TempDir()
+	if err := os.WriteFile(filepath.Join(bin, vulnetixcli.Binary), []byte("#!/bin/sh\necho 0.6.3\n"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("PATH", bin)
+	if cmd := a.startReview(); cmd != nil || a.review != nil {
+		t.Fatal("a review started in a directory nobody trusted")
+	}
+	if last := a.messages[len(a.messages)-1].Content; !strings.Contains(last, "not trusted") {
+		t.Errorf("last line = %q", last)
+	}
+	if err := trustgate.Grant(a.workdir, nil); err != nil {
+		t.Fatal(err)
+	}
+	if cmd := a.startReview(); cmd == nil || a.review == nil {
+		t.Fatal("no review in a trusted directory")
+	}
+	a.review.cancel()
+	msg, ok := cliNotice(filepath.Join(bin, vulnetixcli.Binary))().(cliNoticeMsg)
+	if !ok {
+		t.Fatal("no notice for an old CLI")
+	}
+	a.Update(msg)
+	if last := a.messages[len(a.messages)-1].Content; !strings.Contains(last, "needs 0.6.4 or newer") || !strings.Contains(last, "vulnesis update") {
+		t.Errorf("last line = %q", last)
 	}
 }
 

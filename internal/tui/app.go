@@ -2427,6 +2427,8 @@ func buildAgentSession(p sessionBuildParams) (*agent.Session, error) {
 		// Top-level TUI session: mutating tool calls ask the user through the
 		// approval view before touching disk. Never inherited by subagents.
 		AllowAsk: true,
+		// The transcript shows warnings.
+		ShowsWarnings: true,
 		// Top-level goal-mode prompts may run the unbounded pass loop; a
 		// subagent never does.
 		AllowPassLoop: true,
@@ -2759,6 +2761,10 @@ func (a *App) update(msg tea.Msg) (tea.Model, tea.Cmd) { // nosec VNX-1048 -- Bu
 
 	case vulnetixDoneMsg:
 		return a, a.handleVulnetixDone(m)
+
+	case cliNoticeMsg:
+		a.addSystem(string(m))
+		return a, nil
 
 	case reviewScanMsg:
 		return a, a.handleReviewScan(m)

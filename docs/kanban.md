@@ -377,7 +377,7 @@ Limits:
 
 The board syncs whenever session sync can run: the `sync.enabled` setting is
 on and the Vulnetix CLI is logged in (see [session-sync.md](session-sync.md)).
-It uses the same client, so it only goes to `https://*.vulnetix.com` with the
+It uses the same client, so it only goes to `https://*.vulnes.is` with the
 CLI's credential.
 
 - Every change is written to the local file first. The sync worker then pushes

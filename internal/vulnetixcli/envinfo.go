@@ -110,15 +110,15 @@ type WebURLs struct {
 }
 
 // ResolveURLs builds validated Vulnetix web URLs. The root comes from
-// $VULNESIS_WEB_URL, defaulting to https://www.vulnetix.com. It rejects
+// $VULNESIS_WEB_URL, defaulting to https://www.vulnes.is. It rejects
 // non-http schemes and roots that carry a query or fragment.
 func ResolveURLs(getenv func(string) string, authenticated bool) (WebURLs, error) {
 	if getenv == nil {
 		getenv = os.Getenv
 	}
-	root := getenv("VULNESIS_WEB_URL")
+	root := brand.URL(getenv("VULNESIS_WEB_URL"))
 	if root == "" {
-		root = brand.URL("https://www.vulnetix.com")
+		root = brand.URL("https://www.vulnes.is")
 	}
 	u, err := url.Parse(root)
 	if err != nil {

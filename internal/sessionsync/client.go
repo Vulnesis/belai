@@ -10,7 +10,7 @@
 // JSONL like a typed prompt; only then, through the same tail, does it reach
 // the website as a transcript line.
 //
-// Requests go only to the Vulnetix console (https://*.vulnetix.com, or a
+// Requests go only to the Vulnetix console (https://*.vulnes.is, or a
 // loopback origin for local development) with the Vulnetix CLI's own
 // credential in the Authorization header. See docs/session-sync.md.
 package sessionsync
@@ -40,7 +40,7 @@ import (
 
 // DefaultWebURL is the Vulnetix console origin; $VULNESIS_WEB_URL overrides it
 // exactly as it does for the CLI device login.
-const DefaultWebURL = "https://www.vulnetix.com"
+const DefaultWebURL = "https://www.vulnes.is"
 
 // apiPath is where the console proxies vdb-site's /v1/belai routes.
 const apiPath = "/api/site/v1/belai"
@@ -71,7 +71,7 @@ func IsConflict(err error) bool { return errors.Is(err, ErrConflict) }
 
 // BaseURL returns the belai API base for a console origin ("" = default).
 func BaseURL(origin string) string {
-	origin = strings.TrimRight(strings.TrimSpace(origin), "/")
+	origin = strings.TrimRight(brand.URL(strings.TrimSpace(origin)), "/")
 	if origin == "" {
 		origin = brand.URL(DefaultWebURL)
 	}
@@ -79,7 +79,7 @@ func BaseURL(origin string) string {
 }
 
 // AllowedOrigin reports whether the credential may be sent to rawURL: https on
-// vulnetix.com or a subdomain, or any scheme on a loopback host (local dev).
+// vulnes.is or a subdomain, or any scheme on a loopback host (local dev).
 func AllowedOrigin(rawURL string) bool {
 	u, err := url.Parse(rawURL)
 	if err != nil || u.User != nil || u.Host == "" {

@@ -353,7 +353,7 @@
     {
       "name": "belai-vuln-scout",
       "path": "internal/skills/builtin/belai-vuln-scout/SKILL.md",
-      "sha256": "a277048cc8c3199b3c7fabe50803ec4ff48b35f16205f9a53f47a37371c78b30"
+      "sha256": "b4f3561b59b042f6b46502dd15f1f0c674662c40868968d8d42dec6820d6add7"
     }
   ],
   "avatars": [

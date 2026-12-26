@@ -2,6 +2,7 @@ package tui
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"path/filepath"
 	"strings"
@@ -18,6 +19,7 @@ import (
 	"github.com/vulnesis/belai/internal/run"
 	"github.com/vulnesis/belai/internal/sanitize"
 	"github.com/vulnesis/belai/internal/tools"
+	"github.com/vulnesis/belai/internal/trustgate"
 	"github.com/vulnesis/belai/internal/vulnetixcli"
 )
 
@@ -65,11 +67,17 @@ func (a *App) flushDepWatch() tea.Cmd {
 	if len(changes) == 0 || !a.depWatchEnabled() {
 		return nil
 	}
+	// The session started behind the trust prompt; trust can have been taken back since.
+	if st, err := trustgate.Check(a.workdir); err != nil || !st.Trusted {
+		a.addSystem(fmt.Sprintf("deps: %d manifest change(s) not checked: this directory is not trusted (/trusted)", len(changes)))
+		return nil
+	}
 	cli, err := vulnetixcli.Detect()
 	if err != nil {
 		a.addSystem(fmt.Sprintf("deps: %d manifest change(s) not checked: the vulnetix CLI is not installed", len(changes)))
 		return nil
 	}
+	a.noteNotPassed()
 	// Snapshots taken on the UI loop: the goroutines never read App fields.
 	classifier := a.classifier
 	guarded := a.effectivePosture().Level(posture.ToolResultUnsafe) != posture.Ignore
@@ -80,6 +88,9 @@ func (a *App) flushDepWatch() tea.Cmd {
 	for _, ch := range changes {
 		cmds = append(cmds, func() tea.Msg {
 			ctx := context.Background()
+			if err := vulnetixcli.CheckScanVersion(ctx, cli.Path); err != nil {
+				return depCheckMsg{report: depwatch.Report{Change: ch, Err: err}}
+			}
 			c := depwatch.Checker{
 				Workdir: workdir,
 				Exec:    depExec(*cli, workdir, obs),
@@ -156,7 +167,11 @@ func depAttachments(ctx context.Context, r depwatch.Report, guarded bool, pipe *
 func (a *App) handleDepCheck(m depCheckMsg) tea.Cmd {
 	r := m.report
 	path := r.Change.Path
+	var old *vulnetixcli.VersionError
 	switch {
+	case errors.As(r.Err, &old):
+		a.addSystem("deps: " + path + " not checked: " + old.Error())
+		return nil
 	case r.Skipped:
 		a.addSystem("deps: " + path + " changed no dependency")
 		return nil

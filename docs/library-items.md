@@ -554,7 +554,7 @@ built-in decision server.
 
 A document holds no secret value. An `env` or `headers` value is a reference
 (`env:NAME`, `cred:KEY`, `vault:NAME` in the headers of an http server, `vulnetix:cli`
-for `Authorization` on an https vulnetix.com URL) or plain text under a name that does
+for `Authorization` on an https vulnes.is URL) or plain text under a name that does
 not read as a secret. A name containing secret, token, password, passwd, credential,
 private, key, auth or cookie needs a reference, and so does a URL query parameter with
 such a name (a URL cannot hold a reference, so it is refused). Header names are unique

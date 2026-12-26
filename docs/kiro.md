@@ -211,7 +211,7 @@ admin stores it once in the secrets vault with
 from it for every request. While routed:
 
 - **Where requests go.** The base URL is
-  `https://guardrails.vulnetix.com/kiro/{org}/v1`. Requests and the model list
+  `https://guardrails.vulnes.is/kiro/{org}/v1`. Requests and the model list
   go there.
 - **What Belai sends.** Its Vulnetix API key, as the Bearer token. It neither
   reads nor refreshes the local Kiro sign-in, so none is needed on the machine.

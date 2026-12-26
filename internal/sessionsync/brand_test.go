@@ -7,29 +7,31 @@ import (
 )
 
 // TestBrandOriginAndAllowlist: the default console origin and the credential
-// allowlist follow the brand; vulnes.is is refused under the default brand.
+// allowlist are vulnes.is under both names, and a former origin is mapped.
 func TestBrandOriginAndAllowlist(t *testing.T) {
 	t.Cleanup(brand.Reset)
-	brand.Set(brand.Vulnetix)
-	if got := BaseURL(""); got != "https://www.vulnetix.com"+apiPath {
-		t.Fatalf("vulnetix BaseURL = %q", got)
-	}
-	if AllowedOrigin("https://www.vulnes.is") {
-		t.Fatal("vulnes.is must not be allowed under the default brand")
-	}
-	brand.Set(brand.Vulnesis)
-	if got := BaseURL(""); got != "https://www.vulnes.is"+apiPath {
-		t.Fatalf("vulnesis BaseURL = %q", got)
-	}
-	if got := BaseURL("https://console.example"); got != "https://console.example"+apiPath {
-		t.Fatalf("explicit origin must win: %q", got)
-	}
-	for _, u := range []string{"https://www.vulnes.is", "https://www.vulnetix.com"} {
-		if !AllowedOrigin(u) {
-			t.Fatalf("%s should be allowed under vulnesis", u)
+	for _, b := range []brand.Brand{brand.Vulnetix, brand.Vulnesis} {
+		brand.Set(b)
+		for in, want := range map[string]string{
+			"":                          "https://www.vulnes.is",
+			"https://www.vulnetix.com/": "https://www.vulnes.is",
+			"https://console.example":   "https://console.example",
+		} {
+			if got := BaseURL(in); got != want+apiPath {
+				t.Errorf("%v: BaseURL(%q) = %q", b, in, got)
+			}
 		}
-	}
-	if AllowedOrigin("https://notvulnes.is") || AllowedOrigin("http://www.vulnes.is") {
-		t.Fatal("look-alike or plain-http hosts must be refused")
+		for u, want := range map[string]bool{
+			"https://www.vulnes.is":    true,
+			"https://vulnes.is":        true,
+			"https://www.vulnetix.com": false,
+			"https://vulnetix.app":     false,
+			"https://notvulnes.is":     false,
+			"http://www.vulnes.is":     false,
+		} {
+			if got := AllowedOrigin(u); got != want {
+				t.Errorf("%v: AllowedOrigin(%q) = %v", b, u, got)
+			}
+		}
 	}
 }
