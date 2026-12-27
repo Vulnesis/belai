@@ -13,18 +13,10 @@ terraform {
     }
   }
 
-  backend "s3" {
-    bucket                      = "vulnesis-terraform-state"
-    key                         = "belai-site/terraform.tfstate"
-    region                      = "auto"
-    endpoints                   = { s3 = "https://90297a13d5010a4657f2f4106ca95dac.r2.cloudflarestorage.com" }
-    use_path_style              = true
-    use_lockfile                = true
-    skip_credentials_validation = true
-    skip_region_validation      = true
-    skip_requesting_account_id  = true
-    skip_metadata_api_check     = true
-    skip_s3_checksum            = true
+  # State is in Postgres on xeon, locked there. Run Terraform through vx-tf
+  # (Vulnesis/ops tools): onprem/xeon/tfstate/README.md says how.
+  backend "pg" {
+    schema_name = "belai_site"
   }
 }
 
