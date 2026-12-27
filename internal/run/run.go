@@ -987,6 +987,14 @@ func toolChoice(tools int) string {
 	return "auto"
 }
 
+// anthropicToolChoice is toolChoice in the shape the Messages API takes.
+func anthropicToolChoice(tools int) *wire.AnthropicToolChoice {
+	if choice := toolChoice(tools); choice != "" {
+		return &wire.AnthropicToolChoice{Type: choice}
+	}
+	return nil
+}
+
 func maxTokensOr(v, def int) int {
 	if v > 0 {
 		return v
@@ -2305,7 +2313,7 @@ func newRequestFactory(cfg Config, system string, turns []Turn, stream bool, ope
 				Messages:     buildAnthropicMessages(turns, replayFor),
 				Stream:       stream,
 				Tools:        anthropicTools,
-				ToolChoice:   toolChoice(len(anthropicTools)),
+				ToolChoice:   anthropicToolChoice(len(anthropicTools)),
 				Thinking:     thinking,
 				OutputConfig: outputConfig,
 			}

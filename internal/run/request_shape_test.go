@@ -7,6 +7,7 @@ import (
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"reflect"
 	"strings"
 	"testing"
 
@@ -494,8 +495,13 @@ func TestToolChoiceRidesOnlyWithTools(t *testing.T) {
 			if m := body(cfg, nil, nil); m["tool_choice"] != nil {
 				t.Fatalf("a request with no tools names tool_choice %v", m["tool_choice"])
 			}
-			if m := body(cfg, oa, an); m["tool_choice"] == nil {
-				t.Fatalf("a request with tools lost tool_choice: %v", m)
+			// OpenAI takes a string, Anthropic only an object.
+			want := any("auto")
+			if name == "anthropic" {
+				want = map[string]any{"type": "auto"}
+			}
+			if m := body(cfg, oa, an); !reflect.DeepEqual(m["tool_choice"], want) {
+				t.Fatalf("tool_choice = %v, want %v", m["tool_choice"], want)
 			}
 		})
 	}

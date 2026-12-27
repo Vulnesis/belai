@@ -320,9 +320,15 @@ type AnthropicMessagesRequest struct {
 	Messages     []AnthropicMessage     `json:"messages"`
 	Stream       bool                   `json:"stream,omitempty"`
 	Tools        []AnthropicToolDef     `json:"tools,omitempty"`
-	ToolChoice   string                 `json:"tool_choice,omitempty"`
+	ToolChoice   *AnthropicToolChoice   `json:"tool_choice,omitempty"`
 	Thinking     *AnthropicThinking     `json:"thinking,omitempty"`
 	OutputConfig *AnthropicOutputConfig `json:"output_config,omitempty"`
+}
+
+// AnthropicToolChoice is an object here, where the OpenAI APIs take a string:
+// Anthropic answers 400 to a bare "auto".
+type AnthropicToolChoice struct {
+	Type string `json:"type"`
 }
 
 // AnthropicThinking configures extended thinking: {type:"enabled",
