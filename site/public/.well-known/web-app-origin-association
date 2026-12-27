@@ -1,0 +1,35 @@
+{
+    "https://www.vulnes.is/": {
+        "scope": "/"
+    },
+    "https://auth.vulnes.is/": {
+        "scope": "/"
+    },
+    "https://resolve.vulnes.is/": {
+        "scope": "/"
+    },
+    "https://package-firewall.vulnes.is/": {
+        "scope": "/"
+    },
+    "https://ai-firewall.vulnes.is/": {
+        "scope": "/"
+    },
+    "https://factory.vulnes.is/": {
+        "scope": "/"
+    },
+    "https://malscan.vulnes.is/": {
+        "scope": "/"
+    },
+    "https://siem.vulnes.is/": {
+        "scope": "/"
+    },
+    "https://docs.vulnes.is/": {
+        "scope": "/"
+    },
+    "https://belai.vulnes.is/": {
+        "scope": "/"
+    },
+    "https://admin.vulnes.is/": {
+        "scope": "/"
+    }
+}

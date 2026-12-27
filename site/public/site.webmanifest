@@ -1,0 +1,71 @@
+{
+    "id": "/",
+    "name": "Vulnesis",
+    "short_name": "Vulnesis",
+    "description": "Advanced Vulnerability Management & DevSecOps Platform",
+    "start_url": "/",
+    "scope": "/",
+    "display": "standalone",
+    "background_color": "#0B111A",
+    "theme_color": "#0B111A",
+    "icons": [
+        {
+            "src": "/android-chrome-192x192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "/android-chrome-512x512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "/android-chrome-512x512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ],
+    "scope_extensions": [
+        {
+            "type": "origin",
+            "origin": "https://www.vulnes.is"
+        },
+        {
+            "type": "origin",
+            "origin": "https://auth.vulnes.is"
+        },
+        {
+            "type": "origin",
+            "origin": "https://resolve.vulnes.is"
+        },
+        {
+            "type": "origin",
+            "origin": "https://package-firewall.vulnes.is"
+        },
+        {
+            "type": "origin",
+            "origin": "https://ai-firewall.vulnes.is"
+        },
+        {
+            "type": "origin",
+            "origin": "https://factory.vulnes.is"
+        },
+        {
+            "type": "origin",
+            "origin": "https://malscan.vulnes.is"
+        },
+        {
+            "type": "origin",
+            "origin": "https://siem.vulnes.is"
+        },
+        {
+            "type": "origin",
+            "origin": "https://docs.vulnes.is"
+        },
+        {
+            "type": "origin",
+            "origin": "https://belai.vulnes.is"
+        }
+    ]
+}
